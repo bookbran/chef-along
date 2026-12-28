@@ -82,7 +82,7 @@ if (process.argv.includes('--check')) {
   process.exit(bad.length ? 1 : 0)
 }
 
-const live = () => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, ...readJson(LIVE, {}) })
+const live = () => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, off: [], ...readJson(LIVE, {}) })
 const allSteps = r => r.parts.flatMap(p => p.steps)
 const stepOf = (r, id) => allSteps(r).find(s => s.id === id)
 const idsBefore = (r, id) => { const ids = allSteps(r).map(s => s.id), i = ids.indexOf(id); return i < 0 ? [] : ids.slice(0, i) }
@@ -186,6 +186,8 @@ function act(b) {
     }
   } else if (b.op === 'shelf') s.at = null
   else if (b.op === 'over') forget()
+  else if (b.op === 'away') { forget(); s.off = [...new Set([...s.off, r.id])] } // not for them, and never deleted
+  else if (b.op === 'keep') s.off = s.off.filter(x => x !== r.id)
   else if (b.op === 'answer') {
     if (!b.text) throw new Error('an answer needs text')
     if (b.step !== 'shelf') onStep()

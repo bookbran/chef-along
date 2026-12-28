@@ -1,0 +1,801 @@
+{
+  "name": "Tartine country sourdough",
+  "kind": "bake",
+  "emoji": "🍞",
+  "color": "#F6C453",
+  "tagline": "Michael Pollan's favorite bread, with a tangy crumb and a crackly, blistered crust",
+  "serves": "2 loaves",
+  "time": "About 2 weeks",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "White bread flour",
+      "a": "1900 g"
+    },
+    {
+      "e": "🌾",
+      "n": "Whole wheat flour",
+      "a": "1200 g, plus extra for dusting"
+    },
+    {
+      "e": "🍚",
+      "n": "Rice flour",
+      "a": "100 g"
+    },
+    {
+      "e": "💧",
+      "n": "Water",
+      "a": "About 1.5 kg, mostly warm"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine sea salt",
+      "a": "20 g"
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": "🌡️",
+      "n": "Thermometer",
+      "a": ""
+    },
+    {
+      "e": "🫙",
+      "n": "Small jar",
+      "a": "1"
+    },
+    {
+      "e": "🥣",
+      "n": "Large bowls",
+      "a": "2"
+    },
+    {
+      "e": "🧺",
+      "n": "10 to 12 inch proofing baskets or bowls",
+      "a": "2"
+    },
+    {
+      "e": "🧻",
+      "n": "Kitchen towels",
+      "a": "3 or more"
+    },
+    {
+      "e": "🍲",
+      "n": "Lidded Dutch oven or cast iron pot",
+      "a": ""
+    },
+    {
+      "e": "🔪",
+      "n": "Lame or razor blade",
+      "a": ""
+    },
+    {
+      "e": "🧤",
+      "n": "Thick oven mitts",
+      "a": ""
+    },
+    {
+      "e": "🍽️",
+      "n": "Wire rack",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Starter",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "mix-white",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the white flour into a big tub.",
+          "how": "This is the food for your starter and leaven. Your new pet eats well.",
+          "measure": {
+            "tool": "scale",
+            "amount": "1000 g"
+          }
+        },
+        {
+          "id": "mix-wheat",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Add the whole wheat flour.",
+          "how": "Right on top of the white.",
+          "measure": {
+            "tool": "scale",
+            "amount": "1000 g"
+          }
+        },
+        {
+          "id": "mix-stir",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Mix the two flours together.",
+          "how": "Stir until the color is even all through. This is your flour mix."
+        },
+        {
+          "id": "jar-flour",
+          "e": [
+            "🫙",
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Put flour mix in a small jar.",
+          "how": "A small scoop with a big future.",
+          "measure": {
+            "tool": "scale",
+            "amount": "100 g"
+          }
+        },
+        {
+          "id": "jar-water",
+          "e": [
+            "🫙",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Add warm water to the jar.",
+          "how": "80°F (27°C). It should feel barely warm.",
+          "measure": {
+            "tool": "scale",
+            "amount": "100 g"
+          }
+        },
+        {
+          "id": "jar-mix",
+          "e": [
+            "🫙",
+            "✋"
+          ],
+          "move": "stir",
+          "do": "Mix it with your fingers.",
+          "how": "Stop when it's a thick batter with no dry bits. Messy is correct."
+        },
+        {
+          "id": "jar-wait",
+          "e": [
+            "🫙",
+            "🫧"
+          ],
+          "move": "steam",
+          "do": "Cover with a towel and leave it out.",
+          "how": "Room temperature, 2 to 3 days, until it bubbles and puffs. Chilly kitchen? Use the turned-off oven.",
+          "canTime": "Starter"
+        },
+        {
+          "id": "feed-discard",
+          "e": [
+            "🫙",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Throw out 80% of the active starter.",
+          "how": "Keep about a fifth. Do this and the next two steps at the same time every day."
+        },
+        {
+          "id": "feed-add",
+          "e": [
+            "🫙",
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Add 50 g flour mix and 50 g water.",
+          "how": "Warm water. Save the rest of the flour mix for later.",
+          "measure": {
+            "tool": "scale",
+            "amount": "50 g each"
+          }
+        },
+        {
+          "id": "feed-week",
+          "e": [
+            "🫙",
+            "📅"
+          ],
+          "move": "stir",
+          "do": "Stir, cover, and repeat daily.",
+          "how": "Discard, feed, stir for about a week, until it rises and falls predictably and smells a bit sour."
+        }
+      ]
+    },
+    {
+      "name": "Leaven",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "leaven-spoon",
+          "e": [
+            "🥄",
+            "🫙"
+          ],
+          "move": "drop",
+          "do": "Put 1 tablespoon of starter in a bowl.",
+          "how": "The night before baking. Discard the rest of the jar.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp"
+          }
+        },
+        {
+          "id": "leaven-water",
+          "e": [
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Stir in warm water with your hand.",
+          "how": "About 80°F. Swish until the starter loosens up.",
+          "measure": {
+            "tool": "scale",
+            "amount": "200 g"
+          }
+        },
+        {
+          "id": "leaven-flour",
+          "e": [
+            "🌾",
+            "✋"
+          ],
+          "move": "stir",
+          "do": "Mix in the flour mix.",
+          "how": "No dry pockets hiding at the bottom.",
+          "measure": {
+            "tool": "scale",
+            "amount": "200 g"
+          }
+        },
+        {
+          "id": "leaven-rest",
+          "e": [
+            "🥣",
+            "😴"
+          ],
+          "move": "steam",
+          "do": "Cover the leaven and let it sleep.",
+          "how": "You sleep too. Look for puffy and full of air.",
+          "timer": {
+            "min": 720,
+            "label": "Leaven",
+            "then": "Do the float test.",
+            "wait": true
+          }
+        },
+        {
+          "id": "float",
+          "e": [
+            "🥄",
+            "💧"
+          ],
+          "move": "drop",
+          "do": "Drop a spoonful of leaven in water.",
+          "how": "Room temperature water. Floats? Ready! Sinks? Give it more time and test again.",
+          "needs": "leaven-rest"
+        }
+      ]
+    },
+    {
+      "name": "Dough",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "dough-water",
+          "e": [
+            "💧",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour warm water into a large bowl.",
+          "how": "About 80°F (27°C).",
+          "measure": {
+            "tool": "scale",
+            "amount": "700 g"
+          }
+        },
+        {
+          "id": "dough-leaven",
+          "e": [
+            "🫧",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Add the leaven and break it up.",
+          "how": "Swish until it's cloudy. Save the leftover leaven, it's your starter for next time. Keep feeding it.",
+          "measure": {
+            "tool": "scale",
+            "amount": "200 g"
+          }
+        },
+        {
+          "id": "dough-white",
+          "e": [
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Add the white bread flour.",
+          "how": "Straight into the leaven water.",
+          "measure": {
+            "tool": "scale",
+            "amount": "900 g"
+          }
+        },
+        {
+          "id": "dough-wheat",
+          "e": [
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Add the whole wheat flour.",
+          "how": "A little brown for flavor.",
+          "measure": {
+            "tool": "scale",
+            "amount": "100 g"
+          }
+        },
+        {
+          "id": "dough-mix",
+          "e": [
+            "✋",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Mix by hand until no dry flour is left.",
+          "how": "Shaggy and sticky is just right."
+        },
+        {
+          "id": "autolyse",
+          "e": [
+            "🥣",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Cover the dough and let it rest.",
+          "how": "25 to 40 minutes. The flour is having a long drink.",
+          "timer": {
+            "min": 30,
+            "label": "Dough rest",
+            "then": "Time for the salt.",
+            "wait": true
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Sprinkle the salt over the dough.",
+          "how": "Spread it all around.",
+          "measure": {
+            "tool": "scale",
+            "amount": "20 g"
+          },
+          "needs": "autolyse"
+        },
+        {
+          "id": "salt-water",
+          "e": [
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Pour on the extra warm water.",
+          "how": "Right over the salt.",
+          "measure": {
+            "tool": "scale",
+            "amount": "50 g"
+          }
+        },
+        {
+          "id": "salt-mix",
+          "e": [
+            "✋",
+            "🥣"
+          ],
+          "move": "squeeze",
+          "do": "Squish the salt and water in.",
+          "how": "The dough will pull apart, then come back together. Don't panic."
+        },
+        {
+          "id": "first-rest",
+          "e": [
+            "🥣",
+            "🌡️"
+          ],
+          "move": "steam",
+          "do": "Cover it and find a warm spot.",
+          "how": "75 to 80°F (24 to 27°C). A turned-off oven is a cozy spot.",
+          "timer": {
+            "min": 30,
+            "label": "First rise",
+            "then": "Give the dough its first folds.",
+            "wait": true
+          }
+        },
+        {
+          "id": "fold",
+          "e": [
+            "✋",
+            "🥣"
+          ],
+          "move": "flip",
+          "do": "Stretch and fold all four sides.",
+          "how": "Wet hand. Pull one side up from underneath, fold it over, turn the bowl a quarter. Four times.",
+          "needs": "first-rest"
+        },
+        {
+          "id": "bulk",
+          "e": [
+            "🥣",
+            "🔁"
+          ],
+          "move": "flip",
+          "do": "Keep folding every half hour.",
+          "how": "5 more rounds, covered and warm in between. You want billowy and 20 to 30% bigger.",
+          "timer": {
+            "min": 150,
+            "label": "Bulk rise",
+            "then": "Not billowy yet? Fold and rise up to 1 hour more.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "turn-out",
+          "e": [
+            "🥣",
+            "🍞"
+          ],
+          "move": "drop",
+          "do": "Turn the dough out onto the counter.",
+          "how": "Be gentle, keep those bubbles.",
+          "needs": "bulk"
+        },
+        {
+          "id": "cut",
+          "e": [
+            "🔪",
+            "🌾"
+          ],
+          "move": "chop",
+          "do": "Flour the top and cut it in two.",
+          "how": "Whole wheat flour. Two roughly equal blobs."
+        },
+        {
+          "id": "preshape",
+          "e": [
+            "✋",
+            "🍞"
+          ],
+          "move": "flip",
+          "do": "Fold each piece into a taut round.",
+          "how": "Flip floured side down, fold the cut side onto itself. The flour stays outside."
+        },
+        {
+          "id": "bench",
+          "e": [
+            "🍞",
+            "😴"
+          ],
+          "move": "steam",
+          "do": "Cover the rounds and let them rest.",
+          "how": "They relax so they'll stretch without a fight.",
+          "timer": {
+            "min": 30,
+            "label": "Bench rest",
+            "then": "Shape the loaves.",
+            "wait": true,
+            "meanwhile": [
+              "dust-mix",
+              "baskets"
+            ]
+          }
+        },
+        {
+          "id": "dust-mix",
+          "e": [
+            "🍚",
+            "🌾"
+          ],
+          "move": "stir",
+          "do": "Mix whole wheat and rice flour.",
+          "how": "This is your no-stick dust. Keep what's left over.",
+          "measure": {
+            "tool": "scale",
+            "amount": "100 g each"
+          }
+        },
+        {
+          "id": "baskets",
+          "e": [
+            "🧺",
+            "🧻"
+          ],
+          "move": "shake",
+          "do": "Line 2 baskets with towels and flour them.",
+          "how": "Be generous with the dusting mix. Bowls work too."
+        },
+        {
+          "id": "flip-rounds",
+          "e": [
+            "🍞",
+            "🌾"
+          ],
+          "move": "flip",
+          "do": "Dust the rounds and flip them over.",
+          "how": "Whole wheat flour on top, then floured side down.",
+          "needs": "bench"
+        },
+        {
+          "id": "shape-folds",
+          "e": [
+            "✋",
+            "🍞"
+          ],
+          "move": "flip",
+          "do": "Fold bottom, sides, then top to center.",
+          "how": "Bottom corners up to the middle, right and left in, top corners down. Do each round."
+        },
+        {
+          "id": "shape-ball",
+          "e": [
+            "🍞",
+            "🤲"
+          ],
+          "move": "bounce",
+          "do": "Roll each into a smooth, tight ball.",
+          "how": "Roll it fold side down. Proud and bouncy."
+        },
+        {
+          "id": "into-baskets",
+          "e": [
+            "🧺",
+            "🍞"
+          ],
+          "move": "drop",
+          "do": "Set the loaves in seam side up.",
+          "how": "One per basket. Tuck them in under a cover."
+        },
+        {
+          "id": "proof",
+          "e": [
+            "🧺",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Let the loaves rise.",
+          "how": "3 to 4 hours in a warm spot. Or overnight in the fridge, and let them lose the chill before you bake.",
+          "timer": {
+            "min": 180,
+            "label": "Final rise",
+            "then": "Heat the pot. Fridge loaves need their full time.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "clear-oven",
+          "e": [
+            "🧺",
+            "👀"
+          ],
+          "move": "bounce",
+          "do": "Check the loaves are out of the oven.",
+          "how": "If they're rising in there, move them to a safe spot and cover them before any heat goes on.",
+          "needs": "proof"
+        },
+        {
+          "id": "preheat",
+          "e": [
+            "🔥",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Heat the lidded pot in a 500°F oven.",
+          "how": "260°C. Pot and lid both go in. Keep the loaves covered.",
+          "timer": {
+            "min": 30,
+            "label": "Hot pot",
+            "then": "Load the first loaf.",
+            "wait": true
+          }
+        },
+        {
+          "id": "dust-top",
+          "e": [
+            "🍞",
+            "🌾"
+          ],
+          "move": "shake",
+          "do": "Dust the top of one loaf.",
+          "how": "Use the flour mix. The other loaf stays covered.",
+          "needs": "preheat"
+        },
+        {
+          "id": "load",
+          "e": [
+            "🍲",
+            "🧤"
+          ],
+          "move": "drop",
+          "do": "Turn the loaf into the hot pot.",
+          "how": "Thick mitts on. Ease it in seam side down. That pot is fiercely hot."
+        },
+        {
+          "id": "score",
+          "e": [
+            "🔪",
+            "🍞"
+          ],
+          "move": "chop",
+          "do": "Score the top a few times.",
+          "how": "Lame or razor, quick confident cuts."
+        },
+        {
+          "id": "bake-lid",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Cover, bake, and turn down to 450°F.",
+          "how": "230°C. The lid traps steam for that blistery crust.",
+          "timer": {
+            "min": 20,
+            "label": "Lid on",
+            "then": "Lift off the lid.",
+            "wait": true
+          }
+        },
+        {
+          "id": "bake-open",
+          "e": [
+            "🍞",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Lift off the lid and keep baking.",
+          "how": "Mitts on, face back from the steam. Go until deep golden brown.",
+          "needs": "bake-lid",
+          "timer": {
+            "min": 20,
+            "label": "Lid off",
+            "then": "Check for a deep golden brown crust.",
+            "wait": true
+          }
+        },
+        {
+          "id": "rack",
+          "e": [
+            "🍞",
+            "🧤"
+          ],
+          "move": "bounce",
+          "do": "Move the loaf to a wire rack.",
+          "how": "Tap the bottom. A hollow knock means it's done.",
+          "needs": "bake-open",
+          "timer": {
+            "min": 15,
+            "label": "Loaf 1 cooling",
+            "then": "Loaf 1 can be sliced now.",
+            "meanwhile": [
+              "reheat",
+              "load-2",
+              "bake-lid-2",
+              "bake-open-2"
+            ]
+          }
+        },
+        {
+          "id": "reheat",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Clean out the pot and reheat it to 500°F.",
+          "how": "Carefully, it's still scorching. Brush out loose flour with a dry towel, lid on, back in.",
+          "timer": {
+            "min": 10,
+            "label": "Reheat",
+            "then": "Load the second loaf.",
+            "wait": true
+          }
+        },
+        {
+          "id": "load-2",
+          "e": [
+            "🍞",
+            "🧤"
+          ],
+          "move": "drop",
+          "do": "Dust loaf 2 and turn it into the pot.",
+          "how": "Seam side down, mitts on, same as the first.",
+          "needs": "reheat"
+        },
+        {
+          "id": "score-2",
+          "e": [
+            "🔪",
+            "🍞"
+          ],
+          "move": "chop",
+          "do": "Score the second loaf.",
+          "how": "You're a pro now."
+        },
+        {
+          "id": "bake-lid-2",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Cover, bake, and turn down to 450°F.",
+          "how": "Lid on for the steamy part.",
+          "timer": {
+            "min": 20,
+            "label": "Loaf 2 lid on",
+            "then": "Lift off the lid.",
+            "wait": true
+          }
+        },
+        {
+          "id": "bake-open-2",
+          "e": [
+            "🍞",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Take off the lid and finish baking.",
+          "how": "Watch the steam. Deep golden brown is the goal.",
+          "needs": "bake-lid-2",
+          "timer": {
+            "min": 20,
+            "label": "Loaf 2 lid off",
+            "then": "Check the crust is deep golden.",
+            "wait": true
+          }
+        },
+        {
+          "id": "rack-2",
+          "e": [
+            "🍞",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Move loaf 2 to the rack.",
+          "how": "Hollow knock underneath. Listen to the crust crackle.",
+          "needs": "bake-open-2",
+          "timer": {
+            "min": 15,
+            "label": "Loaf 2 cooling",
+            "then": "Slice and admire your crumb."
+          }
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28",
+  "source": "https://cooking.nytimes.com/recipes/1016277-tartines-country-bread",
+  "from": "NYT Cooking"
+}

@@ -1,0 +1,457 @@
+{
+  "name": "Chocolate chip dippin' sticks",
+  "kind": "bake",
+  "emoji": "🍪",
+  "color": "#F6C177",
+  "tagline": "Chewy brown sugar cookie logs with mini dark chips, baked from frozen and made for dunking",
+  "serves": "18–20 sticks",
+  "time": "About 2 hours, with freezing",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "All-purpose flour",
+      "a": "250 g"
+    },
+    {
+      "e": "🥄",
+      "n": "Baking soda",
+      "a": "¾ tsp"
+    },
+    {
+      "e": "🥄",
+      "n": "Baking powder",
+      "a": "¼ tsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🧈",
+      "n": "Butter, softened",
+      "a": "170 g"
+    },
+    {
+      "e": "🍬",
+      "n": "Dark brown sugar, packed",
+      "a": "265 g"
+    },
+    {
+      "e": "🥚",
+      "n": "Large egg",
+      "a": "1"
+    },
+    {
+      "e": "🍦",
+      "n": "Vanilla extract",
+      "a": "1 tbsp"
+    },
+    {
+      "e": "🍫",
+      "n": "Mini dark chocolate chips",
+      "a": "255 g"
+    },
+    {
+      "e": "🥛",
+      "n": "Cold milk, for dunking",
+      "a": "1 glass each"
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": "📄",
+      "n": "Parchment paper",
+      "a": ""
+    },
+    {
+      "e": "🍽️",
+      "n": "Baking sheets",
+      "a": "2"
+    },
+    {
+      "e": "📏",
+      "n": "Bench scraper or straight edge",
+      "a": ""
+    },
+    {
+      "e": "🥄",
+      "n": "Flat spatulas",
+      "a": "2"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#FFB7A1",
+      "steps": [
+        {
+          "id": "butter-out",
+          "e": [
+            "🧈",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Weigh the butter into a big bowl.",
+          "how": "Zero the scale with the bowl on it. Let the butter soften until a finger leaves an easy dent.",
+          "measure": {
+            "tool": "scale",
+            "amount": "170 g",
+            "also": "1½ sticks"
+          }
+        },
+        {
+          "id": "line-sheets",
+          "e": [
+            "📄"
+          ],
+          "move": "drop",
+          "do": "Line 2 baking sheets with parchment.",
+          "how": "One is for dough balls, one for logs. Paper does the heavy lifting today."
+        }
+      ]
+    },
+    {
+      "name": "Dry bowl",
+      "color": "#FFE39A",
+      "steps": [
+        {
+          "id": "flour",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour into a medium bowl.",
+          "how": "Zero the bowl first. Spoon in the last bit so you don't overshoot.",
+          "measure": {
+            "tool": "scale",
+            "amount": "250 g",
+            "also": "2 cups"
+          }
+        },
+        {
+          "id": "soda",
+          "e": [
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add the baking soda.",
+          "how": "Level the spoon with a knife. No heroic heaps.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "¾ tsp"
+          }
+        },
+        {
+          "id": "powder",
+          "e": [
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add the baking powder.",
+          "how": "The small one of the pair. Level it too.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "¼ tsp"
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "Keeps all that brown sugar in line.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "whisk-dry",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Whisk the dry bowl.",
+          "how": "Go until it all looks evenly mixed, with no little clumps hiding."
+        }
+      ]
+    },
+    {
+      "name": "Dough",
+      "color": "#C9B2FF",
+      "steps": [
+        {
+          "id": "sugar",
+          "e": [
+            "🍬",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the brown sugar onto the butter.",
+          "how": "Zero the scale with the butter bowl on it. Squish out any sugar rocks.",
+          "measure": {
+            "tool": "scale",
+            "amount": "265 g",
+            "also": "1¼ cups packed"
+          }
+        },
+        {
+          "id": "cream",
+          "e": [
+            "🧈",
+            "🍬"
+          ],
+          "move": "stir",
+          "do": "Cream the butter and sugar.",
+          "how": "Beat until light and fluffy. It should look like it's had a nice nap."
+        },
+        {
+          "id": "egg",
+          "e": [
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Crack in the egg.",
+          "how": "Shell stays out. It's crunchy in the wrong way."
+        },
+        {
+          "id": "vanilla",
+          "e": [
+            "🍦"
+          ],
+          "move": "pour",
+          "do": "Add the vanilla.",
+          "how": "A whole tablespoon. No typo.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp"
+          }
+        },
+        {
+          "id": "mix-wet",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Mix in the egg and vanilla.",
+          "how": "Fully combined and smooth. Scrape down the sides so nothing escapes."
+        },
+        {
+          "id": "add-dry",
+          "e": [
+            "🌾",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Tip the dry bowl into the butter bowl.",
+          "how": "All of it. Go gently unless you enjoy wearing flour."
+        },
+        {
+          "id": "mix-dry",
+          "e": [
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Mix until just combined.",
+          "how": "Stop as soon as the dry streaks vanish."
+        },
+        {
+          "id": "chips-weigh",
+          "e": [
+            "🍫",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the mini chips.",
+          "how": "Into a spare bowl. A few may go missing. Suspicious.",
+          "measure": {
+            "tool": "scale",
+            "amount": "255 g",
+            "also": "1½ cups"
+          }
+        },
+        {
+          "id": "chips-fold",
+          "e": [
+            "🍫",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Fold in the chips.",
+          "how": "Slow turns until there are freckles in every scoop."
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "color": "#A9C1FF",
+      "steps": [
+        {
+          "id": "balls",
+          "e": [
+            "🍪",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Portion the dough into balls.",
+          "how": "About 50 g each on one lined sheet. You should get about 20.",
+          "measure": {
+            "tool": "scale",
+            "amount": "50 g",
+            "also": "per ball"
+          }
+        },
+        {
+          "id": "fold-paper",
+          "e": [
+            "📄",
+            "🍪"
+          ],
+          "move": "flip",
+          "do": "Fold parchment over one ball.",
+          "how": "Bring it about three-quarters of the way over, like tucking it in."
+        },
+        {
+          "id": "press-log",
+          "e": [
+            "📏",
+            "🍪"
+          ],
+          "move": "squeeze",
+          "do": "Press and slide it into a log.",
+          "how": "Use a straight edge against the paper. Repeat until the log is 8 to 10 inches long."
+        },
+        {
+          "id": "move-log",
+          "e": [
+            "🍪"
+          ],
+          "move": "drop",
+          "do": "Move the log to the other lined sheet.",
+          "how": "Easy does it. It's long and a bit floppy."
+        },
+        {
+          "id": "rest-logs",
+          "e": [
+            "📄",
+            "🍪"
+          ],
+          "move": "squeeze",
+          "do": "Shape the rest of the balls.",
+          "how": "Same tuck, press and slide, one ball at a time. Move each log to the sheet."
+        },
+        {
+          "id": "freeze",
+          "e": [
+            "❄️",
+            "🍪"
+          ],
+          "move": "steam",
+          "do": "Freeze the logs until firm.",
+          "how": "Completely firm, no give when you poke one. Saving them for later? Bag them once frozen.",
+          "canTime": "Freezing"
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#FF9F6E",
+      "steps": [
+        {
+          "id": "oven",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oven to 375°F.",
+          "how": "That's 190°C. Baking another day? Wait and heat it then."
+        },
+        {
+          "id": "space",
+          "e": [
+            "🍪",
+            "📄"
+          ],
+          "move": "drop",
+          "do": "Space frozen logs on a lined sheet.",
+          "how": "Straight from the freezer, no thawing. Give them room to spread, in batches if needed."
+        },
+        {
+          "id": "bake",
+          "e": [
+            "🍪",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Slide them into the oven.",
+          "how": "Have your 2 flat spatulas ready. The big moment is coming.",
+          "timer": {
+            "min": 8,
+            "label": "Cookie sticks",
+            "then": "Edges lightly golden, centers just set? Pull them.",
+            "wait": true
+          }
+        },
+        {
+          "id": "check",
+          "e": [
+            "👀",
+            "🍪"
+          ],
+          "move": "bounce",
+          "do": "Check the sticks and pull them out.",
+          "how": "Edges lightly golden, centers just set. Not yet? Give them up to 2 more minutes.",
+          "needs": "bake"
+        },
+        {
+          "id": "straighten",
+          "e": [
+            "🥄",
+            "🍪"
+          ],
+          "move": "squeeze",
+          "do": "Push the sides in right away.",
+          "how": "Use 2 flat spatulas to straighten each stick while it's soft. Cookie tailoring."
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🍪"
+          ],
+          "move": "steam",
+          "do": "Let them cool on the sheet.",
+          "how": "They're still tender, so hands off for a bit.",
+          "timer": {
+            "min": 5,
+            "label": "Cooling",
+            "then": "Gently move the sticks off the sheet.",
+            "wait": true
+          }
+        },
+        {
+          "id": "dunk",
+          "e": [
+            "🥛",
+            "🍪"
+          ],
+          "move": "bounce",
+          "do": "Dunk one in cold milk.",
+          "how": "Count to three. Longer is brave.",
+          "needs": "cool"
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28",
+  "source": "https://www.reddit.com/r/Baking/comments/1uy82bn/chocolate_chip_dippin_sticks/",
+  "from": "LetsCookie on Reddit"
+}

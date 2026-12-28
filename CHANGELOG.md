@@ -4,7 +4,7 @@ What each version changed, newest first. The Astrolabe store shows these notes w
 
 ## 0.2.0
 
-Paste recipe links, add photos of recipes, or say what you're craving, and talk it over right on the page. Press one button to keep a recipe for later or start cooking it. You can speak into the microphone, use the full screen, and open Chef Along in a separate browser tab.
+Paste recipe links, add photos of recipes, or say what you're craving, and talk it over right on the page. Press one button to keep a recipe for later or start cooking it. You'll also find eleven new recipes, with five from Reddit's most upvoted posts of 2026. You can speak into the microphone, use the full screen, and open Chef Along in a separate browser tab.
 
 ## 0.1.0
 

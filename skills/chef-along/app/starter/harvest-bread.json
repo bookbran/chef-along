@@ -1,0 +1,536 @@
+{
+  "name": "Harvest bread",
+  "emoji": "🍞",
+  "color": "#ffce7a",
+  "kind": "bake",
+  "tagline": "Two crackly loaves with a buttery overnight starter, wheat germ and bran",
+  "serves": "2 loaves",
+  "time": "Overnight, then about 7 hours",
+  "added": "2026-12-28",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "White bread flour",
+      "a": "900 g, plus some for dusting"
+    },
+    {
+      "e": "🌾",
+      "n": "Whole wheat flour",
+      "a": "100 g"
+    },
+    {
+      "e": "🌱",
+      "n": "Wheat germ",
+      "a": "50 g"
+    },
+    {
+      "e": "🟤",
+      "n": "Wheat bran",
+      "a": "20 g"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt, not iodized",
+      "a": "20 g"
+    },
+    {
+      "e": "🫧",
+      "n": "Instant dried yeast",
+      "a": "1/8 tsp, then 3/4 tsp"
+    },
+    {
+      "e": "💧",
+      "n": "Warm water",
+      "a": "780 g"
+    },
+    {
+      "e": "🥘",
+      "n": "Lidded Dutch ovens",
+      "a": "2, or 1 used twice"
+    },
+    {
+      "e": "🥣",
+      "n": "Big tubs with lids",
+      "a": "2"
+    },
+    {
+      "e": "🌡️",
+      "n": "Kitchen thermometer",
+      "a": "1"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Tonight",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "tub",
+          "e": [
+            "🥣"
+          ],
+          "move": "bounce",
+          "do": "Get out a big tub with a lid.",
+          "how": "Start around 6 in the evening, and you can bake at noon tomorrow."
+        },
+        {
+          "id": "t-flour",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh white flour into the tub.",
+          "how": "Zero the scale with the tub on it first.",
+          "measure": {
+            "tool": "scale",
+            "amount": "500 g"
+          }
+        },
+        {
+          "id": "t-yeast",
+          "e": [
+            "🫧",
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add a tiny bit of yeast.",
+          "how": "An eighth of a teaspoon. It has all night, so it only needs a few friends.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1/8 tsp",
+            "also": "instant dried yeast"
+          }
+        },
+        {
+          "id": "t-water",
+          "e": [
+            "💧",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Pour in warm water.",
+          "how": "85°F (29°C), about as warm as a kiddie pool in July.",
+          "measure": {
+            "tool": "scale",
+            "amount": "500 g"
+          }
+        },
+        {
+          "id": "t-mix",
+          "e": [
+            "🥄",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Stir until the dry flour is gone.",
+          "how": "It should look like thick, lumpy pancake batter. That is your poolish."
+        },
+        {
+          "id": "t-sleep",
+          "e": [
+            "😴",
+            "🥣"
+          ],
+          "move": "steam",
+          "do": "Cover it and go to bed.",
+          "how": "12 to 14 hours on the counter. Look for lots of bubbles in the morning.",
+          "timer": {
+            "min": 720,
+            "label": "Poolish",
+            "then": "Bubbly on top? Time to mix the dough.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dry mix",
+      "color": "#ffe08a",
+      "steps": [
+        {
+          "id": "d-tub",
+          "e": [
+            "🥣"
+          ],
+          "move": "bounce",
+          "do": "Get out a second big tub.",
+          "how": "Leave the bubbly one alone for now."
+        },
+        {
+          "id": "d-ww",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh in the whole wheat flour.",
+          "how": "Zero the scale after each thing you add.",
+          "measure": {
+            "tool": "scale",
+            "amount": "100 g"
+          }
+        },
+        {
+          "id": "d-white",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Add the white flour.",
+          "how": "Right on top.",
+          "measure": {
+            "tool": "scale",
+            "amount": "400 g"
+          }
+        },
+        {
+          "id": "d-germ",
+          "e": [
+            "🌱",
+            "⚖️"
+          ],
+          "move": "shake",
+          "do": "Add the wheat germ.",
+          "how": "It smells a little like toasted nuts.",
+          "measure": {
+            "tool": "scale",
+            "amount": "50 g"
+          }
+        },
+        {
+          "id": "d-bran",
+          "e": [
+            "🟤",
+            "⚖️"
+          ],
+          "move": "shake",
+          "do": "Add the wheat bran.",
+          "how": "It looks like sawdust, and it tastes like a bakery.",
+          "measure": {
+            "tool": "scale",
+            "amount": "20 g"
+          }
+        },
+        {
+          "id": "d-salt",
+          "e": [
+            "🧂",
+            "⚖️"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "Not iodized. Iodine can taste a little bitter.",
+          "measure": {
+            "tool": "scale",
+            "amount": "20 g"
+          }
+        },
+        {
+          "id": "d-yeast",
+          "e": [
+            "🫧",
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add the rest of the yeast.",
+          "how": "More of it this time, because now you want it to hurry.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "3/4 tsp",
+            "also": "3 g"
+          }
+        },
+        {
+          "id": "d-stir",
+          "e": [
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir the dry mix.",
+          "how": "Until the speckles are even all the way through."
+        }
+      ]
+    },
+    {
+      "name": "Dough",
+      "color": "#a9d8ff",
+      "steps": [
+        {
+          "id": "w-water",
+          "e": [
+            "💧",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour warm water around the bubbly tub.",
+          "how": "105°F (41°C). Pour along the edges, so the poolish lets go of the sides.",
+          "measure": {
+            "tool": "scale",
+            "amount": "280 g"
+          }
+        },
+        {
+          "id": "w-tip",
+          "e": [
+            "🥣",
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Tip all of it into the dry mix.",
+          "how": "Every last gloopy bit."
+        },
+        {
+          "id": "w-mix",
+          "e": [
+            "✋",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Mix it with a wet hand.",
+          "how": "Squish and fold until no dry flour hides at the bottom. Wet your hand again when it sticks."
+        },
+        {
+          "id": "w-rest",
+          "e": [
+            "😴",
+            "🥣"
+          ],
+          "move": "steam",
+          "do": "Cover the dough and let it rest.",
+          "how": "Half an hour. It looks rough now, and that is fine.",
+          "timer": {
+            "min": 30,
+            "label": "Dough",
+            "then": "Give the dough its first fold.",
+            "wait": true
+          }
+        },
+        {
+          "id": "w-fold1",
+          "e": [
+            "✋",
+            "🥣"
+          ],
+          "move": "flip",
+          "do": "Fold the dough.",
+          "how": "Wet hand. Pull one side up and over, turn the tub a quarter, and go all the way around."
+        },
+        {
+          "id": "w-rest2",
+          "e": [
+            "😴",
+            "🥣"
+          ],
+          "move": "steam",
+          "do": "Cover it for another half hour.",
+          "how": "You can feel it getting stretchier.",
+          "timer": {
+            "min": 30,
+            "label": "Dough",
+            "then": "Give the dough its second fold.",
+            "wait": true
+          }
+        },
+        {
+          "id": "w-fold2",
+          "e": [
+            "✋",
+            "🥣"
+          ],
+          "move": "flip",
+          "do": "Fold it one more time.",
+          "how": "Same moves. It should hold its shape a little better now."
+        },
+        {
+          "id": "w-rise",
+          "e": [
+            "🎈",
+            "🥣"
+          ],
+          "move": "steam",
+          "do": "Cover it and let it grow.",
+          "how": "One to two hours, until it is big, soft and jiggly.",
+          "timer": {
+            "min": 75,
+            "label": "Rise",
+            "then": "Big and jiggly? Shape it. If not, wait.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s-dust",
+          "e": [
+            "🌾",
+            "🧺"
+          ],
+          "move": "shake",
+          "do": "Flour two bowls or baskets.",
+          "how": "Pick ones a little bigger than each ball of dough. Be generous with the flour."
+        },
+        {
+          "id": "s-tip",
+          "e": [
+            "🌾",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Tip the dough onto a floured counter.",
+          "how": "Go gently, so you keep the bubbles."
+        },
+        {
+          "id": "s-half",
+          "e": [
+            "🔪",
+            "🍞"
+          ],
+          "move": "chop",
+          "do": "Cut the dough in two.",
+          "how": "Close enough is close enough."
+        },
+        {
+          "id": "s-ball",
+          "e": [
+            "✋",
+            "🍞"
+          ],
+          "move": "flip",
+          "do": "Pull each half into a tight ball.",
+          "how": "Fold the edges to the middle, flip it over, and drag it toward you until the top is snug."
+        },
+        {
+          "id": "s-in",
+          "e": [
+            "🍞",
+            "🧺"
+          ],
+          "move": "drop",
+          "do": "Put the balls in the floured bowls.",
+          "how": "Folded side down."
+        },
+        {
+          "id": "s-proof",
+          "e": [
+            "😴",
+            "🍞"
+          ],
+          "move": "steam",
+          "do": "Cover them with a towel.",
+          "how": "About an hour. Next you heat the pots, because they need most of that hour.",
+          "timer": {
+            "min": 60,
+            "label": "Loaves",
+            "then": "Poke one. If it springs back slowly, bake.",
+            "wait": true,
+            "meanwhile": [
+              "s-oven"
+            ]
+          }
+        },
+        {
+          "id": "s-oven",
+          "e": [
+            "🔥",
+            "🥘"
+          ],
+          "move": "sizzle",
+          "do": "Heat the Dutch ovens at 475°F.",
+          "how": "246°C, lids on, in the oven. That is very hot. Get out your thickest mitts."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ffa36b",
+      "steps": [
+        {
+          "id": "b-in",
+          "e": [
+            "🍞",
+            "🥘"
+          ],
+          "move": "drop",
+          "do": "Turn each loaf into a hot pot.",
+          "how": "Mitts on. One pot? Bake one loaf, and keep the other in the fridge until it is empty."
+        },
+        {
+          "id": "b-lid",
+          "e": [
+            "🥘",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Lids on, and back in the oven.",
+          "how": "The lid traps the steam, and the steam makes the crust crackle.",
+          "timer": {
+            "min": 30,
+            "label": "Lids on",
+            "then": "Take the lids off.",
+            "wait": true
+          }
+        },
+        {
+          "id": "b-off",
+          "e": [
+            "🥘",
+            "💨"
+          ],
+          "move": "steam",
+          "do": "Take the lids off and keep baking.",
+          "how": "Mitts on, and lean back from the steam. Check it after 15 minutes.",
+          "timer": {
+            "min": 15,
+            "label": "Lids off",
+            "then": "Check the color and the temperature.",
+            "wait": true
+          }
+        },
+        {
+          "id": "b-check",
+          "e": [
+            "🌡️",
+            "🍞"
+          ],
+          "move": "bounce",
+          "do": "Check the middle of a loaf.",
+          "how": "You want 195°F (91°C) and a deep brown crust. Not there? Give it 5 more minutes.",
+          "canTime": "5 more"
+        },
+        {
+          "id": "b-rack",
+          "e": [
+            "🍞",
+            "🧤"
+          ],
+          "move": "drop",
+          "do": "Move the loaves to a rack.",
+          "how": "Listen closely, and you can hear the crust crackle."
+        },
+        {
+          "id": "b-rest",
+          "e": [
+            "😴",
+            "🍞"
+          ],
+          "move": "steam",
+          "do": "Let them rest for 90 minutes.",
+          "how": "The middle is still setting, so hide the bread knife.",
+          "timer": {
+            "min": 90,
+            "label": "Bread",
+            "then": "Slice it, and stand there looking proud."
+          }
+        }
+      ]
+    }
+  ],
+  "source": "https://www.eatyourbooks.com/library/recipes/926584/harvest-bread-with-poolish",
+  "from": "Flour Water Salt Yeast, by Ken Forkish"
+}

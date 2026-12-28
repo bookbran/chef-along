@@ -1,0 +1,481 @@
+{
+  "name": "Soft Pretzels",
+  "emoji": "🥨",
+  "color": "#F5C26B",
+  "kind": "bake",
+  "serves": "8 pretzels",
+  "time": "About 2 hours",
+  "tagline": "Chewy, buttery, deep brown from a baking soda bath, with ropes the kids can roll",
+  "need": [
+    {
+      "e": "💧",
+      "n": "Warm water, for the dough",
+      "a": "360 ml (1½ cups)"
+    },
+    {
+      "e": "🦠",
+      "n": "Instant yeast",
+      "a": "2¼ tsp"
+    },
+    {
+      "e": "🍯",
+      "n": "Brown sugar",
+      "a": "1 tbsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine salt",
+      "a": "2 tsp"
+    },
+    {
+      "e": "🧈",
+      "n": "Unsalted butter",
+      "a": "70 g (28 g dough, 42 g brushing)"
+    },
+    {
+      "e": "🌾",
+      "n": "All-purpose flour",
+      "a": "540 g, plus a little if sticky"
+    },
+    {
+      "e": "🫗",
+      "n": "Neutral oil",
+      "a": "1 tsp, plus a little for the paper"
+    },
+    {
+      "e": "🚰",
+      "n": "Water, for the bath",
+      "a": "9 cups (about 2.1 liters)"
+    },
+    {
+      "e": "🥄",
+      "n": "Baking soda",
+      "a": "½ cup"
+    },
+    {
+      "e": "🧂",
+      "n": "Coarse or pretzel salt",
+      "a": "for sprinkling"
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": "🍲",
+      "n": "Large stainless or enameled pot, not aluminum",
+      "a": ""
+    },
+    {
+      "e": "🍳",
+      "n": "Slotted spatula",
+      "a": ""
+    },
+    {
+      "e": "📄",
+      "n": "2 baking sheets and parchment",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Dough",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "butter-weigh",
+          "e": [
+            "🧈",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Weigh the butter for the dough.",
+          "how": "Use a small microwave-safe bowl. Zero the scale with the bowl on it.",
+          "measure": {
+            "tool": "scale",
+            "amount": "28 g",
+            "also": "2 tbsp"
+          }
+        },
+        {
+          "id": "butter-melt",
+          "e": [
+            "🧈",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Melt the butter.",
+          "how": "Microwave in short bursts until it's a little golden puddle. Let it cool to warm."
+        },
+        {
+          "id": "water",
+          "e": [
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Pour warm water into a big bowl.",
+          "how": "105 to 110°F (41 to 43°C). Like a cozy bath, not a hot one.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1½ cups",
+            "also": "360 ml",
+            "cups": 1.5
+          }
+        },
+        {
+          "id": "yeast",
+          "e": [
+            "🦠"
+          ],
+          "move": "shake",
+          "do": "Add the yeast.",
+          "how": "Sprinkle it over the water. Tiny helpers, reporting for duty.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2¼ tsp"
+          }
+        },
+        {
+          "id": "sugar",
+          "e": [
+            "🍯"
+          ],
+          "move": "drop",
+          "do": "Add the brown sugar.",
+          "how": "A snack for the yeast.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp"
+          }
+        },
+        {
+          "id": "stir-yeast",
+          "e": [
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir the water, yeast and sugar.",
+          "how": "A few swirls, until the sugar mostly disappears."
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the fine salt.",
+          "how": "Fine salt here. The chunky stuff waits for the tops.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2 tsp"
+          }
+        },
+        {
+          "id": "butter-in",
+          "e": [
+            "🧈"
+          ],
+          "move": "pour",
+          "do": "Pour in the melted butter.",
+          "how": "Scrape out every last golden drop."
+        },
+        {
+          "id": "flour",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour in another bowl.",
+          "how": "Spoon it in gently near the end so you don't overshoot.",
+          "measure": {
+            "tool": "scale",
+            "amount": "540 g",
+            "also": "about 4½ cups"
+          }
+        },
+        {
+          "id": "mix",
+          "e": [
+            "🥣",
+            "🌾"
+          ],
+          "move": "stir",
+          "do": "Stir in the flour.",
+          "how": "Stop when you have a shaggy dough. Shaggy like a muddy puppy."
+        },
+        {
+          "id": "knead",
+          "e": [
+            "👐"
+          ],
+          "move": "bounce",
+          "do": "Knead the dough.",
+          "how": "8 to 10 minutes, until smooth and springy. Sticky? Add a spoonful of flour. Kids can take turns.",
+          "canTime": "Kneading"
+        }
+      ]
+    },
+    {
+      "name": "Rise",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "oil-bowl",
+          "e": [
+            "🫗",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Oil a clean bowl.",
+          "how": "Wipe it all around so the dough can't cling.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tsp"
+          }
+        },
+        {
+          "id": "rise",
+          "e": [
+            "🥣",
+            "😴"
+          ],
+          "move": "steam",
+          "do": "Cover the dough in the bowl to rise.",
+          "how": "Find a warm spot, and wait until it roughly doubles. Shh, it's napping.",
+          "timer": {
+            "min": 60,
+            "label": "Dough rise",
+            "then": "Doubled? If not, give it a bit longer.",
+            "wait": true,
+            "meanwhile": [
+              "line",
+              "grease",
+              "pot",
+              "oven"
+            ]
+          }
+        },
+        {
+          "id": "line",
+          "e": [
+            "📄"
+          ],
+          "move": "drop",
+          "do": "Line two baking sheets with parchment.",
+          "how": "One sheet of paper each, lying nice and flat."
+        },
+        {
+          "id": "grease",
+          "e": [
+            "📄",
+            "🫗"
+          ],
+          "move": "shake",
+          "do": "Grease the parchment lightly.",
+          "how": "A thin film of oil, so the pretzels don't stick."
+        },
+        {
+          "id": "pot",
+          "e": [
+            "🍲",
+            "🚰"
+          ],
+          "move": "pour",
+          "do": "Pour the bath water into a big pot.",
+          "how": "Stainless or enameled, never aluminum. Leave the heat off for now.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "9 cups",
+            "also": "about 2.1 liters",
+            "cups": 9
+          }
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oven to 450°F (230°C).",
+          "how": "Start it in the last part of the rise, so it's roaring hot when you need it."
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "cut",
+          "e": [
+            "🔪",
+            "🥣"
+          ],
+          "move": "chop",
+          "do": "Cut the dough into 8 equal pieces.",
+          "how": "Halves, then quarters, then eighths.",
+          "needs": "rise"
+        },
+        {
+          "id": "simmer",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Grown-up: bring the pot to a simmer.",
+          "how": "Let it heat while you roll. Once it simmers, turn it low and keep the kids well back."
+        },
+        {
+          "id": "ropes",
+          "e": [
+            "🐍"
+          ],
+          "move": "bounce",
+          "do": "Roll each piece into a long rope.",
+          "how": "20 to 22 inches. Snakes! If one keeps shrinking back, let it rest 5 minutes and roll another."
+        },
+        {
+          "id": "shape",
+          "e": [
+            "🥨"
+          ],
+          "move": "flip",
+          "do": "Twist each rope into a pretzel.",
+          "how": "Make a U, cross the ends twice, fold down and press firmly onto the U. Wobbly ones are welcome."
+        }
+      ]
+    },
+    {
+      "name": "Soda bath",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "soda",
+          "e": [
+            "🥄",
+            "🍲"
+          ],
+          "move": "shake",
+          "do": "Grown-up: add baking soda bit by bit.",
+          "how": "Into simmering water, a little at a time. It foams up fast, like a tiny volcano.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ cup"
+          }
+        },
+        {
+          "id": "dip",
+          "e": [
+            "🥨",
+            "💦"
+          ],
+          "move": "drop",
+          "do": "Grown-up: dip 1 or 2 pretzels.",
+          "how": "30 seconds in the simmering bath. Lower them gently, no splashing.",
+          "canTime": "Bath"
+        },
+        {
+          "id": "lift",
+          "e": [
+            "🍳",
+            "🥨"
+          ],
+          "move": "drop",
+          "do": "Lift them out onto the sheets.",
+          "how": "Use a slotted spatula and let them drain. Repeat dipping and lifting until all 8 are done."
+        },
+        {
+          "id": "salt-tops",
+          "e": [
+            "🧂",
+            "🥨"
+          ],
+          "move": "shake",
+          "do": "Sprinkle the wet tops with coarse salt.",
+          "how": "Kids' job, once the sheet is away from the pot and the pretzels are cool enough to touch."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "bake",
+          "e": [
+            "🥨",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Bake the pretzels.",
+          "how": "Into the hot oven until deep brown. Grown-up hands on the sheets.",
+          "timer": {
+            "min": 12,
+            "label": "Pretzels",
+            "then": "Deep brown? If not, give up to 3 more minutes.",
+            "wait": true,
+            "meanwhile": [
+              "brush-weigh",
+              "brush-melt"
+            ]
+          }
+        },
+        {
+          "id": "brush-weigh",
+          "e": [
+            "🧈",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Weigh the butter for brushing.",
+          "how": "Small microwave-safe bowl again.",
+          "measure": {
+            "tool": "scale",
+            "amount": "42 g",
+            "also": "3 tbsp"
+          }
+        },
+        {
+          "id": "brush-melt",
+          "e": [
+            "🧈",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Melt the brushing butter.",
+          "how": "Short bursts in the microwave, until it's all liquid sunshine."
+        },
+        {
+          "id": "brush",
+          "e": [
+            "🖌️",
+            "🥨"
+          ],
+          "move": "stir",
+          "do": "Brush the pretzels with butter.",
+          "how": "Paint those shiny brown backs. The sheets are still hot, so watch little fingers.",
+          "needs": "bake"
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🥨",
+            "😋"
+          ],
+          "move": "steam",
+          "do": "Let them cool a little.",
+          "how": "The smell is very persuasive. Hold strong.",
+          "timer": {
+            "min": 5,
+            "label": "Cooling",
+            "then": "Eat them warm!"
+          }
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28"
+}

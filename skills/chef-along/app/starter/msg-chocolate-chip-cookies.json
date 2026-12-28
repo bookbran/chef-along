@@ -1,0 +1,419 @@
+{
+  "name": "MSG chocolate chip cookies",
+  "kind": "bake",
+  "emoji": "🍪",
+  "color": "#FFD27F",
+  "tagline": "Classic chewy-crisp cookies with a pinch of MSG for deeper butterscotch flavor",
+  "serves": "About 48 cookies",
+  "time": "About 45 minutes",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "All-purpose flour",
+      "a": "280 g (2¼ cups)"
+    },
+    {
+      "e": "🥄",
+      "n": "Baking soda",
+      "a": "1 tsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "½ tsp"
+    },
+    {
+      "e": "✨",
+      "n": "MSG",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🧈",
+      "n": "Butter, softened",
+      "a": "227 g (1 cup)"
+    },
+    {
+      "e": "🍚",
+      "n": "White sugar",
+      "a": "150 g (¾ cup)"
+    },
+    {
+      "e": "🟤",
+      "n": "Brown sugar, packed",
+      "a": "160 g (¾ cup)"
+    },
+    {
+      "e": "🍦",
+      "n": "Vanilla extract",
+      "a": "1 tsp"
+    },
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "2"
+    },
+    {
+      "e": "🍫",
+      "n": "Chocolate chips",
+      "a": "340 g (2 cups)"
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": "🍪",
+      "n": "Baking sheets",
+      "a": "2"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "oven",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oven to 375°F (190°C).",
+          "how": "Let it get properly hot while you mix."
+        },
+        {
+          "id": "scale",
+          "e": [
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Get out your scale.",
+          "how": "Set it to grams. The measuring spoons can come out to play too."
+        }
+      ]
+    },
+    {
+      "name": "Dry mix",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "dry-bowl",
+          "e": [
+            "🥣",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Put a medium bowl on the scale.",
+          "how": "Press zero, so the bowl doesn't count."
+        },
+        {
+          "id": "flour",
+          "e": [
+            "🌾"
+          ],
+          "move": "pour",
+          "do": "Weigh in the flour.",
+          "how": "Go slowly near the end. Flour likes to arrive all at once.",
+          "measure": {
+            "tool": "scale",
+            "amount": "280 g",
+            "also": "2¼ cups"
+          }
+        },
+        {
+          "id": "soda",
+          "e": [
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add the baking soda.",
+          "how": "Level spoon. Soda, not powder.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tsp"
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "Level it off. Just half a teaspoon.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "msg",
+          "e": [
+            "✨"
+          ],
+          "move": "shake",
+          "do": "Add the MSG.",
+          "how": "The secret sparkle, for deeper butterscotch flavor.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "whisk",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Whisk until evenly mixed.",
+          "how": "Get into the edges and bottom, so nobody bites into a savory pocket."
+        }
+      ]
+    },
+    {
+      "name": "Butter mix",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "big-bowl",
+          "e": [
+            "🥣",
+            "⚖️"
+          ],
+          "move": "drop",
+          "do": "Put a large bowl on the scale.",
+          "how": "Press zero. This is the roomy one where the dough comes together."
+        },
+        {
+          "id": "butter",
+          "e": [
+            "🧈"
+          ],
+          "move": "drop",
+          "do": "Weigh in the soft butter.",
+          "how": "A finger should leave an easy dent. Soft, not melted.",
+          "measure": {
+            "tool": "scale",
+            "amount": "227 g",
+            "also": "1 cup"
+          }
+        },
+        {
+          "id": "white-sugar",
+          "e": [
+            "🍚"
+          ],
+          "move": "pour",
+          "do": "Zero it. Weigh in the white sugar.",
+          "how": "Right on top of the butter.",
+          "measure": {
+            "tool": "scale",
+            "amount": "150 g",
+            "also": "¾ cup"
+          }
+        },
+        {
+          "id": "brown-sugar",
+          "e": [
+            "🟤"
+          ],
+          "move": "drop",
+          "do": "Zero it. Weigh in the brown sugar.",
+          "how": "Break up any lumps. The scale does the packing math for you.",
+          "measure": {
+            "tool": "scale",
+            "amount": "160 g",
+            "also": "¾ cup packed"
+          }
+        },
+        {
+          "id": "vanilla",
+          "e": [
+            "🍦"
+          ],
+          "move": "pour",
+          "do": "Add the vanilla.",
+          "how": "Pour it over the spoon beside the bowl, not above it.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tsp"
+          }
+        },
+        {
+          "id": "cream",
+          "e": [
+            "🧈",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Beat until creamy.",
+          "how": "A mixer or a sturdy wooden spoon. Stop when it's smooth and fluffy."
+        },
+        {
+          "id": "egg-one",
+          "e": [
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Beat in the first egg.",
+          "how": "Keep going until it disappears into the butter."
+        },
+        {
+          "id": "egg-two",
+          "e": [
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Beat in the second egg.",
+          "how": "Mix well. It should look smooth and glossy."
+        }
+      ]
+    },
+    {
+      "name": "Dough",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "add-flour",
+          "e": [
+            "🌾",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Mix in the flour a bit at a time.",
+          "how": "Stop when just combined. Going slow also avoids a flour blizzard."
+        },
+        {
+          "id": "chips-weigh",
+          "e": [
+            "🍫",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the chocolate chips.",
+          "how": "In the empty dry bowl, zeroed first. Quality control snacking is understood.",
+          "measure": {
+            "tool": "scale",
+            "amount": "340 g",
+            "also": "2 cups"
+          }
+        },
+        {
+          "id": "chips-in",
+          "e": [
+            "🍫",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir in the chips.",
+          "how": "Until every scoop has a fair share."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "sheet-one",
+          "e": [
+            "🍪",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Drop spoonfuls onto a bare sheet.",
+          "how": "Rounded spoonfuls with room between them. They like to spread out."
+        },
+        {
+          "id": "bake-one",
+          "e": [
+            "🍪",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bake the first sheet.",
+          "how": "Golden brown is the goal. Your kitchen is about to smell amazing.",
+          "timer": {
+            "min": 9,
+            "label": "Cookies",
+            "then": "Not golden yet? Give them 1 to 2 more minutes.",
+            "wait": true,
+            "meanwhile": [
+              "sheet-two"
+            ]
+          }
+        },
+        {
+          "id": "sheet-two",
+          "e": [
+            "🍪",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Fill the second sheet.",
+          "how": "Same rounded spoonfuls, same elbow room."
+        },
+        {
+          "id": "out-one",
+          "e": [
+            "🍪"
+          ],
+          "move": "bounce",
+          "do": "Take out the golden cookies.",
+          "how": "Oven mitts on. Golden brown means ready.",
+          "needs": "bake-one"
+        },
+        {
+          "id": "rest",
+          "e": [
+            "🍪"
+          ],
+          "move": "steam",
+          "do": "Let them rest on the sheet.",
+          "how": "They're still soft and need a moment to pull themselves together.",
+          "timer": {
+            "min": 2,
+            "label": "Resting",
+            "then": "Move the cookies to a rack.",
+            "wait": true
+          }
+        },
+        {
+          "id": "rack",
+          "e": [
+            "🍪"
+          ],
+          "move": "flip",
+          "do": "Move the cookies to a rack.",
+          "how": "Slide a spatula right under each one."
+        },
+        {
+          "id": "bake-rest",
+          "e": [
+            "🍪",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bake the rest, sheet by sheet.",
+          "how": "9 to 11 minutes each, then 2 minutes resting. Use a cooled sheet for each new batch.",
+          "canTime": "Cookies"
+        },
+        {
+          "id": "eat",
+          "e": [
+            "😋",
+            "🍪"
+          ],
+          "move": "bounce",
+          "do": "Eat a warm one.",
+          "how": "Listen for the crisp edge and enjoy the chewy middle. You earned it."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28",
+  "source": "https://www.reddit.com/r/Cooking/comments/1sx8pj5/i_added_msg_to_a_batch_of_chocolate_chip_cookies/",
+  "from": "r/Cooking on Reddit"
+}

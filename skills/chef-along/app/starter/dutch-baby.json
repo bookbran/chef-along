@@ -1,0 +1,420 @@
+{
+  "name": "Lemon Dutch baby",
+  "kind": "bake",
+  "emoji": "🍋",
+  "color": "#FFE566",
+  "tagline": "Puffy golden edges, lemon zest, sharp juice and a snowfall of powdered sugar",
+  "serves": "2 people",
+  "time": "About 35 minutes",
+  "need": [
+    {
+      "e": "🍋",
+      "n": "Lemon",
+      "a": "1"
+    },
+    {
+      "e": "🍬",
+      "n": "Granulated sugar",
+      "a": "1 tbsp (13 g)"
+    },
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "3"
+    },
+    {
+      "e": "🥛",
+      "n": "Whole milk",
+      "a": "½ cup (120 ml)"
+    },
+    {
+      "e": "🌾",
+      "n": "All-purpose flour",
+      "a": "65 g"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine salt",
+      "a": "¼ tsp"
+    },
+    {
+      "e": "🧈",
+      "n": "Unsalted butter",
+      "a": "30 g"
+    },
+    {
+      "e": "❄️",
+      "n": "Powdered sugar",
+      "a": "2 tbsp (15 g)"
+    },
+    {
+      "e": "🍳",
+      "n": "10-inch ovenproof skillet",
+      "a": ""
+    },
+    {
+      "e": "🌀",
+      "n": "Blender",
+      "a": ""
+    },
+    {
+      "e": "🧀",
+      "n": "Zester or fine grater",
+      "a": ""
+    },
+    {
+      "e": "🧤",
+      "n": "Oven mitts",
+      "a": ""
+    },
+    {
+      "e": "🕸️",
+      "n": "Small sieve",
+      "a": ""
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Heat up",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "rack",
+          "e": [
+            "🔥"
+          ],
+          "move": "drop",
+          "do": "Set an oven rack in the middle.",
+          "how": "Take out any rack above it. This pancake wants headroom."
+        },
+        {
+          "id": "skillet",
+          "e": [
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Put the empty skillet on the rack.",
+          "how": "10-inch and ovenproof. It heats up right along with the oven."
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🔥",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oven to 425°F.",
+          "how": "That's 220°C. A properly hot pan is what makes the edges climb."
+        }
+      ]
+    },
+    {
+      "name": "Lemon sugar",
+      "color": "#fff08a",
+      "steps": [
+        {
+          "id": "sugar",
+          "e": [
+            "🍬",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Spoon the sugar into a small bowl.",
+          "how": "Just the granulated kind. The powdered sugar waits for the finale.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp",
+            "also": "13 g"
+          }
+        },
+        {
+          "id": "zest",
+          "e": [
+            "🍋"
+          ],
+          "move": "shake",
+          "do": "Zest the lemon into the sugar.",
+          "how": "Yellow only. The white pith is bitter and was not invited."
+        },
+        {
+          "id": "rub",
+          "e": [
+            "🍋",
+            "🤏"
+          ],
+          "move": "squeeze",
+          "do": "Rub the zest into the sugar.",
+          "how": "Use your fingertips until it's damp and smells wonderful."
+        },
+        {
+          "id": "wedges",
+          "e": [
+            "🔪",
+            "🍋"
+          ],
+          "move": "chop",
+          "do": "Cut the zested lemon into wedges.",
+          "how": "It looks a bit bald now. Still very juicy."
+        }
+      ]
+    },
+    {
+      "name": "Batter",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "eggs",
+          "e": [
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Crack 3 eggs into the blender.",
+          "how": "Large ones. Fish out any runaway shell."
+        },
+        {
+          "id": "milk",
+          "e": [
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Pour in the milk.",
+          "how": "Whole milk. Get your eyes level with the line.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "½ cup",
+            "also": "120 ml",
+            "cups": 0.5
+          }
+        },
+        {
+          "id": "flour",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour and add it.",
+          "how": "Zero the scale with an empty bowl on it, then spoon the flour in.",
+          "measure": {
+            "tool": "scale",
+            "amount": "65 g"
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "A level spoon. Tiny amount, big help.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "¼ tsp"
+          }
+        },
+        {
+          "id": "lemon-sugar",
+          "e": [
+            "🍋",
+            "🍬"
+          ],
+          "move": "pour",
+          "do": "Tip in the lemon sugar.",
+          "how": "All of it. Scrape out every fragrant bit."
+        },
+        {
+          "id": "blend",
+          "e": [
+            "🌀"
+          ],
+          "move": "shake",
+          "do": "Blend until smooth.",
+          "how": "About 30 seconds, lid on tight. Ceiling batter helps nobody."
+        },
+        {
+          "id": "scrape",
+          "e": [
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Scrape down the sides.",
+          "how": "Blender off first. Catch any flour hiding up the walls."
+        },
+        {
+          "id": "blend-again",
+          "e": [
+            "🌀"
+          ],
+          "move": "shake",
+          "do": "Blend once more, briefly.",
+          "how": "A few seconds, just to mix in what you scraped."
+        },
+        {
+          "id": "rest",
+          "e": [
+            "😌",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Let the batter rest.",
+          "how": "It relaxes while the skillet finishes heating. Very lazy Sunday.",
+          "timer": {
+            "min": 15,
+            "label": "Batter rest",
+            "then": "Time for the butter. Grab your oven mitts.",
+            "wait": true,
+            "meanwhile": [
+              "butter-weigh",
+              "sieve"
+            ]
+          }
+        },
+        {
+          "id": "butter-weigh",
+          "e": [
+            "🧈",
+            "⚖️"
+          ],
+          "move": "chop",
+          "do": "Weigh out the butter.",
+          "how": "Have it right by the stove, ready for its big moment.",
+          "measure": {
+            "tool": "scale",
+            "amount": "30 g"
+          }
+        },
+        {
+          "id": "sieve",
+          "e": [
+            "❄️",
+            "🕸️"
+          ],
+          "move": "drop",
+          "do": "Get out the sieve and powdered sugar.",
+          "how": "Set them by your serving spot. The pancake won't wait later."
+        }
+      ]
+    },
+    {
+      "name": "Puff",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "pan-out",
+          "e": [
+            "🧤",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Take the hot skillet out with mitts.",
+          "how": "Set it on a heatproof spot and shut the oven. The handle stays very hot.",
+          "needs": "rest"
+        },
+        {
+          "id": "butter",
+          "e": [
+            "🧈",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Swirl the butter in the skillet.",
+          "how": "Mitts on. Coat the bottom and sides until it foams."
+        },
+        {
+          "id": "pour",
+          "e": [
+            "🥞",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in the batter right away.",
+          "how": "Straight into the middle of the foaming butter."
+        },
+        {
+          "id": "bake",
+          "e": [
+            "🔥",
+            "🥞"
+          ],
+          "move": "steam",
+          "do": "Get it in the oven and shut the door.",
+          "how": "Mitts on, quick and careful. No peeking, even if you're dying to.",
+          "timer": {
+            "min": 18,
+            "label": "Dutch baby",
+            "then": "Look for puffed, deep golden, set in the middle.",
+            "wait": true
+          }
+        },
+        {
+          "id": "check",
+          "e": [
+            "👀",
+            "🥞"
+          ],
+          "move": "bounce",
+          "do": "Check that the middle is set.",
+          "how": "Puffed, deep golden, no wet batter. Still wet? Bake 2 to 3 minutes more.",
+          "canTime": "Extra bake"
+        }
+      ]
+    },
+    {
+      "name": "Snowfall",
+      "color": "#a9d8ff",
+      "steps": [
+        {
+          "id": "out",
+          "e": [
+            "🧤",
+            "🥞"
+          ],
+          "move": "drop",
+          "do": "Take the skillet out of the oven.",
+          "how": "Mitts again. Drape one over the handle so nobody grabs it."
+        },
+        {
+          "id": "squeeze",
+          "e": [
+            "🍋"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze lemon over the top.",
+          "how": "A wedge or two. Catch the seeds in your other hand."
+        },
+        {
+          "id": "snow",
+          "e": [
+            "❄️",
+            "🕸️"
+          ],
+          "move": "shake",
+          "do": "Sift on the powdered sugar.",
+          "how": "Tap the sieve and let it snow.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2 tbsp",
+            "also": "15 g"
+          }
+        },
+        {
+          "id": "serve",
+          "e": [
+            "😋",
+            "🍋"
+          ],
+          "move": "bounce",
+          "do": "Serve at once with extra wedges.",
+          "how": "It sinks as it cools. That's normal, not a tragedy."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28"
+}

@@ -77,12 +77,13 @@ input { flex: 1; min-width: 0; font: 600 1rem Figtree, sans-serif; color: var(--
 input::placeholder { color: var(--dim); opacity: 1; }
 .add .main { font-size: 1.05rem; border-radius: 10px; }
 .detail { background: var(--up); border-radius: 24px; padding: 1.4rem; }
-.lead { display: flex; gap: 1.3rem; align-items: center; }
+.lead { display: flex; gap: 1.3rem; align-items: center; padding-right: 4.5rem; }
 .lead .plate { width: clamp(6rem, 24cqh, 11rem); }
 .lead .plate .em { font-size: 56cqw; }
 .lead h2 { font-size: clamp(1.9rem, 4.6cqw, 3.4rem); }
 .lead p { font-size: 1.15rem; margin-top: .5rem; }
 .facts { color: var(--dim); font-size: 1rem !important; }
+.facts a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
 .need { flex: 1; min-height: 0; overflow-y: auto; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .3rem 1rem; }
 .tile { display: flex; gap: .7rem; align-items: center; padding: .4rem 0; }
@@ -274,7 +275,7 @@ html[data-theme="light"] .tool[aria-pressed="true"] { color: #fff; }
   .shelf .list { flex-direction: row; overflow: auto hidden; flex: none; }
   .shelf > .col, .shelf > .col > * { flex: none; }
   .shelf .need { overflow: visible; }
-  .lead { gap: .9rem; }
+  .lead { gap: .9rem; padding-right: 0; }
   .lead > div { min-width: 0; }
   .shelf .lead .plate { width: 5.5rem; }
   .shelf .lead h2 { font-size: 1.8rem; }
@@ -437,7 +438,9 @@ function pitcher(cups, color) {
 
 // ── the shelf ──
 function shelfView() {
-  const show = K.recipes.filter(r => (madeOf(r.id).length > 0) === (tab === 'made'))
+  const spot = r => K.live.off.includes(r.id) ? 'away' : madeOf(r.id).length ? 'made' : 'try'
+  if (tab === 'away' && !K.live.off.length) tab = 'try'
+  const show = K.recipes.filter(r => spot(r) === tab)
   if (!show.some(r => r.id === picked)) picked = show[0]?.id || null
   const r = picked && recipe(picked)
   const place = r && K.live.places[r.id]
@@ -448,6 +451,7 @@ function shelfView() {
       <div class="tabs" role="tablist">
         <button role="tab" data-do="tab" data-v="try" aria-selected="${tab === 'try'}">Want to try</button>
         <button role="tab" data-do="tab" data-v="made" aria-selected="${tab === 'made'}">Made it</button>
+        ${K.live.off.length ? `<button role="tab" data-do="tab" data-v="away" aria-selected="${tab === 'away'}">Put away</button>` : ''}
       </div>
       <div class="list">${show.map(r => `<button class="item" data-do="pick" data-v="${r.id}" aria-current="${r.id === picked}">${smallPlate(r)}<span><b>${esc(r.name)}</b><small>${r.kind === 'bake' ? 'Bake' : 'Cook'} · ${esc(r.time)}</small></span></button>`).join('')
         || `<p class="empty">${tab === 'made' ? 'Nothing yet. Your first one shows up here.' : 'You\'ve made everything. Show-off.'}</p>`}</div>
@@ -459,12 +463,13 @@ function shelfView() {
     </section>
     ${r ? `<section class="col detail">
       <div class="lead">${smallPlate(r)}<div><h2>${esc(r.name)}</h2><p>${esc(r.tagline)}</p>
-        <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length} small steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p></div></div>
+        <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length} small steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${/^https?:\/\//.test(r.source || '') ? `<br>From <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(r.from || new URL(r.source).hostname.replace(/^www\./, ''))}</a>` : r.from ? '<br>From ' + esc(r.from) : ''}</p></div></div>
       <div class="need">${tiles(r)}</div>
       <div class="foot">
         ${going ? `<button class="quiet" data-do="start">Start over</button>` : ''}
         <button class="quiet" data-do="ask">${I.ask}<span>Ask</span></button>
-        <button class="quiet" data-do="tweak"><span>Change this recipe</span></button>
+        ${tab === 'away' ? '<button class="quiet" data-do="keep"><span>Put it back</span></button>' : '<button class="quiet" data-do="away"><span>Not for me</span></button>'}
+        <button class="quiet" data-do="tweak"><span>Change it</span></button>
         <button class="main" data-do="${going ? 'resume' : 'start'}">${going ? n >= 0 ? 'Back to step ' + (n + 1) : 'Back to it' : 'Let\'s ' + verb(r)} ${I.next}</button>
       </div></section>` : '<section></section>'}
   </div>`
@@ -822,6 +827,7 @@ const DO = {
   mic: v => listen(v),
   tab: v => { tab = v; draw() },
   pick: v => { picked = v; draw() },
+  away: () => act('away', { recipe: picked }), keep: () => { tab = madeOf(picked).length ? 'made' : 'try'; act('keep', { recipe: picked }) },
   start: async () => { const id = picked; if (K.live.places[id]) await act('over', { recipe: id }); act('open', { recipe: id }) },
   resume: () => act('open', { recipe: picked }),
   visit: v => act('open', { recipe: v }),

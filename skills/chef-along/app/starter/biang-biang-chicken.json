@@ -1,0 +1,692 @@
+{
+  "name": "Lemongrass chicken biang biang",
+  "kind": "cook",
+  "emoji": "🍜",
+  "color": "#FFD166",
+  "tagline": "Charcoal lemongrass thighs, chewy hand-pulled noodles, and sizzling lemongrass oil.",
+  "serves": "2 people",
+  "time": "About 3 hours",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "Bread flour",
+      "a": "250 g"
+    },
+    {
+      "e": "💧",
+      "n": "Water",
+      "a": "125 g for dough, 2 soup spoons for sauce, plus a potful"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine salt",
+      "a": "1/2 teaspoon, plus a small handful for the pot"
+    },
+    {
+      "e": "🍗",
+      "n": "Bone-in, skin-on chicken thighs",
+      "a": "4"
+    },
+    {
+      "e": "🌿",
+      "n": "Lemongrass",
+      "a": "3 stalks"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "5 cloves"
+    },
+    {
+      "e": "🧅",
+      "n": "Shallot",
+      "a": "1 small"
+    },
+    {
+      "e": "🐟",
+      "n": "Fish sauce",
+      "a": "about 3 soup spoons"
+    },
+    {
+      "e": "🥫",
+      "n": "Soy sauce",
+      "a": "about 1 soup spoon"
+    },
+    {
+      "e": "🟤",
+      "n": "Brown sugar",
+      "a": "about 1 soup spoon"
+    },
+    {
+      "e": "🫗",
+      "n": "Neutral oil",
+      "a": "a shot glass, 1 soup spoon, plus some for the dough"
+    },
+    {
+      "e": "⚫",
+      "n": "Black pepper",
+      "a": "a few grinds"
+    },
+    {
+      "e": "🌱",
+      "n": "Scallions",
+      "a": "2"
+    },
+    {
+      "e": "🌶️",
+      "n": "Chili flakes",
+      "a": "a big pinch or two"
+    },
+    {
+      "e": "🍋‍🟩",
+      "n": "Limes",
+      "a": "2"
+    },
+    {
+      "e": "🍬",
+      "n": "Sugar",
+      "a": "a heaped teaspoon or so"
+    },
+    {
+      "e": "🍶",
+      "n": "Black vinegar",
+      "a": "a small splash"
+    },
+    {
+      "e": "🥒",
+      "n": "Cucumber",
+      "a": "1 small"
+    },
+    {
+      "e": "🍃",
+      "n": "Mint",
+      "a": "a handful"
+    },
+    {
+      "e": "🔥",
+      "n": "Charcoal",
+      "a": "enough for the kettle grill"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Dough",
+      "color": "#FFE39A",
+      "steps": [
+        {
+          "id": "flour",
+          "e": [
+            "🌾",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Weigh the bread flour into a big bowl.",
+          "how": "Exactly 250 g. The noodles care about this one.",
+          "measure": {
+            "tool": "scale",
+            "amount": "250 g",
+            "also": "about 2 cups"
+          }
+        },
+        {
+          "id": "water",
+          "e": [
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Measure out the water.",
+          "how": "125 g, which is about half a cup plus a teaspoon.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "125 g",
+            "also": "1/2 cup plus 1 tsp",
+            "cups": 0.53
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Stir the salt into the water.",
+          "how": "Swirl until the grains vanish.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1/2 teaspoon"
+          }
+        },
+        {
+          "id": "mix",
+          "e": [
+            "🌾",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Stir the salty water into the flour.",
+          "how": "Go until no dry dust is left. Shaggy is perfect."
+        },
+        {
+          "id": "knead",
+          "e": [
+            "👐"
+          ],
+          "move": "bounce",
+          "do": "Knead the dough.",
+          "how": "About 5 minutes, to a medium-firm dough. Lean into it like it owes you money.",
+          "timer": {
+            "min": 5,
+            "label": "Knead",
+            "then": "Medium-firm? Time to cover it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "rest-one",
+          "e": [
+            "🥣",
+            "😴"
+          ],
+          "move": "drop",
+          "do": "Cover the dough and let it rest.",
+          "how": "A plate on the bowl works. Start the marinade while it naps.",
+          "timer": {
+            "min": 20,
+            "label": "First rest",
+            "then": "Knead the dough 2 minutes more.",
+            "wait": true,
+            "meanwhile": [
+              "lemongrass",
+              "mince",
+              "season",
+              "slash",
+              "rub",
+              "wash"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marinade",
+      "color": "#C5E063",
+      "steps": [
+        {
+          "id": "lemongrass",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Mince 2 lemongrass stalks.",
+          "how": "Tender inner part only, chopped very fine. The woody outside is for the bin."
+        },
+        {
+          "id": "mince",
+          "e": [
+            "🧄",
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Mince 3 garlic cloves and the shallot.",
+          "how": "Small bits cling to chicken better."
+        },
+        {
+          "id": "season",
+          "e": [
+            "🥣",
+            "🐟"
+          ],
+          "move": "stir",
+          "do": "Stir the marinade together in a bowl.",
+          "how": "Lemongrass, garlic, shallot, 2 soup spoons fish sauce, 1 each soy, brown sugar and oil, plus pepper."
+        },
+        {
+          "id": "slash",
+          "e": [
+            "🍗",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slash each of the 4 thighs.",
+          "how": "2 or 3 cuts each, down to the bone. That's the flavor's front door."
+        },
+        {
+          "id": "rub",
+          "e": [
+            "🍗",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Rub the marinade into the chicken.",
+          "how": "All over and deep into the cuts. Give them the spa treatment."
+        },
+        {
+          "id": "wash",
+          "e": [
+            "🧼",
+            "🔪"
+          ],
+          "move": "shake",
+          "do": "Wash your hands, board and knife.",
+          "how": "Hot soapy water. Raw chicken doesn't get to travel."
+        },
+        {
+          "id": "knead-two",
+          "e": [
+            "👐"
+          ],
+          "move": "bounce",
+          "needs": "rest-one",
+          "do": "Knead the dough 2 minutes more.",
+          "how": "Stop when it's smooth. Feel how much it relaxed?",
+          "timer": {
+            "min": 2,
+            "label": "Knead again",
+            "then": "Smooth? Cut it up.",
+            "wait": true
+          }
+        },
+        {
+          "id": "cut-dough",
+          "e": [
+            "🔪",
+            "🥖"
+          ],
+          "move": "chop",
+          "do": "Cut the dough into 6 pieces.",
+          "how": "Roughly equal. No ruler required."
+        },
+        {
+          "id": "logs",
+          "e": [
+            "👐",
+            "🥖"
+          ],
+          "move": "bounce",
+          "do": "Roll each piece into a short log.",
+          "how": "Stubby little fellows."
+        },
+        {
+          "id": "oil-dough",
+          "e": [
+            "🫗",
+            "🥖"
+          ],
+          "move": "pour",
+          "do": "Coat the logs in oil and cover them.",
+          "how": "All over. Leave them at room temperature. Rush this rest and the dough fights back.",
+          "timer": {
+            "min": 120,
+            "label": "Dough rest",
+            "then": "Dough's ready to pull when you are.",
+            "wait": true,
+            "meanwhile": [
+              "chill",
+              "sauce-grass",
+              "sauce-garlic",
+              "scallions",
+              "cucumber",
+              "mint",
+              "limes",
+              "light",
+              "grill-on",
+              "pot",
+              "chicken-on",
+              "sauce-bowl",
+              "seasonings",
+              "hot-oil",
+              "sizzle",
+              "finish-sauce",
+              "crisp",
+              "temp",
+              "rest-chicken"
+            ]
+          }
+        },
+        {
+          "id": "chill",
+          "e": [
+            "🍗",
+            "❄️"
+          ],
+          "move": "drop",
+          "do": "Cover the chicken and refrigerate it.",
+          "how": "At least an hour. Chop the fresh stuff while it soaks up the good life.",
+          "timer": {
+            "min": 60,
+            "label": "Marinade",
+            "then": "Go light the charcoal outside.",
+            "wait": true,
+            "meanwhile": [
+              "sauce-grass",
+              "sauce-garlic",
+              "scallions",
+              "cucumber",
+              "mint",
+              "limes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#7FD6A2",
+      "steps": [
+        {
+          "id": "sauce-grass",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Mince 1 lemongrass stalk for the sauce.",
+          "how": "Tender inner part, very fine. It's the star of the oil."
+        },
+        {
+          "id": "sauce-garlic",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Mince 2 garlic cloves.",
+          "how": "Fine, so the hot oil can wake them up."
+        },
+        {
+          "id": "scallions",
+          "e": [
+            "🌱",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 2 scallions thin.",
+          "how": "Little green confetti."
+        },
+        {
+          "id": "cucumber",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the cucumber into thin sticks.",
+          "how": "Matchsticks, or a bit chunkier. Stash them in the fridge."
+        },
+        {
+          "id": "mint",
+          "e": [
+            "🍃"
+          ],
+          "move": "drop",
+          "do": "Pick a handful of mint leaves.",
+          "how": "Stems out, leaves in."
+        },
+        {
+          "id": "limes",
+          "e": [
+            "🍋‍🟩",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Halve 1 lime and wedge the other.",
+          "how": "Halves for the sauce, wedges for the table."
+        }
+      ]
+    },
+    {
+      "name": "Grill",
+      "color": "#FF8A5C",
+      "steps": [
+        {
+          "id": "light",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "needs": "chill",
+          "do": "Light the charcoal outside.",
+          "how": "Outdoors only. Bank it on one side of the kettle for a medium fire and a cool side.",
+          "timer": {
+            "min": 20,
+            "label": "Charcoal",
+            "then": "Set the grate on and let it heat.",
+            "wait": true
+          }
+        },
+        {
+          "id": "grill-on",
+          "e": [
+            "♨️"
+          ],
+          "move": "drop",
+          "do": "Set the grate on and let it heat.",
+          "how": "A few minutes over the coals does it."
+        },
+        {
+          "id": "chicken-on",
+          "e": [
+            "🍗",
+            "♨️"
+          ],
+          "move": "drop",
+          "do": "Put the thighs on the cool side.",
+          "how": "Skin up, lid on, vent over the chicken. Turn the pieces around once, halfway through.",
+          "timer": {
+            "min": 30,
+            "label": "Chicken",
+            "then": "Check the thighs. Nearly done?",
+            "wait": true,
+            "meanwhile": [
+              "pot",
+              "sauce-bowl",
+              "seasonings",
+              "hot-oil",
+              "sizzle",
+              "finish-sauce"
+            ]
+          }
+        },
+        {
+          "id": "crisp",
+          "e": [
+            "🍗",
+            "🔥"
+          ],
+          "move": "flip",
+          "needs": "chicken-on",
+          "do": "Crisp the thighs over the coals.",
+          "how": "When nearly done, go skin down. Flip as needed and watch the sugar, it loves to torch.",
+          "canTime": "Crisping"
+        },
+        {
+          "id": "temp",
+          "e": [
+            "🌡️",
+            "🍗"
+          ],
+          "move": "drop",
+          "do": "Check each thigh by the bone.",
+          "how": "At least 165°F (74°C), and around 175°F is even more tender. Not there? Back to the cool side."
+        },
+        {
+          "id": "rest-chicken",
+          "e": [
+            "🍗",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Rest the thighs on a clean plate.",
+          "how": "Not the raw chicken plate. Let them catch their breath."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#FFC93C",
+      "steps": [
+        {
+          "id": "pot",
+          "e": [
+            "🍲",
+            "💧",
+            "🧂"
+          ],
+          "move": "pour",
+          "do": "Put a big pot of salted water on to boil.",
+          "how": "Lots of water and a small handful of salt. Noodles like room to swim."
+        },
+        {
+          "id": "sauce-bowl",
+          "e": [
+            "🥣",
+            "🌿",
+            "🌶️"
+          ],
+          "move": "drop",
+          "do": "Fill a heatproof bowl with the aromatics.",
+          "how": "Sauce lemongrass, garlic, scallions and a big pinch or two of chili flakes."
+        },
+        {
+          "id": "seasonings",
+          "e": [
+            "🐟",
+            "🍋‍🟩",
+            "🍶"
+          ],
+          "move": "stir",
+          "do": "Mix the sauce seasonings in a cup.",
+          "how": "1 soup spoon fish sauce, 1 lime's juice, a heaped teaspoon sugar, splash of vinegar, 2 spoons warm water."
+        },
+        {
+          "id": "hot-oil",
+          "e": [
+            "🫗",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Heat a shot glass of oil until it shimmers.",
+          "how": "Small pan, medium-high. Stay with it, smoking is too far."
+        },
+        {
+          "id": "sizzle",
+          "e": [
+            "🫗",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour the hot oil over the aromatics.",
+          "how": "Carefully, tipping away from you. That hiss is applause."
+        },
+        {
+          "id": "finish-sauce",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir the seasonings into the oil.",
+          "how": "Taste it. Tweak with lime, sugar or fish sauce until you grin."
+        }
+      ]
+    },
+    {
+      "name": "Noodles",
+      "color": "#FFD166",
+      "steps": [
+        {
+          "id": "flatten",
+          "e": [
+            "👐",
+            "🥢"
+          ],
+          "move": "bounce",
+          "needs": "oil-dough",
+          "do": "Flatten each log into a strip.",
+          "how": "Press a line down the middle, lengthwise, with a chopstick."
+        },
+        {
+          "id": "pull",
+          "e": [
+            "🍜",
+            "👐"
+          ],
+          "move": "bounce",
+          "do": "Stretch and slap each strip long and wide.",
+          "how": "Hold both ends, go gently. Snapping back? Cover it and give it 10 more minutes."
+        },
+        {
+          "id": "tear",
+          "e": [
+            "🍜"
+          ],
+          "move": "drop",
+          "do": "Tear each noodle along the line.",
+          "how": "It splits into one big loop. Very satisfying."
+        },
+        {
+          "id": "boil",
+          "e": [
+            "🍜",
+            "🍲"
+          ],
+          "move": "steam",
+          "do": "Boil the noodles and stir.",
+          "how": "Done when they float and are chewy with no raw center. Crowded pot? Two batches.",
+          "timer": {
+            "min": 2,
+            "label": "Noodles",
+            "then": "Floating and chewy? Drain them.",
+            "wait": true
+          }
+        },
+        {
+          "id": "toss",
+          "e": [
+            "🍜",
+            "🥣"
+          ],
+          "move": "shake",
+          "do": "Drain and toss with some sauce.",
+          "how": "Right away, so they don't glue themselves together."
+        },
+        {
+          "id": "chop-chicken",
+          "e": [
+            "🍗",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the chicken off the bone.",
+          "how": "Clean board, clean knife. Or serve the thighs whole and feel like royalty."
+        },
+        {
+          "id": "bowls",
+          "e": [
+            "🍜",
+            "🥒",
+            "🍃"
+          ],
+          "move": "drop",
+          "do": "Build two bowls.",
+          "how": "Noodles, then chicken, cucumber and mint."
+        },
+        {
+          "id": "serve",
+          "e": [
+            "🥄",
+            "🍋‍🟩",
+            "😋"
+          ],
+          "move": "squeeze",
+          "do": "Spoon on the sauce, squeeze lime, and eat.",
+          "how": "Every last spoonful of that lemongrass oil."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28"
+}

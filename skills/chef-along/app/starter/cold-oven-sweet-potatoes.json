@@ -1,0 +1,348 @@
+{
+  "name": "Cold-oven sweet potatoes",
+  "emoji": "🍠",
+  "color": "#FFB35C",
+  "kind": "bake",
+  "serves": "2 people",
+  "time": "About 1 hour",
+  "line": "Cut side down from a cold oven, then cinnamon and date syrup for dessert",
+  "tagline": "Cut side down from a cold oven, then cinnamon and date syrup for dessert",
+  "need": [
+    {
+      "e": "🍠",
+      "n": "Large sweet potatoes, about 215 g each",
+      "a": "2"
+    },
+    {
+      "e": "🫒",
+      "n": "Oil",
+      "a": "1 tbsp (15 ml)"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine salt",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🤎",
+      "n": "Ground cinnamon",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🍯",
+      "n": "Date syrup",
+      "a": "68 g (about 3 tbsp)"
+    },
+    {
+      "e": "🔪",
+      "n": "Knife and cutting board",
+      "a": ""
+    },
+    {
+      "e": "🖌️",
+      "n": "Pastry brush",
+      "a": ""
+    },
+    {
+      "e": "🧻",
+      "n": "Paper towels",
+      "a": ""
+    },
+    {
+      "e": "🥄",
+      "n": "Measuring spoons",
+      "a": ""
+    },
+    {
+      "e": "⬛",
+      "n": "Baking tray",
+      "a": ""
+    },
+    {
+      "e": "🧤",
+      "n": "Oven mitts",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Prep",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "oven-off",
+          "e": [
+            "❄️"
+          ],
+          "move": "drop",
+          "do": "Check that the oven is off.",
+          "how": "Cold is the secret. No preheating, even if your hand is itching to."
+        },
+        {
+          "id": "wash",
+          "e": [
+            "🍠",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Wash 2 large sweet potatoes.",
+          "how": "Rub off all the dirt. Spa day for spuds."
+        },
+        {
+          "id": "dry",
+          "e": [
+            "🍠",
+            "🧻"
+          ],
+          "move": "bounce",
+          "do": "Dry the sweet potatoes.",
+          "how": "A dry potato won't skate around when you cut it."
+        },
+        {
+          "id": "board",
+          "e": [
+            "🔪"
+          ],
+          "move": "drop",
+          "do": "Get out a knife and cutting board.",
+          "how": "A big, sharp knife makes this much easier."
+        },
+        {
+          "id": "halve",
+          "e": [
+            "🍠",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut each potato in half lengthwise.",
+          "how": "Tip to tip, fingers well clear. You get 4 long boats."
+        },
+        {
+          "id": "tray",
+          "e": [
+            "⬛"
+          ],
+          "move": "drop",
+          "do": "Get out a baking tray.",
+          "how": "One with room for all 4 halves to lie flat."
+        }
+      ]
+    },
+    {
+      "name": "Salt rest",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "oil-one",
+          "e": [
+            "🫒",
+            "🖌️"
+          ],
+          "move": "stir",
+          "do": "Brush the cut sides with oil.",
+          "how": "Use half the oil across all 4 halves. The other half has a date later.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1½ tsp"
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Sprinkle the salt over the cut sides.",
+          "how": "Share it evenly, so no half feels left out.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "rest",
+          "e": [
+            "🍠",
+            "⏲️"
+          ],
+          "move": "bounce",
+          "do": "Let the halves sit.",
+          "how": "Cut side up. Little beads of water may show up.",
+          "timer": {
+            "min": 10,
+            "label": "Salt rest",
+            "then": "Pat the cut sides dry.",
+            "wait": true,
+            "meanwhile": [
+              "towels"
+            ]
+          }
+        },
+        {
+          "id": "towels",
+          "e": [
+            "🧻"
+          ],
+          "move": "drop",
+          "do": "Get out some paper towels.",
+          "how": "Two or three sheets. They're on drying duty."
+        },
+        {
+          "id": "pat",
+          "e": [
+            "🧻",
+            "🍠"
+          ],
+          "move": "bounce",
+          "do": "Pat the cut sides dry.",
+          "how": "Press gently until the shine of water is gone.",
+          "needs": "rest"
+        },
+        {
+          "id": "oil-two",
+          "e": [
+            "🫒",
+            "🖌️"
+          ],
+          "move": "stir",
+          "do": "Brush on the rest of the oil.",
+          "how": "A thin, even coat. Round two, same boats.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1½ tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roast",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "face-down",
+          "e": [
+            "🍠",
+            "⬛"
+          ],
+          "move": "flip",
+          "do": "Lay the halves cut side down on the tray.",
+          "how": "Flat faces on the metal. That's where the caramel happens."
+        },
+        {
+          "id": "in",
+          "e": [
+            "⬛",
+            "❄️"
+          ],
+          "move": "drop",
+          "do": "Put the tray in the cold oven.",
+          "how": "Middle rack. Yes, stone cold. Trust the plan."
+        },
+        {
+          "id": "oven-on",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Set the oven to 425°F (220°C).",
+          "how": "Start the timer now. The slow warm-up turns starch into sweetness.",
+          "timer": {
+            "min": 35,
+            "label": "Sweet potatoes",
+            "then": "Poke the thickest half with a knife.",
+            "wait": true
+          }
+        },
+        {
+          "id": "test",
+          "e": [
+            "🔪",
+            "🍠"
+          ],
+          "move": "bounce",
+          "do": "Poke the thickest half with a knife.",
+          "how": "It should slide through with no argument. Cut sides deep golden brown.",
+          "needs": "oven-on"
+        },
+        {
+          "id": "more",
+          "e": [
+            "🍠",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Bake longer if they're not ready.",
+          "how": "Up to 10 more minutes. Already soft and deep golden? Skip on by.",
+          "canTime": "Extra bake"
+        }
+      ]
+    },
+    {
+      "name": "Dessert",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "out",
+          "e": [
+            "🧤",
+            "⬛"
+          ],
+          "move": "drop",
+          "do": "Take the tray out of the oven.",
+          "how": "Oven mitts on. Turn the oven off while you're there."
+        },
+        {
+          "id": "turn",
+          "e": [
+            "🍠"
+          ],
+          "move": "flip",
+          "do": "Turn the halves cut side up.",
+          "how": "Gently, they're hot and soft. Admire that golden face."
+        },
+        {
+          "id": "cinnamon",
+          "e": [
+            "🤎",
+            "🍠"
+          ],
+          "move": "shake",
+          "do": "Dust the halves with cinnamon.",
+          "how": "A light snowfall over all 4.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "syrup",
+          "e": [
+            "🍯",
+            "🍠"
+          ],
+          "move": "pour",
+          "do": "Drizzle on the date syrup.",
+          "how": "A scant soup spoon per half, 68 g in all. Zigzags encouraged.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "3 tbsp",
+            "also": "68 g"
+          }
+        },
+        {
+          "id": "serve",
+          "e": [
+            "🍽️",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Serve 2 halves to each person.",
+          "how": "Let the first bite cool a moment. Dessert wearing a vegetable costume."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28",
+  "source": "https://www.reddit.com/r/Cooking/comments/1ytfs6m/caramelized_sweet_potatoes_are_insane/",
+  "from": "r/Cooking on Reddit"
+}

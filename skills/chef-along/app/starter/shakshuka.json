@@ -1,0 +1,453 @@
+{
+  "name": "Shakshuka with feta",
+  "kind": "cook",
+  "emoji": "🍳",
+  "color": "#FF8A65",
+  "tagline": "Smoky tomato and pepper sauce, soft eggs, salty feta and bread for dunking",
+  "serves": "2 people",
+  "time": "About 35 minutes",
+  "need": [
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "a good glug, about half a shot glass"
+    },
+    {
+      "e": "🧅",
+      "n": "Onion",
+      "a": "1"
+    },
+    {
+      "e": "🫑",
+      "n": "Red bell pepper",
+      "a": "1"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "2 cloves"
+    },
+    {
+      "e": "🍅",
+      "n": "Tomato paste",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🟤",
+      "n": "Ground cumin",
+      "a": "half a soup spoon"
+    },
+    {
+      "e": "🔴",
+      "n": "Paprika, smoked if you have it",
+      "a": "half a soup spoon"
+    },
+    {
+      "e": "🌶️",
+      "n": "Chili flakes (optional)",
+      "a": "a small pinch"
+    },
+    {
+      "e": "🥫",
+      "n": "Canned tomatoes",
+      "a": "1 can, about 14 oz / 400 g"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a couple of pinches, plus to taste"
+    },
+    {
+      "e": "⚫",
+      "n": "Black pepper",
+      "a": "a few grinds"
+    },
+    {
+      "e": "🥚",
+      "n": "Eggs",
+      "a": "4"
+    },
+    {
+      "e": "🧀",
+      "n": "Feta",
+      "a": "a good handful"
+    },
+    {
+      "e": "🌿",
+      "n": "Parsley or cilantro (optional)",
+      "a": "a small handful"
+    },
+    {
+      "e": "🍞",
+      "n": "Crusty bread or pita",
+      "a": "enough for 2 hungry people"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Chop",
+      "color": "#7fd6a2",
+      "steps": [
+        {
+          "id": "onion-cut",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 1 onion into thin strips.",
+          "how": "Peel it first. Thin strips go floppy faster. Tears are optional but likely."
+        },
+        {
+          "id": "pepper-cut",
+          "e": [
+            "🫑",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 1 red pepper into thin strips.",
+          "how": "Pull out the seeds and the white bits. Match the onion for size."
+        }
+      ]
+    },
+    {
+      "name": "Soften",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "pan",
+          "e": [
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Get out a frying pan with a lid.",
+          "how": "A roomy one. This pan does the whole show."
+        },
+        {
+          "id": "oil",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour a good glug of olive oil into the pan.",
+          "how": "About half a shot glass. Set the heat to medium and let it warm up."
+        },
+        {
+          "id": "veg-in",
+          "e": [
+            "🧅",
+            "🫑",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Add the onion and pepper to the pan.",
+          "how": "You want a friendly sizzle, not an angry one."
+        },
+        {
+          "id": "soften",
+          "e": [
+            "🧅",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Add a pinch of salt and stir.",
+          "how": "Stir now and then until properly floppy. No crunch left.",
+          "timer": {
+            "min": 10,
+            "label": "Onion and pepper",
+            "then": "Properly floppy? On to the garlic.",
+            "wait": true,
+            "meanwhile": [
+              "garlic-cut",
+              "can",
+              "herbs"
+            ]
+          }
+        },
+        {
+          "id": "garlic-cut",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Finely chop 2 garlic cloves.",
+          "how": "Tiny bits. Give the pan a stir when you're done."
+        },
+        {
+          "id": "can",
+          "e": [
+            "🥫"
+          ],
+          "move": "drop",
+          "do": "Open the can of tomatoes.",
+          "how": "Have it standing by. The spice part goes fast."
+        },
+        {
+          "id": "herbs",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a small handful of herbs.",
+          "how": "Parsley or cilantro, if you're using them. Save them for the grand finale."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#ff8a5c",
+      "steps": [
+        {
+          "id": "garlic-in",
+          "e": [
+            "🧄",
+            "🍳"
+          ],
+          "move": "drop",
+          "needs": "soften",
+          "do": "Stir in the garlic.",
+          "how": "Make it a little space among the floppy strips."
+        },
+        {
+          "id": "paste",
+          "e": [
+            "🍅",
+            "🥄"
+          ],
+          "move": "squeeze",
+          "do": "Add a soup spoon of tomato paste.",
+          "how": "Smear it onto the pan so it gets cozy with the heat."
+        },
+        {
+          "id": "cumin",
+          "e": [
+            "🟤",
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add half a soup spoon of cumin.",
+          "how": "This is where the warm, earthy smell comes from."
+        },
+        {
+          "id": "paprika",
+          "e": [
+            "🔴",
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Add half a soup spoon of paprika.",
+          "how": "Smoked if you have it. Hello, campfire."
+        },
+        {
+          "id": "chili",
+          "e": [
+            "🌶️"
+          ],
+          "move": "shake",
+          "do": "Add a small pinch of chili flakes.",
+          "how": "Only if you like a tingle. Skipping is allowed."
+        },
+        {
+          "id": "bloom",
+          "e": [
+            "🥄",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Stir for 1 minute.",
+          "how": "Keep it moving until it smells wonderful and the paste darkens a shade.",
+          "timer": {
+            "min": 1,
+            "label": "Spices",
+            "then": "Smells great? Tomatoes in.",
+            "wait": true
+          }
+        },
+        {
+          "id": "tomatoes",
+          "e": [
+            "🥫",
+            "🍅"
+          ],
+          "move": "pour",
+          "do": "Pour in the tomatoes.",
+          "how": "Watch for splashes. Your shirt has been warned."
+        },
+        {
+          "id": "crush",
+          "e": [
+            "🍅",
+            "🥄"
+          ],
+          "move": "squeeze",
+          "do": "Crush the tomatoes with your spoon.",
+          "how": "Squash the big lumps against the pan."
+        },
+        {
+          "id": "season",
+          "e": [
+            "🧂",
+            "⚫"
+          ],
+          "move": "shake",
+          "do": "Add a pinch of salt and some black pepper.",
+          "how": "A few grinds of pepper. Go gentle on salt, the feta brings plenty."
+        },
+        {
+          "id": "simmer",
+          "e": [
+            "🍅",
+            "♨️"
+          ],
+          "move": "sizzle",
+          "do": "Simmer the sauce with the lid off.",
+          "how": "Make or break! It's ready when a dragged spoon leaves a trail. Runny sauce means swimming eggs.",
+          "timer": {
+            "min": 10,
+            "label": "Sauce",
+            "then": "Drag a spoon. Trail stays? Ready.",
+            "wait": true,
+            "meanwhile": [
+              "oven"
+            ]
+          }
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🔥",
+            "🍞"
+          ],
+          "move": "drop",
+          "do": "Turn the oven on low for the bread.",
+          "how": "Just warm, about 300°F (150°C). No oven? A dry pan works too."
+        },
+        {
+          "id": "taste",
+          "e": [
+            "😋",
+            "🥄"
+          ],
+          "move": "stir",
+          "needs": "simmer",
+          "do": "Taste the sauce and add salt if needed.",
+          "how": "Blow on it first. Remember the salty feta is coming."
+        }
+      ]
+    },
+    {
+      "name": "Eggs",
+      "color": "#ffc93c",
+      "steps": [
+        {
+          "id": "lower",
+          "e": [
+            "🔥"
+          ],
+          "move": "drop",
+          "do": "Turn the heat to medium-low.",
+          "how": "Gentle heat keeps the bottom from catching while the eggs set."
+        },
+        {
+          "id": "wells",
+          "e": [
+            "🥄",
+            "🍅"
+          ],
+          "move": "stir",
+          "do": "Make 4 little wells in the sauce.",
+          "how": "Use the back of a spoon. Little nests, evenly spaced."
+        },
+        {
+          "id": "eggs-in",
+          "e": [
+            "🥚",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Crack an egg into each well.",
+          "how": "4 eggs, 4 nests. Nervous? Crack into a cup first, then slide it in."
+        },
+        {
+          "id": "feta",
+          "e": [
+            "🧀"
+          ],
+          "move": "shake",
+          "do": "Scatter a good handful of feta.",
+          "how": "Crumble it around the eggs so the yolks can still peek out."
+        },
+        {
+          "id": "eggs",
+          "e": [
+            "🍳",
+            "♨️"
+          ],
+          "move": "steam",
+          "do": "Put the lid on and cook the eggs.",
+          "how": "Whites set, yolks still wobbly. Firm yolks for anyone pregnant, elderly, very young or unwell.",
+          "timer": {
+            "min": 5,
+            "label": "Eggs",
+            "then": "Whites set? If not, lid on 1 to 3 more min.",
+            "wait": true,
+            "meanwhile": [
+              "bread"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dunk",
+      "color": "#c5e063",
+      "steps": [
+        {
+          "id": "bread",
+          "e": [
+            "🍞",
+            "🔥"
+          ],
+          "move": "drop",
+          "do": "Put the bread in to warm.",
+          "how": "Low oven or a dry pan. Warm and a bit crisp is the goal."
+        },
+        {
+          "id": "off",
+          "e": [
+            "🍳",
+            "✅"
+          ],
+          "move": "drop",
+          "needs": "eggs",
+          "do": "Check the eggs and take the pan off the heat.",
+          "how": "No runny, clear white anywhere. Want firm yolks? Leave the lid on until they are."
+        },
+        {
+          "id": "scatter",
+          "e": [
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Scatter the herbs over the top.",
+          "how": "A little green confetti. No herbs, no problem."
+        },
+        {
+          "id": "serve",
+          "e": [
+            "🍳",
+            "🍞",
+            "😋"
+          ],
+          "move": "drop",
+          "do": "Set the pan on a board and dunk away.",
+          "how": "Heatproof board, middle of the table. The handle is hot! Skip the forks. Mostly."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28"
+}

@@ -1,0 +1,796 @@
+{
+  "name": "Ombré apple pie",
+  "emoji": "🍎",
+  "color": "#ffb3a7",
+  "kind": "bake",
+  "tagline": "Thin apple slices fading red to green over apple coulis in a flaky all-butter crust",
+  "serves": "8 to 10 people",
+  "time": "About 3 and a half hours",
+  "need": [
+    {
+      "e": "🌾",
+      "n": "All-purpose flour",
+      "a": "160 g (1¼ cups)"
+    },
+    {
+      "e": "🧂",
+      "n": "Fine sea salt",
+      "a": "¼ tsp plus a pinch"
+    },
+    {
+      "e": "🧈",
+      "n": "Cold unsalted butter, such as Kerrygold",
+      "a": "115 g for crust"
+    },
+    {
+      "e": "🧈",
+      "n": "Unsalted butter, for topping",
+      "a": "1 tbsp (14 g)"
+    },
+    {
+      "e": "🧊",
+      "n": "Ice water",
+      "a": "3 to 4 tbsp, plus more as needed"
+    },
+    {
+      "e": "🍎",
+      "n": "Medium red apples, such as McIntosh or Cortland",
+      "a": "2"
+    },
+    {
+      "e": "🍎",
+      "n": "Medium pink apples, such as Jonagold, Gala or Fuji",
+      "a": "2"
+    },
+    {
+      "e": "🍏",
+      "n": "Medium yellow-pink apples, such as Golden Delicious",
+      "a": "2"
+    },
+    {
+      "e": "🍏",
+      "n": "Medium green apples, such as Granny Smith",
+      "a": "2"
+    },
+    {
+      "e": "🍎",
+      "n": "Extra apple, if leftovers run short",
+      "a": "1"
+    },
+    {
+      "e": "🍋",
+      "n": "Lemon juice",
+      "a": "as needed"
+    },
+    {
+      "e": "🍬",
+      "n": "Granulated sugar",
+      "a": "75 g (¼ cup plus 2 tbsp)"
+    },
+    {
+      "e": "🟤",
+      "n": "Ground cinnamon",
+      "a": "1¼ tsp"
+    },
+    {
+      "e": "🌽",
+      "n": "Cornstarch",
+      "a": "2 tsp"
+    },
+    {
+      "e": "💧",
+      "n": "Water, for the coulis",
+      "a": "2 tbsp"
+    },
+    {
+      "e": "🍦",
+      "n": "Vanilla extract",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🥚",
+      "n": "Large egg",
+      "a": "1"
+    },
+    {
+      "e": "🚰",
+      "n": "Water, for egg wash",
+      "a": "1 tbsp"
+    },
+    {
+      "e": "🫘",
+      "n": "Dried beans or pie weights",
+      "a": "enough to fill the crust"
+    },
+    {
+      "e": "🥧",
+      "n": "9-inch pie plate, ceramic is best",
+      "a": ""
+    },
+    {
+      "e": "📄",
+      "n": "Parchment paper",
+      "a": ""
+    },
+    {
+      "e": "🍪",
+      "n": "2 baking sheets",
+      "a": ""
+    },
+    {
+      "e": "🔪",
+      "n": "Very sharp knife",
+      "a": ""
+    },
+    {
+      "e": "⚙️",
+      "n": "Food processor",
+      "a": ""
+    },
+    {
+      "e": "⚖️",
+      "n": "Kitchen scale",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Dough",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "flour",
+          "e": [
+            "🌾",
+            "⚖️"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour into a big bowl.",
+          "how": "Zero the scale with the bowl on it first. A flaky crust starts here.",
+          "measure": {
+            "tool": "scale",
+            "amount": "160 g",
+            "also": "1¼ cups"
+          }
+        },
+        {
+          "id": "salt",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "A level quarter teaspoon.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "¼ tsp"
+          }
+        },
+        {
+          "id": "whisk",
+          "e": [
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Whisk the flour and salt.",
+          "how": "A few quick laps, so the salt gets around."
+        },
+        {
+          "id": "cube",
+          "e": [
+            "🧈",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the cold butter into ½-inch cubes.",
+          "how": "Straight from the fridge. Cold butter makes the flakes.",
+          "measure": {
+            "tool": "scale",
+            "amount": "115 g",
+            "also": "½ cup"
+          }
+        },
+        {
+          "id": "rub",
+          "e": [
+            "🧈",
+            "🤏"
+          ],
+          "move": "squeeze",
+          "do": "Rub the butter into the flour.",
+          "how": "Fingertips only. Stop when the lumps are pea-sized."
+        },
+        {
+          "id": "water",
+          "e": [
+            "🧊",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Drizzle in the ice water, tossing lightly.",
+          "how": "Toss with your fingers as it goes in, like a tiny salad.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "3 tbsp"
+          }
+        },
+        {
+          "id": "squeeze",
+          "e": [
+            "🤏"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze a handful to test it.",
+          "how": "It should hold together. Still crumbly? Add more water a little at a time."
+        },
+        {
+          "id": "disk",
+          "e": [
+            "🥧"
+          ],
+          "move": "squeeze",
+          "do": "Press the dough into a disk.",
+          "how": "Flat and round, like a hockey puck that went on holiday. Wrap it up."
+        },
+        {
+          "id": "rest",
+          "e": [
+            "🧊",
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Chill the dough.",
+          "how": "Into the fridge. Apple time while it naps.",
+          "timer": {
+            "min": 60,
+            "label": "Dough",
+            "then": "Take the dough out and roll it.",
+            "wait": true,
+            "meanwhile": [
+              "quarter",
+              "core",
+              "slice",
+              "lemon",
+              "sheet",
+              "reserve",
+              "sheet-chill"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apples",
+      "color": "#c8f08f",
+      "steps": [
+        {
+          "id": "quarter",
+          "e": [
+            "🍎",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Quarter the 8 apples.",
+          "how": "Grab your sharpest knife. Keep each color in a little crowd."
+        },
+        {
+          "id": "core",
+          "e": [
+            "🔪",
+            "🍏"
+          ],
+          "move": "chop",
+          "do": "Slice the core off each quarter.",
+          "how": "Lay it on a cut side and cut at a 45-degree angle. Now it has a flat bottom."
+        },
+        {
+          "id": "slice",
+          "e": [
+            "🍎",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the quarters into ⅛-inch slices.",
+          "how": "Thin and even. Keep each stack together, color by color. Fingers curled!"
+        },
+        {
+          "id": "lemon",
+          "e": [
+            "🍋"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze lemon juice over the slices.",
+          "how": "A light coat keeps them from turning brown."
+        },
+        {
+          "id": "sheet",
+          "e": [
+            "🍎",
+            "🍏"
+          ],
+          "move": "drop",
+          "do": "Arrange the slices on a sheet by color.",
+          "how": "Red, pink, yellow-pink, green. You just made an apple paint chart."
+        },
+        {
+          "id": "reserve",
+          "e": [
+            "🍎",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Set aside 2 cups of ends and extras.",
+          "how": "About 250 g, chopped, for the coulis. Short? Chop up the extra apple."
+        },
+        {
+          "id": "sheet-chill",
+          "e": [
+            "🧊",
+            "🍎"
+          ],
+          "move": "drop",
+          "do": "Cover the apples and put them in the fridge.",
+          "how": "Slices and scraps both. They wait there until called."
+        }
+      ]
+    },
+    {
+      "name": "Pie shell",
+      "color": "#ffc58f",
+      "steps": [
+        {
+          "id": "roll",
+          "e": [
+            "🥧"
+          ],
+          "move": "flip",
+          "do": "Roll the dough into a 12-inch circle.",
+          "how": "About ¼ inch thick. Flour the counter and pin lightly, and turn the dough often so it doesn't stick.",
+          "needs": "rest"
+        },
+        {
+          "id": "drape",
+          "e": [
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Unroll the dough over the pie plate.",
+          "how": "Roll it up onto the pin first. Unfurl it over the plate like a tiny blanket."
+        },
+        {
+          "id": "press",
+          "e": [
+            "🤏",
+            "🥧"
+          ],
+          "move": "squeeze",
+          "do": "Press the dough into the plate.",
+          "how": "Gently, into the corners. Don't stretch it."
+        },
+        {
+          "id": "trim",
+          "e": [
+            "🔪",
+            "🥧"
+          ],
+          "move": "chop",
+          "do": "Trim to a ½-inch overhang.",
+          "how": "A haircut all the way around."
+        },
+        {
+          "id": "tuck",
+          "e": [
+            "🤏"
+          ],
+          "move": "squeeze",
+          "do": "Tuck the edge under and crimp it.",
+          "how": "Flush with the rim. A straight edge is fine too."
+        },
+        {
+          "id": "shell-chill",
+          "e": [
+            "🧊",
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Chill the lined plate.",
+          "how": "It can stay in there up to 2 hours.",
+          "timer": {
+            "min": 30,
+            "label": "Pie shell",
+            "then": "Take the shell out to blind bake.",
+            "wait": true,
+            "meanwhile": [
+              "rack",
+              "oven",
+              "egg",
+              "egg-chill",
+              "puree",
+              "c-pot",
+              "c-cook",
+              "c-vanilla",
+              "c-taste",
+              "c-cool"
+            ]
+          }
+        },
+        {
+          "id": "rack",
+          "e": [
+            "🔥"
+          ],
+          "move": "drop",
+          "do": "Set a rack at the bottom of the oven.",
+          "how": "Got a baking stone? Put it on the rack."
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oven to 425°F.",
+          "how": "That's 220°C. Hot start, crisp bottom."
+        },
+        {
+          "id": "egg",
+          "e": [
+            "🥚",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Beat the egg with 1 tbsp water.",
+          "how": "Until no streaks are left. This is your golden paint."
+        },
+        {
+          "id": "egg-chill",
+          "e": [
+            "🥚",
+            "🧊"
+          ],
+          "move": "drop",
+          "do": "Put the egg wash in the fridge.",
+          "how": "You'll paint with it twice."
+        }
+      ]
+    },
+    {
+      "name": "Coulis",
+      "color": "#ff9fb2",
+      "steps": [
+        {
+          "id": "puree",
+          "e": [
+            "🍎",
+            "⚙️"
+          ],
+          "move": "shake",
+          "do": "Purée the 2 cups of apple.",
+          "how": "Food processor, until smooth."
+        },
+        {
+          "id": "c-pot",
+          "e": [
+            "🍲",
+            "🍬"
+          ],
+          "move": "pour",
+          "do": "Put the purée and dry things in a pot.",
+          "how": "2 tbsp (25 g) sugar, ½ tsp cinnamon, 2 tsp cornstarch and 2 tbsp water. Stir out any lumps."
+        },
+        {
+          "id": "c-cook",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "stir",
+          "do": "Cook the coulis until thick.",
+          "how": "Medium heat, stirring. It should bubble and turn properly thick.",
+          "timer": {
+            "min": 5,
+            "label": "Coulis",
+            "then": "Thick and bubbling? If not, stir a few minutes more.",
+            "wait": true
+          }
+        },
+        {
+          "id": "c-vanilla",
+          "e": [
+            "🍦"
+          ],
+          "move": "pour",
+          "do": "Take it off the heat and add vanilla.",
+          "how": "Half a teaspoon. Smells like pie already.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "c-taste",
+          "e": [
+            "🥄",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Taste the coulis.",
+          "how": "Blow on it first! Want more sugar or cinnamon? Add a pinch now."
+        },
+        {
+          "id": "c-cool",
+          "e": [
+            "🍎",
+            "🧊"
+          ],
+          "move": "steam",
+          "do": "Let the coulis cool completely.",
+          "how": "A shallow bowl cools it faster.",
+          "timer": {
+            "min": 30,
+            "label": "Coulis cooling",
+            "then": "Touch the bowl. It should be fully cool."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blind bake",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "brush",
+          "e": [
+            "🖌️",
+            "🥧"
+          ],
+          "move": "stir",
+          "do": "Brush the crust edge with egg wash.",
+          "how": "A thin, even coat. Save the rest in the fridge.",
+          "needs": "shell-chill"
+        },
+        {
+          "id": "paper",
+          "e": [
+            "📄",
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Line the crust with parchment.",
+          "how": "Cut a square and ease it into the corners."
+        },
+        {
+          "id": "beans",
+          "e": [
+            "🫘"
+          ],
+          "move": "pour",
+          "do": "Fill it with beans to the top.",
+          "how": "All the way up, so the sides don't slump."
+        },
+        {
+          "id": "tray",
+          "e": [
+            "🍪",
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Set the plate on a lined baking sheet.",
+          "how": "Parchment or foil."
+        },
+        {
+          "id": "blind",
+          "e": [
+            "🥧",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bake the crust with the beans in.",
+          "how": "On the bottom rack, or right on the stone.",
+          "timer": {
+            "min": 15,
+            "label": "Blind bake",
+            "then": "Lift out the parchment and beans.",
+            "wait": true
+          }
+        },
+        {
+          "id": "unbean",
+          "e": [
+            "🫘",
+            "📄"
+          ],
+          "move": "flip",
+          "do": "Lift out the parchment and beans.",
+          "how": "Grab the corners. The beans are hot, and no longer dinner beans."
+        },
+        {
+          "id": "blind-two",
+          "e": [
+            "🥧",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Bake the empty crust until set.",
+          "how": "The base should look dry. Puffing up? Prick it with a fork.",
+          "timer": {
+            "min": 5,
+            "label": "Crust base",
+            "then": "Dry and set? If not, give it 1 more minute.",
+            "wait": true
+          }
+        },
+        {
+          "id": "down",
+          "e": [
+            "🔥"
+          ],
+          "move": "bounce",
+          "do": "Turn the oven down to 375°F.",
+          "how": "That's 190°C."
+        },
+        {
+          "id": "crust-cool",
+          "e": [
+            "🥧"
+          ],
+          "move": "steam",
+          "do": "Cool the crust completely.",
+          "how": "Leave it on the sheet. No warm spots allowed.",
+          "timer": {
+            "min": 30,
+            "label": "Crust cooling",
+            "then": "Feel the base. Once fully cool, build the pie.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Build",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "spread",
+          "e": [
+            "🍎",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Spread the coulis over the crust.",
+          "how": "One even layer, like frosting a very short cake.",
+          "needs": "c-cool"
+        },
+        {
+          "id": "fan",
+          "e": [
+            "🍎",
+            "🍏"
+          ],
+          "move": "drop",
+          "do": "Fan the apple slices into the crust.",
+          "how": "Skin up and snug. Go dark red, pink, yellow-pink, then green. Trim bits to fill gaps."
+        },
+        {
+          "id": "dot",
+          "e": [
+            "🧈"
+          ],
+          "move": "drop",
+          "do": "Dot the apples with butter.",
+          "how": "1 tbsp (14 g), cut into 6 little pieces."
+        },
+        {
+          "id": "pie-chill",
+          "e": [
+            "🧊",
+            "🥧"
+          ],
+          "move": "drop",
+          "do": "Put the pie in the fridge.",
+          "how": "Just while you mix the topping."
+        },
+        {
+          "id": "topping",
+          "e": [
+            "🍬",
+            "🟤"
+          ],
+          "move": "stir",
+          "do": "Whisk the sugar, cinnamon and salt.",
+          "how": "¼ cup (50 g) sugar, ¾ tsp cinnamon and a pinch of salt."
+        },
+        {
+          "id": "sprinkle",
+          "e": [
+            "🍬",
+            "🥧"
+          ],
+          "move": "shake",
+          "do": "Sprinkle all the cinnamon sugar on the pie.",
+          "how": "Over, between and around the apples. Every last bit."
+        },
+        {
+          "id": "brush-two",
+          "e": [
+            "🖌️",
+            "🥧"
+          ],
+          "move": "stir",
+          "do": "Brush the bare crust with egg wash.",
+          "how": "Just the parts peeking out."
+        },
+        {
+          "id": "bake",
+          "e": [
+            "🥧",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bake the pie on its sheet.",
+          "how": "Bottom rack again. Peek at the colors, but keep the door mostly shut.",
+          "timer": {
+            "min": 20,
+            "label": "Pie",
+            "then": "Check the color and poke an apple.",
+            "wait": true
+          }
+        },
+        {
+          "id": "check",
+          "e": [
+            "👀",
+            "🥧"
+          ],
+          "move": "bounce",
+          "do": "Check the color and poke an apple.",
+          "how": "Edge browning fast? Cover it with foil. You want the ombré to survive."
+        },
+        {
+          "id": "finish",
+          "e": [
+            "🥧",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Bake until golden and tender.",
+          "how": "Golden crust, soft apples. Usually 5 to 10 more minutes.",
+          "timer": {
+            "min": 5,
+            "label": "Pie finish",
+            "then": "Apples soft? If not, give it a few more minutes.",
+            "wait": true
+          }
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🥧"
+          ],
+          "move": "steam",
+          "do": "Cool the pie on a rack.",
+          "how": "At least 20 minutes. An hour or more makes slicing much easier.",
+          "timer": {
+            "min": 20,
+            "label": "Pie cooling",
+            "then": "Slice now, or wait longer for neater pieces.",
+            "wait": true
+          }
+        },
+        {
+          "id": "cut",
+          "e": [
+            "🔪",
+            "🥧"
+          ],
+          "move": "chop",
+          "do": "Cut the pie gently.",
+          "how": "Very sharp knife, light sawing. Messy slices still taste glorious. Best eaten today."
+        }
+      ]
+    }
+  ],
+  "added": "2026-12-28",
+  "source": "https://www.reddit.com/r/Baking/comments/1y8iw72/ombré_apple_pie/",
+  "from": "r/Baking on Reddit"
+}

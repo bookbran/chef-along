@@ -19,7 +19,14 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you press a button to save it or start cooking.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
-I included three recipes to start with: a chicken sausage rice bowl with a Vietnamese-style lime and fish sauce dressing, blueberry muffins, and brown butter chocolate chip cookies.
+I included fourteen recipes to start with:
+
+- **From Reddit's most upvoted posts of 2026:** an ombré apple pie, chocolate chip dippin' sticks, chocolate chip cookies with MSG, char siu pork, and sweet potatoes you start in a cold oven.
+- **Bread:** the Tartine country loaf that [Michael Pollan calls his favorite](https://x.com/michaelpollan/status/706675919994429444), a harvest bread, and soft pretzels.
+- **Dinner:** lemongrass chicken over hand-pulled biang biang noodles, shakshuka, and a chicken sausage rice bowl.
+- **Sweet:** a lemon Dutch baby, blueberry muffins, and brown butter chocolate chip cookies.
+
+When a recipe came from another cook, you'll see a link to them on its page, and we wrote the steps in our words. Press "Not for me" to put a recipe away.
 
 ## Install
 
