@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cook along</title>
+<title>Chef Along</title>
 <link rel="icon" href="/thumb/shelf.svg">
 <style>
 @font-face { font-family: 'Bagel Fat One'; src: url(/fonts/bagel-fat-one.woff2) format('woff2'); font-display: block; }
@@ -568,10 +568,10 @@ const DO = {
   quick: v => question(v),
   tuck: () => { const { r, s } = here(); act('tuck', { recipe: r.id, step: s.id }) },
   again: () => question(talking.q),
-  inchat: () => { const q = talking.q; talking = null; sheet = null; draw(true); ask(`Cook along, ${where()}. ${q}`) },
-  change: v => { ask(`Cook along: change the recipe, ${where()}. ${v}`); toast('On it. The steps update by themselves.') },
+  inchat: () => { const q = talking.q; talking = null; sheet = null; draw(true); ask(`Chef Along, ${where()}. ${q}`) },
+  change: v => { ask(`Chef Along: change the recipe, ${where()}. ${v}`); toast('On it. The steps update by themselves.') },
   made: v => { const { r } = here(); picked = r.id; tab = 'made'; act('made', { recipe: r.id, verdict: v }) },
-  tweak: () => { const r = here().r || recipe(picked); ask(`Cook along: I want to change something in "${r.name}" (recipe ${r.id}). Ask me what.`) }
+  tweak: () => { const r = here().r || recipe(picked); ask(`Chef Along: I want to change something in "${r.name}" (recipe ${r.id}). Ask me what.`) }
 }
 function where() {
   const { r, s } = here(), x = r || recipe(picked)
@@ -583,7 +583,7 @@ function where() {
 async function question(q) {
   if (talking && !talking.failed) return
   const { r, s } = here(), id = r ? r.id : picked, step = s ? s.id : 'shelf'
-  if (!K.answers) { sheet = null; draw(true); ask(`Cook along, ${where()}. ${q}`); if (inAstrolabe) toast('Asked in the chat. The answer shows up here too.'); return }
+  if (!K.answers) { sheet = null; draw(true); ask(`Chef Along, ${where()}. ${q}`); if (inAstrolabe) toast('Asked in the chat. The answer shows up here too.'); return }
   const mine = talking = { key: id + '/' + step, q, a: '' }
   sheet = 'ask'; draw(true); $('.sheet input')?.focus()
   let ok = false
@@ -622,7 +622,7 @@ app.addEventListener('submit', e => {
   const i = e.target.elements.q, q = i.value.trim(); if (!q) return i.focus()
   i.value = ''
   if (e.target.dataset.form === 'ask') { if (talking && !talking.failed) { i.value = q; return } question(q) }
-  else { ask(`Cook along: add a recipe. What sounds good: ${q}`); toast('On it. It shows up on this shelf.') }
+  else { ask(`Chef Along: add a recipe. What sounds good: ${q}`); toast('On it. It shows up on this shelf.') }
 })
 // knuckle, elbow or wooden spoon: the space bar is Next
 addEventListener('keydown', e => {

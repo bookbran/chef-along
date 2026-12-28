@@ -1,4 +1,4 @@
-// Cook along: a follow-along kitchen page. Plain Node, no packages, this computer only.
+// Chef Along: a follow-along kitchen page. Plain Node, no packages, this computer only.
 //
 //   node server.js [--data <folder>] [--check]
 //
@@ -7,7 +7,7 @@
 // <data>/kitchen.md         what to know about this cook: allergies, gear, how they measure
 // <data>/made.json          what they made, when, and what they thought
 // <data>/live-state         where they are right now, running timers, questions and answers
-// <data> is tools/cook-along in the notes folder, so an update never touches it.
+// <data> is tools/chef-along in the notes folder, so an update never touches it.
 const http = require('http')
 const fs = require('fs')
 const path = require('path')
@@ -19,7 +19,7 @@ const HERE = __dirname
 const STARTER = path.join(HERE, 'starter')
 const flag = process.argv.indexOf('--data')
 const installed = HERE.split(path.sep).join('/').match(/^(.*)\/\.(agents|claude)\/skills\//)
-const DATA = path.resolve(flag > 0 && process.argv[flag + 1] || process.env.COOK_DATA || path.join(installed ? installed[1] : process.cwd(), 'tools/cook-along'))
+const DATA = path.resolve(flag > 0 && process.argv[flag + 1] || process.env.COOK_DATA || path.join(installed ? installed[1] : process.cwd(), 'tools/chef-along'))
 const MINE = path.join(DATA, 'recipes')
 const MADE = path.join(DATA, 'made.json')
 const LIVE = path.join(DATA, 'live-state')
@@ -214,7 +214,7 @@ function claudeBin() {
   return tries.find(t => { try { return t && fs.statSync(t).isFile() } catch { return false } }) || null
 }
 const aboutCook = () => { try { return fs.readFileSync(path.join(DATA, 'kitchen.md'), 'utf8').slice(0, 2000).trim() } catch { return '' } }
-const MANNER = `You are the friend in the kitchen, answering a question on someone's cook-along page. They read it in big type from a laptop on the counter, with wet hands and maybe food on the heat.
+const MANNER = `You are the friend in the kitchen, answering a question on someone's chef-along page. They read it in big type from a laptop on the counter, with wet hands and maybe food on the heat.
 - Lead with the thing to do right now. One to three short sentences, 45 words at most. Warm, plain, a little funny when there is room for it.
 - Plain text only: no markdown, no lists, no headings, no emoji, no semicolons.
 - When the recipe is "cook", give rough amounts they can picture (a shot glass is about 3 tablespoons, a mug, a soup spoon, a handful), not cups, grams or teaspoons. When it is "bake", be exact: grams for the scale, measuring spoons, the measuring cup. If ABOUT THE COOK says they measure another way, do it their way.
@@ -329,4 +329,4 @@ http.createServer((req, res) => {
     return
   }
   send(res, 404, { ok: false })
-}).on('error', e => { console.error(e.code === 'EADDRINUSE' ? 'port ' + PORT + ' is taken' : e.message); process.exit(1) }).listen(PORT, '127.0.0.1', () => console.log('cook along on http://127.0.0.1:' + PORT + '/'))
+}).on('error', e => { console.error(e.code === 'EADDRINUSE' ? 'port ' + PORT + ' is taken' : e.message); process.exit(1) }).listen(PORT, '127.0.0.1', () => console.log('Chef Along on http://127.0.0.1:' + PORT + '/'))

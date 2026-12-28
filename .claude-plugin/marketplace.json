@@ -1,16 +1,16 @@
 {
-  "name": "cook-along",
+  "name": "chef-along",
   "description": "A follow-along kitchen page for your agent",
   "owner": { "name": "bookbran", "url": "https://github.com/bookbran" },
   "plugins": [
     {
-      "name": "cook-along",
-      "source": "./skills/cook-along",
+      "name": "chef-along",
+      "source": "./skills/chef-along",
       "version": "0.1.0",
       "description": "A follow-along kitchen page: one small step at a time in big type, timers that run beside other steps, and answers right on the page.",
       "author": { "name": "Dan Hahn", "url": "https://github.com/bookbran" },
-      "homepage": "https://github.com/bookbran/cook-along",
-      "repository": "https://github.com/bookbran/cook-along",
+      "homepage": "https://github.com/bookbran/chef-along",
+      "repository": "https://github.com/bookbran/chef-along",
       "license": "MIT",
       "keywords": ["cooking", "baking", "recipes", "timers", "adhd"]
     }
