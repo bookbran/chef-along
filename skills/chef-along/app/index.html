@@ -55,12 +55,12 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 
 /* the shelf */
 .shelf { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(15rem, 34%) 1fr; gap: 1.4rem; padding: 1rem 1.4rem 1.2rem; }
-.col { min-height: 0; display: flex; flex-direction: column; gap: .8rem; }
+.col { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: .8rem; }
 .tabs { display: flex; gap: .3rem; }
 .tabs button { padding: .5rem .9rem; font-weight: 700; color: var(--dim); border-radius: 10px 10px 0 0; box-shadow: inset 0 -2px var(--rule); }
 .tabs button:hover { background: var(--up); }
 .tabs button[aria-selected="true"] { color: var(--ink); background: var(--up); box-shadow: inset 0 -3px var(--go); }
-.list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+.list { flex: 1; min-height: 5.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
 .item { display: flex; gap: .8rem; align-items: center; padding: .75rem; border-radius: 14px; flex: none; }
 .item:hover { background: var(--up); }
 .item[aria-current="true"] { background: var(--up2); }
@@ -89,7 +89,8 @@ input::placeholder { color: var(--dim); opacity: 1; }
 .tile .em { font-size: 2rem; width: 2.6rem; text-align: center; flex: none; }
 .tile b { display: block; line-height: 1.15; font-weight: 750; }
 .tile small { font-size: .9rem; color: var(--dim); line-height: 1.2; display: block; }
-.foot { display: flex; justify-content: flex-end; align-items: center; gap: .6rem; }
+.foot .main, .say .main { white-space: nowrap; }
+.foot { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6rem; }
 
 /* cooking */
 .cook { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -170,6 +171,67 @@ html[data-theme="light"] .rang { color: #fff; }
 .sheet input { font-size: 1.35rem; padding: .9rem 1rem; }
 .sheet form .main { font-size: 1.4rem; border-radius: 12px; }
 
+/* what sounds good: a link, a photo or a ramble */
+textarea { flex: 1; min-width: 0; width: 100%; font: 600 1.1rem/1.35 Figtree, 'Segoe UI Emoji', sans-serif; color: var(--ink); background: var(--bg); border: 0; border-radius: 12px; padding: .7rem .8rem; resize: none; display: block; }
+textarea::placeholder { color: var(--dim); opacity: 1; }
+textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.add label { font-size: 1.45rem; }
+.add .top { justify-content: space-between; align-items: center; }
+.add .top .quiet { padding: .3rem .5rem; }
+.ways { list-style: none; margin: 0 0 .2rem; padding: 0; display: grid; gap: .3rem; font-size: 1rem; line-height: 1.25; }
+.ways li { display: flex; gap: .55rem; }
+.ways .em { font-size: 1.1rem; width: 1.5rem; flex: none; text-align: center; }
+.say { display: grid; gap: .55rem; }
+.say .row { display: flex; align-items: center; gap: .3rem; }
+.say .main { margin-left: auto; font-size: 1.25rem; border-radius: 12px; }
+.tool { width: 3rem; height: 3rem; border-radius: 50%; background: var(--up2); display: grid; place-items: center; flex: none; }
+.tool:hover { filter: brightness(1.15); }
+.tool svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.tool[aria-pressed="true"] { background: var(--hot); color: #2b0d02; }
+html[data-theme="light"] .tool[aria-pressed="true"] { color: #fff; }
+.hearing { font-weight: 700; color: var(--dim); }
+.shots { display: flex; gap: .5rem; flex-wrap: wrap; }
+.shots button { position: relative; border-radius: 10px; overflow: hidden; display: block; }
+.shots img { display: block; height: 4.2rem; border-radius: 10px; }
+.shots .x { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.45); color: #fff; opacity: 0; border-radius: 10px; }
+.shots button:hover .x, .shots button:focus-visible .x { opacity: 1; }
+.shots .x svg { width: 1.6rem; height: 1.6rem; }
+.dropping .say textarea { outline: 3px dashed var(--go); outline-offset: 2px; }
+
+/* talking it out */
+.plan { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .8rem; padding: .8rem 1.4rem 1.2rem; width: min(100%, 64rem); margin: 0 auto; }
+.plan > header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-right: 7rem; }
+.plan .thread { gap: 1.3rem; padding: .2rem .8rem .6rem 0; }
+.plan .you { white-space: pre-line; overflow-wrap: anywhere; }
+.plan .you .shots { margin-bottom: .5rem; }
+.plan .you .shots img { height: 7rem; }
+.plan .me > div { flex: 1; min-width: 0; }
+.plan .me p { font-size: 1.45rem; line-height: 1.42; max-width: 46ch; }
+.reads { font-size: .95rem; color: var(--dim); margin-top: .6rem; }
+.reads a { color: inherit; }
+.offers { display: grid; gap: .8rem; margin-top: 1rem; }
+.offer { background: var(--up); border-radius: 20px; padding: 1rem 1.1rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem 1.1rem; align-items: center; }
+.offer .plate { width: 5.4rem; box-shadow: inset 0 0 0 4px rgba(255,255,255,.4); }
+.offer .plate .em { font-size: 56cqw; }
+.offer h3 { font-size: 1.6rem; }
+.offer .line { font-size: 1.1rem; line-height: 1.3; margin-top: .3rem; }
+.offer .facts { margin-top: .2rem; }
+.offer .foot { grid-column: 1 / -1; flex-wrap: wrap; margin-top: .4rem; }
+.offer .foot .main { margin-top: 0; font-size: 1.3rem; }
+.offer .foot .quiet { background: var(--up2); }
+.offer .busy { font-weight: 700; margin-right: auto; }
+.plan .say { background: var(--up); border-radius: 20px; padding: .8rem; flex: none; }
+
+/* a tab of its own: home is the pot, and full screen fades in up here */
+.home { flex: none !important; padding: 0 .4rem 0 0 !important; overflow: visible !important; }
+.home .pot { display: block; width: 2.3rem; height: 2.3rem; }
+.home:hover .pot { filter: brightness(1.3); }
+.corner { position: absolute; top: calc(var(--rails, 0px) + .8rem); right: 1.2rem; z-index: 2; display: flex; gap: .4rem; opacity: 0; transition: opacity .45s; }
+.app.moving .corner, .corner:has(:focus-visible) { opacity: 1; }
+.corner.low { top: calc(var(--rails, 0px) + 3.6rem); }
+.corner .tool { box-shadow: 0 .2rem .8rem rgba(0,0,0,.3); }
+@media (hover: none) { .corner { opacity: .75; } }
+
 .waits { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 2.6rem; }
 .waits div { text-align: center; }
 .waits b { display: block; font: 400 min(7rem, 20cqh)/1 var(--fun); font-variant-numeric: tabular-nums; color: var(--go); }
@@ -208,10 +270,28 @@ html[data-theme="light"] .rang { color: #fff; }
   .words { justify-content: flex-start; }
   .bar .quiet span { display: none; }
   .bar .quiet svg { width: 1.7em; height: 1.7em; }
-  .shelf { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: .8rem; padding: .6rem 1rem 1rem; }
-  .shelf .list { flex-direction: row; overflow: auto hidden; }
+  .shelf { display: flex; flex-direction: column; overflow-y: auto; gap: .8rem; padding: .6rem 1rem 0; }
+  .shelf .list { flex-direction: row; overflow: auto hidden; flex: none; }
+  .shelf > .col, .shelf > .col > * { flex: none; }
+  .shelf .need { overflow: visible; }
+  .lead { gap: .9rem; }
+  .lead > div { min-width: 0; }
+  .shelf .lead .plate { width: 5.5rem; }
+  .shelf .lead h2 { font-size: 1.8rem; }
+  .shelf .foot { position: sticky; bottom: 0; background: var(--up); padding: .6rem 0 1rem; }
+  .shelf .detail { padding-bottom: 0; border-radius: 24px 24px 0 0; }
   .item { max-width: 17rem; }
+  .plan { padding: .6rem 1rem 1rem; }
+  .ways { font-size: .95rem; }
   .trail button { font-size: .85rem; }
+}
+@container app (max-height: 740px) and (min-width: 761px) {
+  .shelf { grid-template-columns: minmax(15rem, 38%) minmax(0, 1fr); padding-block: .6rem .8rem; }
+  .add { padding: .7rem; }
+  .add label { font-size: 1.3rem; white-space: nowrap; }
+  .ways { font-size: .88rem; gap: .15rem; }
+  .say textarea { height: 3rem; }
+  .foot .main { font-size: 1.4rem; }
 }
 @container app (max-height: 640px) {
   .lead .plate { width: 5rem; }
@@ -258,7 +338,9 @@ html[data-theme="light"] .rang { color: #fff; }
 </style>
 </head>
 <body>
-<div class="app" id="app"><div id="rails" role="status"></div><div id="view"></div></div>
+<div class="app" id="app"><div id="rails" role="status"></div><div id="view"></div>
+<div class="corner" id="corner" hidden><button class="tool" data-do="look" aria-label="Light or dark colors"></button><button class="tool" data-do="full" aria-label="Full screen"></button></div>
+<input type="file" id="photos" accept="image/*" multiple hidden></div>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
 const inAstrolabe = parent !== window
@@ -271,6 +353,12 @@ const I = {
   need: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.6zM8 9l3-6m5 6-3-6"/></svg>',
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  photo: '<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>',
+  full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  small: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+  sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'
 }
 let K = null            // everything the server knows
@@ -281,6 +369,12 @@ let talking = null      // the question being answered right now: { key, q, a, f
 let opened = false      // the drawer has already slid up
 let skew = 0            // server clock minus ours
 let drawn = '', shown = ''
+let planning = false    // the conversation about what to cook is on screen
+let draft = ''          // words in the box, not sent yet
+let shots = []          // photos in the box, not sent yet: { full, thumb }
+let cookNext = null     // the card to start cooking as soon as its steps are written
+let asking = ''         // a question in the box, not sent yet
+let hearing = null      // the box the microphone is writing into
 let reading = localStorage.cookRead === '1'
 
 const recipe = id => K.recipes.find(r => r.id === id)
@@ -357,8 +451,11 @@ function shelfView() {
       </div>
       <div class="list">${show.map(r => `<button class="item" data-do="pick" data-v="${r.id}" aria-current="${r.id === picked}">${smallPlate(r)}<span><b>${esc(r.name)}</b><small>${r.kind === 'bake' ? 'Bake' : 'Cook'} · ${esc(r.time)}</small></span></button>`).join('')
         || `<p class="empty">${tab === 'made' ? 'Nothing yet. Your first one shows up here.' : 'You\'ve made everything. Show-off.'}</p>`}</div>
-      <form class="add" data-form="add"><label for="new">What sounds good?</label>
-        <div><input id="new" name="q" autocomplete="off" maxlength="400" placeholder="A dish or a link"><button class="main">Add it</button></div></form>
+      <div class="add"><div class="top"><label for="tell">What sounds good?</label>${K.plan.msgs.length ? `<button class="quiet" data-do="plan">${I.ask}<span>Our chat</span></button>` : ''}</div>
+        <ul class="ways"><li><span class="em">🔗</span>Paste a recipe link from a website, Instagram, TikTok or YouTube.</li>
+          ${K.answers ? '<li><span class="em">📷</span>Add photos of a recipe, like a cookbook page or Grandma\'s card.</li>' : ''}
+          <li><span class="em">💬</span>Or talk it out. Say what you\'re craving and what you have.</li></ul>
+        ${sayBox('I have chicken thighs, a little grill and big noodle dreams.')}</div>
     </section>
     ${r ? `<section class="col detail">
       <div class="lead">${smallPlate(r)}<div><h2>${esc(r.name)}</h2><p>${esc(r.tagline)}</p>
@@ -371,6 +468,37 @@ function shelfView() {
         <button class="main" data-do="${going ? 'resume' : 'start'}">${going ? n >= 0 ? 'Back to step ' + (n + 1) : 'Back to it' : 'Let\'s ' + verb(r)} ${I.next}</button>
       </div></section>` : '<section></section>'}
   </div>`
+}
+// the box you type, talk or drop photos into, on the shelf and in the conversation
+const canHear = !!(window.SpeechRecognition || window.webkitSpeechRecognition)
+const micButton = box => canHear ? `<button type="button" class="tool" data-do="mic" data-v="${box}" aria-label="Talk" title="Talk" aria-pressed="${hearing === box}">${I.mic}</button>` : ''
+function sayBox(hint) {
+  return `<form class="say" data-form="say">${shots.length ? `<div class="shots">${shots.map((s, i) => `<button type="button" data-do="unshot" data-v="${i}" aria-label="Take this photo out"><img src="${s.thumb}" alt=""><span class="x">${I.x}</span></button>`).join('')}</div>` : ''}
+    <textarea id="tell" name="q" rows="2" maxlength="6000" placeholder="${esc(hint)}" aria-label="What sounds good?">${esc(draft)}</textarea>
+    <div class="row">${micButton('#tell')}${K.answers ? `<button type="button" class="tool" data-do="photo" aria-label="Add photos" title="Add photos">${I.photo}</button>` : ''}
+      ${hearing === '#tell' ? '<span class="hearing">I\'m listening.</span>' : ''}<button class="main">${K.plan.msgs.length && planning ? 'Send' : 'Let\'s go'} ${I.next}</button></div></form>`
+}
+
+// ── talking it out ──
+function planView() {
+  return `<div class="plan"><header><button class="quiet" data-do="shelf">${I.back}<span>All my recipes</span></button><button class="quiet" data-do="planover">New chat</button></header>
+    <div class="thread" id="plan" aria-live="polite">${planThread()}</div><div id="planbox">${sayBox('Tell me more')}</div></div>`
+}
+function planThread() {
+  const p = K.plan, last = p.msgs.at(-1)
+  return p.msgs.map((m, i) => m.who === 'you'
+    ? `<div class="you">${m.photos ? `<div class="shots">${Array.from({ length: m.photos }, (_, n) => `<img src="/plan-photo/${i}-${n}.jpg?${p.id}" alt="Your photo">`).join('')}</div>` : ''}${esc(m.text)}</div>`
+    : `<div class="me">${POT}<div><p>${esc(m.text)}</p>${m.read.length ? `<div class="reads">I read ${m.read.map(r => `<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.host)}</a>`).join(', ')}</div>` : ''}
+      ${m.cards.length ? `<div class="offers">${m.cards.map((c, n) => offer(c, i + ':' + n)).join('')}</div>` : ''}</div></div>`).join('')
+    + (p.busy ? `<div class="me thinking">${POT}<div><p>${esc(p.text || (p.doing ? p.doing + '.' : 'Let me think.'))}</p></div></div>`
+      : last?.who === 'you' ? `<div class="me">${POT}<div><p>I lost my train of thought. Want to try that again?</p><button class="main" data-do="planagain">Try again</button></div></div>` : '')
+}
+function offer(c, key) {
+  const job = K.plan.jobs[K.plan.id + ':' + key], r = c.recipe && recipe(c.recipe)
+  return `<div class="offer">${smallPlate(c)}<div><h3>${esc(c.name)}</h3><p class="line" style="font-size:1.15rem">${esc(c.line)}</p><p class="facts">${[c.kind === 'bake' ? 'Bake' : 'Cook', c.serves, c.time].filter(Boolean).map(esc).join(' · ')}</p></div>
+    <div class="foot">${r ? `<span class="busy">It's on your Want to try shelf.</span><button class="main" data-do="cookit" data-v="${r.id}">Let's ${verb(r)} ${I.next}</button>`
+      : job && !job.error ? `<span class="busy">${job.n ? `Writing step ${job.n}` : 'Getting the steps ready'}${cookNext === key ? '. Then we cook.' : '.'}</span>`
+        : `${job ? '<span class="busy">That one got away from me. Try again?</span>' : ''}<button class="quiet" data-do="make" data-v="${key}">Add to Want to try</button><button class="main" data-do="makecook" data-v="${key}">${c.kind === 'bake' ? 'Bake' : 'Cook'} it now ${I.next}</button>`}</div></div>`
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const tiles = r => `<div class="tiles">${r.need.map(x => `<div class="tile"><span class="em" aria-hidden="true">${esc(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span></div>`).join('')}</div>`
@@ -410,7 +538,7 @@ function cookView(r, id) {
 }
 function trail(r, s) {
   const done = new Set(K.live.done[r.id] || [])
-  return `<nav class="trail" aria-label="Parts of the recipe">${r.parts.map((p, pi) => {
+  return `<nav class="trail" aria-label="Parts of the recipe">${inAstrolabe ? '' : `<button class="home" data-do="shelf" aria-label="All my recipes" title="All my recipes">${POT}</button>`}${r.parts.map((p, pi) => {
     const w = Math.round(p.steps.filter(x => done.has(x.id)).length / p.steps.length * 100)
     return `<button data-do="part" data-v="${p.steps[0].id}" style="--n:${p.steps.length};--c:${esc(p.color)};--w:${w}%" aria-current="${!!s && pi === s.pi}"><i></i>${esc(p.name)}</button>`
   }).join('')}</nav>`
@@ -476,13 +604,13 @@ function sheetView(r, s) {
       ${now ? `<div class="you">${esc(now.q)}</div>${now.failed ? `<div class="me">${POT}<div><p>I lost my train of thought. Want to try that again?</p><div class="foot"><button class="quiet" data-do="inchat">Ask in the chat</button><button class="main" data-do="again">Try again</button></div></div></div>`
         : `<div class="me ${now.a ? '' : 'thinking'}" id="now">${POT}<div><p>${now.a ? esc(now.a) : 'Let me think.'}</p></div></div>`}` : ''}</div>` : ''}
     ${chips}
-    <form data-form="ask"><input name="q" autocomplete="off" maxlength="450" placeholder="${said.length || now ? 'Ask a follow-up' : 'Or ask anything'}" aria-label="Your question"><button class="main">Ask</button></form></div>`
+    <form data-form="ask"><input name="q" autocomplete="off" maxlength="450" value="${esc(asking)}" placeholder="${hearing === '.sheet input' ? 'I\'m listening' : said.length || now ? 'Ask a follow-up' : 'Or ask anything'}" aria-label="Your question">${micButton('.sheet input')}<button class="main">Ask</button></form></div>`
 }
 
 // ── drawing ──
 function here() {
   const at = K.live.at, r = at && recipe(at.recipe)
-  if (!r) return { view: 'shelf' }
+  if (!r) return { view: planning ? 'plan' : 'shelf' }
   if (at.step === 'done') return { view: 'done', r }
   if (at.step === 'wait') return { view: 'wait', r }
   const all = stepsOf(r)
@@ -493,15 +621,22 @@ function draw(force) {
   drawRails()
   const h = here()
   const spot = h.view + (h.r ? h.r.id : '') + (h.s ? h.s.id : '')
-  const html = h.view === 'shelf' ? shelfView() + (picked ? sheetView(recipe(picked), null) : '') : h.view === 'done' ? doneView(h.r) : h.view === 'wait' ? waitView(h.r) + sheetView(h.r, null) : cookView(h.r, h.s.id) + sheetView(h.r, h.s)
+  corner(h)
+  if (h.view === 'plan' && shown === 'plan' && !force) { // the box stays put while the conversation grows
+    const th = $('#plan'), words = planThread()
+    if (words !== drawn) { const low = th.scrollHeight - th.scrollTop - th.clientHeight < 120; drawn = words; th.innerHTML = words; if (low) th.scrollTop = th.scrollHeight }
+    return
+  }
+  const html = h.view === 'plan' ? planView() : h.view === 'shelf' ? shelfView() + (picked ? sheetView(recipe(picked), null) : '') : h.view === 'done' ? doneView(h.r) + sheetView(h.r, null) : h.view === 'wait' ? waitView(h.r) + sheetView(h.r, null) : cookView(h.r, h.s.id) + sheetView(h.r, h.s)
   const same = html.replace(/data-clock="[^"]*">[^<]*/g, '')
   if (same === drawn && !force) return
   // never redraw over words being typed
-  const typing = document.activeElement?.matches?.('input') && document.activeElement.value
+  const typing = hearing || (document.activeElement?.matches?.('input, textarea') && document.activeElement.value)
   if (typing && spot === shown && !force) return
   if (talking && !talking.failed && spot === shown && sheet === 'ask' && !force) return
   const inBox = document.activeElement?.matches?.('.sheet input')
-  drawn = same
+  drawn = h.view === 'plan' ? planThread() : same
+  const telling = document.activeElement?.id === 'tell'
   const y = $('.need')?.scrollTop, ly = $('.list')?.scrollTop, lx = $('.list')?.scrollLeft
   view.innerHTML = html
   if (spot !== shown) { view.classList.remove('go-in', 'go-back'); void view.offsetWidth; view.classList.add(way) }
@@ -512,6 +647,8 @@ function draw(force) {
   opened = !!sheet
   const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight
   if (inBox) $('.sheet input')?.focus()
+  if (telling && $('#tell')) { const t = $('#tell'); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }
+  grow()
   tick(); fit(); nav()
 }
 // the biggest words that fit
@@ -530,6 +667,132 @@ function fit() {
 { const ro = new ResizeObserver(() => fit()); ro.observe(app); ro.observe(view) }
 document.fonts?.ready.then(fit)
 
+// ── the corner, in a tab of its own ──
+function corner(h) {
+  const c = $('#corner'), light = document.documentElement.dataset.theme === 'light', full = !!document.fullscreenElement
+  c.hidden = inAstrolabe
+  c.classList.toggle('low', ['cook', 'wait'].includes(h.view))
+  const now = light + '|' + full; if (c.dataset.now === now) return
+  c.dataset.now = now
+  c.children[0].innerHTML = light ? I.moon : I.sun; c.children[0].title = light ? 'Dark colors' : 'Light colors'
+  c.children[1].innerHTML = full ? I.small : I.full; c.children[1].title = full ? 'Leave full screen' : 'Full screen'
+  c.children[1].setAttribute('aria-label', c.children[1].title)
+}
+let still = 0
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return
+  app.classList.add('moving'); clearTimeout(still); still = setTimeout(() => app.classList.remove('moving'), 2200)
+})
+document.addEventListener('fullscreenchange', () => { if (K) corner(here()) })
+new ResizeObserver(() => app.style.setProperty('--rails', rails.offsetHeight + 'px')).observe(rails)
+
+// ── words and photos on their way in ──
+function grow() { const t = $('#tell'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, app.clientHeight * (planning ? .3 : .2)) + 'px'; t.style.overflowY = t.scrollHeight > t.clientHeight + 4 ? 'auto' : 'hidden' }
+app.addEventListener('input', e => { if (e.target.id === 'tell') { draft = e.target.value; grow() } else if (e.target.matches('.sheet input')) asking = e.target.value })
+async function addPhotos(files) {
+  for (const f of [...files].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name))) {
+    if (shots.length >= 4) { toast('Four photos at a time. Send these first.'); break }
+    try {
+      const img = await createImageBitmap(f), size = (most, q) => {
+        const k = Math.min(1, most / Math.max(img.width, img.height)), c = document.createElement('canvas')
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height)
+        return c.toDataURL('image/jpeg', q)
+      }
+      shots.push({ full: size(1800, .86), thumb: size(700, .72) })
+    } catch { toast('I can\'t open that kind of photo. A screenshot of it works.') }
+  }
+  redrawBox()
+}
+// a new answer opens at its first line
+function newest() { const th = $('#plan'), m = th?.lastElementChild; if (m) th.scrollTop = m.offsetTop - th.offsetTop }
+function redrawBox() {
+  if (here().view === 'plan' && $('#planbox')) { $('#planbox').innerHTML = sayBox('Tell me more'); grow(); $('#tell').focus() }
+  else if (here().view === 'shelf') { draw(true); $('#tell')?.focus() }
+}
+$('#photos').addEventListener('change', e => { addPhotos(e.target.files); e.target.value = '' })
+const taking = () => K?.answers && ['shelf', 'plan'].includes(here().view) && !sheet
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && taking()) { e.preventDefault(); addPhotos(f) } })
+addEventListener('dragover', e => { if (taking() && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); app.classList.add('dropping') } })
+addEventListener('dragleave', e => { if (!e.relatedTarget) app.classList.remove('dropping') })
+addEventListener('drop', e => { app.classList.remove('dropping'); if (taking() && e.dataTransfer.files.length) { e.preventDefault(); addPhotos(e.dataTransfer.files) } })
+
+// the microphone writes into the box, and nothing goes anywhere until you send it
+let ears = null
+function hush() { const was = hearing; hearing = null; try { ears?.stop() } catch {}; ears = null; return was }
+function listen(box) {
+  if (hearing) { const was = hush(); showHearing(was); if (was === box) return }
+  speechSynthesis?.cancel()
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition, mic = ears = new R()
+  let kept = $(box).value.trim(), heardNow = ''
+  mic.continuous = true; mic.interimResults = true; mic.lang = navigator.language || 'en-US'
+  const put = () => {
+    const el = $(box); if (!el || ears !== mic) return
+    el.value = [kept, heardNow].filter(Boolean).join(' '); el.scrollTop = el.scrollHeight; el.scrollLeft = el.scrollWidth
+    if (box === '#tell') { draft = el.value; grow() } else asking = el.value
+  }
+  mic.onresult = e => {
+    let live = ''
+    for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript.trim(); if (e.results[i].isFinal) kept = [kept, t].filter(Boolean).join(' '); else live += ' ' + t }
+    heardNow = live.trim(); put()
+  }
+  mic.onerror = e => {
+    if (ears !== mic || e.error === 'no-speech' || e.error === 'aborted') return
+    const was = hush(); showHearing(was)
+    toast(e.error === 'not-allowed' ? 'Your browser is blocking the microphone here. The lock by the address turns it on.' : 'I can\'t hear anything in this browser. Chrome and Edge work.')
+  }
+  // the browser stops listening after a quiet spell. Until you press the button, it starts again.
+  mic.onend = () => { if (ears === mic) setTimeout(() => { if (ears === mic) { kept = [kept, heardNow].filter(Boolean).join(' '); heardNow = ''; try { mic.start() } catch {} } }, 250) }
+  hearing = box; try { mic.start() } catch {}
+  showHearing(box)
+}
+function showHearing(box) {
+  if (box === '#tell') { if (here().view === 'plan') $('#planbox').innerHTML = sayBox('Tell me more'); else draw(true); grow() } else draw(true)
+  $(box)?.focus()
+}
+
+// ── the conversation ──
+async function post(where, body = {}) {
+  const r = await fetch(where, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'no answer')
+}
+async function tell() {
+  const text = draft.trim(); if (!text && !shots.length) return $('#tell').focus()
+  if (hearing) hush()
+  if (!K.answers) { ask(`Chef Along: add a recipe. What sounds good: ${text}`); draft = ''; if (inAstrolabe) toast('On it. It shows up on this shelf.'); return draw(true) }
+  if (K.plan.busy) return toast('One second. I\'m still on your last one.')
+  const mine = shots
+  try { await post('/api/plan', { text, photos: mine.map(s => s.full), thumbs: mine.map(s => s.thumb) }) } catch { return toast('That didn\'t send. Try it once more.') }
+  draft = ''; shots = []; planning = true; sheet = null
+  await load(); draw(true); $('#plan').scrollTop = 1e6; $('#tell')?.focus(); follow()
+}
+// while an answer or a recipe is being written, look again often
+let following = false
+async function follow() {
+  if (following) return
+  following = true
+  try {
+    while (K.plan.busy || Object.values(K.plan.jobs).some(j => !j.error)) {
+      await new Promise(r => setTimeout(r, 600))
+      const busy = K.plan.busy
+      try { await load() } catch { continue }
+      if (cookNext) {
+        const [m, c] = cookNext.split(':'), made = K.plan.msgs[m]?.cards?.[c]?.recipe
+        if (made && recipe(made)) { cookNext = null; if (here().view === 'plan') { DO.cookit(made); continue } }
+      }
+      draw()
+      if (busy && !K.plan.busy && here().view === 'plan') newest()
+      if (busy && !K.plan.busy && reading && here().view === 'plan') speak(K.plan.msgs.at(-1)?.who === 'me' ? K.plan.msgs.at(-1).text : '')
+    }
+  } finally { following = false }
+}
+async function making(v, cook) {
+  const [m, c] = v.split(':').map(Number)
+  try { await post('/api/make', { m, c }) } catch (e) { return toast(/two recipes/.test(e.message) ? 'I\'m writing two already. This one is next.' : 'That didn\'t start. Try it once more.') }
+  if (cook) cookNext = v
+  await load(); draw(); follow()
+}
+
 function say(s) { speak([s.do, s.measure && s.measure.amount.replace(/ g$/, ' grams').replace(/tsp/, 'teaspoon').replace(/tbsp/, 'tablespoon'), s.how].filter(Boolean).join(' ')) }
 function speak(words) {
   if (!('speechSynthesis' in window)) return
@@ -546,6 +809,17 @@ function go(d) {
   act('next', { recipe: h.r.id, step: h.s ? h.s.id : h.view })
 }
 const DO = {
+  look: () => { theme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true); corner(here()) },
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast('This browser won\'t go full screen here.')),
+  shelf: () => { planning = false; sheet = null; way = 'go-back'; if (hearing) hush(); if (K.live.at) act('shelf'); else draw(true) },
+  plan: () => { planning = true; draw(true); newest() },
+  planagain: async () => { try { await post('/api/plan', { again: true }); await load(); draw(true); follow() } catch { toast('That didn\'t send. Try it once more.') } },
+  planover: async () => { try { await post('/api/plan-over') } catch { return toast('One second. I\'m still answering.') } cookNext = null; planning = false; await load(); draw(true); $('#tell')?.focus() },
+  make: v => making(v), makecook: v => making(v, true),
+  cookit: v => { picked = v; planning = false; tab = 'try'; if (hearing) hush(); act('open', { recipe: v }) },
+  photo: () => $('#photos').click(),
+  unshot: v => { shots.splice(+v, 1); redrawBox() },
+  mic: v => listen(v),
   tab: v => { tab = v; draw() },
   pick: v => { picked = v; draw() },
   start: async () => { const id = picked; if (K.live.places[id]) await act('over', { recipe: id }); act('open', { recipe: id }) },
@@ -561,17 +835,25 @@ const DO = {
   ready: v => { sheet = null; act('ready', { id: v }) },
   untimer: v => { if (sheet?.startsWith('clock:')) sheet = null; act('untimer', { id: v }) },
   jump: v => { sheet = null; act('jump', { id: v }) },
-  ask: () => { sheet = 'ask'; draw(); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
+  ask: () => { sheet = 'ask'; draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
   need: () => { sheet = 'need'; draw() },
-  close: () => { sheet = null; if (talking?.failed) talking = null; draw(true) },
+  close: () => { sheet = null; asking = ''; if (hearing) hush(); if (talking?.failed) talking = null; draw(true) },
   read: () => { reading = !reading; localStorage.cookRead = reading ? '1' : '0'; if (reading) say(here().s); else speechSynthesis.cancel(); draw() },
   quick: v => question(v),
   tuck: () => { const { r, s } = here(); act('tuck', { recipe: r.id, step: s.id }) },
   again: () => question(talking.q),
   inchat: () => { const q = talking.q; talking = null; sheet = null; draw(true); ask(`Chef Along, ${where()}. ${q}`) },
-  change: v => { ask(`Chef Along: change the recipe, ${where()}. ${v}`); toast('On it. The steps update by themselves.') },
+  change: async v => {
+    const { r } = here(), id = r ? r.id : picked
+    if (K.answers) {
+      try { await post('/api/change', { recipe: id, text: v }) } catch { return toast('That didn\'t start. Try it once more.') }
+      sheet = null; toast('On it. Keep going, and I\'ll change the steps ahead.'); await load(); draw(true); await follow()
+      return toast(K.plan.jobs['change:' + id]?.error ? 'I couldn\'t change it that time. Ask me again.' : 'Done. The recipe matches now.')
+    }
+    ask(`Chef Along: change the recipe, ${where()}. ${v}`); toast('On it. The steps update by themselves.')
+  },
   made: v => { const { r } = here(); picked = r.id; tab = 'made'; act('made', { recipe: r.id, verdict: v }) },
-  tweak: () => { const r = here().r || recipe(picked); ask(`Chef Along: I want to change something in "${r.name}" (recipe ${r.id}). Ask me what.`) }
+  tweak: () => DO.ask()
 }
 function where() {
   const { r, s } = here(), x = r || recipe(picked)
@@ -619,16 +901,19 @@ app.addEventListener('click', e => {
 })
 app.addEventListener('submit', e => {
   e.preventDefault()
+  if (e.target.dataset.form === 'say') return tell()
   const i = e.target.elements.q, q = i.value.trim(); if (!q) return i.focus()
   i.value = ''
-  if (e.target.dataset.form === 'ask') { if (talking && !talking.failed) { i.value = q; return } question(q) }
-  else { ask(`Chef Along: add a recipe. What sounds good: ${q}`); toast('On it. It shows up on this shelf.') }
+  if (talking && !talking.failed) { i.value = q; return }
+  asking = ''; if (hearing) hush()
+  question(q)
 })
 // knuckle, elbow or wooden spoon: the space bar is Next
 addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'tell' && !e.shiftKey && !e.isComposing) { e.preventDefault(); return tell() }
   if (e.key === 'Escape' && sheet) return DO.close()
   if (e.repeat || sheet || e.ctrlKey || e.metaKey || e.altKey || !['cook', 'wait'].includes(here().view)) return
-  if (e.target.matches?.('input') || (e.target.closest?.('button') && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return
+  if (e.target.matches?.('input, textarea') || (e.target.closest?.('button') && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return
   const main = $('.bar .main')
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (e.key === 'ArrowRight') { if (main) go(1) } else main?.click() }
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1) }
@@ -689,7 +974,7 @@ addEventListener('message', e => {
   }
   if (d.type === 'astrolabe:tool-nav-hello') { nav.said = ''; nav(); theme(document.documentElement.dataset.theme) }
   if (d.type === 'astrolabe:tool-nav-go' && K) {
-    sheet = null
+    sheet = null; planning = false
     if (d.id !== 'shelf') { picked = d.id; tab = madeOf(d.id).length ? 'made' : 'try' }
     act('shelf')
   }
@@ -715,14 +1000,14 @@ addEventListener('wheel', (e) => {
 
 // what the chat changes (an answer, a new recipe, a swap) shows up by itself
 setInterval(async () => {
-  if (document.hidden) return
+  if (document.hidden || following) return
   try { await load(); draw() } catch {}
 }, 2500)
 // the screen stays on while a step is up
 const beat = () => { if (K && !document.hidden && (['cook', 'wait'].includes(here().view) || K.live.timers.length)) fetch('/api/awake', { method: 'POST' }).catch(() => {}) }
 setInterval(beat, 30000)
 
-load().then(() => { draw(); beat() })
+load().then(() => { planning = K.plan.busy; draw(); beat(); follow() })
 </script>
 </body>
 </html>

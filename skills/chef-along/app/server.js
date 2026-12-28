@@ -7,6 +7,7 @@
 // <data>/kitchen.md         what to know about this cook: allergies, gear, how they measure
 // <data>/made.json          what they made, when, and what they thought
 // <data>/live-state         where they are right now, running timers, questions and answers
+// <data>/plan.json          the conversation about what to cook (plan.js)
 // <data> is tools/chef-along in the notes folder, so an update never touches it.
 const http = require('http')
 const fs = require('fs')
@@ -241,6 +242,8 @@ function prompt(r, step, thread, q) {
     'THE COOK ASKS: ' + q].filter(Boolean).join('\n\n')
 }
 
+const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe })
+
 let asking = 0
 function answer(res, b) {
   const r = recipes().good.find(x => x.id === b.recipe), q = String(b.q || '').trim().slice(0, 500)
@@ -312,9 +315,11 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), ahead: ahead(live()), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), ahead: ahead(live()), now: Date.now() }) }
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
+    const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])
+    if (jpg) return send(res, 200, jpg, 'image/jpeg')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
     if (thumb) {
       const r = recipes().good.find(r => r.id === thumb[1])
@@ -322,10 +327,12 @@ http.createServer((req, res) => {
     }
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
-  if (req.method === 'POST' && (url === '/api/do' || url === '/api/ask')) {
-    let body = ''
-    req.on('data', c => { body += c; if (body.length > 1e5) req.destroy() })
-    req.on('end', () => { try { const b = JSON.parse(body); if (url === '/api/ask') return answer(res, b); act(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
+  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over }[url]
+  if (req.method === 'POST' && (talk || url === '/api/ask')) {
+    const parts = [], most = url === '/api/plan' ? 2e7 : 1e5 // photos are big
+    let size = 0
+    req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
     return
   }
   send(res, 404, { ok: false })

@@ -8,7 +8,7 @@ description: A follow-along kitchen page. One small step at a time in big type, 
 The page shows one thing to do, in type you can read from across the counter, and a big Next button. It is made for wet hands and wandering attention, so everything you write for it is short, clear and a little fun.
 
 - **This skill's folder** holds the page (`app/`) and the starter recipes (`app/starter/`). An update replaces it, so never save anything there.
-- **`tools/chef-along/` in the notes folder** is the cook's: `recipes/`, `kitchen.md`, `made.json` and `live-state`.
+- **`tools/chef-along/` in the notes folder** is the cook's: `recipes/`, `kitchen.md`, `made.json`, `plan.json` and `live-state`.
 
 ## Open it
 
@@ -16,7 +16,7 @@ The page shows one thing to do, in type you can read from across the counter, an
    - Windows: `Start-Process node -ArgumentList '.agents/skills/chef-along/app/server.js' -WindowStyle Hidden`
    - Mac or Linux: `nohup node .agents/skills/chef-along/app/server.js >/dev/null 2>&1 &`
 2. In Astrolabe, open its card: GET `<dashboard-url>/api/rituals`, POST the same `pins` back with `"open":"chef-along"` and this chat's `"tab_id"`, then check `GET /api/room?rid=<rid>` says `opened: true` before saying it is open. Anywhere else, give them the address.
-3. Once, on the first run, in Astrolabe: add `"start": ".agents/skills/chef-along/app/server.js"` to the `chef-along` card in `.dashboard-rituals.json`, so the next press opens the page by itself after a restart. Say so in one line. Put it back if an update drops it.
+3. Once, on the first run, in Astrolabe: add `"start": ".agents/skills/chef-along/app/server.js"` and `"opens": "tab"` to the `chef-along` card in `.dashboard-rituals.json`, so the next press opens the page by itself, in a browser tab of its own. Say so in one line. Put it back if an update drops it.
 
 ## The first time: whose kitchen is this?
 
@@ -27,6 +27,10 @@ When `tools/chef-along/kitchen.md` is not there, ask these one at a time, before
 3. What do you wish you cooked more often?
 
 Write the answers to `tools/chef-along/kitchen.md` in their own words, a line each, with `kind: reference` in its frontmatter. The page's answers read this file, and so do you, before you write any recipe. Then make the third answer their first recipe. If an allergy rules out a starter recipe, tell them which one, and offer a version they can eat.
+
+## What sounds good?
+
+Where Claude Code is on this computer, the page talks a dish over by itself. The cook types, speaks, pastes a recipe link or adds photos, and buttons under the answer keep the recipe for later or start it now. The conversation is in `tools/chef-along/plan.json`. Read it when they mention a dish they talked over there. Without Claude Code, what they typed comes to this chat, and you write the recipe as below.
 
 ## Questions from the kitchen
 

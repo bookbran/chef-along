@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.2.0
+
+Paste recipe links, add photos of recipes, or say what you're craving, and talk it over right on the page. Press one button to keep a recipe for later or start cooking it. You can speak into the microphone, use the full screen, and open Chef Along in a separate browser tab.
+
 ## 0.1.0
 
 First release, with one small step at a time in big type, timers that keep counting while you cook, answers on the page, and three recipes to start with.
