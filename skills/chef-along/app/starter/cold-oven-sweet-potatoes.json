@@ -16,8 +16,8 @@
       "a": "2"
     },
     {
-      "e": "🫒",
-      "n": "Oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "1 tbsp (15 ml)"
     },
     {
@@ -138,11 +138,11 @@
         {
           "id": "oil-one",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             ":brush:"
           ],
           "move": "stir",
-          "do": "Brush the cut sides with oil.",
+          "do": "Brush the cut sides with vegetable oil.",
           "how": "Use half the oil across all 4 halves. The other half has a date later.",
           "measure": {
             "tool": "spoon",
@@ -204,7 +204,7 @@
         {
           "id": "oil-two",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             ":brush:"
           ],
           "move": "stir",

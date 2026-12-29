@@ -81,8 +81,8 @@
       "a": "a mug"
     },
     {
-      "e": "🫒",
-      "n": "Oil, for the rice (optional)",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil, for the rice (optional)",
       "a": "2 soup spoons"
     }
   ],
@@ -94,11 +94,11 @@
         {
           "id": "s1",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat the oil in a wide pan.",
+          "do": "Heat the vegetable oil in a wide pan.",
           "how": "Medium-high. No leftover rice? Skip ahead to the dressing."
         },
         {

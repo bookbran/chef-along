@@ -25,7 +25,7 @@
       "a": "3, or what your box says"
     },
     {
-      "e": "🫒",
+      "e": ":vegetable-oil:",
       "n": "Vegetable oil",
       "a": "½ cup, or what your box says"
     },
@@ -117,10 +117,10 @@
         {
           "id": "s5",
           "e": [
-            "🫒"
+            ":vegetable-oil:"
           ],
           "move": "pour",
-          "do": "Pour in the oil.",
+          "do": "Pour in the vegetable oil.",
           "how": "Get your eyes level with the line.",
           "measure": {
             "tool": "pitcher",

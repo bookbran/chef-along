@@ -165,7 +165,7 @@
             ":blender:"
           ],
           "move": "drop",
-          "do": "Add the cottage cheese and oil.",
+          "do": "Add the cottage cheese and olive oil.",
           "how": "Half a mug, heaped, and 2 soup spoons."
         },
         {
@@ -245,7 +245,7 @@
           ],
           "move": "shake",
           "do": "Pine nuts, basil leaves, more parmesan.",
-          "how": "Black pepper and a drizzle of oil too."
+          "how": "Black pepper and a drizzle of olive oil too."
         },
         {
           "id": "s14",

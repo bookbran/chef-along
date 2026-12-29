@@ -59,8 +59,8 @@
       "a": "about 1 soup spoon"
     },
     {
-      "e": "🫗",
-      "n": "Neutral oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "a shot glass, 1 soup spoon, plus some for the dough"
     },
     {
@@ -243,7 +243,7 @@
           ],
           "move": "stir",
           "do": "Stir the marinade together in a bowl.",
-          "how": "Lemongrass, garlic, shallot, 2 soup spoons fish sauce, 1 each soy, brown sugar and oil, plus pepper."
+          "how": "Lemongrass, garlic, shallot, 2 soup spoons fish sauce, 1 each soy, brown sugar and vegetable oil, plus pepper."
         },
         {
           "id": "slash",
@@ -319,7 +319,7 @@
             ":dough:"
           ],
           "move": "pour",
-          "do": "Coat the logs in oil and cover them.",
+          "do": "Coat the logs in vegetable oil and cover them.",
           "how": "All over. Leave them at room temperature. Rush this rest and the dough fights back.",
           "timer": {
             "min": 120,
@@ -571,7 +571,7 @@
             "🔥"
           ],
           "move": "sizzle",
-          "do": "Heat a shot glass of oil until it shimmers.",
+          "do": "Heat a shot glass of vegetable oil to a shimmer.",
           "how": "Small pan, medium-high. Stay with it, smoking is too far."
         },
         {

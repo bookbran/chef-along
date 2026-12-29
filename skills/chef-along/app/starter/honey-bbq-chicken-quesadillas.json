@@ -50,8 +50,8 @@
       "a": "a pinch of each"
     },
     {
-      "e": "🫒",
-      "n": "Cooking oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "a drizzle"
     },
     {
@@ -114,11 +114,11 @@
         {
           "id": "s4",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat a drizzle of oil in a big pan.",
+          "do": "Heat a drizzle of vegetable oil in a big pan.",
           "how": "Medium-high."
         },
         {
@@ -248,11 +248,11 @@
         {
           "id": "s15",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "A little oil in the pan, medium-low.",
+          "do": "A little vegetable oil in the pan, medium-low.",
           "how": "Low and slow gives the cheese time to melt before the outside burns."
         },
         {

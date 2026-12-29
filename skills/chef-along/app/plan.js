@@ -45,6 +45,7 @@ ${AMOUNTS}`
 - "need" lists every ingredient with its total: {"e":"🥚","n":"Eggs","a":"4"}. Also: name, emoji, color, tagline (up to 90 letters), serves, time, "tags" with the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks, and "source" with the link when it came from one, with "from" as the name of the site or the cook.
 - Stay with what was agreed. Use exactly the food, the cut and the gear the cook said they have (bone-in stays bone-in, a small charcoal grill stays a small charcoal grill), and the method and amounts talked about. Times and heat fit that cut and that gear.
 - Every ingredient a step uses is in "need", and the amounts agree.
+- Say which kind it is whenever that changes the food or the cooking, in "need" and in the step that first uses it: "Vegetable oil", "Olive oil" or "Toasted sesame oil", never plain "Oil", "Cooking oil" or "Neutral oil". The same goes for rice (white or brown, since the times differ), vinegar, flour, and salted or unsalted butter. If the page only says oil, pick vegetable oil for frying, hot searing and Asian dishes, and olive oil for Italian and other Mediterranean ones.
 - Write every line in your own words, and never copy a sentence from the page. People share these.
 ${AMOUNTS}
 An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 'chicken-sausage-rice-bowl.json')}`

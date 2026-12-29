@@ -60,8 +60,8 @@
       "a": "1 soup spoon"
     },
     {
-      "e": "🫒",
-      "n": "Oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "1 soup spoon"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "e": "🍚",
-      "n": "Rice",
+      "n": "White rice, like jasmine",
       "a": "a mug and a half, dry"
     },
     {
@@ -211,11 +211,11 @@
         {
           "id": "s11",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat the oil in a big deep pan.",
+          "do": "Heat the vegetable oil in a big deep pan.",
           "how": "Medium-high."
         },
         {

@@ -65,7 +65,7 @@ The Share button on a recipe makes it a public page on the cook's own GitHub, on
   - `"wait": true` when the later steps depend on it. They hold until it rings, except those listed in `"meanwhile": ["step-id"]`. Look for good ones: crack the eggs, chop the peanuts.
   - Without `wait`, its `then` is the whole job ("Turn it off. Leave the lid on."). If one later step needs it finished, put `"needs": "<the timer's step id>"` on that step.
   - `"canTime": "Omelet"` on a step watched by eye gives it a Timer button with that label. Nothing else shows one.
-- `need` lists everything, with the total of each. `added` is today's date.
+- `need` lists everything, with the total of each. Say which kind when it changes the food or the cooking, here and in the step that first uses it: "Vegetable oil" or "Olive oil", never plain "Oil" or "Neutral oil". The same goes for rice, vinegar, flour and butter. `added` is today's date.
 - **`tags`**: the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks. They put the recipe behind the right plate on the first screen. "Under an hour" comes from `time`, so write it plainly ("About 45 minutes").
 
 Then run `node .agents/skills/chef-along/app/server.js --check` from the notes folder, fix what it says, and read the steps once as if cooking them: is anything used before it was cut, melted or pulled out? Does anything break what `kitchen.md` rules out? Tell them in one line that it is on the shelf.

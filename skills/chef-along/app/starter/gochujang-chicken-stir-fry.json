@@ -70,7 +70,7 @@
       "a": "1 soup spoon"
     },
     {
-      "e": "🫒",
+      "e": ":vegetable-oil:",
       "n": "Vegetable oil",
       "a": "a shot glass"
     },
@@ -86,7 +86,7 @@
     },
     {
       "e": "🍚",
-      "n": "Rice",
+      "n": "White rice, like jasmine",
       "a": "a mug and a half, dry"
     }
   ],
@@ -232,11 +232,11 @@
         {
           "id": "s12",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat a third of the oil, high.",
+          "do": "Heat a third of the vegetable oil, high.",
           "how": "Your biggest pan. Wait for it to shimmer."
         },
         {
@@ -295,11 +295,11 @@
         {
           "id": "s17",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Add the rest of the oil.",
+          "do": "Add the rest of the vegetable oil.",
           "how": "Same pan, medium-high."
         },
         {

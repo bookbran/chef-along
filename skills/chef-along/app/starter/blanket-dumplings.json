@@ -61,7 +61,7 @@
       "a": "a few grinds"
     },
     {
-      "e": "🫒",
+      "e": ":vegetable-oil:",
       "n": "Vegetable oil",
       "a": "a small drizzle for each batch"
     },
@@ -191,11 +191,11 @@
         {
           "id": "s10",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat a drizzle of oil in the pan.",
+          "do": "Heat a drizzle of vegetable oil in the pan.",
           "how": "Medium-high."
         },
         {

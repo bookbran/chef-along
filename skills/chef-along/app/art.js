@@ -120,6 +120,7 @@ const DRAWN = {
   vanilla: { name: 'Vanilla', art: bottle('#8a4b2a', '#3f1c12', '#fff0cd', '#c9942f', 'VANILLA', '#6b3417', 23) },
   'soy-sauce': { name: 'Soy sauce', art: bottle('#5a2c22', '#1f0d0d', '#ffe9b8', '#e0352f', 'SOY', '#b8232f', 19) },
   'sesame-oil': { name: 'Sesame oil', art: bottle('#e8a03a', '#9c5414', '#fff4da', '#f0c33c', 'SESAME', '#8a4b16', 22) },
+  'vegetable-oil': { name: 'Vegetable oil', art: bottle('#fff0a0', '#e8b52c', '#ffffff', '#3f9a4d', 'VEG OIL', '#2f7a43', 23) },
   vinegar: { name: 'Vinegar', art: bottle('#fdf3cf', '#d8c07a', '#ffffff', '#4a9d58', 'VINEGAR', '#2f7a43', 23) },
   flour: { name: 'Flour', art: bag('#fffaf0', '#dccfb8', '#4a86e0', 'FLOUR', '#fff', '#fffdf7') },
   sugar: { name: 'Sugar', art: bag('#ffe3ee', '#eaa0bd', '#e0457a', 'SUGAR', '#fff', '#ffffff') },

@@ -46,8 +46,8 @@
       "a": "¼ cup"
     },
     {
-      "e": "🫒",
-      "n": "Oil, for frying",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil, for frying",
       "a": "enough to coat the pan each time"
     },
     {
@@ -222,7 +222,7 @@
             "🧂"
           ],
           "move": "stir",
-          "do": "Stir in the oil and ¾ tsp of salt.",
+          "do": "Stir in the peanut oil and ¾ tsp of salt.",
           "how": "It turns into a loose paste. This is what makes the layers.",
           "measure": {
             "tool": "pitcher",
@@ -334,11 +334,11 @@
         {
           "id": "s19",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Coat the pan with oil. Medium-high.",
+          "do": "Coat the pan with vegetable oil. Medium-high.",
           "how": "A shiny layer all over the bottom."
         },
         {

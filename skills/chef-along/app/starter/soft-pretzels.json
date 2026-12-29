@@ -40,7 +40,7 @@
     },
     {
       "e": "🫗",
-      "n": "Neutral oil",
+      "n": "Vegetable oil",
       "a": "1 tsp, plus a little for the paper"
     },
     {
@@ -230,7 +230,7 @@
             "🥣"
           ],
           "move": "pour",
-          "do": "Oil a clean bowl.",
+          "do": "Rub a clean bowl with vegetable oil.",
           "how": "Wipe it all around so the dough can't cling.",
           "measure": {
             "tool": "spoon",
@@ -277,7 +277,7 @@
           ],
           "move": "shake",
           "do": "Grease the parchment lightly.",
-          "how": "A thin film of oil, so the pretzels don't stick."
+          "how": "A thin film of vegetable oil, so the pretzels don't stick."
         },
         {
           "id": "pot",

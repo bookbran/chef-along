@@ -55,8 +55,8 @@
       "a": "2"
     },
     {
-      "e": "🫒",
-      "n": "Neutral oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "¼ cup, plus a little for the pan"
     },
     {
@@ -368,14 +368,14 @@
           "id": "s17",
           "e": [
             "🥚",
-            "🫒"
+            ":vegetable-oil:"
           ],
           "move": "stir",
-          "do": "Whisk 2 eggs and the oil in a big bowl.",
+          "do": "Whisk 2 eggs and vegetable oil in a big bowl.",
           "how": "Until it's one color.",
           "measure": {
             "tool": "pitcher",
-            "amount": "¼ cup oil",
+            "amount": "¼ cup vegetable oil",
             "also": "60 ml",
             "cups": 0.25
           }

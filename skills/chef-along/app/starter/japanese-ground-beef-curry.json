@@ -70,8 +70,8 @@
       "a": "1 soup spoon"
     },
     {
-      "e": "🫒",
-      "n": "Oil",
+      "e": ":vegetable-oil:",
+      "n": "Vegetable oil",
       "a": "1 soup spoon, plus a drizzle for eggs"
     },
     {
@@ -81,7 +81,7 @@
     },
     {
       "e": "🍚",
-      "n": "Rice",
+      "n": "White rice, short-grain if you have it",
       "a": "a big mug, dry"
     },
     {
@@ -202,11 +202,11 @@
         {
           "id": "s9",
           "e": [
-            "🫒",
+            ":vegetable-oil:",
             "🍳"
           ],
           "move": "stir",
-          "do": "Add the oil and turn it to medium.",
+          "do": "Add the vegetable oil, turn it to medium.",
           "how": "Stir until the paste is golden and shiny, about 2 minutes."
         },
         {

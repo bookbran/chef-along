@@ -8,7 +8,7 @@
   "serves": "2 hungry people",
   "time": "About 45 minutes",
   "need": [
-    { "e": "🍚", "n": "Rice", "a": "a mug, not quite full" },
+    { "e": "🍚", "n": "White rice, like jasmine", "a": "a mug, not quite full" },
     { "e": "🌭", "n": "Chicken sausages", "a": "2 or 3" },
     { "e": "🥚", "n": "Eggs", "a": "4" },
     { "e": "🍄", "n": "Mushrooms", "a": "two big handfuls" },
@@ -16,12 +16,12 @@
     { "e": ":green-onion:", "n": "Scallions", "a": "5" },
     { "e": "🍋‍🟩", "n": "Limes", "a": "2" },
     { "e": "🐟", "n": "Fish sauce", "a": "a shot glass, plus splashes" },
-    { "e": ":vinegar:", "n": "Vinegar", "a": "a soup spoon" },
+    { "e": ":vinegar:", "n": "Rice vinegar", "a": "a soup spoon" },
     { "e": ":sugar:", "n": "Sugar", "a": "a heaped soup spoon" },
     { "e": "🧄", "n": "Garlic", "a": "1 small clove" },
     { "e": "🌶️", "n": "Hot sauce", "a": "a few shakes" },
     { "e": "🥜", "n": "Peanuts", "a": "a small handful" },
-    { "e": "🫗", "n": "Neutral oil", "a": "a shot glass, plus some for the pan" },
+    { "e": ":vegetable-oil:", "n": "Vegetable oil", "a": "a shot glass, plus some for the pan" },
     { "e": "🌿", "n": "Mint, cilantro or basil", "a": "a fistful, if you have it" }
   ],
   "parts": [
@@ -44,7 +44,7 @@
         { "id": "bowl", "e": ["🥣"], "move": "drop", "do": "Get out a small bowl.", "how": "Cereal bowl size. This one's for the sauce." },
         { "id": "limes", "e": ["🍋‍🟩", "🍋‍🟩", "🥣"], "move": "squeeze", "do": "Squeeze in 2 limes.", "how": "Roll them hard on the counter first. You get way more juice." },
         { "id": "fish-sauce", "e": ["🐟", "🥃"], "move": "pour", "do": "Add a shot glass of fish sauce.", "how": "It smells like a dock. It tastes like dinner. Trust it." },
-        { "id": "vinegar", "e": [":vinegar:", "🥄"], "move": "pour", "do": "Add a soup spoon of vinegar.", "how": "Rice vinegar if you have it. White works too." },
+        { "id": "vinegar", "e": [":vinegar:", "🥄"], "move": "pour", "do": "Add a soup spoon of rice vinegar.", "how": "White vinegar works too." },
         { "id": "sugar", "e": [":sugar:", "🥄"], "move": "shake", "do": "Add a heaped soup spoon of sugar.", "how": "About half the usual sweetness. Like it sweeter? Add more when you taste." },
         { "id": "water", "e": ["🫗", "🥃"], "move": "pour", "do": "Add a shot glass of warm water.", "how": "Plus one more splash. Warm melts the sugar." },
         { "id": "stir", "e": ["🥣", "🥄"], "move": "stir", "do": "Stir until the sugar's gone.", "how": "No more grit on the bottom of the bowl." },
@@ -69,7 +69,7 @@
       "name": "Sizzle",
       "color": "#ff8a5c",
       "steps": [
-        { "id": "heat-oil", "e": ["🍳", "🔥"], "move": "sizzle", "do": "Heat a shot glass of oil in a big pan.", "how": "Medium-high, until it shimmers like a hot road. Stay right there with it." },
+        { "id": "heat-oil", "e": ["🍳", "🔥"], "move": "sizzle", "do": "Heat a shot glass of vegetable oil in a big pan.", "how": "Medium-high, until it shimmers like a hot road. Stay right there with it." },
         { "id": "scallion-oil", "e": [":green-onion:", "🫗", "🔥"], "move": "pour", "do": "Pour the hot oil over the scallions.", "how": "Slowly, tipping away from you. It hisses. That's the good part." },
         { "id": "brown-mushrooms", "e": ["🍄", "🍳"], "move": "sizzle", "do": "Mushrooms in. Then hands off.", "how": "Same pan, enough oil to coat it. Spread them out and let them go golden.", "timer": { "min": 5, "label": "Mushrooms", "then": "Golden underneath? They're ready.", "wait": true, "meanwhile": ["crack", "beat"] } },
         { "id": "mushroom-splash", "e": ["🍄", "🐟"], "move": "shake", "do": "Splash in a little fish sauce.", "how": "A quick one, like perfume. Then tip the mushrooms onto a plate." },

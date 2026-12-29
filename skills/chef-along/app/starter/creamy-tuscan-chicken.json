@@ -51,7 +51,7 @@
     },
     {
       "e": ":flour:",
-      "n": "Flour",
+      "n": "All-purpose flour",
       "a": "2 soup spoons"
     },
     {
@@ -148,7 +148,7 @@
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat the oil in a big pan.",
+          "do": "Heat the olive oil in a big pan.",
           "how": "Medium. 2 soup spoons."
         },
         {
