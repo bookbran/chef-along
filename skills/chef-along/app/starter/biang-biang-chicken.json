@@ -435,7 +435,7 @@
             "🔪"
           ],
           "move": "chop",
-          "do": "Halve 1 lime and wedge the other.",
+          "do": "Halve half the limes. Wedge the rest.",
           "how": "Halves for the sauce, wedges for the table."
         }
       ]
@@ -562,7 +562,7 @@
           ],
           "move": "stir",
           "do": "Mix the sauce seasonings in a cup.",
-          "how": "1 tablespoon fish sauce, 1 lime's juice, 1 heaping teaspoon sugar, a splash of vinegar, 2 tablespoons warm water."
+          "how": "1 tablespoon fish sauce, the juice of 1 lime, 1 heaping teaspoon sugar, a splash of vinegar, 2 tablespoons warm water."
         },
         {
           "id": "hot-oil",
@@ -675,7 +675,7 @@
             "🍃"
           ],
           "move": "drop",
-          "do": "Build two bowls.",
+          "do": "Build 2 bowls.",
           "how": "Noodles, then chicken, cucumber and mint."
         },
         {

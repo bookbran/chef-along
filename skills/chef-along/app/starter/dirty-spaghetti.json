@@ -117,8 +117,8 @@
             "🔪"
           ],
           "move": "chop",
-          "do": "Chop half of each pepper.",
-          "how": "The other halves are tomorrow's snack."
+          "do": "Chop the peppers.",
+          "how": "Half a red pepper and half a green pepper. Leftovers are tomorrow's snack."
         },
         {
           "id": "s4",

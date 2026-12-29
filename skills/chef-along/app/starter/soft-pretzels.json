@@ -45,12 +45,12 @@
     },
     {
       "e": "🚰",
-      "n": "Water, for the bath",
+      "n": "Water, for the bath", "same": true,
       "a": "9 cups (about 2.1 liters)"
     },
     {
       "e": ":baking-soda:",
-      "n": "Baking soda",
+      "n": "Baking soda", "same": true,
       "a": "½ cup"
     },
     {
@@ -230,7 +230,7 @@
             "🥣"
           ],
           "move": "pour",
-          "do": "Rub a clean bowl with vegetable oil.",
+          "same": true, "do": "Rub a clean bowl with vegetable oil.",
           "how": "Wipe it all around so the dough can't cling.",
           "measure": {
             "tool": "spoon",
@@ -286,7 +286,7 @@
             "🚰"
           ],
           "move": "pour",
-          "do": "Pour the bath water into a big pot.",
+          "same": true, "do": "Pour the bath water into a big pot.",
           "how": "Stainless or enameled, never aluminum. Leave the heat off for now.",
           "measure": {
             "tool": "pitcher",
@@ -318,7 +318,7 @@
           ],
           "move": "chop",
           "do": "Cut the dough into 8 equal pieces.",
-          "how": "Halves, then quarters, then eighths.",
+          "how": "By eye is fine. Nobody weighs a pretzel at the ballpark.",
           "needs": "rise"
         },
         {
@@ -362,7 +362,7 @@
             "🍲"
           ],
           "move": "shake",
-          "do": "Grown-up: add baking soda bit by bit.",
+          "same": true, "do": "Grown-up: add baking soda bit by bit.",
           "how": "Into simmering water, a little at a time. It foams up fast, like a tiny volcano.",
           "measure": {
             "tool": "spoon",
@@ -376,7 +376,7 @@
             "💦"
           ],
           "move": "drop",
-          "do": "Grown-up: dip 1 or 2 pretzels.",
+          "same": true, "do": "Grown-up: dip 1 or 2 pretzels.",
           "how": "30 seconds in the simmering bath. Lower them gently, no splashing.",
           "canTime": "Bath"
         },
@@ -389,7 +389,7 @@
           ],
           "move": "drop",
           "do": "Lift them out onto the sheets.",
-          "how": "Use a slotted spatula and let them drain. Repeat dipping and lifting until all 8 are done."
+          "how": "Use a slotted spatula and let them drain. Repeat dipping and lifting until they're all done."
         },
         {
           "id": "salt-tops",

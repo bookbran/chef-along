@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chicken sausage rice bowl · Chef Along</title>
-<meta name="description" content="Crispy sausage, puffy egg, and a limey sauce you'll want on everything. One small step at a time, in Chef Along."><meta name="chef-along" content="88e2fd703808">
+<meta name="description" content="Crispy sausage, puffy egg, and a limey sauce you'll want on everything. One small step at a time, in Chef Along."><meta name="chef-along" content="d896e2615171">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Chef Along">
 <meta property="og:title" content="Chicken sausage rice bowl"><meta property="og:description" content="Crispy sausage, puffy egg, and a limey sauce you'll want on everything. One small step at a time, in Chef Along.">
 <meta property="og:url" content="https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/"><meta property="og:image" content="https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/card.jpg">
@@ -70,7 +70,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .photo.here { opacity: 1; }
 .plate:has(> .photo.here) > :not(.photo) { opacity: 0; }
 .by, .with { display: none; }
-.card:has(.photo.here) .by { display: block; }
+.card:has(.photo.here) .by { display: flex; }
 .look:has(.photo.here) .with { display: inline; }
 .look:has(.photo.here) .alone { display: none; }
 .serve .see { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
@@ -92,6 +92,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 #big footer > a { text-decoration: none; }
 #big footer p a { color: inherit; text-underline-offset: .2em; }
 #big footer p { flex: 1 1 9rem; font-size: 1.15rem; line-height: 1.3; }
+#big footer .credit { flex-basis: 7rem; font-size: .95rem !important; }
 #big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
 
 /* the front: what sounds good, with the plates above the box and the recipes below it */
@@ -134,6 +135,11 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .card .words-of { padding: 0 .5rem; display: grid; gap: .3rem; }
 .card b { font-weight: 800; font-size: 1.18rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
 .card small { font-size: .92rem; line-height: 1.25; color: var(--dim); }
+/* who took the photo, or shared the recipe: one quiet line, always */
+.card .sig { font-size: .78rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.by { align-items: center; gap: .32rem; }
+.by span { overflow: hidden; text-overflow: ellipsis; }
+.by svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
 .card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--bg); overflow: hidden; margin-top: .2rem; }
 .card .so-far i { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--go); }
 
@@ -151,6 +157,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .about h1:focus { outline: none; }
 .about .line { font-size: clamp(1.05rem, 1.6cqw, 1.4rem); line-height: 1.32; margin-top: .6rem; text-wrap: pretty; }
 .about .facts { margin-top: .5rem; }
+.about .credit { margin-top: .3rem; }
 /* with a photo, the dish is what they came to see, so the plate gets the room and the words step back */
 .look:has(.photo.here) .serve { place-items: center end; margin-top: -2.9rem; }
 .look:has(.photo.here) .about { gap: .8rem; }
@@ -176,7 +183,8 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 input { flex: 1; min-width: 0; font: 600 1rem Figtree, sans-serif; color: var(--ink); background: var(--bg); border: 0; border-radius: 10px; padding: .7rem .8rem; }
 input::placeholder { color: var(--dim); opacity: 1; }
 .facts { color: var(--dim); font-size: 1rem !important; }
-.facts a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+.facts a, .credit a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+.credit { color: var(--dim); font-size: .85rem !important; font-weight: 600; line-height: 1.35; }
 .need { flex: 1; min-height: 0; overflow-y: auto; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .3rem 1rem; }
 .tile { display: flex; gap: .7rem; align-items: center; padding: .4rem 0; }
@@ -302,8 +310,20 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 /* a drawer over the foot */
 .sheet { position: absolute; inset: auto 1rem 1rem; max-height: calc(100% - 2rem); background: var(--up); border-radius: 24px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 1rem 3rem rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 1rem; z-index: 3; }
 .app { overflow: hidden; }
-/* cups or grams */
-.units { flex: none; display: inline-flex; background: var(--up2); border-radius: 12px; padding: .2rem; margin-left: auto; }
+/* how many people, and cups or grams */
+.dials { flex: 1 0 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem .7rem; }
+.dials:empty { display: none; }
+.sizes { display: inline-flex; align-items: center; background: var(--up2); border-radius: 12px; padding: .2rem; min-width: 0; }
+.sizes b { min-width: 6rem; max-width: 9.5rem; text-align: center; font-weight: 750; font-size: 1.05rem; line-height: 1.1; text-wrap: balance; }
+.sizes button { flex: none; width: 2.6rem; height: 2.4rem; display: grid; place-items: center; border-radius: 9px; color: var(--word); }
+.sizes button:hover { background: var(--up); }
+.sizes button[aria-disabled="true"] { opacity: .3; background: none; cursor: default; }
+.sizes svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.heads { flex: 1 0 100%; width: 100%; color: var(--dim); font-size: .95rem; font-weight: 600; line-height: 1.3; }
+.sheet .set { display: grid; gap: .5rem; }
+.sheet .dials { justify-content: flex-start; }
+@media (hover: none) { .sizes button:hover { background: none; } } /* a finger leaves the hover color behind */
+.units { flex: none; display: inline-flex; background: var(--up2); border-radius: 12px; padding: .2rem; }
 .units button { color: var(--dim); background: none; border-radius: 9px; padding: .4rem .85rem; min-height: 2.4rem; font-size: 1.05rem; font-weight: 750; }
 .units button:hover { color: var(--word); }
 .units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
@@ -424,8 +444,10 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .serve { height: 5.4rem; }
   .about h1 { font-size: 1.7rem; }
   .pantry { flex: 0 1 auto; align-self: stretch; }
-  .pantry header { padding: .8rem 1rem .5rem; gap: 0 .5rem; }
-  .pantry header span { order: 1; width: 100%; }
+  .pantry header { padding: .8rem 1rem .5rem; gap: .5rem; justify-content: space-between; }
+  .sizes b { min-width: 4.4rem; font-size: 1rem; }
+  .sizes button { width: 2.4rem; }
+  .heads { font-size: .85rem; }
   .units button { padding: .3rem .55rem; font-size: 1rem; }
   .pantry .need { padding: 0 1rem .8rem; }
   .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
@@ -645,6 +667,10 @@ html.shared .done h1 { font-size: 3.2rem; }
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) { .look:has(.photo.here) .serve { height: 21cqh; } }
 @container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) { .look:has(.photo.here) .serve { display: grid; height: 38cqh; margin-top: -3rem; } .add-photo { display: none; } }
 @container app (max-width: 385px) {
+  .dials { gap: .4rem; }
+  .sizes b { min-width: 3.4rem; font-size: .92rem; }
+  .sizes button { width: 2.1rem; }
+  .units button { padding-inline: .4rem; font-size: .92rem; }
   .bar .main { font-size: 1.55rem; padding-inline: .7em; }
   .bar .quiet { padding-inline: .4rem; }
 }
@@ -937,7 +963,7 @@ else root.Art = Art
 
   const steps = r => r.parts.flatMap(p => p.steps)
   const home = r => r.home || (steps(r).some(s => s.measure?.tool === 'scale') ? 'grams' : 'cups')
-  const fixed = r => steps(r).some(s => s.measure?.tool === 'scale' && parseFloat(s.measure.amount) >= 400 && !s.measure.also)
+  const fixed = r => r.fixed ?? steps(r).some(s => s.measure?.tool === 'scale' && parseFloat(s.measure.amount) >= 400 && !s.measure.also)
   function line(t, r, way, who = '') {
     if (!t) return t
     if (way === 'cups') return home(r) === 'cups' ? t : cups(t, who, r)
@@ -977,8 +1003,147 @@ else root.Art = Art
     return { ...r, home: home(r), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
   }
 
-  const Measure = { home, fixed, show, line }
+  const Measure = { home, fixed, show, line, num, word, N }
   if (typeof module !== 'undefined') module.exports = Measure; else root.Measure = Measure
+})(typeof self !== 'undefined' ? self : this)
+
+;// More people, or fewer: the same recipe, grown or shrunk.
+//
+// Like measure.js, this hands back a copy to read, and the saved recipe never changes.
+// Dinners go one person at a time. Baking goes by the batch, since eggs and pans don't
+// come in thirds. Bread that lives by its schedule, two loaves at a time, stays put.
+//
+//   Portions.sizes(r)     [{ k: 1, say: '4 people' }, …], or just one when it can't change
+//   Portions.show(r, k)   the recipe times k, amounts in the steps included
+//   Portions.note(r, k)   what to watch at that size, like a fuller pan
+//   Portions.line(t, r, k)  one line of it
+//
+// In a step, a number counts when it sits on a measure or on food ("2 limes"), never on
+// minutes, degrees or inches. A step or ingredient marked "same": true reads the same at any size, like
+// "Lay in 2 quesadillas," because that's all the pan holds.
+(function (root) {
+  const { num, word, N, home, fixed } = typeof module !== 'undefined' ? require('./measure.js') : root.Measure
+  const R = `${N}(?:(?: to |–| or )${N})?`
+  const steps = r => r.parts.flatMap(p => p.steps)
+  const near = (n, step) => Math.round(n / step) * step
+
+  // ── words ──
+  const MANY = { person: 'people', loaf: 'loaves', half: 'halves' }, ONE = Object.fromEntries(Object.entries(MANY).map(([a, b]) => [b, a]))
+  const one = w => ONE[w] || (/(ch|sh|ss|x|to)es$/.test(w) ? w.slice(0, -2) : w.replace(/([^s])s$/, '$1'))
+  const many = w => MANY[one(w)] || (/(ch|sh|ss|x|to)$/.test(one(w)) ? one(w) + 'es' : one(w) + 's')
+  const fit = (w, n) => n > 1 && word(n) !== '1' ? many(w) : one(w)
+  // the things a kitchen counts. Half a lime is fine, and half an egg isn't
+  const HALVES = 'limes?|lemons?|onions?|peppers?|cucumbers?|carrots?|apples?|avocados?|shallots?|cans?|box(?:es)?|cartons?|tubs?|packs?|packets?|blocks?|bunch(?:es)?|bags?|heads?|handfuls?|fistfuls?|sticks?|pieces?|rounds?|quarts?|pints?|ones?'
+  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|people|person|jars?|circles?|balls?|nests?|wells?'
+  const PACKED = /^(can|box|carton|tub|pack|packet|round)(s|es)?$/i
+  const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
+
+  const an = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w
+  // "2 big handfuls", and at the small end "half a medium onion"
+  const some = (c, adj, w) => c < 1 && /handful/i.test(w) ? 'a small handful' : c === .5 ? 'half ' + an(adj + one(w)) : `${word(c)} ${adj}${fit(w, c)}`
+
+  // ── amounts ──
+  const TSP = { tsp: 1, teaspoon: 1, tbsp: 3, tablespoon: 3, cup: 48 }
+  const DOWN = .7 // below this, tablespoons read better as teaspoons
+  function spoons(n, unit, k, exact, stay) {
+    const kind = one(unit), long = /spoon/.test(kind), t = n * TSP[kind] * k
+    const say = (n, u) => `${word(n)} ${u === 'cup' ? fit('cup', n) : long ? fit({ tsp: 'teaspoon', tbsp: 'tablespoon' }[u], n) : kind === 'cup' && !exact ? fit({ tsp: 'teaspoon', tbsp: 'tablespoon' }[u], n) : u}`
+    // "3 tablespoons of soy, 1 of honey" reads right only while both are tablespoons
+    if (stay && kind !== 'cup') { const big = TSP[kind] === 3 && k >= DOWN, v = big ? n * k : t; return say(near(v, v < 1.1 ? .25 : .5) || .25, big ? 'tbsp' : 'tsp') }
+    if (t < .2) return exact ? '⅛ tsp' : 'a pinch'
+    const cups = t / 48, even = c => Math.abs(c - [0, .25, 1 / 3, .5, 2 / 3, .75, 1].reduce((a, b) => Math.abs(b - c % 1) < Math.abs(a - c % 1) ? b : a) - Math.floor(c)) < .012
+    if (cups > .24 && (even(cups) || (!exact && cups >= 1))) return say(cups, 'cup')
+    if (exact && cups > .5) { const low = [2 / 3, .5, 1 / 3, .25, 0].map(f => Math.floor(cups) + f).find(c => c <= cups && Math.abs((cups - c) * 16 - Math.round((cups - c) * 16)) < .05); if (low) return `${say(low, 'cup')} plus ${say((cups - low) * 16, 'tbsp')}` }
+    if (!exact && t > 18) return say([1 / 3, .5, 2 / 3, .75, 1].reduce((a, b) => Math.abs(b - cups) < Math.abs(a - cups) ? b : a), 'cup')
+    if (t >= 6 || Math.abs(t % 1.5) < .01 && t >= 3) return say(near(t / 3, .5), 'tbsp')
+    if (exact && t < 1 && near(t, 1 / 8) % .25) { const low = near(t, 1 / 8) - 1 / 8; return low ? `${say(low, 'tsp')} plus ⅛ tsp` : '⅛ tsp' }
+    return say(t < 1.1 ? near(t, .25) || .25 : near(t, .5), 'tsp')
+  }
+  const weigh = (n, unit, k, stay) => { const w = n * k, u = one(unit)
+    if (u === 'pound') return w < .2 ? `${Math.round(w * 16)} oz` : w === .5 ? 'half a pound' : `${word(near(w, .25))} ${fit('pound', near(w, .25))}`
+    if (u === 'oz' || u === 'ounce') return !stay && w >= 16 && w % 8 === 0 ? `${word(w / 16)} ${fit('pound', w / 16)}` : `${Math.max(1, Math.round(w))} oz`
+    if (u === 'liter') return `${word(near(w, .5) || .5)} ${fit('liter', near(w, .5))}`
+    return `${w < 20 || Number.isInteger(k) || k === .5 ? Math.round(w) : near(w, 5)} ${unit}` }
+  const both = (range, f) => { // "1 to 2 tablespoons" keeps its unit once, at the end
+    const all = range.match(new RegExp(N, 'g')).map(n => f(num(n))); if (all.length < 2 || all[0] === all[1]) return all[0]
+    const u = all.map(a => / (.*)$/.exec(a)?.[1]); return one(u[0].split(' ')[0]) === one(u[1].split(' ')[0]) ? `${all[0].slice(0, -u[0].length - 1)} to ${all[1]}` : all.join(' to ')
+  }
+
+  const SOME = `(?:(?:big|small|large|medium|good|hungry|sweet|lemongrass|quart|egg|english|packed|heaping|cold|little|thin|long|garlic|red|cinnamon|yellow|iced|paper|heatproof|separate|equal|level|biscoff|dried) )`
+  const HANDS = 'handfuls?|fistfuls?|pieces?|tubs?|cans?|box(?:es)?|cartons?|packs?|blocks?|bags?|bunch(?:es)?'
+  function text(t, k, exact, need) {
+    if (!t || k === 1) return t
+    const stay = new RegExp(`\\b${N} (?:of|each)\\b`).test(t), boxed = /\b(can|tub|carton|pack|box)\b/.test(t)
+    const kept = [], thirds = {}, hold = s => '\u0001' + (kept.push(s) - 1) + '\u0002'
+    const cap = (m, s) => /^[A-Z]/.test(m) ? s[0].toUpperCase() + s.slice(1) : s
+    if (need) t = t.replace(/, (?:most of a|a bundle|the size of a deck|a small box)[^,]*/g, '')
+    t = t
+      // what goes in each one stays the same, and so does what goes in at a time
+      .replace(/(?:half )?\ban? (?:big |small )?handful (?:each|at a time)/gi, hold)
+      .replace(new RegExp(`(?:an? (?:heaping |scant )?|${R} )(?:${Object.keys(TSP).join('|')}|oz|g|cups?|tablespoons|teaspoons)(?: of [a-z]+)? (?:each(?! of)|per |for each|in each|on each)`, 'gi'), hold)
+      .replace(new RegExp(`(?:${R})(?: more)?[ -](?:minutes?|min|hours?|hrs?|seconds?|sec|days?|weeks?|nights?|inch(?:es)?|x |times|glass each${need ? '' : '|rounds?'}|%|cuts?|thumbs?|sides?|parts?|layers?)\\b`, 'gi'), hold)
+      .replace(new RegExp(`${R}(?:°|%)`, 'g'), hold)
+      .replace(/\bhalf an? ((?:red |green )?(?:pound|box|pack|block|cup|cucumber|onion|lemon|lime|pepper|avocado))\b/gi, (m, u) => hold(cap(m, u === 'pound' ? weigh(.5, 'pound', k) : u === 'cup' ? spoons(.5, 'cup', k, exact) : k < 1 ? k * .5 < .2 ? `a piece of ${/^[aeiou]/.test(u) ? 'an' : 'a'} ${u}` : k * .5 < .375 ? `a quarter of ${/^[aeiou]/.test(u) ? 'an' : 'a'} ${u}` : m : `${word(near(.5 * k, .25))} ${fit(u, .5 * k)}`)))
+      .replace(new RegExp(`(${R}) (heaping |scant |level )?(cups?|tbsp|tsp|tablespoons?|teaspoons?)\\b`, 'g'), (m, r, how, u) => { if (k < DOWN && /^tab|^tbsp/.test(u)) thirds[kept.length] = 3; return hold(both(r, n => how && n * k >= 1 ? `${word(counted(n * k, 'cup'))} ${how}${fit(u, n * k)}` : spoons(n, u, k, exact, stay || r !== r.match(new RegExp(N))[0]))) })
+      .replace(new RegExp(`(${R}) (pounds?|oz|ounces?|g|kg|ml|liters?)\\b`, 'g'), (m, r, u) => hold(both(r, n => weigh(n, u, k, boxed))))
+      .replace(new RegExp(`(${R}) (${SOME}{0,2})(${WHOLES}|${HALVES})\\b`, 'gi'), (m, r, adj, w) => hold(cap(m, both(r, n => some(counted(n * k, w), adj + w.split(' ').slice(0, -1).map(x => x + ' ').join(''), w.split(' ').at(-1))))))
+      // "2 tablespoons of soy, 1 of sesame oil"
+      .replace(new RegExp(`\\b(${N}) (of|each)\\b(?! (?:them|the way))`, 'g'), (m, n, of, at, all) => { const v = num(n) * k * (thirds[/\u0001(\d+)\u0002[^\u0001]*$/.exec(all.slice(0, at))?.[1]] || 1); return hold(`${word(near(v, v < 1.1 ? .25 : .5) || .25)} ${of}`) })
+    if (k >= 1.5) t = t.replace(new RegExp(`\\ban? (${SOME}{0,2})(${need ? HANDS : 'handfuls?|fistfuls?'})\\b`, 'gi'), (m, adj, w) => hold(some(counted(k, w), adj, w)))
+    // eggs and thighs come whole, whatever the number says
+    const whole = new RegExp(`\\b(?:${WHOLES}|shiitakes?)\\b`, 'i').test(need || '') ? 'egg' : ''
+    if (need) t = t
+      .replace(/^half\b/, () => hold(word(near(.5 * k, .25)))).replace(/^a quarter\b/, () => hold(k < .7 ? 'a few slices' : word(near(.25 * k, .25))))
+      .replace(new RegExp(`(^|plus |, about |enough for |\\()(${R})(?=$|[ ,)])`, 'g'), (m, a, r) => /about/.test(a) && num(r.match(new RegExp(N))[0]) * k < .8 ? '' : a + hold(both(r, n => word(counted(n * k, whole)) + ' ').trim()))
+    const plus = new RegExp(`(${N}) cups? plus (${N}) cups?`, 'g')
+    while (/\u0001/.test(t)) t = t.replace(/\u0001(\d+)\u0002/g, (_, i) => kept[i])
+    // "¼ can, about 3 oz" is about 3 oz, and half a handful isn't worth saying
+    if (need && k < .7) t = t.replace(/^(?:¼|a piece of an?|a quarter of an?|a big bag)[^,]*, (?=(?:about )?[\d½¼¾⅓⅔]+ (?:oz|cups?|tablespoons?)\b)/, '').replace(/, an? (?:big |small )?handful$/, '')
+    if (need) t = t.replace(/^½ (small|medium|large|big)\b/, 'half a $1 one')
+    if (!need) t = t.replace(/(^|[.?!] )(a pinch|half an?) /g, (m, a, b) => a + b[0].toUpperCase() + b.slice(1) + ' ')
+    return t.replace(plus, (m, a, b) => { const n = num(a) + num(b); return `${word(n)} ${fit('cup', n)}` })
+  }
+
+  // ── sizes ──
+  const TOOL = /\b(pans?|pot|skillet|dish|plate|thermometer|foil|parchment|paper|blender|scale|sheets?|knife|towels?|spatulas?|mixer|strainer|sieve|frother|mitts|rack|oven|brush|zester|spoons?|cutter|processor|scraper|cups|tin|bowls?|basket|board|pin|charcoal)\b/i
+  // "Butter, for the pan" is butter
+  const PAN = /\b(pans?|dish|plate|skillet)\b/i
+  const pansOf = r => r.need.filter(x => /^\d*$/.test(x.a || '') && !/roasting|nonstick/i.test(x.n) && (r.kind === 'bake' ? PAN : /baking dish/i).test(x.n))
+  const each = r => pansOf(r).filter(x => !/muffin/i.test(x.n))
+  const say = (r, k) => k === 1 ? r.serves : text(r.serves.replace(/ at a party$/, ''), k, false)
+  const base = r => { const m = new RegExp(`${R}`).exec(r.serves || ''); return m ? num(m[0].match(new RegExp(N))[0]) : 0 }
+  function sizes(r) {
+    const n = base(r); if (!n || fixed(r)) return [{ k: 1, say: r.serves }]
+    const batch = home(r) === 'grams' || r.kind === 'bake' || each(r).length
+    const eggs = r.need.filter(x => /\beggs?\b/i.test(x.n)).map(x => parseFloat(x.a)).filter(Boolean)
+    const ks = batch ? [...(Number.isInteger(n / 2) && !each(r).length && eggs.every(e => e % 2 === 0) ? [.5] : []), 1, 2, 3]
+      : Array.from({ length: Math.max(12, n * 2) }, (_, i) => (i + 1) / n)
+    return ks.map(k => ({ k, say: say(r, k).replace(/^about |,.*| at a party$|hungry /gi, '') }))
+  }
+  function note(r, k) { const now = r.serves.replace(/hungry |^about |,.*/gi, '')
+    if (k === 1) return ''
+    if (each(r).length) return `Timers are for one pan. Use ${k === 2 ? 'twice' : 'three times'} the pans.`
+    if (r.kind === 'bake') return k > 1 ? 'Timers are for one batch at a time.' : ''
+    return k >= 1.5 ? `Timers are for ${now}. Fuller pans take longer.` : k <= .6 ? `Timers are for ${now}. Less food cooks faster.` : ''
+  }
+  function show(r, k) {
+    if (!k || k === 1) return r
+    const exact = home(r) === 'grams' || r.kind === 'bake', pans = k > 1 ? pansOf(r) : []
+    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: text(x.a, k, exact, x.n) })
+    const one = s => {
+      if (s.same) return s
+      const out = { ...s, do: text(s.do, k, exact), ...(s.how ? { how: text(s.how, k, exact) } : {}) }
+      if (s.measure && !/\bballs\b/.test(s.do)) out.measure = { ...s.measure, amount: text(s.measure.amount, k, exact), ...(s.measure.also ? { also: text(s.measure.also, k, exact) } : {}), ...(s.measure.cups ? { cups: s.measure.cups * k } : {}) }
+      return out
+    }
+    return { ...r, home: home(r), fixed: false, serves: say(r, k), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
+  }
+
+  // a line on its own, like what to do when a timer rings
+  const line = (t, r, k) => text(t, k || 1, home(r) === 'grams' || r.kind === 'bake')
+
+  const Portions = { sizes, show, note, line }
+  if (typeof module !== 'undefined') module.exports = Portions; else root.Portions = Portions
 })(typeof self !== 'undefined' ? self : this)
 
 ;// Where a cook is in a recipe: steps done, timers running, and what comes next.
@@ -1117,7 +1282,7 @@ if (typeof module === 'object' && module.exports) module.exports = Cook
 else root.Cook = Cook
 })(typeof self === 'object' ? self : this)
 
-self.CHEF_SHARED = {"id":"chicken-sausage-rice-bowl","name":"Chicken sausage rice bowl","kind":"cook","emoji":"🍚","color":"#c5e063","tagline":"Crispy sausage, puffy egg, and a limey sauce you'll want on everything.","serves":"2 hungry people","time":"About 45 minutes","need":[{"e":"🍚","n":"White rice, like jasmine","a":"1 cup, dry"},{"e":"🌭","n":"Chicken sausages","a":"2 or 3, about half a pound"},{"e":"🥚","n":"Eggs","a":"4"},{"e":"🍄","n":"Mushrooms","a":"2 big handfuls, about 6 oz"},{"e":"🥒","n":"Cucumber","a":"half"},{"e":":green-onion:","n":"Scallions","a":"5"},{"e":"🍋‍🟩","n":"Limes","a":"2"},{"e":"🐟","n":"Fish sauce","a":"3 tablespoons, plus splashes"},{"e":":vinegar:","n":"Rice vinegar","a":"1 tablespoon"},{"e":":sugar:","n":"Sugar","a":"1 heaping tablespoon"},{"e":"🧄","n":"Garlic","a":"1 small clove"},{"e":"🌶️","n":"Hot sauce","a":"a few shakes"},{"e":"🥜","n":"Peanuts","a":"a small handful"},{"e":":vegetable-oil:","n":"Vegetable oil","a":"3 tablespoons, plus some for the pan"},{"e":"🌿","n":"Mint, cilantro or basil","a":"a fistful, if you have it"}],"parts":[{"name":"Rice","color":"#ffe39a","steps":[{"id":"pot","e":[":pot:"],"move":"drop","do":"Get out a pot with a lid.","how":"Medium size. Rice likes a roof."},{"id":"rice","e":["🍚","☕"],"move":"pour","do":"Pour in 1 cup of rice.","how":"That feeds two hungry people."},{"id":"rinse","e":["🍚","💧","💧"],"move":"stir","do":"Rinse the rice.","how":"Swish with cold water and pour it off. Three rounds, until it's less cloudy."},{"id":"knuckle","e":["☝️","💧"],"move":"drop","do":"Add water up to your first knuckle.","how":"Touch a fingertip to the top of the rice. Water stops at the first bend."},{"id":"bubble","e":["🍲","🔥"],"move":"sizzle","do":"Turn the heat up until it bubbles.","how":"Lid off for now. Got a rice cooker? Same water, press the button, done."},{"id":"lid","e":[":pot:","⏲️"],"move":"steam","do":"Lid on. Heat way down low.","how":"No peeking. The steam does the work while you make the sauce.","timer":{"min":12,"label":"Rice","then":"Turn it off. Leave the lid on."}}]},{"name":"Sauce","color":"#c5e063","steps":[{"id":"bowl","e":["🥣"],"move":"drop","do":"Get out a small bowl.","how":"Cereal bowl size. This one's for the sauce."},{"id":"limes","e":["🍋‍🟩","🍋‍🟩","🥣"],"move":"squeeze","do":"Squeeze in 2 limes.","how":"Roll them hard on the counter first. You get way more juice."},{"id":"fish-sauce","e":["🐟","🥃"],"move":"pour","do":"Add 3 tablespoons of fish sauce.","how":"It smells like a dock. It tastes like dinner. Trust it."},{"id":"vinegar","e":[":vinegar:","🥄"],"move":"pour","do":"Add 1 tablespoon of rice vinegar.","how":"White vinegar works too."},{"id":"sugar","e":[":sugar:","🥄"],"move":"shake","do":"Add 1 heaping tablespoon of sugar.","how":"About half the usual sweetness. Like it sweeter? Add more when you taste."},{"id":"water","e":["🫗","🥃"],"move":"pour","do":"Add 3 tablespoons of warm water.","how":"Plus one more splash. Warm melts the sugar."},{"id":"stir","e":["🥣","🥄"],"move":"stir","do":"Stir until the sugar's gone.","how":"No more grit on the bottom of the bowl."},{"id":"garlic","e":["🧄","🔪"],"move":"chop","do":"Mince 1 garlic clove. Toss it in.","how":"A small one. It's raw, so it talks loud."},{"id":"hot-sauce","e":["🌶️","🥣"],"move":"shake","do":"Shake in some hot sauce.","how":"Three or four good shakes. You're the boss of the heat."},{"id":"taste","e":["😋","🥣"],"move":"bounce","do":"Taste it.","how":"Too strong? Splash of water. Too salty? More lime. Too sour? Pinch of sugar."}]},{"name":"Chop","color":"#7fd6a2","steps":[{"id":"cucumber","e":["🥒","🔪"],"move":"chop","do":"Slice half a cucumber.","how":"Coins, about as thick as two stacked quarters."},{"id":"dress","e":["🥒","🥄"],"move":"stir","do":"Give it a spoonful of sauce.","how":"Toss and leave it alone. Instant pickle vibes."},{"id":"scallions","e":[":green-onion:","🔪"],"move":"chop","do":"Slice 5 scallions, nice and thin.","how":"Greens and whites both. Skip the hairy ends."},{"id":"split","e":[":green-onion:","🥣"],"move":"drop","do":"Put them in a heatproof bowl.","how":"Dry, metal or ceramic. Add a pinch of salt. Hold back a small pinch of scallions for the eggs."},{"id":"mushrooms","e":["🍄","🔪"],"move":"chop","do":"Slice two big handfuls of mushrooms.","how":"About as thick as a pencil."},{"id":"sausage-cut","e":["🌭","🔪"],"move":"chop","do":"Slice the sausages on a slant.","how":"Finger-thick. If they're raw, wait: cook them whole to 165°F inside, then slice."}]},{"name":"Sizzle","color":"#ff8a5c","steps":[{"id":"heat-oil","e":["🍳","🔥"],"move":"sizzle","do":"Heat 3 tablespoons of vegetable oil.","how":"Big pan, medium-high, until it shimmers like a hot road. Stay right there with it."},{"id":"scallion-oil","e":[":green-onion:","🫗","🔥"],"move":"pour","do":"Pour the hot oil over the scallions.","how":"Slowly, tipping away from you. It hisses. That's the good part."},{"id":"brown-mushrooms","e":["🍄","🍳"],"move":"sizzle","do":"Mushrooms in. Then hands off.","how":"Same pan, enough oil to coat it. Spread them out and let them go golden.","timer":{"min":5,"label":"Mushrooms","then":"Golden underneath? They're ready.","wait":true,"meanwhile":["crack","beat"]}},{"id":"mushroom-splash","e":["🍄","🐟"],"move":"shake","do":"Splash in a little fish sauce.","how":"A quick one, like perfume. Then tip the mushrooms onto a plate."},{"id":"sear-sausage","e":["🌭","🍳","🔥"],"move":"sizzle","do":"Lay the sausage in the hot pan.","how":"One layer, with a drizzle of oil if it looks dry. Leave it be so it gets crispy.","timer":{"min":3,"label":"Sausage","then":"Dark edges underneath? Time to flip.","wait":true,"meanwhile":["crack","beat","peanuts"]}},{"id":"sausage-flip","e":["🌭","🍳"],"move":"flip","do":"Flip the sausage.","how":"Tongs, a fork, whatever's clean.","timer":{"min":2,"label":"Sausage, side two","then":"Crispy on both sides? Take it off the heat.","wait":true,"meanwhile":["crack","beat","peanuts"]}},{"id":"sausage-off","e":["🌭","🍽️"],"move":"drop","do":"Move the sausage to the plate.","how":"Right next to the mushrooms. Steal a slice. Cook's tax."},{"id":"crack","e":["🥚","🥚","🥣"],"move":"drop","do":"Crack 4 eggs into a bowl.","how":"Shell fell in? Scoop it with a bigger piece of shell."},{"id":"beat","e":["🥚","🥢"],"move":"stir","do":"Beat in the saved scallions.","how":"Plus a tiny splash of fish sauce and some black pepper."},{"id":"peanuts","e":["🥜","🔪"],"move":"chop","do":"Chop a small handful of peanuts.","how":"Rough and crunchy, not dust."},{"id":"egg-in","e":["🍳","🔥"],"move":"sizzle","do":"Pour the eggs into a hot, oily pan.","how":"Enough oil to coat the bottom well. Let the edges puff up and go brown.","canTime":"Omelet"},{"id":"egg-flip","e":["🍳"],"move":"flip","do":"Flip it.","how":"Feeling nervous? Cut it in half and flip two. Ugly tastes the same."},{"id":"egg-cut","e":["🍳","🔪"],"move":"chop","do":"Cut the egg into strips.","how":"When it's set all the way through. As wide as your thumb."}]},{"name":"Build","color":"#ffc93c","steps":[{"id":"bowls","e":["🍚","🍚"],"move":"drop","do":"Fluff the rice. Fill two bowls.","how":"About 1½ cups each, or whatever looks like dinner.","needs":"lid"},{"id":"oil-over","e":["🍚",":green-onion:"],"move":"pour","do":"Spoon the scallion oil on the rice.","how":"This is the secret. Be generous."},{"id":"pile","e":["🌭","🍳","🍄","🥒"],"move":"drop","do":"Pile everything on top.","how":"Sausage, mushrooms, egg, cucumber. Each gets a corner of the bowl."},{"id":"crunch","e":["🥜","🌿"],"move":"shake","do":"Rain down the peanuts.","how":"Herbs too, torn up, if you've got them."},{"id":"sauce-over","e":["🥣","🥢","😋"],"move":"pour","do":"Spoon on the sauce. Go eat.","how":"Start with a few spoonfuls and keep the bowl close."}]}]}
+self.CHEF_SHARED = {"id":"chicken-sausage-rice-bowl","name":"Chicken sausage rice bowl","kind":"cook","emoji":"🍚","color":"#c5e063","tagline":"Crispy sausage, puffy egg, and a limey sauce you'll want on everything.","serves":"2 hungry people","time":"About 45 minutes","need":[{"e":"🍚","n":"White rice, like jasmine","a":"1 cup, dry"},{"e":"🌭","n":"Chicken sausages","a":"2 or 3, about half a pound"},{"e":"🥚","n":"Eggs","a":"4"},{"e":"🍄","n":"Mushrooms","a":"2 big handfuls, about 6 oz"},{"e":"🥒","n":"Cucumber","a":"half"},{"e":":green-onion:","n":"Scallions","a":"5"},{"e":"🍋‍🟩","n":"Limes","a":"2"},{"e":"🐟","n":"Fish sauce","a":"3 tablespoons, plus splashes"},{"e":":vinegar:","n":"Rice vinegar","a":"1 tablespoon"},{"e":":sugar:","n":"Sugar","a":"1 heaping tablespoon"},{"e":"🧄","n":"Garlic","a":"1 small clove"},{"e":"🌶️","n":"Hot sauce","a":"a few shakes"},{"e":"🥜","n":"Peanuts","a":"a small handful"},{"e":":vegetable-oil:","n":"Vegetable oil","a":"3 tablespoons, plus some for the pan"},{"e":"🌿","n":"Mint, cilantro or basil","a":"a fistful, if you have it"}],"parts":[{"name":"Rice","color":"#ffe39a","steps":[{"id":"pot","e":[":pot:"],"move":"drop","do":"Get out a pot with a lid.","how":"Medium size. Rice likes a roof."},{"id":"rice","e":["🍚","☕"],"move":"pour","do":"Pour in 1 cup of rice.","how":"It doesn't look like much. Rice has plans."},{"id":"rinse","e":["🍚","💧","💧"],"move":"stir","do":"Rinse the rice.","how":"Swish with cold water and pour it off. Three rounds, until it's less cloudy."},{"id":"knuckle","e":["☝️","💧"],"move":"drop","do":"Add water up to your first knuckle.","how":"Touch a fingertip to the top of the rice. Water stops at the first bend."},{"id":"bubble","e":["🍲","🔥"],"move":"sizzle","do":"Turn the heat up until it bubbles.","how":"Lid off for now. Got a rice cooker? Same water, press the button, done."},{"id":"lid","e":[":pot:","⏲️"],"move":"steam","do":"Lid on. Heat way down low.","how":"No peeking. The steam does the work while you make the sauce.","timer":{"min":12,"label":"Rice","then":"Turn it off. Leave the lid on."}}]},{"name":"Sauce","color":"#c5e063","steps":[{"id":"bowl","e":["🥣"],"move":"drop","do":"Get out a small bowl.","how":"Cereal bowl size. This one's for the sauce."},{"id":"limes","e":["🍋‍🟩","🍋‍🟩","🥣"],"move":"squeeze","do":"Squeeze in 2 limes.","how":"Roll them hard on the counter first. You get way more juice."},{"id":"fish-sauce","e":["🐟","🥃"],"move":"pour","do":"Add 3 tablespoons of fish sauce.","how":"It smells like a dock. It tastes like dinner. Trust it."},{"id":"vinegar","e":[":vinegar:","🥄"],"move":"pour","do":"Add 1 tablespoon of rice vinegar.","how":"White vinegar works too."},{"id":"sugar","e":[":sugar:","🥄"],"move":"shake","do":"Add 1 heaping tablespoon of sugar.","how":"About half the usual sweetness. Like it sweeter? Add more when you taste."},{"id":"water","e":["🫗","🥃"],"move":"pour","do":"Add 3 tablespoons of warm water.","how":"Plus one more splash. Warm melts the sugar."},{"id":"stir","e":["🥣","🥄"],"move":"stir","do":"Stir until the sugar's gone.","how":"No more grit on the bottom of the bowl."},{"id":"garlic","e":["🧄","🔪"],"move":"chop","do":"Mince 1 garlic clove. Toss it in.","how":"A small one. It's raw, so it talks loud."},{"id":"hot-sauce","e":["🌶️","🥣"],"move":"shake","do":"Shake in some hot sauce.","how":"Three or four good shakes. You're the boss of the heat."},{"id":"taste","e":["😋","🥣"],"move":"bounce","do":"Taste it.","how":"Too strong? Splash of water. Too salty? More lime. Too sour? Pinch of sugar."}]},{"name":"Chop","color":"#7fd6a2","steps":[{"id":"cucumber","e":["🥒","🔪"],"move":"chop","do":"Slice half a cucumber.","how":"Coins, about as thick as two stacked quarters."},{"id":"dress","e":["🥒","🥄"],"move":"stir","do":"Give it a spoonful of sauce.","how":"Toss and leave it alone. Instant pickle vibes."},{"id":"scallions","e":[":green-onion:","🔪"],"move":"chop","do":"Slice 5 scallions, nice and thin.","how":"Greens and whites both. Skip the hairy ends."},{"id":"split","e":[":green-onion:","🥣"],"move":"drop","do":"Put them in a heatproof bowl.","how":"Dry, metal or ceramic. Add a pinch of salt. Hold back a small pinch of scallions for the eggs."},{"id":"mushrooms","e":["🍄","🔪"],"move":"chop","do":"Slice 2 big handfuls of mushrooms.","how":"About as thick as a pencil."},{"id":"sausage-cut","e":["🌭","🔪"],"move":"chop","do":"Slice the sausages on a slant.","how":"Finger-thick. If they're raw, wait: cook them whole to 165°F inside, then slice."}]},{"name":"Sizzle","color":"#ff8a5c","steps":[{"id":"heat-oil","e":["🍳","🔥"],"move":"sizzle","do":"Heat 3 tablespoons of vegetable oil.","how":"Big pan, medium-high, until it shimmers like a hot road. Stay right there with it."},{"id":"scallion-oil","e":[":green-onion:","🫗","🔥"],"move":"pour","do":"Pour the hot oil over the scallions.","how":"Slowly, tipping away from you. It hisses. That's the good part."},{"id":"brown-mushrooms","e":["🍄","🍳"],"move":"sizzle","do":"Mushrooms in. Then hands off.","how":"Same pan, enough oil to coat it. Spread them out and let them go golden.","timer":{"min":5,"label":"Mushrooms","then":"Golden underneath? They're ready.","wait":true,"meanwhile":["crack","beat"]}},{"id":"mushroom-splash","e":["🍄","🐟"],"move":"shake","do":"Splash in a little fish sauce.","how":"A quick one, like perfume. Then tip the mushrooms onto a plate."},{"id":"sear-sausage","e":["🌭","🍳","🔥"],"move":"sizzle","do":"Lay the sausage in the hot pan.","how":"One layer, with a drizzle of oil if it looks dry. Leave it be so it gets crispy.","timer":{"min":3,"label":"Sausage","then":"Dark edges underneath? Time to flip.","wait":true,"meanwhile":["crack","beat","peanuts"]}},{"id":"sausage-flip","e":["🌭","🍳"],"move":"flip","do":"Flip the sausage.","how":"Tongs, a fork, whatever's clean.","timer":{"min":2,"label":"Sausage, side two","then":"Crispy on both sides? Take it off the heat.","wait":true,"meanwhile":["crack","beat","peanuts"]}},{"id":"sausage-off","e":["🌭","🍽️"],"move":"drop","do":"Move the sausage to the plate.","how":"Right next to the mushrooms. Steal a slice. Cook's tax."},{"id":"crack","e":["🥚","🥚","🥣"],"move":"drop","do":"Crack 4 eggs into a bowl.","how":"Shell fell in? Scoop it with a bigger piece of shell."},{"id":"beat","e":["🥚","🥢"],"move":"stir","do":"Beat in the saved scallions.","how":"Plus a tiny splash of fish sauce and some black pepper."},{"id":"peanuts","e":["🥜","🔪"],"move":"chop","do":"Chop a small handful of peanuts.","how":"Rough and crunchy, not dust."},{"id":"egg-in","e":["🍳","🔥"],"move":"sizzle","do":"Pour the eggs into a hot, oily pan.","how":"Enough oil to coat the bottom well. Let the edges puff up and go brown.","canTime":"Omelet"},{"id":"egg-flip","e":["🍳"],"move":"flip","do":"Flip it.","how":"Feeling nervous? Cut it in half and flip two. Ugly tastes the same."},{"id":"egg-cut","e":["🍳","🔪"],"move":"chop","do":"Cut the egg into strips.","how":"When it's set all the way through. As wide as your thumb."}]},{"name":"Build","color":"#ffc93c","steps":[{"id":"bowls","e":["🍚","🍚"],"move":"drop","do":"Fluff the rice. Fill 2 bowls.","how":"About 1½ cups each, or whatever looks like dinner.","needs":"lid"},{"id":"oil-over","e":["🍚",":green-onion:"],"move":"pour","do":"Spoon the scallion oil on the rice.","how":"This is the secret. Be generous."},{"id":"pile","e":["🌭","🍳","🍄","🥒"],"move":"drop","do":"Pile everything on top.","how":"Sausage, mushrooms, egg, cucumber. Each gets a corner of the bowl."},{"id":"crunch","e":["🥜","🌿"],"move":"shake","do":"Rain down the peanuts.","how":"Herbs too, torn up, if you've got them."},{"id":"sauce-over","e":["🥣","🥢","😋"],"move":"pour","do":"Spoon on the sauce. Go eat.","how":"Start with a few spoonfuls and keep the bowl close."}]}]}
 </script>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
@@ -1137,6 +1302,8 @@ const I = {
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg>',
   send: '<svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M6 12v8h12v-8"/></svg>',
+  less: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>',
   photo: '<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>',
   full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   small: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
@@ -1181,8 +1348,20 @@ const findShared = id => id === SHARED.id ? SHARED : null
 // its own answer, so somebody who weighs flour can still splash the soy sauce
 let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
 const unitsOf = r => units[Measure.home(r)] || Measure.home(r)
-const inUnits = r => Measure.show(r, unitsOf(r))
+// how many people it feeds, one answer for each recipe. The saved recipe stays the way it was written
+let sizes = {}; try { sizes = JSON.parse(localStorage.cookSizes || '{}') } catch {}
+const written = r => K.written.find(x => x.id === r.id) || r
+const sizeOf = r => { const at = sizes[r.id]; return at ? Portions.sizes(written(r)).reduce((a, b) => Math.abs(b.k - at) < Math.abs(a.k - at) ? b : a).k : 1 }
+const inUnits = r => Measure.show(Portions.show(r, sizeOf(r)), unitsOf(r))
 const unitsPick = r => Measure.fixed(r) ? '' : `<div class="units" role="group" aria-label="Measure in">${[['cups', 'Cups'], ['grams', 'Grams']].map(([v, n]) => `<button data-do="units" data-v="${v}" aria-pressed="${unitsOf(r) === v}">${n}</button>`).join('')}</div>`
+function sizePick(r) {
+  const all = Portions.sizes(written(r)), i = all.findIndex(x => x.k === sizeOf(r)); if (all.length < 2) return ''
+  const b = (v, name, icon) => `<button data-do="size" data-v="${v}" aria-label="${name}" aria-disabled="${!all[i + v]}">${icon}</button>`
+  return `<div class="sizes" role="group" aria-label="How much to make">${b(-1, 'Make less', I.less)}<b>${esc(all[i].say)}</b>${b(1, 'Make more', I.plus)}</div>`
+}
+// both sit over the ingredients, on the recipe and while you cook
+const dials = r => `<div class="dials">${sizePick(r)}${unitsPick(r)}</div>`
+const sizeNote = r => { const t = Portions.note(written(r), sizeOf(r)); return t ? `<p class="heads">${esc(t)}</p>` : '' }
 async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
 async function fetched() {
   if (SHARED) { const s = Cook.fresh(kept()); K = { recipes: [SHARED], made: [], live: s, answers: false, plan: { msgs: [], jobs: {}, busy: false }, share: { recipes: {}, jobs: {}, account: {} }, ahead: Cook.ahead(s, findShared) }; picked = SHARED.id; return }
@@ -1281,12 +1460,17 @@ const linked = r => /^https?:\/\//.test(r.source || '')
 const cookOf = r => r.from || (linked(r) ? host(r) : '')
 // the cook a recipe came from, with a link to their page when there is one
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
+function creditLine(r) {
+  const by = !SHARED && photoBy(r) === 'cooks' ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${esc(photoFrom(r))}</span>` : ''
+  const from = cookOf(r) ? (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
+  return from || by ? `<p class="credit">${from}${by}</p>` : ''
+}
 function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
   return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}${!SHARED && photoBy(r) === 'cooks' ? '<br>Photo by ' + esc(photoFrom(r)) : ''}</p></div></section>
-      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${unitsPick(r)}</header>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}</div></section>
+      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${dials(r)}${sizeNote(r)}</header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
@@ -1358,7 +1542,7 @@ const goWord = () => isLink(draft) ? 'Add this recipe' : searching() && !shots.l
 function card(r) {
   const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, last = madeOf(r.id).at(-1)
   return `<button class="card" data-do="pick" data-v="${r.id}" style="--part:${esc(r.color)}"><span class="dish">${dishPlate(r)}</span><span class="words-of"><b>${esc(r.name)}</b>
-    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoFrom(r) ? `<small class="by">Photo by ${esc(photoFrom(r))}</small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
+    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoFrom(r) ? `<small class="sig by" title="Photo by ${esc(photoFrom(r))}" aria-label="Photo by ${esc(photoFrom(r))}">${I.photo}<span>${esc(photoFrom(r))}</span></small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
 }
 const grid = rs => `<div class="all-of">${rs.map(card).join('')}</div>`
 function findsView() {
@@ -1534,7 +1718,7 @@ const goTo = {
 }
 // Timers live along the top on every screen. One that rings turns into a band with
 // its next move on it, and the current step stays right there underneath.
-const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(t.then, r, unitsOf(r)) : t.then }
+const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(Portions.line(t.then, written(r), sizeOf(r)), r, unitsOf(r)) : t.then }
 function railsView(work) {
   const all = K.live.timers, rang = all.filter(t => left(t) === 0), rest = here().view === 'wait' && K.ahead.next === 'wait' ? here().r.id : '', on = all.filter(t => left(t) > 0 && t.recipe !== rest).sort((a, b) => a.endsAt - b.endsAt)
   return rang.map(t => {
@@ -1581,7 +1765,7 @@ async function lookAround() {
 const theirs = o => o.by === K.share.account.login
 const photoOf = o => noPhoto.has(o.url + 'photo.jpg') ? '' : `<img class="photo" data-of="cooks/${o.n}" src="${esc(o.url)}photo.jpg" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`
 const cookCard = o => `<button class="card" data-do="cook" data-v="${o.n}" style="--part:${esc(o.color)}"><span class="dish">${smallPlate(o).replace(/<\/div>$/, () => photoOf(o) + '</div>')}</span><span class="words-of"><b>${esc(o.name)}</b>
-    <small>${esc(o.time)}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.hearts ? `<br>${o.hearts} ${o.hearts === 1 ? 'heart' : 'hearts'}` : ''}</small></span></button>`
+    <small>${esc(o.time)}${o.hearts ? ` · ${o.hearts}\u00a0${o.hearts === 1 ? 'heart' : 'hearts'}` : ''}</small><small class="sig">${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}</small></span></button>`
 function cookFoot(o) {
   const on = K.share.hearts?.includes(o.n), post = 'https://github.com/bookbran/chef-along/issues/' + o.n, face = `${on ? I.heart.replace('<path', '<path class="full"') : I.heart}<span>${o.hearts || 'Heart'}</span>`
   return `<p>${esc(o.name)}<small>${[esc(o.serves), esc(o.time)].filter(Boolean).join(' · ')}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.from ? ', recipe from ' + esc(o.from) : ''}</small></p>
@@ -1607,7 +1791,7 @@ function seeAlbum() {
   const heart = !x.p ? '' : K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${x.p.n}" aria-pressed="${!!on}" aria-label="Heart">${heartFace(x.p.hearts, on)}</button>` : `<a class="quiet" href="${postOf(x.p.n)}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${heartFace(x.p.hearts)}</a>`
   const strip = all.length > 1 ? `<div class="strip" role="group" aria-label="Photos of this dish">${all.map(y => `<button data-do="see-one" data-v="${esc(y.src)}" aria-pressed="${y === x}" aria-label="${y.by === 'you' ? 'Your photo' : 'Photo by ' + esc(y.p ? y.p.by : cookOf(r))}"><img src="${esc(y.src)}" alt="" referrerpolicy="no-referrer">${y.p?.hearts ? `<small>${y.p.hearts}</small>` : ''}</button>`).join('')}</div>` : ''
   const flag = x.p ? flagOf(x.p.n, x.p.by) : ''
-  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
+  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p${!SHARED && !yours ? ' class="credit"' : ''}>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
   if (html !== albumDrawn || !$('#big').innerHTML) $('#big').innerHTML = albumDrawn = html
 }
 // a photo that won't load steps aside for the next one
@@ -1688,7 +1872,7 @@ const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'share') { const [h, body] = shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="Share this recipe"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2>${unitsPick(r)}<button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="need">${tiles(r)}</div></div>`
+  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
   if (sheet?.startsWith('clock:')) {
@@ -1992,6 +2176,14 @@ const DO = {
     units[Measure.home(r)] = v; try { localStorage.cookUnits = JSON.stringify(units) } catch {}
     K.recipes = K.written.map(inUnits); draw(true); $(`.units [data-v="${v}"]`)?.focus({ preventScroll: true })
   },
+  size: v => {
+    const r = here().r || recipe(picked), all = Portions.sizes(written(r)), next = all[all.findIndex(x => x.k === sizeOf(r)) + +v]; if (!next) return
+    if (next.k === 1) delete sizes[r.id]; else sizes[r.id] = next.k
+    try { localStorage.cookSizes = JSON.stringify(sizes) } catch {}
+    const at = $('.need')?.scrollTop
+    K.recipes = K.written.map(inUnits); draw(true); if (at) $('.need').scrollTop = at
+    $(`.sizes [data-v="${v}"]`)?.focus({ preventScroll: true })
+  },
   cat: v => { cat = cat === v ? '' : v; draw(true) },
   from: v => { from = v; draw(true) },
   plan: () => { planning = true; draw(true); newest() },
@@ -2109,7 +2301,7 @@ async function question(q) {
   sheet = 'ask'; draw(true); $('.sheet input')?.focus()
   let ok = false
   try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q, units: r || recipe(id) ? unitsOf(r || recipe(id)) : '' }) })
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q, ...(r || recipe(id) ? { units: unitsOf(r || recipe(id)), size: sizeOf(r || recipe(id)) } : {}) }) })
     if (!res.ok) throw 0
     const read = res.body.pipeThrough(new TextDecoderStream()).getReader()
     let buf = ''

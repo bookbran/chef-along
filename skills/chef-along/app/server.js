@@ -18,6 +18,7 @@ const os = require('os')
 const { spawn } = require('child_process')
 const Cook = require('./cook.js')
 const Measure = require('./measure.js')
+const Portions = require('./portions.js')
 
 const PORT = Number(process.env.COOK_PORT || 27710)
 const HERE = __dirname
@@ -128,7 +129,7 @@ const aboutCook = () => { try { return fs.readFileSync(path.join(DATA, 'kitchen.
 const MANNER = `You are the friend in the kitchen, answering a question on someone's chef-along page. They read it in big type from a laptop on the counter, with wet hands and maybe food on the heat.
 - Lead with the thing to do right now. One to three short sentences, 45 words at most. Warm, plain, a little funny when there is room for it.
 - Plain text only: no markdown, no lists, no headings, no emoji, no semicolons.
-- Give amounts the way the RECIPE below does, since the cook flips it to cups or grams themselves. Cooking is loose: tablespoons and teaspoons for the strong stuff, and a pinch, a splash or a handful when close is fine. Baking is exact, with level spoons. If ABOUT THE COOK says they measure another way, do it their way.
+- Give amounts the way the RECIPE below does, since the cook flips it to cups or grams themselves, and picks how many people it feeds. Cooking is loose: tablespoons and teaspoons for the strong stuff, and a pinch, a splash or a handful when close is fine. Baking is exact, with level spoons. If ABOUT THE COOK says they measure another way, do it their way.
 - An allergy or a diet in ABOUT THE COOK outranks everything else. Never suggest a food it rules out.
 - Say food safety plainly: poultry and poultry sausage reach 165°F (74°C) inside, ground meat 160°F (71°C), eggs set.
 - Answer for the step they are on. If you need one fact to answer well, ask for it in one short question.
@@ -197,7 +198,8 @@ function answer(res, b) {
       if (j.type === 'result') { if (j.is_error) failed = true; else if (typeof j.result === 'string') text = j.result }
     }
   })
-  c.stdin.end(prompt(['cups', 'grams'].includes(b.units) ? Measure.show(r, b.units) : r, b.step, live().talk[key] || [], q))
+  const sized = Portions.sizes(r).some(x => x.k === b.size) ? Portions.show(r, b.size) : r // the amounts on their screen
+  c.stdin.end(prompt(['cups', 'grams'].includes(b.units) ? Measure.show(sized, b.units) : sized, b.step, live().talk[key] || [], q))
 }
 
 // The laptop's screen stays on while a step is up. The page says so every half
@@ -227,7 +229,7 @@ http.createServer((req, res) => {
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
     if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => ({ ...r, dish: Cooks.dish(r) })), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
-    if (url === '/measure.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'measure.js')), 'text/javascript; charset=utf-8')
+    if (url === '/measure.js' || url === '/portions.js') return send(res, 200, fs.readFileSync(path.join(HERE, url)), 'text/javascript; charset=utf-8')
     if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')

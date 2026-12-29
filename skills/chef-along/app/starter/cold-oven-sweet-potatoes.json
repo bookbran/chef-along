@@ -118,7 +118,7 @@
           ],
           "move": "chop",
           "do": "Cut each potato in half lengthwise.",
-          "how": "Tip to tip, fingers well clear. You get 4 long boats."
+          "how": "Tip to tip, fingers well clear. Now you have long boats."
         },
         {
           "id": "tray",
@@ -127,7 +127,7 @@
           ],
           "move": "drop",
           "do": "Get out a baking tray.",
-          "how": "One with room for all 4 halves to lie flat."
+          "how": "One with room for all the halves to lie flat."
         }
       ]
     },
@@ -143,7 +143,7 @@
           ],
           "move": "stir",
           "do": "Brush the cut sides with vegetable oil.",
-          "how": "Use half the oil across all 4 halves. The other half has a date later.",
+          "how": "Use half the oil across all the halves. The rest has a date later.",
           "measure": {
             "tool": "spoon",
             "amount": "1½ tsp"
@@ -312,7 +312,7 @@
           ],
           "move": "shake",
           "do": "Dust the halves with cinnamon.",
-          "how": "A light snowfall over all 4.",
+          "how": "A light snowfall over all of them.",
           "measure": {
             "tool": "spoon",
             "amount": "½ tsp"

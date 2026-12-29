@@ -80,7 +80,7 @@
 
   const steps = r => r.parts.flatMap(p => p.steps)
   const home = r => r.home || (steps(r).some(s => s.measure?.tool === 'scale') ? 'grams' : 'cups')
-  const fixed = r => steps(r).some(s => s.measure?.tool === 'scale' && parseFloat(s.measure.amount) >= 400 && !s.measure.also)
+  const fixed = r => r.fixed ?? steps(r).some(s => s.measure?.tool === 'scale' && parseFloat(s.measure.amount) >= 400 && !s.measure.also)
   function line(t, r, way, who = '') {
     if (!t) return t
     if (way === 'cups') return home(r) === 'cups' ? t : cups(t, who, r)
@@ -120,6 +120,6 @@
     return { ...r, home: home(r), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
   }
 
-  const Measure = { home, fixed, show, line }
+  const Measure = { home, fixed, show, line, num, word, N }
   if (typeof module !== 'undefined') module.exports = Measure; else root.Measure = Measure
 })(typeof self !== 'undefined' ? self : this)

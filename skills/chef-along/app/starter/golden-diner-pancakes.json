@@ -138,7 +138,7 @@
           ],
           "move": "shake",
           "do": "Whisk in the yeast.",
-          "how": "One regular packet is this much.",
+          "how": "Straight in, no soaking first.",
           "measure": {
             "tool": "spoon",
             "amount": "2¼ tsp"
@@ -254,7 +254,7 @@
             "🍲"
           ],
           "move": "drop",
-          "do": "The other stick of butter into a small pot.",
+          "do": "The rest of the butter into a small pot.",
           "how": "Medium-low heat.",
           "measure": {
             "tool": "scale",

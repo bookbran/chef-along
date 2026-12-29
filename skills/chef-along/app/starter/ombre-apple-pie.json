@@ -162,7 +162,7 @@
           ],
           "move": "shake",
           "do": "Add the salt.",
-          "how": "A level quarter teaspoon.",
+          "how": "Keep the spoon level.",
           "measure": {
             "tool": "spoon",
             "amount": "¼ tsp"
@@ -223,7 +223,7 @@
             "🤏"
           ],
           "move": "squeeze",
-          "do": "Squeeze a handful to test it.",
+          "same": true, "do": "Squeeze a handful to test it.",
           "how": "It should hold together. Still crumbly? Add more water a little at a time."
         },
         {
@@ -507,7 +507,7 @@
           ],
           "move": "pour",
           "do": "Take it off the heat and add vanilla.",
-          "how": "Half a teaspoon. Smells like pie already.",
+          "how": "Smells like pie already.",
           "measure": {
             "tool": "spoon",
             "amount": "½ tsp"

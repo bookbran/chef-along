@@ -232,7 +232,7 @@
           ],
           "move": "pour",
           "do": "Add the vanilla.",
-          "how": "A whole tablespoon. No typo.",
+          "how": "Yes, that much. It's not a typo.",
           "measure": {
             "tool": "spoon",
             "amount": "1 tbsp"
@@ -306,7 +306,7 @@
           ],
           "move": "drop",
           "do": "Portion the dough into balls.",
-          "how": "Set them on one lined sheet. You should get about 20.",
+          "how": "Set them on one lined sheet. The next step makes them long.",
           "measure": {
             "tool": "scale",
             "amount": "50 g",

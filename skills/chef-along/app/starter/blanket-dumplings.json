@@ -215,7 +215,7 @@
             "🍳"
           ],
           "move": "pour",
-          "do": "Pour in ⅔ cup of water.",
+          "same": true, "do": "Pour in ⅔ cup of water.",
           "how": "Stand back, it hisses. Pour around them."
         },
         {

@@ -28,7 +28,7 @@
       "color": "#ffb7a1",
       "steps": [
         { "id": "oven", "e": [":oven:"], "move": "sizzle", "do": "Turn the oven to 400°F.", "how": "Rack in the middle." },
-        { "id": "tin", "e": [":muffin-tin:"], "move": "drop", "do": "Line the muffin tin.", "how": "12 paper cups. No papers? Butter each cup well." },
+        { "id": "tin", "e": [":muffin-tin:"], "move": "drop", "do": "Line the muffin tin.", "how": "One paper cup for each muffin. No papers? Butter each cup well." },
         { "id": "scale", "e": [":scale:"], "move": "drop", "do": "Get out your scale.", "how": "Set it to grams. Spoons and the Pyrex pitcher too." },
         { "id": "butter-weigh", "e": ["🧈"], "move": "drop", "do": "Weigh the butter.", "how": "In a bowl that can go in the microwave. Zero the scale with the bowl on it.", "measure": { "tool": "scale", "amount": "115 g", "also": "1 stick" } },
         { "id": "butter-melt", "e": ["🧈", "🔥"], "move": "steam", "do": "Melt the butter.", "how": "20 seconds at a time. Then let it sit so it won't cook the eggs." }
@@ -51,7 +51,7 @@
       "color": "#a9c1ff",
       "steps": [
         { "id": "second-bowl", "e": ["🥣"], "move": "drop", "do": "Get out a second bowl.", "how": "Medium. Pour in the melted butter. It should feel warm, not hot." },
-        { "id": "eggs", "e": ["🥚", "🥚"], "move": "drop", "do": "Crack in 2 eggs.", "how": "Large ones." },
+        { "id": "eggs", "e": ["🥚", "🥚"], "move": "drop", "do": "Crack in 2 eggs.", "how": "Large is the size you want." },
         { "id": "milk", "e": ["🥛"], "move": "pour", "do": "Pour in the milk.", "how": "Pyrex pitcher on the counter. Get your eyes level with the line.", "measure": { "tool": "pitcher", "amount": "¾ cup", "also": "180 ml", "cups": 0.75 } },
         { "id": "vanilla", "e": [":vanilla:"], "move": "pour", "do": "Add the vanilla.", "how": "Now it smells like a bakery.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
         { "id": "zest", "e": ["🍋", ":zester:"], "move": "shake", "do": "Zest a lemon over the bowl.", "how": "Yellow part only, the white is bitter. No lemon? Skip on by." },
@@ -72,7 +72,7 @@
       "name": "Bake",
       "color": "#ff9f6e",
       "steps": [
-        { "id": "fill", "e": [":muffin-tin:", "🥄"], "move": "drop", "do": "Fill the 12 cups.", "how": "Nearly to the top. That's how you get big domes." },
+        { "id": "fill", "e": [":muffin-tin:", "🥄"], "move": "drop", "do": "Fill the cups.", "how": "Nearly to the top. That's how you get big domes." },
         { "id": "top", "e": ["🧁", ":sugar:"], "move": "shake", "do": "Sprinkle on coarse sugar.", "how": "A pinch on each. Crackly tops ahead.", "measure": { "tool": "spoon", "amount": "1 to 2 tbsp" } },
         { "id": "bake", "e": ["🧁", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Middle rack. Go sit down.", "timer": { "min": 20, "label": "Muffins", "then": "Poke one with a toothpick. Wet batter on it? Give them 2 or 3 more minutes.", "wait": true } },
         { "id": "test", "e": ["🧁", "🥢"], "move": "bounce", "do": "Poke one with a toothpick.", "how": "Golden top, no wet batter on the pick. Berry juice doesn't count." },

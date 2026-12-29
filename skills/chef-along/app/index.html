@@ -63,7 +63,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .photo.here { opacity: 1; }
 .plate:has(> .photo.here) > :not(.photo) { opacity: 0; }
 .by, .with { display: none; }
-.card:has(.photo.here) .by { display: block; }
+.card:has(.photo.here) .by { display: flex; }
 .look:has(.photo.here) .with { display: inline; }
 .look:has(.photo.here) .alone { display: none; }
 .serve .see { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
@@ -85,6 +85,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 #big footer > a { text-decoration: none; }
 #big footer p a { color: inherit; text-underline-offset: .2em; }
 #big footer p { flex: 1 1 9rem; font-size: 1.15rem; line-height: 1.3; }
+#big footer .credit { flex-basis: 7rem; font-size: .95rem !important; }
 #big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
 
 /* the front: what sounds good, with the plates above the box and the recipes below it */
@@ -127,6 +128,11 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .card .words-of { padding: 0 .5rem; display: grid; gap: .3rem; }
 .card b { font-weight: 800; font-size: 1.18rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
 .card small { font-size: .92rem; line-height: 1.25; color: var(--dim); }
+/* who took the photo, or shared the recipe: one quiet line, always */
+.card .sig { font-size: .78rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.by { align-items: center; gap: .32rem; }
+.by span { overflow: hidden; text-overflow: ellipsis; }
+.by svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
 .card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--bg); overflow: hidden; margin-top: .2rem; }
 .card .so-far i { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--go); }
 
@@ -144,6 +150,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .about h1:focus { outline: none; }
 .about .line { font-size: clamp(1.05rem, 1.6cqw, 1.4rem); line-height: 1.32; margin-top: .6rem; text-wrap: pretty; }
 .about .facts { margin-top: .5rem; }
+.about .credit { margin-top: .3rem; }
 /* with a photo, the dish is what they came to see, so the plate gets the room and the words step back */
 .look:has(.photo.here) .serve { place-items: center end; margin-top: -2.9rem; }
 .look:has(.photo.here) .about { gap: .8rem; }
@@ -169,7 +176,8 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 input { flex: 1; min-width: 0; font: 600 1rem Figtree, sans-serif; color: var(--ink); background: var(--bg); border: 0; border-radius: 10px; padding: .7rem .8rem; }
 input::placeholder { color: var(--dim); opacity: 1; }
 .facts { color: var(--dim); font-size: 1rem !important; }
-.facts a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+.facts a, .credit a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+.credit { color: var(--dim); font-size: .85rem !important; font-weight: 600; line-height: 1.35; }
 .need { flex: 1; min-height: 0; overflow-y: auto; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .3rem 1rem; }
 .tile { display: flex; gap: .7rem; align-items: center; padding: .4rem 0; }
@@ -295,8 +303,20 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 /* a drawer over the foot */
 .sheet { position: absolute; inset: auto 1rem 1rem; max-height: calc(100% - 2rem); background: var(--up); border-radius: 24px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 1rem 3rem rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 1rem; z-index: 3; }
 .app { overflow: hidden; }
-/* cups or grams */
-.units { flex: none; display: inline-flex; background: var(--up2); border-radius: 12px; padding: .2rem; margin-left: auto; }
+/* how many people, and cups or grams */
+.dials { flex: 1 0 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem .7rem; }
+.dials:empty { display: none; }
+.sizes { display: inline-flex; align-items: center; background: var(--up2); border-radius: 12px; padding: .2rem; min-width: 0; }
+.sizes b { min-width: 6rem; max-width: 9.5rem; text-align: center; font-weight: 750; font-size: 1.05rem; line-height: 1.1; text-wrap: balance; }
+.sizes button { flex: none; width: 2.6rem; height: 2.4rem; display: grid; place-items: center; border-radius: 9px; color: var(--word); }
+.sizes button:hover { background: var(--up); }
+.sizes button[aria-disabled="true"] { opacity: .3; background: none; cursor: default; }
+.sizes svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.heads { flex: 1 0 100%; width: 100%; color: var(--dim); font-size: .95rem; font-weight: 600; line-height: 1.3; }
+.sheet .set { display: grid; gap: .5rem; }
+.sheet .dials { justify-content: flex-start; }
+@media (hover: none) { .sizes button:hover { background: none; } } /* a finger leaves the hover color behind */
+.units { flex: none; display: inline-flex; background: var(--up2); border-radius: 12px; padding: .2rem; }
 .units button { color: var(--dim); background: none; border-radius: 9px; padding: .4rem .85rem; min-height: 2.4rem; font-size: 1.05rem; font-weight: 750; }
 .units button:hover { color: var(--word); }
 .units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
@@ -417,8 +437,10 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .serve { height: 5.4rem; }
   .about h1 { font-size: 1.7rem; }
   .pantry { flex: 0 1 auto; align-self: stretch; }
-  .pantry header { padding: .8rem 1rem .5rem; gap: 0 .5rem; }
-  .pantry header span { order: 1; width: 100%; }
+  .pantry header { padding: .8rem 1rem .5rem; gap: .5rem; justify-content: space-between; }
+  .sizes b { min-width: 4.4rem; font-size: 1rem; }
+  .sizes button { width: 2.4rem; }
+  .heads { font-size: .85rem; }
   .units button { padding: .3rem .55rem; font-size: 1rem; }
   .pantry .need { padding: 0 1rem .8rem; }
   .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
@@ -638,6 +660,10 @@ html.shared .done h1 { font-size: 3.2rem; }
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) { .look:has(.photo.here) .serve { height: 21cqh; } }
 @container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) { .look:has(.photo.here) .serve { display: grid; height: 38cqh; margin-top: -3rem; } .add-photo { display: none; } }
 @container app (max-width: 385px) {
+  .dials { gap: .4rem; }
+  .sizes b { min-width: 3.4rem; font-size: .92rem; }
+  .sizes button { width: 2.1rem; }
+  .units button { padding-inline: .4rem; font-size: .92rem; }
   .bar .main { font-size: 1.55rem; padding-inline: .7em; }
   .bar .quiet { padding-inline: .4rem; }
 }
@@ -692,6 +718,7 @@ html.shared .done h1 { font-size: 3.2rem; }
 <input type="file" id="photos" accept="image/*" multiple hidden><input type="file" id="mine" accept="image/*" hidden><dialog id="big" aria-label="The finished dish"></dialog></div>
 <script src="/art.js"></script>
 <script src="/measure.js"></script>
+<script src="/portions.js"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
 const inAstrolabe = parent !== window
@@ -710,6 +737,8 @@ const I = {
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg>',
   send: '<svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M6 12v8h12v-8"/></svg>',
+  less: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>',
   photo: '<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>',
   full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   small: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
@@ -754,8 +783,20 @@ const findShared = id => id === SHARED.id ? SHARED : null
 // its own answer, so somebody who weighs flour can still splash the soy sauce
 let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
 const unitsOf = r => units[Measure.home(r)] || Measure.home(r)
-const inUnits = r => Measure.show(r, unitsOf(r))
+// how many people it feeds, one answer for each recipe. The saved recipe stays the way it was written
+let sizes = {}; try { sizes = JSON.parse(localStorage.cookSizes || '{}') } catch {}
+const written = r => K.written.find(x => x.id === r.id) || r
+const sizeOf = r => { const at = sizes[r.id]; return at ? Portions.sizes(written(r)).reduce((a, b) => Math.abs(b.k - at) < Math.abs(a.k - at) ? b : a).k : 1 }
+const inUnits = r => Measure.show(Portions.show(r, sizeOf(r)), unitsOf(r))
 const unitsPick = r => Measure.fixed(r) ? '' : `<div class="units" role="group" aria-label="Measure in">${[['cups', 'Cups'], ['grams', 'Grams']].map(([v, n]) => `<button data-do="units" data-v="${v}" aria-pressed="${unitsOf(r) === v}">${n}</button>`).join('')}</div>`
+function sizePick(r) {
+  const all = Portions.sizes(written(r)), i = all.findIndex(x => x.k === sizeOf(r)); if (all.length < 2) return ''
+  const b = (v, name, icon) => `<button data-do="size" data-v="${v}" aria-label="${name}" aria-disabled="${!all[i + v]}">${icon}</button>`
+  return `<div class="sizes" role="group" aria-label="How much to make">${b(-1, 'Make less', I.less)}<b>${esc(all[i].say)}</b>${b(1, 'Make more', I.plus)}</div>`
+}
+// both sit over the ingredients, on the recipe and while you cook
+const dials = r => `<div class="dials">${sizePick(r)}${unitsPick(r)}</div>`
+const sizeNote = r => { const t = Portions.note(written(r), sizeOf(r)); return t ? `<p class="heads">${esc(t)}</p>` : '' }
 async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
 async function fetched() {
   if (SHARED) { const s = Cook.fresh(kept()); K = { recipes: [SHARED], made: [], live: s, answers: false, plan: { msgs: [], jobs: {}, busy: false }, share: { recipes: {}, jobs: {}, account: {} }, ahead: Cook.ahead(s, findShared) }; picked = SHARED.id; return }
@@ -854,12 +895,17 @@ const linked = r => /^https?:\/\//.test(r.source || '')
 const cookOf = r => r.from || (linked(r) ? host(r) : '')
 // the cook a recipe came from, with a link to their page when there is one
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
+function creditLine(r) {
+  const by = !SHARED && photoBy(r) === 'cooks' ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${esc(photoFrom(r))}</span>` : ''
+  const from = cookOf(r) ? (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
+  return from || by ? `<p class="credit">${from}${by}</p>` : ''
+}
 function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
   return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}${!SHARED && photoBy(r) === 'cooks' ? '<br>Photo by ' + esc(photoFrom(r)) : ''}</p></div></section>
-      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${unitsPick(r)}</header>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}</div></section>
+      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${dials(r)}${sizeNote(r)}</header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
@@ -931,7 +977,7 @@ const goWord = () => isLink(draft) ? 'Add this recipe' : searching() && !shots.l
 function card(r) {
   const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, last = madeOf(r.id).at(-1)
   return `<button class="card" data-do="pick" data-v="${r.id}" style="--part:${esc(r.color)}"><span class="dish">${dishPlate(r)}</span><span class="words-of"><b>${esc(r.name)}</b>
-    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoFrom(r) ? `<small class="by">Photo by ${esc(photoFrom(r))}</small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
+    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoFrom(r) ? `<small class="sig by" title="Photo by ${esc(photoFrom(r))}" aria-label="Photo by ${esc(photoFrom(r))}">${I.photo}<span>${esc(photoFrom(r))}</span></small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
 }
 const grid = rs => `<div class="all-of">${rs.map(card).join('')}</div>`
 function findsView() {
@@ -1107,7 +1153,7 @@ const goTo = {
 }
 // Timers live along the top on every screen. One that rings turns into a band with
 // its next move on it, and the current step stays right there underneath.
-const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(t.then, r, unitsOf(r)) : t.then }
+const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(Portions.line(t.then, written(r), sizeOf(r)), r, unitsOf(r)) : t.then }
 function railsView(work) {
   const all = K.live.timers, rang = all.filter(t => left(t) === 0), rest = here().view === 'wait' && K.ahead.next === 'wait' ? here().r.id : '', on = all.filter(t => left(t) > 0 && t.recipe !== rest).sort((a, b) => a.endsAt - b.endsAt)
   return rang.map(t => {
@@ -1154,7 +1200,7 @@ async function lookAround() {
 const theirs = o => o.by === K.share.account.login
 const photoOf = o => noPhoto.has(o.url + 'photo.jpg') ? '' : `<img class="photo" data-of="cooks/${o.n}" src="${esc(o.url)}photo.jpg" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`
 const cookCard = o => `<button class="card" data-do="cook" data-v="${o.n}" style="--part:${esc(o.color)}"><span class="dish">${smallPlate(o).replace(/<\/div>$/, () => photoOf(o) + '</div>')}</span><span class="words-of"><b>${esc(o.name)}</b>
-    <small>${esc(o.time)}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.hearts ? `<br>${o.hearts} ${o.hearts === 1 ? 'heart' : 'hearts'}` : ''}</small></span></button>`
+    <small>${esc(o.time)}${o.hearts ? ` · ${o.hearts}\u00a0${o.hearts === 1 ? 'heart' : 'hearts'}` : ''}</small><small class="sig">${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}</small></span></button>`
 function cookFoot(o) {
   const on = K.share.hearts?.includes(o.n), post = 'https://github.com/bookbran/chef-along/issues/' + o.n, face = `${on ? I.heart.replace('<path', '<path class="full"') : I.heart}<span>${o.hearts || 'Heart'}</span>`
   return `<p>${esc(o.name)}<small>${[esc(o.serves), esc(o.time)].filter(Boolean).join(' · ')}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.from ? ', recipe from ' + esc(o.from) : ''}</small></p>
@@ -1180,7 +1226,7 @@ function seeAlbum() {
   const heart = !x.p ? '' : K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${x.p.n}" aria-pressed="${!!on}" aria-label="Heart">${heartFace(x.p.hearts, on)}</button>` : `<a class="quiet" href="${postOf(x.p.n)}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${heartFace(x.p.hearts)}</a>`
   const strip = all.length > 1 ? `<div class="strip" role="group" aria-label="Photos of this dish">${all.map(y => `<button data-do="see-one" data-v="${esc(y.src)}" aria-pressed="${y === x}" aria-label="${y.by === 'you' ? 'Your photo' : 'Photo by ' + esc(y.p ? y.p.by : cookOf(r))}"><img src="${esc(y.src)}" alt="" referrerpolicy="no-referrer">${y.p?.hearts ? `<small>${y.p.hearts}</small>` : ''}</button>`).join('')}</div>` : ''
   const flag = x.p ? flagOf(x.p.n, x.p.by) : ''
-  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
+  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p${!SHARED && !yours ? ' class="credit"' : ''}>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
   if (html !== albumDrawn || !$('#big').innerHTML) $('#big').innerHTML = albumDrawn = html
 }
 // a photo that won't load steps aside for the next one
@@ -1261,7 +1307,7 @@ const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'share') { const [h, body] = shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="Share this recipe"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2>${unitsPick(r)}<button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="need">${tiles(r)}</div></div>`
+  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
   if (sheet?.startsWith('clock:')) {
@@ -1565,6 +1611,14 @@ const DO = {
     units[Measure.home(r)] = v; try { localStorage.cookUnits = JSON.stringify(units) } catch {}
     K.recipes = K.written.map(inUnits); draw(true); $(`.units [data-v="${v}"]`)?.focus({ preventScroll: true })
   },
+  size: v => {
+    const r = here().r || recipe(picked), all = Portions.sizes(written(r)), next = all[all.findIndex(x => x.k === sizeOf(r)) + +v]; if (!next) return
+    if (next.k === 1) delete sizes[r.id]; else sizes[r.id] = next.k
+    try { localStorage.cookSizes = JSON.stringify(sizes) } catch {}
+    const at = $('.need')?.scrollTop
+    K.recipes = K.written.map(inUnits); draw(true); if (at) $('.need').scrollTop = at
+    $(`.sizes [data-v="${v}"]`)?.focus({ preventScroll: true })
+  },
   cat: v => { cat = cat === v ? '' : v; draw(true) },
   from: v => { from = v; draw(true) },
   plan: () => { planning = true; draw(true); newest() },
@@ -1682,7 +1736,7 @@ async function question(q) {
   sheet = 'ask'; draw(true); $('.sheet input')?.focus()
   let ok = false
   try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q, units: r || recipe(id) ? unitsOf(r || recipe(id)) : '' }) })
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q, ...(r || recipe(id) ? { units: unitsOf(r || recipe(id)), size: sizeOf(r || recipe(id)) } : {}) }) })
     if (!res.ok) throw 0
     const read = res.body.pipeThrough(new TextDecoderStream()).getReader()
     let buf = ''

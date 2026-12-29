@@ -30,7 +30,7 @@
       "color": "#ffe39a",
       "steps": [
         { "id": "pot", "e": [":pot:"], "move": "drop", "do": "Get out a pot with a lid.", "how": "Medium size. Rice likes a roof." },
-        { "id": "rice", "e": ["🍚", "☕"], "move": "pour", "do": "Pour in 1 cup of rice.", "how": "That feeds two hungry people." },
+        { "id": "rice", "e": ["🍚", "☕"], "move": "pour", "do": "Pour in 1 cup of rice.", "how": "It doesn't look like much. Rice has plans." },
         { "id": "rinse", "e": ["🍚", "💧", "💧"], "move": "stir", "do": "Rinse the rice.", "how": "Swish with cold water and pour it off. Three rounds, until it's less cloudy." },
         { "id": "knuckle", "e": ["☝️", "💧"], "move": "drop", "do": "Add water up to your first knuckle.", "how": "Touch a fingertip to the top of the rice. Water stops at the first bend." },
         { "id": "bubble", "e": ["🍲", "🔥"], "move": "sizzle", "do": "Turn the heat up until it bubbles.", "how": "Lid off for now. Got a rice cooker? Same water, press the button, done." },
@@ -61,7 +61,7 @@
         { "id": "dress", "e": ["🥒", "🥄"], "move": "stir", "do": "Give it a spoonful of sauce.", "how": "Toss and leave it alone. Instant pickle vibes." },
         { "id": "scallions", "e": [":green-onion:", "🔪"], "move": "chop", "do": "Slice 5 scallions, nice and thin.", "how": "Greens and whites both. Skip the hairy ends." },
         { "id": "split", "e": [":green-onion:", "🥣"], "move": "drop", "do": "Put them in a heatproof bowl.", "how": "Dry, metal or ceramic. Add a pinch of salt. Hold back a small pinch of scallions for the eggs." },
-        { "id": "mushrooms", "e": ["🍄", "🔪"], "move": "chop", "do": "Slice two big handfuls of mushrooms.", "how": "About as thick as a pencil." },
+        { "id": "mushrooms", "e": ["🍄", "🔪"], "move": "chop", "do": "Slice 2 big handfuls of mushrooms.", "how": "About as thick as a pencil." },
         { "id": "sausage-cut", "e": ["🌭", "🔪"], "move": "chop", "do": "Slice the sausages on a slant.", "how": "Finger-thick. If they're raw, wait: cook them whole to 165°F inside, then slice." }
       ]
     },
@@ -88,7 +88,7 @@
       "name": "Build",
       "color": "#ffc93c",
       "steps": [
-        { "id": "bowls", "e": ["🍚", "🍚"], "move": "drop", "needs": "lid", "do": "Fluff the rice. Fill two bowls.", "how": "About 1½ cups each, or whatever looks like dinner." },
+        { "id": "bowls", "e": ["🍚", "🍚"], "move": "drop", "needs": "lid", "do": "Fluff the rice. Fill 2 bowls.", "how": "About 1½ cups each, or whatever looks like dinner." },
         { "id": "oil-over", "e": ["🍚", ":green-onion:"], "move": "pour", "do": "Spoon the scallion oil on the rice.", "how": "This is the secret. Be generous." },
         { "id": "pile", "e": ["🌭", "🍳", "🍄", "🥒"], "move": "drop", "do": "Pile everything on top.", "how": "Sausage, mushrooms, egg, cucumber. Each gets a corner of the bowl." },
         { "id": "crunch", "e": ["🥜", "🌿"], "move": "shake", "do": "Rain down the peanuts.", "how": "Herbs too, torn up, if you've got them." },

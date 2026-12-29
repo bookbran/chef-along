@@ -112,8 +112,8 @@
             "🔪"
           ],
           "move": "chop",
-          "do": "Chop half a red and half a green pepper.",
-          "how": "About the same size as the onion."
+          "do": "Chop the peppers.",
+          "how": "Half a red pepper and half a green pepper, about the size of the onion pieces."
         },
         {
           "id": "s3",

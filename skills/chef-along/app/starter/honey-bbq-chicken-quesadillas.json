@@ -217,7 +217,7 @@
           ],
           "move": "drop",
           "do": "Chicken over the cheese.",
-          "how": "Split it between the 4."
+          "how": "Split it evenly."
         },
         {
           "id": "s13",
@@ -262,7 +262,7 @@
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Lay in 2 quesadillas.",
+          "same": true, "do": "Lay in 2 quesadillas.",
           "how": "Folded sides together in the middle.",
           "timer": {
             "min": 2,
@@ -294,7 +294,7 @@
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Cook the other 2 the same way.",
+          "do": "Cook the rest the same way.",
           "how": "They cook faster now, since the pan is hot.",
           "canTime": "Second pair"
         }

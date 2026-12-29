@@ -27,7 +27,7 @@
       "name": "Brown butter",
       "color": "#ffd27a",
       "steps": [
-        { "id": "eggs-out", "e": ["🥚", "🥚"], "move": "drop", "do": "Set 2 eggs on the counter.", "how": "They mix better once they lose their chill." },
+        { "id": "eggs-out", "e": ["🥚", "🥚"], "move": "drop", "do": "Set 2 eggs on the counter.", "how": "Cold eggs don't mix in as well." },
         { "id": "butter", "e": ["🧈"], "move": "drop", "do": "Weigh the butter.", "how": "Zero the scale first.", "measure": { "tool": "scale", "amount": "225 g", "also": "2 sticks" } },
         { "id": "brown", "e": ["🧈", "🍳", "🔥"], "move": "sizzle", "do": "Melt it in a light-colored pan.", "how": "Medium heat. The light color lets you see the butter turn." },
         { "id": "swirl", "canTime": "Brown butter", "e": ["🍳", "🔥"], "move": "stir", "do": "Swirl until it's golden brown.", "how": "Foam first, then brown specks and a nutty smell. 5 to 7 minutes. Don't wander off." },

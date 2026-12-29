@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.11.0
+
+Cook for more people, or fewer. Click plus or minus above the ingredients, and we'll change the amounts in the list, the steps and the answers you get. Dinners go one person at a time, from one to twelve. Baking goes by the batch, because nobody can crack two thirds of an egg. We'll remember the numbers you pick, and we put the buttons on the pages you share, too. Fuller pans take longer, so we'll remind you which size the timers are for. Our two big breads only come in one size.
+
+We also made the photo credits smaller. On the first screen, you'll see a small camera and the cook's name on one line. Open the recipe for the full credit and the link to their page.
+
 ## 0.10.0
 
 Switch recipes to cups or grams with the two buttons above the ingredients. Click Grams, and you'll see grams and milliliters, with Celsius next to the oven heat. If you don't have a scale, click Cups, and you can bake with cups and sticks of butter. We'll remember your pick for cooking and your pick for baking. We put the buttons on the pages you share, too. Our two biggest breads stay in grams, because guessing at that much flour goes badly.

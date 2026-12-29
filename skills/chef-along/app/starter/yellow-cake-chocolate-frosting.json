@@ -116,7 +116,7 @@
             ":cake-pan:"
           ],
           "move": "shake",
-          "do": "Butter and flour two 9 inch pans.",
+          "do": "Butter and flour the cake pans.",
           "how": "Tap out the extra flour. A circle of parchment is extra insurance."
         },
         {
@@ -295,8 +295,8 @@
             ":oven:"
           ],
           "move": "steam",
-          "do": "Both pans into the oven.",
-          "how": "Side by side with a gap between them.",
+          "do": "Cake pans into the oven.",
+          "how": "Side by side, with a gap between them.",
           "timer": {
             "min": 26,
             "label": "Cake layers",
@@ -311,7 +311,7 @@
             "🥢"
           ],
           "move": "bounce",
-          "do": "Poke both with a toothpick.",
+          "do": "Poke them with a toothpick.",
           "how": "Clean pick, springy top. Otherwise 3 more minutes."
         },
         {
