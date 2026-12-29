@@ -80,4 +80,4 @@ function list(now) {
     at = Date.now() - next; return kept
   })().finally(() => { asking = null })
 }
-module.exports = { LIST, list, post, read, photoPost, readPhoto, dish }
+module.exports = { LIST, FLAGS, list, post, read, photoPost, readPhoto, dish }
