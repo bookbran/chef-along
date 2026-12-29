@@ -95,52 +95,109 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 #big footer .credit { flex-basis: 7rem; font-size: .95rem !important; }
 #big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
 
-/* the front: what sounds good, with the plates above the box and the recipes below it */
-.front { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 0 2rem; }
-.front > * { width: min(100%, 76rem); margin-inline: auto; padding-inline: 1.6rem; }
-.hello { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; }
-.hello h1 { font-size: clamp(2rem, 5cqw, 3.2rem); text-align: center; }
-.cats { display: flex; justify-content: safe center; gap: .4rem; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: .25rem; }
+/* the front: one big dish to say yes to, then rows of the rest. The box stays up top in one slim line */
+.front { flex: 1; min-height: 0; overflow: hidden auto; padding-bottom: 2.4rem; }
+.front > * { width: min(100%, 78rem); margin-inline: auto; padding-inline: 1.6rem; }
+.top { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; align-items: center; gap: .9rem; padding-block: .8rem .7rem; }
+.brand { flex: none; display: flex; align-items: center; gap: .5rem; font: 400 1.45rem/1 var(--fun); border-radius: 12px; white-space: nowrap; }
+.brand .pot { width: 2.7rem; height: 2.7rem; }
+.brand:hover .pot { filter: brightness(1.2); }
+.front .say { flex: 1; min-width: 0; display: flex; align-items: center; gap: .3rem; background: var(--up); border-radius: 18px; padding: .3rem; }
+.front .say:focus-within { box-shadow: 0 0 0 3px var(--go); }
+.front .say > svg { flex: none; width: 1.5rem; height: 1.5rem; margin-left: .75rem; fill: none; stroke: var(--word); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.front .say:has(.shots) { flex-wrap: wrap; }
+.front .say .shots { flex: 1 0 100%; padding: .3rem; }
+.front .say textarea { flex: 1 1 9rem; width: auto; background: none; font-size: 1.25rem; line-height: 1.3; padding: .55rem .5rem; }
+.front .say textarea:focus-visible { outline: none; }
+.front .say textarea::placeholder { white-space: nowrap; }
+.front .say .row { flex: none; gap: .3rem; }
+.front .say .tool { width: 2.7rem; height: 2.7rem; background: none; }
+.front .say .tool:hover { background: var(--up2); }
+.front .say .tool[aria-pressed="true"] { background: var(--press); }
+.front .say .main { min-height: 2.7rem; padding-block: .4em; border-radius: 13px; }
+.front .say:not(:has(.shots)):has(textarea:placeholder-shown) .main { display: none; } /* nothing to send yet */
+.top > .quiet { flex: none; background: var(--up); padding-block: .95rem; border-radius: 16px; }
+.top > .quiet:hover { background: var(--up2); }
+.tab .top { padding-right: 9rem; }
+.app:has(.front) .corner { opacity: 1; right: max(1.2rem, (100cqw - 78rem) / 2 + 1.6rem); }
+.app:has(.front) .corner .tool { box-shadow: none; background: var(--up); }
+.finds { padding-top: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+
+.hero { --dish: min(26rem, 49cqh, 38cqw); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 0 2.2rem 0 2.8rem; margin-block: calc(var(--dish) * .04); border-radius: 34px; min-height: calc(var(--dish) * .92); background: var(--part); color: #2c1020; }
+.idea { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .45rem; padding-block: 1.2rem; container-type: inline-size; }
+.idea .ask { font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+.idea h1 { font-size: clamp(2.2rem, min(290cqw / var(--n), 9.4cqh), 5.6rem); line-height: .98; margin-bottom: .35rem; }
+.idea .line { font-size: 1.3rem; line-height: 1.3; font-weight: 600; text-wrap: pretty; max-width: 34rem; }
+.idea .facts { font-size: 1.1rem; font-weight: 700; }
+.idea .do { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; width: 100%; }
+.idea .main { background: #2c1020; color: #fff1e0; white-space: nowrap; flex: none; font-size: 1.5rem; padding: .7em 1em; }
+.idea .quiet { flex: none; box-shadow: inset 0 0 0 .14rem currentColor; color: inherit; font-size: 1.15rem; font-weight: 800; padding: .95rem 1.1rem; border-radius: 16px; }
+.idea .quiet:hover { background: rgba(44,16,32,.13); }
+@container (max-width: 640px) { .idea .do { flex-wrap: wrap; } .hero .idea .by { margin-left: 0; } }
+.hero .big-dish { border-radius: 50%; }
+.hero .plate { width: var(--dish); transition: transform .35s cubic-bezier(.2,.9,.3,1.4); }
+.hero .plate .em { font-size: 56cqw; }
+.hero .big-dish:hover .plate { transform: rotate(-4deg) scale(1.02); }
+.hero .by { flex: 0 1 auto; margin-left: auto; padding-left: .8rem; font-size: .95rem; font-weight: 700; min-width: 0; white-space: nowrap; }
+.hero .by span { min-width: 0; }
+.hero:has(.photo.here) .by { display: flex; }
+
+/* bring a recipe: an empty plate, waiting for theirs */
+.yours { display: flex; align-items: center; gap: .8rem 1.3rem; padding: 1rem 1.3rem; border-radius: 28px; background: var(--up); }
+.yours .empty { flex: none; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; border: .22rem dashed var(--word); color: var(--word); }
+.yours .empty svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.yours > div { flex: 1 1 17rem; min-width: 0; }
+.yours h2 { font-size: 1.65rem; line-height: 1.08; text-wrap: balance; }
+.yours p { color: var(--dim); font-size: 1.12rem; line-height: 1.3; margin-top: .25rem; text-wrap: pretty; }
+.yours form { flex: 0 1 25rem; display: flex; gap: .5rem; min-width: 0; }
+.yours input { flex: 1; min-width: 0; background: var(--bg); color: var(--ink); border: 0; border-radius: 14px; padding: .75rem 1rem; font: 600 1.15rem/1.2 var(--read, inherit); font-family: inherit; }
+.yours input::placeholder { color: var(--dim); opacity: 1; }
+.yours input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--go); }
+.yours form .main { flex: none; font-size: 1.15rem; padding: .6em .9em; border-radius: 14px; white-space: nowrap; }
+.yours form:not(:has(input:placeholder-shown)) .quiet { display: none; }
+.yours form:has(input:placeholder-shown) .main { display: none; } /* nothing to send yet */
+.yours form .quiet { flex: none; background: var(--up2); border-radius: 14px; font-size: 1.1rem; padding: .6rem .95rem; white-space: nowrap; }
+.yours form .quiet:hover { filter: brightness(1.12); }
+
+.cats { display: flex; justify-content: space-between; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; }
 .cats::-webkit-scrollbar, .row-of::-webkit-scrollbar { display: none; }
-.cats button { flex: none; display: grid; justify-items: center; gap: .4rem; min-width: 5.2rem; padding: .6rem .45rem .55rem; border-radius: 18px; background: var(--up); color: var(--word); font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; transition: background .15s; }
-.cats button:hover { background: var(--up2); }
-.cats .plate { width: 3.5rem; box-shadow: inset 0 0 0 3px rgba(255,255,255,.4); transition: transform .25s cubic-bezier(.2,.9,.3,1.5); }
+.cats button { flex: 1 0 auto; display: grid; justify-items: center; gap: .5rem; min-width: 4.7rem; padding: .3rem .1rem; border-radius: 18px; font-weight: 700; font-size: 1.08rem; line-height: 1.1; text-align: center; white-space: nowrap; }
+.cats .plate { width: 4.3rem; box-shadow: inset 0 0 0 .22rem rgba(255,255,255,.42); transition: transform .25s cubic-bezier(.2,.9,.3,1.5); }
 .cats .plate .em, .card .plate .em { font-size: 56cqw; }
-.cats button:hover .plate { transform: rotate(-8deg) scale(1.05); }
-.cats button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); }
-.front .say { width: min(100%, 54rem); display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; background: var(--up); border-radius: 24px; padding: .6rem; }
-.front .say .shots { flex: 1 0 100%; padding: .2rem; }
-.front .say textarea { flex: 1 1 16rem; width: auto; font-size: 1.3rem; line-height: 1.3; min-height: 3.2rem; padding: .75rem .9rem; border-radius: 16px; }
-.front .say .row { flex: none; gap: .4rem; margin-left: auto; }
-.front .say .main { min-height: 3.2rem; padding-block: .5em; border-radius: 16px; white-space: nowrap; }
-.finds { padding-top: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-.from { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; }
-.from button { padding: .5rem .9rem; border-radius: 12px; font-weight: 700; color: var(--word); background: var(--up); }
-.from button:hover { background: var(--up2); }
-.from button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); }
-.from small { font-size: .9rem; margin-left: .3rem; opacity: .85; }
-.found { font: 400 1.5rem/1.15 var(--fun); text-align: center; text-wrap: balance; }
-.found + p { text-align: center; color: var(--dim); font-size: 1.15rem; margin-top: .4rem; }
-.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
-.group header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.6rem; }
-.group h2 { font-size: 1.6rem; }
-.row-of { display: flex; gap: .8rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; scroll-snap-type: x proximity; }
-.row-of .card { flex: 0 0 12.4rem; scroll-snap-align: start; scroll-margin: .3rem; }
-.all-of { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.4rem, 12.4rem)); justify-content: center; gap: .8rem; }
-.card { background: var(--up); border-radius: 20px; padding: .5rem .5rem .9rem; display: flex; flex-direction: column; gap: .65rem; transition: transform .18s, background .15s; }
-.card:hover { background: var(--up2); transform: translateY(-.2rem); }
-.dish { display: grid; place-items: center; padding: .7rem .5rem; border-radius: 15px; background: color-mix(in srgb, var(--part) 30%, var(--up)); }
-.card .plate { width: 8.6rem; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
-.card:hover .plate { transform: rotate(-6deg) scale(1.05); }
-.card .words-of { padding: 0 .5rem; display: grid; gap: .3rem; }
-.card b { font-weight: 800; font-size: 1.18rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
-.card small { font-size: .92rem; line-height: 1.25; color: var(--dim); }
+.cats button:hover .plate { transform: rotate(-8deg) scale(1.07); }
+.cats button[aria-pressed="true"] { color: var(--word); }
+.cats button[aria-pressed="true"] .plate { outline: .28rem solid var(--press); outline-offset: .2rem; }
+.found { font: 400 2rem/1.1 var(--fun); text-wrap: balance; }
+.found + p { color: var(--dim); font-size: 1.2rem; margin-top: .4rem; }
+.group { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .8rem; }
+.group header, .page { display: flex; align-items: center; gap: .3rem 1rem; min-height: 2.8rem; }
+.group header { justify-content: space-between; }
+.group h2 { font-size: 2rem; }
+.page { flex-wrap: wrap; }
+.page h1 { font-size: 3rem; }
+.page span { color: var(--dim); font-weight: 700; font-size: 1.2rem; }
+.page .quiet { background: var(--up); margin-right: .3rem; }
+.page .quiet:hover { background: var(--up2); }
+.few { display: flex; flex-wrap: wrap; gap: 1.9rem 3rem; }
+.few .group { flex: none; max-width: 100%; }
+.row-of { display: flex; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; scroll-snap-type: x proximity; }
+.row-of .card { flex: 0 0 14.1rem; scroll-snap-align: start; scroll-margin: .3rem; }
+.all-of { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.4rem, 1fr)); gap: 1.6rem 1.1rem; }
+.put-away { justify-self: center; }
+.card { border-radius: 24px; display: flex; flex-direction: column; gap: .7rem; }
+.dish { display: grid; place-items: center; padding: .9rem; border-radius: 24px; background: color-mix(in srgb, var(--part) 30%, var(--up)); transition: background .15s; }
+.card:hover .dish { background: color-mix(in srgb, var(--part) 48%, var(--up)); }
+.card .plate { width: 100%; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+.card:hover .plate { transform: rotate(-5deg) scale(1.04); }
+.card .words-of { padding: 0 .3rem; display: grid; gap: .3rem; }
+.card b { font-weight: 800; font-size: 1.3rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
+.card small { font-size: 1.02rem; line-height: 1.25; color: var(--dim); }
 /* who took the photo, or shared the recipe: one quiet line, always */
-.card .sig { font-size: .78rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .sig { font-size: .84rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .by { align-items: center; gap: .32rem; }
 .by span { overflow: hidden; text-overflow: ellipsis; }
 .by svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
-.card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--bg); overflow: hidden; margin-top: .2rem; }
+.card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--up); overflow: hidden; margin-top: .2rem; }
 .card .so-far i { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--go); }
 
 /* one recipe, open: laid out like the steps that follow it */
@@ -273,16 +330,18 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .pot { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pot); flex: none; }
 
 /* the back and forth */
-.sheet.talk { top: 1rem; }
-.sheet.talk h2 { font-size: 1.7rem; }
-.talk small { display: block; color: var(--dim); font-size: 1rem; margin-bottom: .15rem; }
-.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem; padding-right: .4rem; }
+.sheet.talk { width: min(100% - 2rem, 52rem); margin: 0 auto; padding-block: .9rem 1rem; gap: .7rem; } /* as wide as a comfortable line, as tall as the talk */
+.sheet.talk h2 { font-size: 1.45rem; line-height: 1.2; }
+.talk small { color: var(--dim); font-size: 1rem; margin-right: .5rem; }
+.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; padding-right: .4rem; }
 .thread > :first-child { margin-top: auto; }
-.you { align-self: flex-end; max-width: 80%; background: var(--up2); border-radius: 18px 18px 5px 18px; padding: .7rem 1.1rem; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.you { align-self: flex-end; max-width: 80%; background: var(--up2); border-radius: 18px 18px 5px 18px; padding: .5rem 1rem; font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 .me { display: flex; gap: 1rem; align-items: flex-start; }
+.me > div { flex: 1; min-width: 0; }
 .me .pot { width: 3.2rem; height: 3.2rem; }
-.me p { font-size: 1.75rem; line-height: 1.34; font-weight: 650; max-width: 32ch; text-wrap: pretty; padding-top: .3rem; white-space: pre-line; }
-.me .main { font-size: 1.15rem; border-radius: 12px; margin-top: .8rem; }
+.me p { font-size: 1.7rem; line-height: 1.3; font-weight: 650; text-wrap: pretty; padding-top: .3rem; white-space: pre-line; }
+.me .main { display: flex; width: fit-content; font-size: 1.15rem; border-radius: 12px; margin: .8rem 0 0 auto; white-space: nowrap; }
+.me .foot .main { margin-left: 0; }
 .me.thinking .pot { animation: shake .6s infinite; }
 .me.thinking p { color: var(--dim); }
 /* the wheel: it turns around whatever is being worked on */
@@ -299,8 +358,8 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .news { padding: .35rem .5rem .35rem .8rem; color: var(--ink); }
 .news small { display: block; font-size: .92rem; line-height: 1.2; color: var(--dim); }
 .news .main { font-size: 1.1rem; border-radius: 10px; white-space: nowrap; }
-.talk .chips { display: flex; gap: .5rem; overflow-x: auto; flex: none; scrollbar-width: none; }
-.talk .chips button { grid-row: 1; padding: .55rem .8rem; font-size: 1.05rem; white-space: nowrap; flex: none; }
+.talk .chips { margin-top: .85rem; display: flex; gap: .5rem; overflow-x: auto; flex: none; scrollbar-width: none; }
+.talk .chips button { grid-row: 1; padding: .55rem .8rem; font-size: 1.05rem; white-space: nowrap; flex: 1 0 auto; justify-content: center; }
 .talk .chips .em { font-size: 1.3rem; }
 .bar { flex: none; display: flex; align-items: flex-end; gap: .3rem; padding: .7rem 1.4rem 1.1rem; }
 .bar .next { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: .55rem; min-width: 0; }
@@ -310,7 +369,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 /* a drawer over the foot */
 .sheet { position: absolute; inset: auto 1rem 1rem; max-height: calc(100% - 2rem); background: var(--up); border-radius: 24px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 1rem 3rem rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 1rem; z-index: 3; }
 .app { overflow: hidden; }
-/* how many people, and cups or grams */
+/* how many servings, and cups or grams */
 .dials { flex: 1 0 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem .7rem; }
 .dials:empty { display: none; }
 .sizes { display: inline-flex; align-items: center; background: var(--up2); border-radius: 12px; padding: .2rem; min-width: 0; }
@@ -324,7 +383,28 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .heads button { background: var(--up2); font-size: 1rem; padding: .5rem .85rem; }
 .heads button:hover { background: var(--up2); filter: brightness(1.12); }
 .heads > span { flex: 0 1 auto; min-width: 0; }
-.heads.tuned { flex-wrap: nowrap; justify-content: space-between; }
+.heads.tuned { justify-content: space-between; }
+.heads.tuned > span:first-child { flex: 1 1 16rem; }
+.heads .acts-of { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.heads .acts-of svg { width: 1.2rem; height: 1.2rem; }
+.heads b { color: var(--ink); font-weight: 750; }
+.heads.passed { padding: .8rem .9rem; border-radius: 16px; background: var(--up2); }
+.heads.passed > span:first-child { flex: 1 1 20rem; }
+.heads.passed .quiet { background: var(--up); }
+.heads.passed.rework > span:first-child { flex-basis: 12rem; }
+.sheet.fit .foot .quiet { background: var(--up2); padding: .7em 1em; }
+.heads.at-it { flex-wrap: nowrap; }
+.heads.at-it .wheel { margin: .3rem; }
+.heads.passed.at-it > span { flex: 0 1 auto; }
+.heads.passed.at-it > .wheel { flex: none; }
+.sheet.fit .line { font-size: 1.4rem; line-height: 1.4; text-wrap: pretty; }
+.heads .quiet[aria-pressed="true"] { background: var(--up2); color: var(--ink); }
+.heads button.main { background: var(--press); }
+.goes { max-height: 38vh; overflow-y: auto; margin: .9rem 0; padding: .9rem 1.1rem; border-radius: 16px; background: var(--up2); font-size: 1.05rem; line-height: 1.35; }
+.goes ul { margin: 0; padding: 0; }
+.goes li { list-style: none; margin-top: .6rem; }
+.goes small { display: block; color: var(--dim); font-size: .95rem; }
+.goes .new { color: var(--steam); font-size: .9rem; font-weight: 750; }
 .heads a { color: inherit; font-weight: 750; text-underline-offset: .2em; }
 .heads .pot { width: 1.7rem; height: 1.7rem; flex: none; }
 .sheet .set { display: grid; gap: .5rem; }
@@ -335,6 +415,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .units button:hover { color: var(--word); }
 .units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sheet.talk header { align-items: flex-start; }
 .sheet h2 { font-size: 2rem; }
 .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
 .quick button { color: var(--word); background: var(--up2); border-radius: 14px; padding: 1rem; font-size: 1.25rem; font-weight: 700; display: flex; gap: .7rem; align-items: center; line-height: 1.15; }
@@ -343,7 +424,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .mins { grid-template-columns: repeat(5, 1fr); }
 .mins button { flex-direction: column; gap: 0; align-items: center; font-size: 1.1rem; }
 .mins b { font: 400 2.8rem/1 var(--fun); }
-.sheet form { display: flex; gap: .6rem; }
+.sheet form { display: flex; align-items: center; gap: .6rem; }
 .sheet input { font-size: 1.35rem; padding: .9rem 1rem; }
 .sheet form .main { font-size: 1.4rem; border-radius: 12px; }
 
@@ -420,6 +501,13 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 .toast { position: absolute; left: 50%; bottom: 7rem; translate: -50% 0; background: var(--ink); color: var(--bg); padding: .8rem 1.2rem; border-radius: 12px; font-size: 1.1rem; font-weight: 700; z-index: 6; }
 
 @container app (max-width: 1150px) {
+  .top > .quiet { padding: .8rem; border-radius: 50%; }
+  .top > .quiet span, .idea .line { display: none; }
+  .yours { flex-wrap: wrap; }
+  .yours form { flex: 1 1 100%; }
+  .cats { gap: 0; }
+  .cats button { font-size: 1rem; min-width: 4.6rem; }
+  .top > .quiet svg { width: 1.5rem; height: 1.5rem; }
   .bar.busy .quiet svg + span { display: none; }
   .bar.busy .quiet svg { width: 1.7em; height: 1.7em; }
 }
@@ -446,6 +534,37 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .bar .quiet svg { width: 1.7em; height: 1.7em; }
   .plan { padding: .6rem 1rem 1rem; }
   .front > * { padding-inline: 1rem; }
+  .top { flex-wrap: wrap; gap: .5rem; padding-block: .5rem .6rem; }
+  .tab .top { padding-right: 1rem; }
+  .tab .top > .quiet { margin-right: 6rem; }
+  .front .say { order: 3; flex-basis: 100%; }
+  .front .say textarea { font-size: 1.1rem; }
+  .top > .quiet { margin-left: auto; padding: .5rem; }
+  .finds { gap: 1.5rem; }
+  .hero { --dish: min(74cqw, 38cqh); height: auto; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; padding: 1.2rem 1.1rem 1.3rem; margin-block: 0; border-radius: 28px; }
+  .hero .big-dish { order: -1; }
+  .idea { justify-items: center; text-align: center; gap: .4rem; }
+  .idea .ask { font-size: 1.15rem; }
+  .idea { width: 100%; padding: 0; }
+  .idea h1 { font-size: clamp(2rem, 12cqw, 3.4rem); }
+  .idea .do { flex-wrap: wrap; justify-content: center; }
+  .hero .by { padding: .2rem 0 0; flex-basis: 100%; justify-content: center; }
+  .app:has(.front) .corner { top: calc(var(--rails, 0px) + .6rem); }
+  .idea .main { font-size: 1.45rem; }
+  .yours { padding: 1.1rem; gap: .8rem 1rem; }
+  .yours > div { flex-basis: 60%; }
+  .yours .empty { width: 3.8rem; height: 3.8rem; }
+  .yours h2 { font-size: 1.4rem; }
+  .yours p { font-size: 1.05rem; }
+  .yours form { flex-wrap: wrap; }
+  .yours input, .yours form .quiet, .yours form .main { flex: 1 1 100%; justify-content: center; }
+  .cats { justify-content: flex-start; margin-inline: -1rem; padding-inline: 1rem; }
+  .cats button { flex: none; min-width: 5rem; }
+  .cats .plate { width: 3.9rem; }
+  .group h2 { font-size: 1.7rem; }
+  .page h1 { font-size: 2.2rem; }
+  .page .quiet { flex: none; margin: 0; padding: .7rem; border-radius: 50%; }
+  .page .quiet span { display: none; }
   .stage.look { display: flex; flex-direction: column; align-items: stretch; gap: .9rem; padding: .7rem 1rem 0; }
   .about { flex: none; grid-template: auto / 5.4rem minmax(0, 1fr); align-items: center; }
   .serve { height: 5.4rem; }
@@ -462,16 +581,10 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 }
 @container app (max-width: 480px) {
   .bar { padding-inline: .9rem; flex-wrap: wrap; }
-  .hello h1 { padding-inline: 2.6rem; }
-  .cats { justify-content: flex-start; width: calc(100% + 2rem); max-width: none; padding-inline: 1rem; }
-  .front .say textarea { flex-basis: 100%; }
-  .front .say .row { width: 100%; }
-  .from { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
-  .from button { flex: none; }
   .row-of { margin-inline: -1rem; padding-inline: 1rem; scroll-padding: 1rem; }
-  .row-of .card { flex-basis: 10.6rem; }
-  .all-of { grid-template-columns: 1fr 1fr; }
-  .all-of .card .plate, .row-of .card .plate { width: 8.2rem; }
+  .row-of .card { flex-basis: 11.4rem; }
+  .all-of { grid-template-columns: 1fr 1fr; gap: 1.3rem .8rem; }
+  .dish { padding: .6rem; }
   .peek-in { flex-wrap: wrap; justify-content: flex-end; }
   .peek-in p { flex: 1 1 60%; }
   .bar .quiet { padding: .6rem .4rem; }
@@ -483,10 +596,18 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .heads button { white-space: normal; text-align: left; }
 }
 @container app (max-height: 740px) and (min-width: 761px) {
-  .front { padding-top: .6rem; }
-  .hello { gap: .6rem; }
-  .hello h1 { font-size: 2.2rem; }
-  .cats .plate { width: 2.9rem; }
+  .top { padding-block: .6rem .4rem; }
+  .finds { padding-top: .2rem; gap: .9rem; }
+  .hero { --dish: min(26rem, 44cqh, 38cqw); }
+  .yours { padding-block: .6rem; }
+  .yours .empty { width: 3.4rem; height: 3.4rem; }
+  .yours h2 { font-size: 1.45rem; }
+  .hero { --dish: min(26rem, 41cqh, 38cqw); }
+  .cats .plate { width: 3.5rem; }
+  .cats button { gap: .3rem; }
+  .group { gap: .5rem; }
+  .group header { min-height: 2.4rem; }
+  .idea { padding-block: .85rem .95rem; gap: .35rem; }
   .plan .say textarea { height: 3rem; }
   .foot .main { font-size: 1.4rem; }
 }
@@ -655,7 +776,6 @@ html.shared .done h1 { font-size: 3.2rem; }
   .done h1 { font-size: 2.6rem; }
   .done > .plate { width: min(11rem, 24cqh); }
   .done p { font-size: 1.3rem; }
-  .tab .hello h1 { width: 100%; text-align: left; padding: 0 6.4rem 0 0; }
   .bar.busy .quiet { padding-inline: .32rem; }
   .sheet input { font-size: 1.15rem; padding-inline: .8rem; }
   .sheet form .main { font-size: 1.25rem; padding-inline: .9em; }
@@ -664,6 +784,12 @@ html.shared .done h1 { font-size: 3.2rem; }
 /* phones: the plate goes up top in the middle, with the name under it */
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) {
   .add-photo { width: 2rem; height: 2rem; right: -8%; bottom: -8%; }
+  .sheet.talk { padding: 1rem; width: auto; inset-inline: .5rem; bottom: .5rem; }
+  .talk small { display: block; }
+  .me { gap: .6rem; }
+  .me .pot { width: 2.2rem; height: 2.2rem; }
+  .me p { font-size: 1.45rem; padding-top: .15rem; }
+  .me .main { font-size: 1.05rem; padding-inline: .8em; }
   .add-photo svg { width: 1.1rem; height: 1.1rem; }
   .look:has(.photo.here) .about { grid-template: auto auto auto auto / minmax(0, 1fr); gap: .35rem; }
   .look:has(.photo.here) .serve { height: min(54cqw, 26cqh); margin-top: -2.6rem; }
@@ -696,6 +822,13 @@ html.shared .done h1 { font-size: 3.2rem; }
 /* a phone on its side */
 @container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) {
   .bar { padding: .2rem 1rem .5rem; align-items: center; }
+  .sheet.talk { max-height: calc(100% - 1rem); bottom: .5rem; padding: .7rem 1rem; gap: .6rem; }
+  .sheet.talk h2 { font-size: 1.25rem; }
+  .talk small, .talk .chips { display: none; }
+  .talk .x { padding: 0; }
+  .talk input { padding-block: .5rem; }
+  .me .pot { width: 2.2rem; height: 2.2rem; }
+  .me p { font-size: 1.4rem; line-height: 1.28; padding-top: .15rem; }
   .bar .main { font-size: 1.4rem; }
   .bar .next { flex-direction: row; align-items: center; gap: .8rem; }
   .bar .peek { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
@@ -1020,13 +1153,13 @@ else root.Art = Art
   if (typeof module !== 'undefined') module.exports = Measure; else root.Measure = Measure
 })(typeof self !== 'undefined' ? self : this)
 
-;// More people, or fewer: the same recipe, grown or shrunk.
+;// More servings, or fewer: the same recipe, grown or shrunk.
 //
 // Like measure.js, this hands back a copy to read, and the saved recipe never changes.
-// Dinners go one person at a time. Baking goes by the batch, since eggs and pans don't
+// Dinners go one serving at a time. Baking goes by the batch, since eggs and pans don't
 // come in thirds. Bread that lives by its schedule, two loaves at a time, stays put.
 //
-//   Portions.sizes(r)     [{ k: 1, say: '4 people' }, …], or just one when it can't change
+//   Portions.sizes(r)     [{ k: 1, say: '4 servings' }, …], or just one when it can't change
 //   Portions.at(r, k)     the recipe times k, amounts and timers included, with what the
 //                         buttons need: k, sizes, at (which of them), and heads (what to watch)
 //
@@ -1049,7 +1182,7 @@ else root.Art = Art
   const fit = (w, n) => n > 1 && word(n) !== '1' ? many(w) : one(w)
   // the things a kitchen counts. Half a lime is fine, and half an egg isn't
   const HALVES = 'limes?|lemons?|onions?|peppers?|cucumbers?|carrots?|apples?|avocados?|shallots?|cans?|box(?:es)?|cartons?|tubs?|packs?|packets?|blocks?|bunch(?:es)?|bags?|heads?|handfuls?|fistfuls?|sticks?|pieces?|rounds?|quarts?|pints?|ones?'
-  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|people|person|jars?|circles?|balls?|nests?|wells?'
+  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|servings?|people|person|jars?|circles?|balls?|nests?|wells?'
   const PACKED = /^(can|box|carton|tub|pack|packet|round)(s|es)?$/i
   const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : /^sticks?$/i.test(name) ? Math.max(.5, near(n, .5)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
 
@@ -1130,7 +1263,7 @@ else root.Art = Art
   }
 
   // ── timers ──
-  // Most timers don't care how many people are coming: noodles, rests, ovens. Those are marked
+  // Most timers don't care how much is cooking: noodles, rests, ovens. Those are marked
   // "grow": "same". A timer marked "some" sits in a fuller pot, so it gets a little longer and never shorter. "lots" is
   // for food that has to cook down, like a glaze or a pile of onions. No cookbook gives exact
   // numbers for this, so these are modest, and the step still says what to look for.
@@ -1153,17 +1286,21 @@ else root.Art = Art
   const PAN = /\b(pans?|dish|plate|skillet)\b/i
   const pansOf = r => r.need.filter(x => /^\d*$/.test(x.a || '') && !/roasting|nonstick/i.test(x.n) && (r.kind === 'bake' ? PAN : /baking dish/i).test(x.n))
   const each = r => pansOf(r).filter(x => !/muffin/i.test(x.n))
-  const say = (r, k) => k === 1 ? r.serves : text(r.serves.replace(/ at a party$/, ''), k, false)
+  // Older recipes say how many people they feed, and we show servings, since four of them
+  // might be one person's lunches. The saved recipe keeps its words, because steps other
+  // cooks wrote for it are matched to exactly what it says.
+  const servings = t => String(t || '').replace(/(\S+) (?:hungry )?(?:people|person)\b(?: at a party)?/gi, (_, n) => n + (n === '1' || /^one$/i.test(n) ? ' serving' : ' servings'))
+  const say = (r, k) => servings(k === 1 ? r.serves : text(r.serves.replace(/ at a party$/, ''), k, false))
   const base = r => { const m = new RegExp(`${R}`).exec(r.serves || ''); return m ? num(m[0].match(new RegExp(N))[0]) : 0 }
   function sizes(r) {
-    const n = base(r); if (!n || fixed(r)) return [{ k: 1, say: r.serves }]
+    const n = base(r); if (!n || fixed(r)) return [{ k: 1, say: servings(r.serves) }]
     const batch = home(r) === 'grams' || r.kind === 'bake' || each(r).length
     const eggs = r.need.filter(x => /\beggs?\b/i.test(x.n)).map(x => parseFloat(x.a)).filter(Boolean)
     const ks = batch ? [...(Number.isInteger(n / 2) && !each(r).length && eggs.every(e => e % 2 === 0) ? [.5] : []), 1, 2, 3]
       : Array.from({ length: Math.max(12, n * 2) }, (_, i) => (i + 1) / n)
-    return ks.map(k => ({ k, say: say(r, k).replace(/^about |,.*| at a party$|hungry /gi, '') }))
+    return ks.map(k => ({ k, say: say(r, k).replace(/^about |,.*/gi, '') }))
   }
-  function note(r, k) { const now = r.serves.replace(/hungry |^about |,.*/gi, '')
+  function note(r, k) { const now = servings(r.serves).replace(/^about |,.*/gi, '')
     if (k === 1) return ''
     if (each(r).length) return `Use ${k === 2 ? 'twice' : 'three times'} the pans.${moved(r, k).length ? ' We changed the timers that need it.' : ' The timers stay the same.'}`
     if (r.kind === 'bake') return k > 1 ? 'Timers are for one batch at a time.' : ''
@@ -1173,9 +1310,9 @@ else root.Art = Art
     return k >= 1.5 ? `Timers are for ${now}. Fuller pans take longer.` : k <= .6 ? `Timers are for ${now}. Less food cooks faster.` : ''
   }
   function show(r, k) {
-    if (!k || k === 1) return r
+    if (!k || k === 1) return { ...r, serves: servings(r.serves), need: r.need.map(x => x.a ? { ...x, a: servings(x.a) } : x) }
     const exact = home(r) === 'grams' || r.kind === 'bake', pans = k > 1 ? pansOf(r) : []
-    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: text(x.a, k, exact, x.n) })
+    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: servings(text(x.a, k, exact, x.n)) })
     const one = s => {
       if (s.same) return s
       const how = [text(s.how, k, exact), s.pans && room(k)].filter(Boolean).join(' ')
@@ -1191,7 +1328,7 @@ else root.Art = Art
     return { ...show(r, all[i].k), k: all[i].k, sizes: all, at: i, heads: note(r, all[i].k) }
   }
 
-  const Portions = { sizes, show, note, at }
+  const Portions = { sizes, show, note, at, servings }
   if (typeof module !== 'undefined') module.exports = Portions; else root.Portions = Portions
 })(typeof self !== 'undefined' ? self : this)
 
@@ -1259,7 +1396,7 @@ function move(s, b, { find, made }) {
   if (rid && !r) throw new Error('no recipe called ' + rid)
   if (r) ready(s, r)
   const place = step => {
-    s.at = { recipe: r.id, step }; s.places[r.id] = step
+    s.at = { recipe: r.id, step }; s.places[r.id] = step; s.when = { ...s.when, [r.id]: Date.now() }
     // walking onto the step a ringing timer was asking for answers that timer
     s.timers = s.timers.filter(t => !(t.recipe === r.id && t.endsAt <= Date.now() && target(s, r, t) === step))
   }
@@ -1270,7 +1407,7 @@ function move(s, b, { find, made }) {
     return true
   }
   const forget = () => {
-    for (const k of ['places', 'done', 'past', 'back', 'got']) delete s[k][r.id]
+    for (const k of ['places', 'done', 'past', 'back', 'got', 'when']) delete s[k]?.[r.id]
     if (s.at && s.at.recipe === r.id) s.at = null
     s.timers = s.timers.filter(t => t.recipe !== r.id)
     for (const k of Object.keys(s.talk)) if (k.startsWith(r.id + '/')) delete s.talk[k]
@@ -1347,6 +1484,8 @@ const I = {
   need: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.6zM8 9l3-6m5 6-3-6"/></svg>',
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  look: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>',
+  again: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 4v7h-7"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg>',
@@ -1397,7 +1536,7 @@ const findShared = id => id === SHARED.id ? Portions.at(SHARED, sizes[id]) : nul
 // its own answer, so somebody who weighs flour can still splash the soy sauce
 let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
 const unitsOf = r => units[Measure.home(r)] || Measure.home(r)
-// how many people it feeds. The kitchen keeps the answer (sized in server.js), and a shared page keeps its own here
+// how many servings to make. The kitchen keeps the answer (sized in server.js), and a shared page keeps its own here
 let sizes = {}; try { sizes = JSON.parse(localStorage.cookSizes || '{}') } catch {}
 const inUnits = r => Measure.show(r, unitsOf(r))
 const unitsPick = r => Measure.fixed(r) ? '' : `<div class="units" role="group" aria-label="Measure in">${[['cups', 'Cups'], ['grams', 'Grams']].map(([v, n]) => `<button data-do="units" data-v="${v}" aria-pressed="${unitsOf(r) === v}">${n}</button>`).join('')}</div>`
@@ -1408,15 +1547,34 @@ function sizePick(r) {
 }
 // both sit over the ingredients, on the recipe and while you cook
 const dials = r => `<div class="dials">${sizePick(r)}${unitsPick(r)}</div>`
+const writtenFor = r => esc(r.sizes.find(x => x.k === 1).say)
+// Nobody has gone over the steps for this size yet, so we ask once before they start.
+// Saying no counts for that size until the page closes.
+const asIs = new Set()
+const unfit = r => !SHARED && r.k !== 1 && !r.tuned && !asIs.has(r.id + r.k) && !!(K.answers || stepsFor(r))
+function fitSheet(r) {
+  const many = esc(r.sizes[r.at].say), job = K.plan.jobs[`tune:${r.id}:${r.k}`], found = stepsFor(r), go = verb(r)
+  const asis = say => `<button class="quiet" data-do="start" data-v="as-is">${say}</button>`, title = `Rewrite the steps for ${many}?`
+  if (job && !job.error) return ['One minute, chef', `<div class="me thinking"><span class="wheel">${POT}</span><div><p>I'm going over the steps for ${many}. Then we ${go}.</p><p class="facts">${esc(job.doing)}.</p></div></div><div class="foot">${asis('Start now')}</div>`]
+  if (job) return ['That one got away from me', `<p class="line">Want me to try again? You can also ${go} with the steps you have. We already changed the amounts.</p><div class="foot">${asis(`Just ${go}`)}<button class="main" data-do="tune">Try again</button></div>`]
+  const why = `This recipe makes ${writtenFor(r)}. We already changed the amounts.`
+  if (found) return [`Want steps for ${many}?`, `<p class="line">This recipe makes ${writtenFor(r)}. We changed the amounts, and ${theirs(found) ? 'you' : esc(found.by)} already shared steps for this size.</p><div class="foot">${asis('No thanks')}${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}<button class="main" data-do="fit-steps" data-v="${found.n}">Use these steps ${I.next}</button></div>`]
+  return [title, `<p class="line">${why} Your AI can work out the pans and batches, too, and then we'll start.</p><div class="foot">${asis('No thanks')}<button class="main" data-do="tune">Rewrite the steps ${I.next}</button></div>`]
+}
 // at a new size: what to watch, and the way to have your AI go over the steps
 function sizeNote(r) {
   if (r.k === 1) return ''
   const many = esc(r.sizes[r.at].say), job = !SHARED && K.plan.jobs[`tune:${r.id}:${r.k}`], heads = r.heads ? `<span>${esc(r.heads)}</span>` : ''
   if (SHARED) return `<div class="heads">${heads}<span>Get Chef Along in <a href="${HOME}">Astrolabe</a>, and your AI can rewrite these steps for ${many}.</span></div>`
-  if (r.tuned) return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}</span><button class="quiet" data-do="untune">Undo</button></div>`
-  if (job && !job.error) return `<div class="heads"><span>I'm going over the steps for ${many}. You can start cooking.</span></div>`
+  const undo = '<button class="quiet" data-do="untune">Undo</button>'
+  if (r.tuned) { const by = r.stepsBy, mine = by?.name === K.share.account.login
+    return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}${by ? ` <b>${mine ? 'You shared these steps.' : 'Steps by ' + esc(by.name) + '.'}</b>` : ''}</span><span class="acts-of">${by ? mine ? '' : heartOf(by.n, cooksSteps.find(s => s.n === by.n)?.hearts) + flagOf(by.n, by.name) : r.give ? `<button class="quiet" data-do="give">${sentSteps(r)?.same ? I.tick : I.send}<span>${sentSteps(r)?.same ? 'Shared' : 'Share these steps'}</span></button>` : ''}${undo}</span></div>` }
+  if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm going over the steps for ${many}.</b> ${esc(job.doing)}.</span></div>`
+  // somebody's AI already did it for this many servings, so nobody has to ask one again
+  const found = stepsFor(r)
+  if (found) return `<div class="heads passed"><span><b>${theirs(found) ? 'You' : esc(found.by)} already shared steps for ${many}.</b>${found.say ? ` “${esc(found.say)}”` : ''}${found.extra.length ? ` You'll also need: ${esc(found.extra.join(', '))}.` : ''}${found.hearts ? ` ${found.hearts}\u00a0${found.hearts === 1 ? 'heart' : 'hearts'}.` : ''}</span><span class="acts-of"><button class="main" data-do="use-steps" data-v="${found.n}">Use these steps</button>${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}</span></div>`
   if (!K.answers) return heads && `<div class="heads">${heads}</div>`
-  return `<div class="heads">${job ? '<span>That one got away from me. Try again?</span>' : heads}<button class="quiet" data-do="tune">${POT}<span>Rewrite the steps for ${many}</span></button></div>`
+  return `<div class="heads passed rework"><span><b>${job ? 'That one got away from me. Try again?' : `These steps are for ${writtenFor(r)}.`}</b>${heads && ' ' + heads}</span><span class="acts-of"><button class="main" data-do="tune">Rewrite them for ${many}</button></span></div>`
 }
 async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
 async function fetched() {
@@ -1551,10 +1709,10 @@ function sharedDone(r) {
 }
 function shelfView() {
   if (SHARED) return sharedView(recipe(SHARED.id))
-  return `<div class="front"><section class="hello"><h1>What sounds good?</h1>
-      <div class="cats" role="group" aria-label="Kinds of food">${catsHere().map(([id, c]) => `<button data-do="cat" data-v="${id}" aria-pressed="${cat === id}">${smallPlate(c)}<span>${c.name}</span></button>`).join('')}</div>
-      ${sayBox('Search your recipes, paste a link, or name a craving')}</section>
-    <section class="finds" id="finds">${findsView()}</section></div>`
+  return `<div class="front"><header class="top"><button class="brand" data-do="front" aria-label="Chef Along, back to the first page">${POT}<span>Chef Along</span></button>
+      ${sayBox('What sounds good?')}
+      ${K.plan.msgs.length ? `<button class="quiet" data-do="plan" aria-label="Our chat">${I.ask}<span>Our chat</span></button>` : ''}</header>
+    <main class="finds" id="finds">${findsView()}</main></div>`
 }
 const CATS = {
   dinner: { name: 'Dinner', emoji: '🍜', color: '#ffd166' }, breakfast: { name: 'Breakfast', emoji: '🍳', color: '#ff9f80', also: 'brunch morning' },
@@ -1575,6 +1733,40 @@ const going = r => { const p = K.live.places[r.id]; return !!p && p !== 'done' &
 const quick = r => { const t = r.time || ''; if (/night|day|week|plus|freez|chill/i.test(t)) return false; const m = /(\d+)\s*min/i.exec(t); return /hour/i.test(t) ? /^\D*\b(1|an) hour$/i.test(t.trim()) : !!m && +m[1] <= 60 }
 const isCat = (r, id) => id === 'quick' ? quick(r) : (r.tags || []).includes(id)
 const catsHere = () => Object.entries(CATS).filter(([id]) => cat === id || K.recipes.some(r => !put(r) && isCat(r, id)))
+const catsRow = () => `<div class="cats" role="group" aria-label="Kinds of food">${catsHere().map(([id, c]) => `<button data-do="cat" data-v="${id}" aria-pressed="${cat === id}">${smallPlate(c)}<span>${c.name}</span></button>`).join('')}</div>`
+// The big dish up top: what they were cooking in the last two days, or an idea that fits
+// the time of day. The ideas come in a new order every day, photos first, and never
+// one they said once was enough.
+let idea = { day: '', id: '', seen: [] }
+const mealNow = () => { const h = new Date().getHours(); return h >= 4 && h < 11 ? 'breakfast' : 'dinner' }
+const cooking = () => K.recipes.filter(r => !put(r) && going(r)).sort((a, b) => (K.live.when?.[b.id] || 0) - (K.live.when?.[a.id] || 0))
+function ideas() {
+  const day = new Date().toDateString(), meal = mealNow(), luck = r => { let h = 7; for (const c of day + r.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
+  const rank = r => (isCat(r, meal) ? 0 : 2) + (photoBy(r) ? 0 : 1)
+  return K.recipes.filter(r => !put(r) && !going(r) && madeOf(r.id).at(-1)?.verdict !== 'Once was enough').sort((a, b) => rank(a) - rank(b) || luck(a) - luck(b))
+}
+function heroOf() {
+  const day = new Date().toDateString() + mealNow(), all = ideas(), on = cooking()[0]
+  if (idea.day !== day) idea = { day, id: '', seen: [] }
+  if (!idea.id && on && Date.now() - (K.live.when?.[on.id] || 0) < 48 * 36e5) return on
+  return all.find(r => r.id === idea.id) || all[0] || on
+}
+function heroView() {
+  const r = heroOf(); if (!r) return ''
+  const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, name = r.name + (n < 0 ? '?' : '')
+  return `<section class="hero" data-v="${r.id}" style="--part:${esc(r.color)}"><div class="idea" style="--n:${Math.max(name.length, ...name.split(' ').map(w => w.length * 2))}">
+      <p class="ask">${n < 0 ? 'How about' : 'You\'re on step ' + (n + 1) + ' of ' + all.length}</p><h1>${esc(name)}</h1>
+      ${n < 0 ? `<p class="line">${esc(r.tagline)}</p>` : ''}
+      <div class="do">${n < 0 ? `<button class="main" data-do="pick" data-v="${r.id}">See the recipe ${I.next}</button>` : `<button class="main" data-do="visit" data-v="${r.id}">Keep ${r.kind === 'bake' ? 'baking' : 'cooking'} ${I.next}</button>`}
+        ${ideas().length > 1 ? `<button class="quiet" data-do="another">${I.again}<span>What else?</span></button>` : ''}${photoFrom(r) ? `<span class="by" title="Photo by ${esc(photoFrom(r))}" aria-label="Photo by ${esc(photoFrom(r))}">${I.photo}<span>${esc(photoFrom(r))}</span></span>` : ''}</div></div>
+    <button class="big-dish" data-do="pick" data-v="${r.id}" aria-label="See the recipe for ${esc(r.name)}" tabindex="-1">${dishPlate(r).replace('"lazy"', '"eager"')}</button></section>`
+}
+// The recipe they've been meaning to make. It's the first thing somebody new sees. Once
+// they've started cooking, it sits below the big dish.
+const isNew = () => !K.made.length && !cooking().length && !K.plan.msgs.length
+const yoursView = () => `<section class="yours"><span class="empty" aria-hidden="true">${I.plus}</span>
+    <div><h2>Got a recipe you've been meaning to make?</h2><p>We'll break it into tiny steps. No more “wait, where was I?”</p></div>
+    <form data-form="bring"><input name="q" autocomplete="off" maxlength="2000" placeholder="Paste a link or a TikTok" aria-label="Paste a link to a recipe"><button class="main">Let's go ${I.next}</button>${K.answers ? `<button type="button" class="quiet" data-do="photo">${I.photo}<span>Add a photo</span></button>` : ''}</form></section>`
 const plain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '')
 const SKIP = new Set('a an and the i im id ive have some with for of to in on my me we want like something recipe recipes make making made cook bake that is it or need craving'.split(' '))
 // Every word has to start a word in the recipe. A hit in the name counts most, then the
@@ -1607,23 +1799,27 @@ function findsView() {
     const { full, near } = search(draft), ws = plain(draft).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !SKIP.has(w)), shared = ws.length ? others.filter(o => ws.every(w => plain(o.name + ' ' + o.tags.join(' ') + ' ' + o.from).split(/[^a-z0-9]+/).some(x => x.startsWith(w)))) : []
     const more = shared.length ? `<section class="group"><header><h2>From other cooks</h2></header><div class="all-of">${shared.map(cookCard).join('')}</div></section>` : ''
     const said = draft.trim().length > 40 ? 'that' : `"${esc(draft.trim())}"`
-    if (full.length) return `<div role="status"><h2 class="found">${full.length === 1 ? 'One recipe' : full.length + ' recipes'} for ${said}${kind ? ' in ' + kind : ''}</h2></div>${grid(full)}${more}`
-    return `<div role="status"><h2 class="found">${near.length ? 'These come close.' : `You don't have a recipe for ${said} yet.`}</h2><p>Press Let's go, and we'll find you one.</p></div>${near.length ? grid(near) : ''}${more}`
+    if (full.length) return `${cat ? catsRow() : ''}<div role="status"><h2 class="found">${full.length === 1 ? 'One recipe' : full.length + ' recipes'} for ${said}${kind ? ' in ' + kind : ''}</h2></div>${grid(full)}${more}`
+    return `<div role="status"><h2 class="found">${near.length ? 'These come close.' : `You don't have a recipe for ${said} yet.`}</h2><p>Click Let's go, and we'll find you one.</p></div>${near.length ? grid(near) : ''}${more}`
   }
   const on = K.recipes.filter(r => !put(r)), gone = K.recipes.filter(put)
   if (from === 'cooks' ? !others.length : from === 'away' ? !gone.length : from && !on.some(FROM[from].has)) from = ''
-  const tabs = Object.entries(FROM).map(([id, f]) => [id, f.short || f.name, on.filter(r => f.has(r) && inKind(r)).length, on.some(f.has)]).filter(t => t[3])
-  if (others.length) tabs.push(['cooks', 'Other cooks', cooksFor().length])
-  if (gone.length) tabs.push(['away', 'Put away', gone.filter(inKind).length])
-  const bar = `<nav class="from" aria-label="Which recipes">${[['', 'All recipes', on.filter(inKind).length], ...tabs].map(([id, name, n]) => `<button data-do="from" data-v="${id}" aria-pressed="${from === id}">${name}<small>${n}</small></button>`).join('')}${K.plan.msgs.length ? `<button data-do="plan">Our chat</button>` : ''}</nav>`
-  if (from || cat) {
-    if (from === 'cooks') return bar + (cooksFor().length ? `<div class="all-of">${cooksFor().map(cookCard).join('')}</div>` : `<div role="status"><h2 class="found">No ${kind.toLowerCase()} from other cooks yet.</h2></div>`)
-    const rs = (from === 'away' ? gone : on.filter(r => !from || FROM[from].has(r))).filter(inKind)
-    return bar + (rs.length ? grid(rs) : `<div role="status"><h2 class="found">No ${kind === 'Under an hour' ? 'recipes under an hour' : kind.toLowerCase()} here yet.</h2><p>Name a craving up there, and we'll find you one.</p></div>`)
+  // everything of one kind, or everything in one row, on a page of its own
+  const page = (name, n) => `<header class="page"><button class="quiet" data-do="front" aria-label="All recipes">${I.back}<span>All recipes</span></button><h1>${name}</h1><span>${n} ${n === 1 ? 'recipe' : 'recipes'}</span></header>`
+  if (from === 'cooks') return page('From other cooks', others.length) + `<div class="all-of">${others.map(cookCard).join('')}</div>`
+  if (from) { const rs = from === 'away' ? gone : on.filter(FROM[from].has); return page(from === 'away' ? 'Put away' : FROM[from].name, rs.length) + grid(rs) }
+  if (cat) {
+    const rs = on.filter(inKind), them = cooksFor()
+    return catsRow() + page(kind, rs.length) + (rs.length ? grid(rs) : `<div role="status"><h2 class="found">Nothing here yet.</h2><p>Name a craving up there, and we'll find you one.</p></div>`)
+      + (them.length ? `<section class="group"><header><h2>From other cooks</h2></header><div class="all-of">${them.map(cookCard).join('')}</div></section>` : '')
   }
-  const now = on.filter(going), group = (name, rs, id) => rs.length ? `<section class="group"><header><h2>${name}</h2>${rs.length > 5 && id ? `<button class="quiet" data-do="from" data-v="${id}">See all ${rs.length}</button>` : ''}</header><div class="row-of" data-row="${id || 'now'}">${rs.map(card).join('')}</div></section>` : ''
-  const cooks = others.length ? `<section class="group"><header><h2>From other cooks</h2>${others.length > 5 ? `<button class="quiet" data-do="from" data-v="cooks">See all ${others.length}</button>` : ''}</header><div class="row-of" data-row="cooks">${others.slice(0, 12).map(cookCard).join('')}</div></section>` : ''
-  return bar + group('Keep going', now) + ['mine', 'viral', 'loved', 'start'].map(id => group(FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)), id) + (id === 'mine' ? cooks : '')).join('')
+  const hero = heroOf(), row = (id, name, rs, one = card) => ({ n: rs.length, html: `<section class="group"><header><h2>${name}</h2>${rs.length > 5 && id !== 'now' ? `<button class="quiet" data-do="from" data-v="${id}">See all ${rs.length}</button>` : ''}</header><div class="row-of" data-row="${id}">${rs.slice(0, 12).map(one).join('')}</div></section>` })
+  const rows = [row('now', 'Keep going', cooking().filter(r => r !== hero)), ...['mine', 'viral', 'loved', 'start'].map(id => row(id, FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)))),
+    row('cooks', 'From other cooks', others, cookCard), row('made', 'Make it again', on.filter(r => FROM.made.has(r) && !going(r)))].filter(x => x.n)
+  // a row of one or two shares its line, below the full ones
+  const few = rows.filter(x => x.n < 3), full = rows.filter(x => x.n > 2)
+  return (isNew() ? yoursView() + heroView() : heroView() + yoursView()) + catsRow() + full.map(x => x.html).join('') + (few.length ? `<div class="few">${few.map(x => x.html).join('')}</div>` : '')
+    + (gone.length ? `<button class="quiet put-away" data-do="from" data-v="away">${I.away}<span>Put away</span></button>` : '')
 }
 // only the recipes change while someone types, never the box they are typing in
 function refind() {
@@ -1646,7 +1842,7 @@ function recipeView(r) {
 const canHear = !!(window.SpeechRecognition || window.webkitSpeechRecognition)
 const micButton = box => canHear ? `<button type="button" class="tool" data-do="mic" data-v="${box}" aria-label="Talk" title="Talk" aria-pressed="${hearing === box}">${I.mic}</button>` : ''
 function sayBox(hint) {
-  return `<form class="say" data-form="say">${shots.length ? `<div class="shots">${shots.map((s, i) => `<button type="button" data-do="unshot" data-v="${i}" aria-label="Take this photo out"><img src="${s.thumb}" alt=""><span class="x">${I.x}</span></button>`).join('')}</div>` : ''}
+  return `<form class="say" data-form="say">${shots.length ? `<div class="shots">${shots.map((s, i) => `<button type="button" data-do="unshot" data-v="${i}" aria-label="Take this photo out"><img src="${s.thumb}" alt=""><span class="x">${I.x}</span></button>`).join('')}</div>` : ''}${planning ? '' : I.look}
     <textarea id="tell" name="q" rows="${planning ? 2 : 1}" maxlength="6000" placeholder="${esc(hint)}" aria-label="What sounds good?">${esc(draft)}</textarea>
     <div class="row">${micButton('#tell')}${K.answers ? `<button type="button" class="tool" data-do="photo" aria-label="Add photos" title="Add photos">${I.photo}</button>` : ''}
       ${hearing === '#tell' ? '<span class="hearing">I\'m listening.</span>' : ''}<button class="main"><span>${planning ? 'Send' : goWord()}</span> ${I.next}</button></div></form>`
@@ -1681,6 +1877,8 @@ const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; re
 
 // ── one step ──
 const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="var(--body)"/><path d="M7 25H11M37 25H41" fill="none" stroke="var(--body)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="var(--lid)"/></svg>`
+// the newest answer from its first line, even when it's longer than the card
+const latest = th => { const m = th?.lastElementChild; if (m) th.scrollTop += m.getBoundingClientRect().top - th.getBoundingClientRect().top }
 const lastTalk = key => { const t = (K.live.talk[key] || []).at(-1); return t && !t.tucked ? t : null }
 const clockFor = (r, s) => K.live.timers.find(t => t.recipe === r.id && t.step === s.id && !t.own)
 function cookView(r, id) {
@@ -1748,7 +1946,7 @@ function working() {
   for (const [id, j] of Object.entries(K.share.jobs)) { const r = recipe(id); if (j.doing && r) out.push({ id: 'share:' + id, e: r.emoji, name: r.name, now: j.doing, go: 'share', v: id }) }
   return out
 }
-const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : false
+const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : !!w.tune && here().view === 'recipe' && here().r.id === w.v
 function watch() {
   const now = working(), ids = new Set(K.recipes.map(r => r.id))
   for (const w of before?.now || []) {
@@ -1809,11 +2007,15 @@ function doneView(r) {
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
     </div>
-    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
+    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button>${r.give && !sentSteps(r)?.same ? `<button class="quiet" data-do="give">${POT}<span>Share the steps for ${esc(r.sizes[r.at].say)}</span></button>` : ''}<button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
 }
 // ── from other cooks ── (cooks.js)
-let others = [], askedAt = 0
-const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok) }
+let others = [], cooksSteps = [], askedAt = 0
+const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok); cooksSteps = (x.steps || []).filter(ok) }
+// the most loved steps for this recipe at this size, and what the cook shared from here
+const stepsFor = r => cooksSteps.find(s => s.recipe === r.id && s.k === r.k)
+const sentSteps = r => K.share.steps?.[r.id + '/' + r.k]
+const heartOf = (n, count) => { const on = K.share.hearts?.includes(n), face = heartFace(count, on); return K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${n}" aria-pressed="${!!on}" aria-label="Heart">${face}</button>` : `<a class="quiet" href="${postOf(n)}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${face}</a>` }
 let flagging = 0
 const flagOf = (n, by) => by === K.share.account.login ? '' : `<button class="quiet" data-do="flag" data-v="${n}" aria-label="Flag this">${I.flag}<span>${flagging === n ? K.share.account.state === 'signed-in' ? 'Flag it with your GitHub name?' : 'Hide it from my kitchen?' : 'Flag'}</span></button>`
 async function lookAround() {
@@ -1870,7 +2072,6 @@ function cooksBox(r) {
 }
 function shareSheet(r) {
   const up = K.share.recipes[r.id], job = K.share.jobs[r.id], me = K.share.account
-  const chair = (words, foot) => ['', `<div class="me from-chair">${CHAIR}<div>${words}<div class="foot">${foot}</div></div></div>`]
   const page = linked(r) ? `<button class="quiet" data-do="copy" data-v="${esc(r.source)}">Copy the original link</button>` : ''
   if (job?.doing) return ['Share this recipe', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking. The link will be here when you come back.</p></div></div>`]
   const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
@@ -1880,13 +2081,35 @@ function shareSheet(r) {
   if (me.state === 'signed-in') return ['Share this recipe', `${oops}<p class="line">You'll get a link to a page anyone can cook from, on a phone or laptop. People will see the ingredients and the steps. Your kitchen notes and questions stay on your computer.${cookOf(r) ? ` We'll credit ${esc(cookOf(r))}${linked(r) ? ' and link to the original recipe' : ''}.` : ''}</p>${picBox(r)}${cooksBox(r)}
     <p class="facts">The page goes on your GitHub (${esc(me.login)}), where anyone can find it.</p>
     <div class="foot"><a class="quiet" href="/share/${r.id}${pic ? '?photo' : ''}" target="_blank" rel="noopener">See the page first</a>${page}<button class="main" data-do="publish">Get a link ${I.next}</button></div>`]
+  return signIn(page)
+}
+// the chair gets GitHub connected, whichever thing they're sharing
+function signIn(page = '') {
+  const me = K.share.account, chair = (words, foot) => ['', `<div class="me from-chair">${CHAIR}<div>${words}<div class="foot">${foot}</div></div></div>`]
   if (me.state === 'waiting') return chair(`<p>Your code is <b class="code">${esc(me.code)}</b></p><p class="facts">GitHub will ask you for it, and then ask if you want to connect this computer. I'll wait here.</p>`,
     `<button class="quiet" data-do="unconnect">Never mind</button><a class="main" href="${esc(me.url)}" target="_blank" rel="noopener noreferrer" data-do="copycode" data-v="${esc(me.code)}">Copy it and open GitHub</a>`)
   if (me.state === 'starting' || me.state === 'unknown') return ['', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>One second. I'm talking to GitHub.</p></div></div>`]
   if (me.state === 'missing') return chair(`<p>${esc(me.line)}</p><p class="facts">Install it, come back, and I'll take it from there.</p>`, '<a class="quiet" href="https://cli.github.com" target="_blank" rel="noopener noreferrer">Get it</a><button class="main" data-do="connect">I have it now</button>')
   if (me.state === 'offline') return chair(`<p>${esc(me.line)}</p>`, '<button class="main" data-do="recheck">Try again</button>')
   return chair(`<p>${esc(me.line || 'To share this, you\'ll need a GitHub account. It\'s free, and you can back up your Astrolabe there too. One sign-in, two jobs. I love efficiency.')}</p>`,
-    '<a class="quiet" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">I need an account</a>${page}<button class="main" data-do="connect">Connect GitHub</button>')
+    `<a class="quiet" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">I need an account</a>${page}<button class="main" data-do="connect">Connect GitHub</button>`)
+}
+// ── passing along the steps their AI wrote ──
+function giveSheet(r) {
+  const title = 'Share these steps', many = esc(r.sizes[r.at].say), up = sentSteps(r), job = K.share.jobs[`steps/${r.id}/${r.k}`], me = K.share.account
+  if (job?.doing) return [title, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking.</p></div></div>`]
+  const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
+  if (up?.same || (up && !r.give)) { const shown = cooksSteps.find(s => s.n === up.post)
+    return ['Thanks, chef', `${oops}<p class="line">You saved the next cook some work. ${shown ? `When they pick ${many}, they can use your steps.${shown.hearts ? ` You have ${shown.hearts} ${shown.hearts === 1 ? 'heart' : 'hearts'}.` : ''}` : 'We\'ll look at your steps first, and then other cooks can use them.'}</p>
+    <div class="foot"><button class="quiet" data-do="take-steps">Take them back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
+  if (!r.give) return [title, '<p class="line">You can only share steps your AI wrote for this size.</p>']
+  if (me.state !== 'signed-in') return signIn()
+  const g = r.give, all = stepsOf(r), line = id => { const s = all.find(s => s.id === id); return `<li>${g.add.includes(id) ? '<span class="new">New step</span> ' : ''}<b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>` }
+  const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), ids = all.map(s => s.id).filter(id => g.steps.includes(id) || g.add.includes(id))
+  return [title, `${oops}<p class="line">Your AI worked these out for ${many}. Share them, and the next cook who makes that much can use them without asking an AI.</p>
+    <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${r.heads ? `<p>“${esc(r.heads)}”</p>` : ''}<ul>${need.map(x => `<li><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</li>`).join('')}${ids.map(line).join('')}</ul></div>
+    <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
+    <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Share these steps ${I.next}</button></div>`]
 }
 // once, when GitHub isn't connected yet, the chair looks in to say sharing is possible
 const chairWaits = () => !SHARED && picked && !sheet && localStorage.chefChair !== 'met' && ['signed-out', 'missing'].includes(K.share.account.state) && recipe(picked)
@@ -1925,12 +2148,13 @@ let hurrying = false, told = ''
 async function hurry() {
   if (hurrying) return
   hurrying = true
-  try { while (Object.values(K.share.jobs).some(j => j.doing) || (sheet === 'share' && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround(); const bad = Object.entries(K.share.jobs).find(([k, j]) => k.startsWith('photo/') && j.error); if (bad && bad[1].error !== told) toast(told = bad[1].error) }
+  try { while (Object.values(K.share.jobs).some(j => j.doing) || (['share', 'give'].includes(sheet) && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround(); const bad = Object.entries(K.share.jobs).find(([k, j]) => (k.startsWith('photo/') || (k.startsWith('steps/') && sheet !== 'give')) && j.error); if (bad && bad[1].error !== told) toast(told = bad[1].error) }
 }
 const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
-  if (sheet === 'share') { const [h, body] = shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="Share this recipe"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
+  if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
+  if (sheet === 'share' || sheet === 'give') { const [h, body] = sheet === 'give' ? giveSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Share these steps' : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
@@ -1966,7 +2190,7 @@ function here() {
 let way = 'go-in'
 // a wheel keeps its place when the page under it is drawn again
 const roll = () => { for (const el of document.querySelectorAll('.wheel')) for (const a of el.getAnimations({ subtree: true })) if (a.animationName === 'spin') a.startTime = 0 }
-function draw(force) { paint(force); roll(); if (album) seeAlbum(); if (here().view === 'shelf' || sheet === 'share') lookAround() }
+function draw(force) { paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || (h.r && h.r.k !== 1)) lookAround() }
 function paint(force) {
   drawRails()
   const h = here()
@@ -1974,7 +2198,7 @@ function paint(force) {
   corner(h)
   if (h.view === 'plan' && shown === 'plan' && !force) { // the box stays put while the conversation grows
     const th = $('#plan'), words = planThread()
-    if (words !== drawn) { const low = th.scrollHeight - th.scrollTop - th.clientHeight < 120; drawn = words; th.innerHTML = words; if (low) th.scrollTop = th.scrollHeight }
+    if (words !== drawn) { const low = th.scrollHeight - th.scrollTop - th.clientHeight < 120; drawn = words; th.innerHTML = words; if (low) latest(th) }
     return
   }
   const html = h.view === 'plan' ? planView() : h.view === 'shelf' ? shelfView() : h.view === 'recipe' ? recipeView(h.r) + sheetView(h.r, null) + peekView() : h.view === 'done' ? doneView(h.r) + sheetView(h.r, null) : h.view === 'wait' ? waitView(h.r) + sheetView(h.r, null) : cookView(h.r, h.s.id) + sheetView(h.r, h.s)
@@ -1987,6 +2211,7 @@ function paint(force) {
   const inBox = document.activeElement?.matches?.('.sheet input')
   drawn = h.view === 'plan' ? planThread() : same
   const telling = document.activeElement?.id === 'tell', onTile = document.activeElement?.closest?.('.tile')?.dataset.v
+  const held = document.activeElement?.closest?.('.front button'), onFront = held && `.front ${held.closest('.hero') ? '.hero ' : ''}[data-do="${held.dataset.do}"]${held.dataset.v ? `[data-v="${held.dataset.v}"]` : ''}`
   const y = $('.need')?.scrollTop, rows = [...document.querySelectorAll('.row-of')].map(x => [x.dataset.row, x.scrollLeft])
   if ($('.front')) frontY = $('.front').scrollTop
   view.innerHTML = html; setOut()
@@ -1997,7 +2222,8 @@ function paint(force) {
   shown = spot
   way = 'go-in'
   opened = !!sheet
-  const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight
+  latest($('.thread'))
+  if (onFront) $(onFront)?.focus({ preventScroll: true })
   if (inBox) $('.sheet input')?.focus()
   if (onTile) [...document.querySelectorAll('.tile')].find(t => t.dataset.v === onTile)?.focus({ preventScroll: true })
   if (telling && $('#tell')) { const t = $('#tell'); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }
@@ -2033,7 +2259,7 @@ function cue() {
   if (low) $('.more span', box).textContent = n ? n + ' more' : 'More'
 }
 app.addEventListener('scroll', e => { if (e.target.closest?.('#pantry')) cue() }, true)
-{ const ro = new ResizeObserver(() => { fit(); cue(); cue() }); ro.observe(app); ro.observe(view) }
+{ const ro = new ResizeObserver(() => { fit(); cue(); cue(); grow() }); ro.observe(app); ro.observe(view) }
 document.fonts?.ready.then(() => { fit(); cue() })
 document.fonts?.addEventListener('loadingdone', () => { fit(); cue() }) // each font arrives when it's first used
 
@@ -2170,6 +2396,7 @@ async function follow() {
         const [m, c] = cookNext.split(':'), made = K.plan.msgs[m]?.cards?.[c]?.recipe
         if (made && recipe(made)) { cookNext = null; if (here().view === 'plan') { DO.cookit(made); continue } }
       }
+      if (sheet === 'fit' && here().r?.tuned) { const said = here().r.heads; await DO.start(); if (said) toast(said); continue } // they said rewrite, then cook
       draw()
       if (busy && !K.plan.busy && here().view === 'plan') newest()
       if (busy && !K.plan.busy && reading && here().view === 'plan') speak(K.plan.msgs.at(-1)?.who === 'me' ? K.plan.msgs.at(-1).text : '')
@@ -2204,16 +2431,33 @@ function go(d) {
   act('next', { recipe: h.r.id, step: h.s ? h.s.id : h.view })
 }
 // the plate you press grows into the recipe, and shrinks back into its card
-function glide(id, change) {
+function glide(id, change, hit) {
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
-  const plateOf = () => $('.look .plate') || $(`.card[data-v="${id}"] .plate`)
+  const plateOf = () => $('.look .plate') || (hit?.isConnected ? $('.plate', hit) : $(`:is(.hero, .card)[data-v="${id}"] .plate`))
   const was = plateOf(); if (was) was.style.viewTransitionName = 'dish'
   document.startViewTransition(() => { if (was) was.style.viewTransitionName = ''; change(); const now = plateOf(); if (now) now.style.viewTransitionName = 'dish' })
     .finished.finally(() => { const p = plateOf(); if (p) p.style.viewTransitionName = '' })
 }
+// the plate rolls off, and the next idea rolls in
+let dealing = false
+async function deal() {
+  const keys = document.activeElement?.dataset?.do === 'another', all = ideas(), was = heroOf(), seen = [...idea.seen, was.id], next = all.find(r => !seen.includes(r.id)) || all.find(r => r !== was), calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const roll = (frames, o) => calm ? null : $('.hero .plate')?.animate(frames, { duration: 300, fill: 'both', ...o })
+  if (photoAt(next)) new Image().src = photoAt(next)
+  await roll([{}, { transform: 'translateX(60cqw) rotate(200deg)' }], { easing: 'cubic-bezier(.6,0,.9,.5)' })?.finished
+  idea = { ...idea, id: next.id, seen: all.every(r => seen.includes(r.id)) ? [] : seen }; if (!$('.hero')) return
+  $('.hero').outerHTML = heroView(); setOut(); if (keys) $('[data-do="another"]')?.focus({ preventScroll: true })
+  roll([{ transform: 'translateX(60cqw) rotate(200deg)' }, {}], { duration: 520, fill: 'none', easing: 'cubic-bezier(.2,.9,.3,1.1)' })
+}
+// to a page of one kind and back to where they were on the front
+let homeY = 0
+function turn(change) {
+  if (!cat && !from) homeY = $('.front')?.scrollTop || 0
+  change(); draw(true); $('.front').scrollTop = !cat && !from ? homeY : 0
+}
 // done cooking: the list opens at the top, and Back never leads to the recipe just left
-function homeward() { picked = null; frontY = 0; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
-function leave() { const id = picked; if (!id) return draw(true); glide(id, () => { picked = null; draw(true); $(`.card[data-v="${id}"]`)?.focus({ preventScroll: true }) }) }
+function homeward() { picked = null; frontY = 0; idea.id = ''; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
+function leave() { const id = picked; if (!id) return draw(true); glide(id, () => { picked = null; draw(true); $(`.hero[data-v="${id}"] .main, .card[data-v="${id}"]`)?.focus({ preventScroll: true }) }) }
 // the browser's Back button closes a recipe too
 addEventListener('popstate', e => {
   if (SHARED || !K) return
@@ -2255,9 +2499,17 @@ const DO = {
     try { await post('/api/tune', { recipe: r.id }) } catch (e) { return toast(/two recipes/.test(e.message) ? 'I\'m writing two already. This one is next.' : 'That didn\'t start. Try it once more.') }
     await resized(); follow()
   },
+  give: () => { sheet = 'give'; localStorage.chefChair = 'met'; draw(true); if (['signed-out', 'offline', 'missing'].includes(K.share.account.state)) sharingNow('check'); else hurry() },
+  'give-steps': () => { const r = here().r || recipe(picked); return sharingNow('steps', { recipe: r.id, k: r.k, yes: true }) },
+  'take-steps': () => { const r = here().r || recipe(picked); return sharingNow('steps', { recipe: r.id, k: r.k, yes: false }) },
+  'use-steps': async v => { await sizing; try { await post('/api/steps', { recipe: (here().r || recipe(picked)).id, n: +v }); await resized() } catch { toast('I couldn\'t get those steps. Try it once more.') } },
   untune: async () => { await sizing; try { await post('/api/size', { recipe: (here().r || recipe(picked)).id, undo: true }); await resized() } catch { toast('That didn\'t save. Try it once more.') } },
-  cat: v => { cat = cat === v ? '' : v; draw(true) },
-  from: v => { from = v; draw(true) },
+  cat: v => turn(() => { cat = cat === v ? '' : v; from = '' }),
+  from: v => turn(() => { from = v; cat = '' }),
+  front: () => { draft = ''; turn(() => { if (!cat && !from) homeY = 0; cat = from = '' }) },
+  another: async () => {
+    if (dealing) return; dealing = true; try { await deal() } finally { dealing = false }
+  },
   plan: () => { planning = true; draw(true); newest() },
   planagain: async () => { try { await post('/api/plan', { again: true }); await load(); draw(true); follow() } catch { toast('That didn\'t send. Try it once more.') } },
   planover: async () => { try { await post('/api/plan-over') } catch { return toast('One second. I\'m still answering.') } cookNext = null; planning = false; await load(); draw(true); $('#tell')?.focus() },
@@ -2278,14 +2530,19 @@ const DO = {
   'no-photo': async () => { const r = here().r; if (K.share.photos?.[r.id]) sharingNow('photo', { recipe: r.id, yes: false }); try { await post('/api/photo', { recipe: r.id, photo: null }); await load(); $('#big').close(); draw(true) } catch { toast('I couldn\'t take that photo out.') } },
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
-  pick: v => {
+  pick: (v, on) => {
     if (!inAstrolabe) history.pushState({ recipe: v }, '')
     if (hearing) hush()
-    glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) })
+    glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) }, on?.closest('.hero, .card'))
   },
   away: async () => { const id = picked; await act('away', { recipe: id }); DO.shelf(); toast('Gone from your recipes. Look in Put away if you miss it.') },
   keep: () => act('keep', { recipe: picked }),
-  start: async () => { const id = picked, r = recipe(id); if (going(r) || K.live.places[id] === 'done') await act('over', { recipe: id }); act('open', { recipe: id }) },
+  start: async v => {
+    await sizing
+    const id = picked, r = recipe(id); if (v === 'as-is') asIs.add(r.id + r.k); else if (unfit(r)) { sheet = 'fit'; draw(true); $('.sheet h2').tabIndex = -1; return $('.sheet h2').focus() }
+    sheet = null; if (going(r) || K.live.places[id] === 'done') await act('over', { recipe: id }); act('open', { recipe: id })
+  },
+  'fit-steps': async v => { await DO['use-steps'](v); if (sheet === 'fit' && recipe(picked).tuned) DO.start() },
   got: v => { const r = here().r || recipe(picked); lately = v; act('got', { recipe: r.id, item: v }).finally(() => { lately = null }) },
   resume: () => act('open', { recipe: picked }),
   visit: v => act('open', { recipe: v }),
@@ -2300,17 +2557,18 @@ const DO = {
     $('#big').showModal()
   },
   flag: async v => {
-    const n = +v, o = others.find(o => o.n === n), again = () => { if (album) seeAlbum(); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o) }
+    const n = +v, o = others.find(o => o.n === n), again = () => { if (album) seeAlbum(); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o); else draw(true) }
     if (flagging !== n) { flagging = n; return again() }
     flagging = 0
     try { const all = await post('/api/flag', { n }); await load(); fromKitchens(all) } catch { again(); return toast('That flag didn\'t go through. Try it once more.') }
+    if (here().r?.stepsBy?.n === n) await DO.untune()
     if (o) $('#big').close(); draw(true); refind()
     toast(K.share.account.state === 'signed-in' ? 'Thanks. You won\'t see it again, and we\'ll take a look.' : 'You won\'t see it again. Connect GitHub to flag it for other cooks too.')
   },
   heart: async v => {
     const n = +v, on = !K.share.hearts.includes(n)
     try { fromKitchens(await post('/api/heart', { n, on })); await load() } catch { return toast('That heart didn\'t go through. Try it once more.') }
-    const o = others.find(o => o.n === n); if (album) draw(true); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o)
+    const o = others.find(o => o.n === n); if (album) draw(true); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o); else if (here().r) draw(true)
     refind()
   },
   pic: () => { const r = recipe(sharedOne()); picks[r.id] = !picOn(r); draw(true); $('.pick')?.focus() },
@@ -2389,7 +2647,7 @@ async function question(q) {
         mine.a = mine.raw.replace(/\n\s*(C|CH|CHA|CHAN|CHANG|CHANGE|CHANGE:[^]*)$/, '').trim()
         const p = $('#now p'); if (!p || !mine.a) continue
         $('#now').classList.remove('thinking'); p.textContent = mine.a
-        const th = $('.thread'); th.scrollTop = th.scrollHeight
+        latest($('.thread'))
       }
     }
   } catch {}
@@ -2400,12 +2658,13 @@ async function question(q) {
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-do]'); if (!b) return
   if (e.detail) b.blur()
-  DO[b.dataset.do](b.dataset.v)
+  DO[b.dataset.do](b.dataset.v, b)
 })
 app.addEventListener('submit', e => {
   e.preventDefault()
   if (e.target.dataset.form === 'say') return tell()
   const i = e.target.elements.q, q = i.value.trim(); if (!q) return i.focus()
+  if (e.target.dataset.form === 'bring') { draft = q; return tell() }
   i.value = ''
   if (talking && !talking.failed) { i.value = q; return }
   asking = ''; if (hearing) hush()

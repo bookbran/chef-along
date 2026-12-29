@@ -1,4 +1,4 @@
-// Steps somebody's AI rewrote for a new number of people, small enough to pass along.
+// Steps somebody's AI rewrote for a new number of servings, small enough to pass along.
 //
 // The page does the arithmetic in every kitchen, so a cook who shares a version sends only
 // what their AI changed after that, the same few fields the AI sent back (plan.js). The

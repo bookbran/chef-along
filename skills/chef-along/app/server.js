@@ -7,7 +7,7 @@
 // <data>/kitchen.md         what to know about this cook: allergies, gear, how they measure
 // <data>/made.json          what they made, when, and what they thought
 // <data>/live-state         where they are right now, running timers, questions and answers
-// <data>/sizes/<id>.json    how many people they're cooking it for, and any version their AI (or another cook's) wrote for that many
+// <data>/sizes/<id>.json    how many servings they're making, and any version their AI (or another cook's) wrote for that many
 // <data>/plan.json          the conversation about what to cook (plan.js)
 // <data>/photos/<id>.jpg   the photos they took of what they made (photos.js)
 // <data>/shared.json        the recipes they shared as web pages (share.js)
@@ -104,7 +104,7 @@ if (process.argv.includes('--check')) {
 }
 
 const live = () => Cook.fresh(readJson(LIVE, {}))
-// the recipe as it was written, and the recipe for the number of people they picked.
+// the recipe as it was written, and the recipe for the number of servings they picked.
 // Sharing and saving use the first. Everything they cook from uses the second.
 const written = id => recipes().good.find(r => r.id === id)
 const find = id => { const r = written(id); return r && sized(r) }
@@ -163,7 +163,7 @@ const aboutCook = () => { try { return fs.readFileSync(path.join(DATA, 'kitchen.
 const MANNER = `You are the friend in the kitchen, answering a question on someone's chef-along page. They read it in big type from a laptop on the counter, with wet hands and maybe food on the heat.
 - Lead with the thing to do right now. One to three short sentences, 45 words at most. Warm, plain, a little funny when there is room for it.
 - Plain text only: no markdown, no lists, no headings, no emoji, no semicolons.
-- Give amounts the way the RECIPE below does, since the cook flips it to cups or grams themselves, and picks how many people it feeds. Cooking is loose: tablespoons and teaspoons for the strong stuff, and a pinch, a splash or a handful when close is fine. Baking is exact, with level spoons. If ABOUT THE COOK says they measure another way, do it their way.
+- Give amounts the way the RECIPE below does, since the cook flips it to cups or grams themselves, and picks how many servings to make. Cooking is loose: tablespoons and teaspoons for the strong stuff, and a pinch, a splash or a handful when close is fine. Baking is exact, with level spoons. If ABOUT THE COOK says they measure another way, do it their way.
 - An allergy or a diet in ABOUT THE COOK outranks everything else. Never suggest a food it rules out.
 - Say food safety plainly: poultry and poultry sausage reach 165°F (74°C) inside, ground meat 160°F (71°C), eggs set.
 - Answer for the step they are on. If you need one fact to answer well, ask for it in one short question.

@@ -1,6 +1,6 @@
-# Cooking for more people, or fewer
+# Making more servings, or fewer
 
-For the AI that goes over a recipe after the cook picks a new number of people. `plan.js` sends this page along, and chat agents can read it too. Links at the bottom.
+For the AI that goes over a recipe after the cook picks a new number of servings. `plan.js` sends this page along, and chat agents can read it too. Links at the bottom.
 
 ## How the page works
 
@@ -34,7 +34,7 @@ For the AI that goes over a recipe after the cook picks a new number of people. 
 
 - Dried herbs, spices and chili: twice the food gets about one and a half times as much, and three times the food gets about twice. Then taste.
 - Salt: hold a little back, and taste at the end.
-- Oil for the pan goes by the pan, never by the people.
+- Oil for the pan goes by the pan, never by the servings.
 - Rice soaks up its own volume of water at any size. The rest is what steams away, and that hardly changes. The page already did this sum.
 - Soups, stews and sauces: hold back some of the added liquid. They can always add more.
 
@@ -46,7 +46,7 @@ For the AI that goes over a recipe after the cook picks a new number of people. 
 - A mixer or a processor that's too full mixes badly. Mix a big dough in two goes.
 - Half an egg: whisk it, and use half by weight.
 
-## Fewer people
+## Fewer servings
 
 - Use a smaller pan. A thin layer of sauce or oil in a big pan burns.
 - Searing keeps its heat and its minutes. A smaller dish in the oven needs about a third less time, so check early.

@@ -1,10 +1,10 @@
-// More people, or fewer: the same recipe, grown or shrunk.
+// More servings, or fewer: the same recipe, grown or shrunk.
 //
 // Like measure.js, this hands back a copy to read, and the saved recipe never changes.
-// Dinners go one person at a time. Baking goes by the batch, since eggs and pans don't
+// Dinners go one serving at a time. Baking goes by the batch, since eggs and pans don't
 // come in thirds. Bread that lives by its schedule, two loaves at a time, stays put.
 //
-//   Portions.sizes(r)     [{ k: 1, say: '4 people' }, …], or just one when it can't change
+//   Portions.sizes(r)     [{ k: 1, say: '4 servings' }, …], or just one when it can't change
 //   Portions.at(r, k)     the recipe times k, amounts and timers included, with what the
 //                         buttons need: k, sizes, at (which of them), and heads (what to watch)
 //
@@ -27,7 +27,7 @@
   const fit = (w, n) => n > 1 && word(n) !== '1' ? many(w) : one(w)
   // the things a kitchen counts. Half a lime is fine, and half an egg isn't
   const HALVES = 'limes?|lemons?|onions?|peppers?|cucumbers?|carrots?|apples?|avocados?|shallots?|cans?|box(?:es)?|cartons?|tubs?|packs?|packets?|blocks?|bunch(?:es)?|bags?|heads?|handfuls?|fistfuls?|sticks?|pieces?|rounds?|quarts?|pints?|ones?'
-  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|people|person|jars?|circles?|balls?|nests?|wells?'
+  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|servings?|people|person|jars?|circles?|balls?|nests?|wells?'
   const PACKED = /^(can|box|carton|tub|pack|packet|round)(s|es)?$/i
   const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : /^sticks?$/i.test(name) ? Math.max(.5, near(n, .5)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
 
@@ -108,7 +108,7 @@
   }
 
   // ── timers ──
-  // Most timers don't care how many people are coming: noodles, rests, ovens. Those are marked
+  // Most timers don't care how much is cooking: noodles, rests, ovens. Those are marked
   // "grow": "same". A timer marked "some" sits in a fuller pot, so it gets a little longer and never shorter. "lots" is
   // for food that has to cook down, like a glaze or a pile of onions. No cookbook gives exact
   // numbers for this, so these are modest, and the step still says what to look for.
@@ -131,17 +131,21 @@
   const PAN = /\b(pans?|dish|plate|skillet)\b/i
   const pansOf = r => r.need.filter(x => /^\d*$/.test(x.a || '') && !/roasting|nonstick/i.test(x.n) && (r.kind === 'bake' ? PAN : /baking dish/i).test(x.n))
   const each = r => pansOf(r).filter(x => !/muffin/i.test(x.n))
-  const say = (r, k) => k === 1 ? r.serves : text(r.serves.replace(/ at a party$/, ''), k, false)
+  // Older recipes say how many people they feed, and we show servings, since four of them
+  // might be one person's lunches. The saved recipe keeps its words, because steps other
+  // cooks wrote for it are matched to exactly what it says.
+  const servings = t => String(t || '').replace(/(\S+) (?:hungry )?(?:people|person)\b(?: at a party)?/gi, (_, n) => n + (n === '1' || /^one$/i.test(n) ? ' serving' : ' servings'))
+  const say = (r, k) => servings(k === 1 ? r.serves : text(r.serves.replace(/ at a party$/, ''), k, false))
   const base = r => { const m = new RegExp(`${R}`).exec(r.serves || ''); return m ? num(m[0].match(new RegExp(N))[0]) : 0 }
   function sizes(r) {
-    const n = base(r); if (!n || fixed(r)) return [{ k: 1, say: r.serves }]
+    const n = base(r); if (!n || fixed(r)) return [{ k: 1, say: servings(r.serves) }]
     const batch = home(r) === 'grams' || r.kind === 'bake' || each(r).length
     const eggs = r.need.filter(x => /\beggs?\b/i.test(x.n)).map(x => parseFloat(x.a)).filter(Boolean)
     const ks = batch ? [...(Number.isInteger(n / 2) && !each(r).length && eggs.every(e => e % 2 === 0) ? [.5] : []), 1, 2, 3]
       : Array.from({ length: Math.max(12, n * 2) }, (_, i) => (i + 1) / n)
-    return ks.map(k => ({ k, say: say(r, k).replace(/^about |,.*| at a party$|hungry /gi, '') }))
+    return ks.map(k => ({ k, say: say(r, k).replace(/^about |,.*/gi, '') }))
   }
-  function note(r, k) { const now = r.serves.replace(/hungry |^about |,.*/gi, '')
+  function note(r, k) { const now = servings(r.serves).replace(/^about |,.*/gi, '')
     if (k === 1) return ''
     if (each(r).length) return `Use ${k === 2 ? 'twice' : 'three times'} the pans.${moved(r, k).length ? ' We changed the timers that need it.' : ' The timers stay the same.'}`
     if (r.kind === 'bake') return k > 1 ? 'Timers are for one batch at a time.' : ''
@@ -151,9 +155,9 @@
     return k >= 1.5 ? `Timers are for ${now}. Fuller pans take longer.` : k <= .6 ? `Timers are for ${now}. Less food cooks faster.` : ''
   }
   function show(r, k) {
-    if (!k || k === 1) return r
+    if (!k || k === 1) return { ...r, serves: servings(r.serves), need: r.need.map(x => x.a ? { ...x, a: servings(x.a) } : x) }
     const exact = home(r) === 'grams' || r.kind === 'bake', pans = k > 1 ? pansOf(r) : []
-    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: text(x.a, k, exact, x.n) })
+    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: servings(text(x.a, k, exact, x.n)) })
     const one = s => {
       if (s.same) return s
       const how = [text(s.how, k, exact), s.pans && room(k)].filter(Boolean).join(' ')
@@ -169,6 +173,6 @@
     return { ...show(r, all[i].k), k: all[i].k, sizes: all, at: i, heads: note(r, all[i].k) }
   }
 
-  const Portions = { sizes, show, note, at }
+  const Portions = { sizes, show, note, at, servings }
   if (typeof module !== 'undefined') module.exports = Portions; else root.Portions = Portions
 })(typeof self !== 'undefined' ? self : this)

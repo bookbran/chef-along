@@ -5,13 +5,14 @@
 // We look at a cook's first post and put the label "recipe", "photo" or "steps" on it. After that
 // we know them, and what they post shows up right away.
 // Photos work the same way, one post for each. So do steps a cook's AI rewrote for a new
-// number of people (steps.js), which are words only, so the post holds all of it.
+// number of servings (steps.js), which are words only, so the post holds all of it.
 // The ones with the most hearts go on the plate in everybody's kitchen.
 // A flag is a "confused" face on the post. Two of them take it out of every kitchen until we
 // look. The label "keep" brings it back.
 // Hearts and comments are GitHub's too, so there's no server of ours, and reading takes
 // no account.
 const Steps = require('./steps.js')
+const { servings } = require('./portions.js')
 const LIST = 'bookbran/chef-along', FRESH = 10 * 6e4
 const HUB = process.env.CHEF_HUB || 'https://api.github.com' // tests only: another place to ask
 
@@ -50,7 +51,7 @@ function read(issue) {
   let c = {}; try { c = JSON.parse(/<!-- chef-along (\{.*\}) -->/.exec(issue.body)[1]) } catch {}
   const name = words(issue.title, 80); if (!name) return null
   return { n: issue.number, url: url[0], by, name, kind: c.kind === 'bake' ? 'bake' : 'cook', emoji: /^(:[a-z-]{1,30}:|[^\x00-\x7f]{1,12})$/.test(c.emoji) ? c.emoji : '🍽️', color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#ffc93c',
-    time: words(c.time, 60), serves: words(c.serves, 60), from: words(c.from, 80), tags: Array.isArray(c.tags) ? c.tags.filter(t => /^[a-z]{1,20}$/.test(t)).slice(0, 8) : [],
+    time: words(c.time, 60), serves: servings(words(c.serves, 60)), from: words(c.from, 80), tags: Array.isArray(c.tags) ? c.tags.filter(t => /^[a-z]{1,20}$/.test(t)).slice(0, 8) : [],
     hearts: issue.reactions?.heart || 0, said: issue.comments || 0 }
 }
 

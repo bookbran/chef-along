@@ -362,7 +362,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 /* a drawer over the foot */
 .sheet { position: absolute; inset: auto 1rem 1rem; max-height: calc(100% - 2rem); background: var(--up); border-radius: 24px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 1rem 3rem rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 1rem; z-index: 3; }
 .app { overflow: hidden; }
-/* how many people, and cups or grams */
+/* how many servings, and cups or grams */
 .dials { flex: 1 0 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem .7rem; }
 .dials:empty { display: none; }
 .sizes { display: inline-flex; align-items: center; background: var(--up2); border-radius: 12px; padding: .2rem; min-width: 0; }
@@ -930,7 +930,7 @@ const findShared = id => id === SHARED.id ? Portions.at(SHARED, sizes[id]) : nul
 // its own answer, so somebody who weighs flour can still splash the soy sauce
 let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
 const unitsOf = r => units[Measure.home(r)] || Measure.home(r)
-// how many people it feeds. The kitchen keeps the answer (sized in server.js), and a shared page keeps its own here
+// how many servings to make. The kitchen keeps the answer (sized in server.js), and a shared page keeps its own here
 let sizes = {}; try { sizes = JSON.parse(localStorage.cookSizes || '{}') } catch {}
 const inUnits = r => Measure.show(r, unitsOf(r))
 const unitsPick = r => Measure.fixed(r) ? '' : `<div class="units" role="group" aria-label="Measure in">${[['cups', 'Cups'], ['grams', 'Grams']].map(([v, n]) => `<button data-do="units" data-v="${v}" aria-pressed="${unitsOf(r) === v}">${n}</button>`).join('')}</div>`
@@ -951,8 +951,8 @@ function fitSheet(r) {
   const asis = say => `<button class="quiet" data-do="start" data-v="as-is">${say}</button>`, title = `Rewrite the steps for ${many}?`
   if (job && !job.error) return ['One minute, chef', `<div class="me thinking"><span class="wheel">${POT}</span><div><p>I'm going over the steps for ${many}. Then we ${go}.</p><p class="facts">${esc(job.doing)}.</p></div></div><div class="foot">${asis('Start now')}</div>`]
   if (job) return ['That one got away from me', `<p class="line">Want me to try again? You can also ${go} with the steps you have. We already changed the amounts.</p><div class="foot">${asis(`Just ${go}`)}<button class="main" data-do="tune">Try again</button></div>`]
-  const why = `This recipe is for ${writtenFor(r)}. We already changed the amounts.`
-  if (found) return [`Want steps for ${many}?`, `<p class="line">This recipe is for ${writtenFor(r)}. We changed the amounts, and ${theirs(found) ? 'you' : esc(found.by)} already shared steps for this size.</p><div class="foot">${asis('No thanks')}${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}<button class="main" data-do="fit-steps" data-v="${found.n}">Use these steps ${I.next}</button></div>`]
+  const why = `This recipe makes ${writtenFor(r)}. We already changed the amounts.`
+  if (found) return [`Want steps for ${many}?`, `<p class="line">This recipe makes ${writtenFor(r)}. We changed the amounts, and ${theirs(found) ? 'you' : esc(found.by)} already shared steps for this size.</p><div class="foot">${asis('No thanks')}${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}<button class="main" data-do="fit-steps" data-v="${found.n}">Use these steps ${I.next}</button></div>`]
   return [title, `<p class="line">${why} Your AI can work out the pans and batches, too, and then we'll start.</p><div class="foot">${asis('No thanks')}<button class="main" data-do="tune">Rewrite the steps ${I.next}</button></div>`]
 }
 // at a new size: what to watch, and the way to have your AI go over the steps
@@ -964,7 +964,7 @@ function sizeNote(r) {
   if (r.tuned) { const by = r.stepsBy, mine = by?.name === K.share.account.login
     return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}${by ? ` <b>${mine ? 'You shared these steps.' : 'Steps by ' + esc(by.name) + '.'}</b>` : ''}</span><span class="acts-of">${by ? mine ? '' : heartOf(by.n, cooksSteps.find(s => s.n === by.n)?.hearts) + flagOf(by.n, by.name) : r.give ? `<button class="quiet" data-do="give">${sentSteps(r)?.same ? I.tick : I.send}<span>${sentSteps(r)?.same ? 'Shared' : 'Share these steps'}</span></button>` : ''}${undo}</span></div>` }
   if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm going over the steps for ${many}.</b> ${esc(job.doing)}.</span></div>`
-  // somebody's AI already did it for this many people, so nobody has to ask one again
+  // somebody's AI already did it for this many servings, so nobody has to ask one again
   const found = stepsFor(r)
   if (found) return `<div class="heads passed"><span><b>${theirs(found) ? 'You' : esc(found.by)} already shared steps for ${many}.</b>${found.say ? ` “${esc(found.say)}”` : ''}${found.extra.length ? ` You'll also need: ${esc(found.extra.join(', '))}.` : ''}${found.hearts ? ` ${found.hearts}\u00a0${found.hearts === 1 ? 'heart' : 'hearts'}.` : ''}</span><span class="acts-of"><button class="main" data-do="use-steps" data-v="${found.n}">Use these steps</button>${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}</span></div>`
   if (!K.answers) return heads && `<div class="heads">${heads}</div>`

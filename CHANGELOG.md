@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.15.1
+
+We count servings now. Recipes used to say "4 people", and maybe you're one person making lunches for the week. We won't guess who's eating.
+
 ## 0.15.0
 
 Cooking for more people? We won't let you miss the rewrite. When you change how much to make, you'll see how many people the steps are for, beside a red button to rewrite them. If you click Let's cook before that, we'll ask if you want your AI to go over the steps first. Say yes, and you'll start cooking as soon as they're ready. Say no thanks, and you can cook right away.
