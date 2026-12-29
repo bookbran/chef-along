@@ -1266,7 +1266,7 @@ function offer(c, key) {
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const isOut = (r, n) => !!K.live.got?.[r.id]?.includes(n)
-const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
+const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(Art.cheese(x.e, [x.n]))}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
 const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
 
 // ── one step ──
@@ -1285,7 +1285,7 @@ function cookView(r, id) {
   return `<div class="cook">
     ${trail(r, s)}
     <div class="stage">
-      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color, m.ml) : plate(s.e, s.move, s.part.color).replace(/<\/div>$/, () => (i === all.length - 1 ? photo(r) : '') + '</div>')}
+      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color, m.ml) : plate(s.e.map(e => Art.cheese(e, [s.do, s.how], r.need)), s.move, s.part.color).replace(/<\/div>$/, () => (i === all.length - 1 ? photo(r) : '') + '</div>')}
       <div class="words" aria-live="polite">
         <h1>${esc(s.do)}</h1>
         ${m ? `<div class="measure"><b class="${m.tool === 'scale' ? 'lcd' : ''}">${esc(m.amount)}</b>${m.also ? `<span>${esc(m.also)}</span>` : ''}</div>` : ''}
@@ -1367,13 +1367,14 @@ const goTo = {
 }
 // Timers live along the top on every screen. One that rings turns into a band with
 // its next move on it, and the current step stays right there underneath.
+const ringFace = t => { const r = recipe(t.recipe), s = r?.parts.flatMap(p => p.steps).find(s => s.id === t.step); return s ? Art.cheese(t.e, [s.do, s.how], r.need) : t.e || '⏰' }
 const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(t.then, r, unitsOf(r)) : t.then }
 function railsView(work) {
   const all = K.live.timers, rang = all.filter(t => left(t) === 0), rest = here().view === 'wait' && K.ahead.next === 'wait' ? here().r.id : '', on = all.filter(t => left(t) > 0 && t.recipe !== rest).sort((a, b) => a.endsAt - b.endsAt)
   return rang.map(t => {
     const to = K.ahead.targets[t.id], r = recipe(t.recipe), here2 = K.live.at?.recipe === t.recipe && K.live.at.step === to
     const away = K.live.at?.recipe !== t.recipe
-    return `<div class="rang" role="alert"><span class="em">${face(t.e || '⏰')}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(thenOf(t))}</p></div>
+    return `<div class="rang" role="alert"><span class="em">${face(ringFace(t))}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(thenOf(t))}</p></div>
       <div class="acts"><button class="quiet" data-do="more" data-v="${t.id}">+1 min</button>${away && r ? `<button class="main" data-do="visit" data-v="${t.recipe}">Take me there ${I.next}</button>`
         : to && !here2 ? `<button class="main" data-do="jump" data-v="${t.id}">Take me there ${I.next}</button>` : `<button class="main" data-do="untimer" data-v="${t.id}">Did it</button>`}</div></div>`
   }).join('') + (on.length + work.length + news.length ? `<div class="clocks">${news.map(n => `<div class="clock news"><span class="em" aria-hidden="true">${esc(n.e)}</span><span><span>${esc(n.name)}</span><small>${esc(n.say)}</small></span>${n.press ? `<button class="main" data-do="see" data-v="${esc(n.id)}">${n.press}</button>` : ''}<button class="x" data-do="seen" data-v="${esc(n.id)}" aria-label="Close">${I.x}</button></div>`).join('')}${work.map(w => `<button class="clock work" data-do="watch" data-v="${esc(w.id)}"><span class="wheel on"><span class="em" aria-hidden="true">${esc(w.e)}</span></span><span><span>${esc(w.name)}</span><span class="now" aria-live="off" data-now="${esc(w.id)}"></span></span></button>`).join('')}${on.map(t => `<button class="clock" data-do="clock" data-v="${t.id}" aria-label="${esc(t.label)} timer"><span class="em" aria-hidden="true">${face(t.e || '⏰')}</span><span><span>${esc(t.label)}</span><b data-clock="${t.id}"></b></span><i data-bar="${t.id}"></i></button>`).join('')}</div>` : '')
