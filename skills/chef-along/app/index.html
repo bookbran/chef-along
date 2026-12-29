@@ -400,6 +400,16 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .goes .new { color: var(--steam); font-size: .9rem; font-weight: 750; }
 .heads a { color: inherit; font-weight: 750; text-underline-offset: .2em; }
 .heads .pot { width: 1.7rem; height: 1.7rem; flex: none; }
+/* leaving your steps for other cooks: what it does for them is on the button */
+.gift { display: flex; align-items: center; gap: .7rem; text-align: left; }
+.gift b, .heads .gift b { color: var(--word); font-weight: 750; }
+.gift > span { display: grid; gap: .1rem; line-height: 1.25; }
+.gift small { color: var(--dim); font-size: .85em; font-weight: 600; }
+.heads .gift .pot { width: 2.1rem; height: 2.1rem; }
+.done .gift { max-width: 100%; padding: .8rem 1.1rem; border-radius: 16px; background: var(--up); font-size: 1.15rem; }
+.done .gift .pot { width: 2.8rem; height: 2.8rem; flex: none; }
+.done:has(.gift) { gap: .8rem; }
+.done:has(.gift) > .plate { width: min(13rem, 25cqh); }
 .sheet .set { display: grid; gap: .5rem; }
 .sheet .dials { justify-content: flex-start; }
 @media (hover: none) { .sizes button:hover { background: none; } } /* a finger leaves the hover color behind */
@@ -964,7 +974,7 @@ function sizeNote(r) {
   if (SHARED) return `<div class="heads">${heads}<span>Get Chef Along in <a href="${HOME}">Astrolabe</a>, and your AI can rewrite these steps for ${many}.</span></div>`
   const undo = '<button class="quiet" data-do="untune">Undo</button>'
   if (r.tuned) { const by = r.stepsBy, mine = by?.name === K.share.account.login
-    return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}${by ? ` <b>${mine ? 'You shared these steps.' : 'Steps by ' + esc(by.name) + '.'}</b>` : ''}</span><span class="acts-of">${by ? mine ? '' : heartOf(by.n, cooksSteps.find(s => s.n === by.n)?.hearts) + flagOf(by.n, by.name) : r.give ? `<button class="quiet" data-do="give">${sentSteps(r)?.same ? I.tick : I.send}<span>${sentSteps(r)?.same ? 'Shared' : 'Share these steps'}</span></button>` : ''}${undo}</span></div>` }
+    return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}${by ? ` <b>${mine ? 'You shared these steps.' : 'Steps by ' + esc(by.name) + '.'}</b>` : ''}</span><span class="acts-of">${by ? mine ? '' : heartOf(by.n, cooksSteps.find(s => s.n === by.n)?.hearts) + flagOf(by.n, by.name) : r.give ? sentSteps(r)?.same ? `<button class="quiet" data-do="give">${I.tick}<span>Left for the next cook</span></button>` : `<button class="quiet gift" data-do="give">${POT}<span><b>Leave these for the next cook</b><small>You did the work, so they'll use less AI</small></span></button>` : ''}${undo}</span></div>` }
   if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm going over the steps for ${many}.</b> ${esc(job.doing)}.</span></div>`
   // somebody's AI already did it for this many servings, so nobody has to ask one again
   const found = stepsFor(r)
@@ -1405,8 +1415,9 @@ function doneView(r) {
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
-    </div>
-    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button>${r.give && !sentSteps(r)?.same ? `<button class="quiet" data-do="give">${POT}<span>Share the steps for ${esc(r.sizes[r.at].say)}</span></button>` : ''}<button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
+    </div>${r.give && !sentSteps(r)?.same ? `
+    <button class="gift" data-do="give">${POT}<span><b>Leave your steps for the next cook</b><small>You already worked out ${esc(r.sizes[r.at].say)}, so they'll use less AI. That's a win.</small></span></button>` : ''}
+    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
 }
 // ── from other cooks ── (cooks.js)
 let others = [], cooksSteps = [], askedAt = 0
@@ -1483,32 +1494,32 @@ function shareSheet(r) {
   return signIn(page)
 }
 // the chair gets GitHub connected, whichever thing they're sharing
-function signIn(page = '') {
+function signIn(page = '', what = 'share this') {
   const me = K.share.account, chair = (words, foot) => ['', `<div class="me from-chair">${CHAIR}<div>${words}<div class="foot">${foot}</div></div></div>`]
   if (me.state === 'waiting') return chair(`<p>Your code is <b class="code">${esc(me.code)}</b></p><p class="facts">GitHub will ask you for it, and then ask if you want to connect this computer. I'll wait here.</p>`,
     `<button class="quiet" data-do="unconnect">Never mind</button><a class="main" href="${esc(me.url)}" target="_blank" rel="noopener noreferrer" data-do="copycode" data-v="${esc(me.code)}">Copy it and open GitHub</a>`)
   if (me.state === 'starting' || me.state === 'unknown') return ['', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>One second. I'm talking to GitHub.</p></div></div>`]
   if (me.state === 'missing') return chair(`<p>${esc(me.line)}</p><p class="facts">Install it, come back, and I'll take it from there.</p>`, '<a class="quiet" href="https://cli.github.com" target="_blank" rel="noopener noreferrer">Get it</a><button class="main" data-do="connect">I have it now</button>')
   if (me.state === 'offline') return chair(`<p>${esc(me.line)}</p>`, '<button class="main" data-do="recheck">Try again</button>')
-  return chair(`<p>${esc(me.line || 'To share this, you\'ll need a GitHub account. It\'s free, and you can back up your Astrolabe there too. One sign-in, two jobs. I love efficiency.')}</p>`,
+  return chair(`<p>${esc(me.line || 'To ' + what + ', you\'ll need a GitHub account. It\'s free, and you can back up your Astrolabe there too. One sign-in, two jobs. I love efficiency.')}</p>`,
     `<a class="quiet" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">I need an account</a>${page}<button class="main" data-do="connect">Connect GitHub</button>`)
 }
 // ── passing along the steps their AI wrote ──
 function giveSheet(r) {
-  const title = 'Share these steps', many = esc(r.sizes[r.at].say), up = sentSteps(r), job = K.share.jobs[`steps/${r.id}/${r.k}`], me = K.share.account
+  const title = 'Leave these for the next cook', many = esc(r.sizes[r.at].say), up = sentSteps(r), job = K.share.jobs[`steps/${r.id}/${r.k}`], me = K.share.account
   if (job?.doing) return [title, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking.</p></div></div>`]
   const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
   if (up?.same || (up && !r.give)) { const shown = cooksSteps.find(s => s.n === up.post)
-    return ['Thanks, chef', `${oops}<p class="line">You saved the next cook some work. ${shown ? `When they pick ${many}, they can use your steps.${shown.hearts ? ` You have ${shown.hearts} ${shown.hearts === 1 ? 'heart' : 'hearts'}.` : ''}` : 'We\'ll look at your steps first, and then other cooks can use them.'}</p>
+    return ['Thanks, chef', `${oops}<p class="line">${shown ? `Cooks who pick ${many} can start from your steps and use less AI. That's a win.${shown.hearts ? ` You have ${shown.hearts} ${shown.hearts === 1 ? 'heart' : 'hearts'}.` : ''}` : `We'll look at your steps first. After that, cooks who pick ${many} can start from them and use less AI. That's a win.`}</p>
     <div class="foot"><button class="quiet" data-do="take-steps">Take them back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
   if (!r.give) return [title, '<p class="line">You can only share steps your AI wrote for this size.</p>']
-  if (me.state !== 'signed-in') return signIn()
+  if (me.state !== 'signed-in') return signIn('', 'leave these for the next cook')
   const g = r.give, all = stepsOf(r), line = id => { const s = all.find(s => s.id === id); return `<li>${g.add.includes(id) ? '<span class="new">New step</span> ' : ''}<b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>` }
   const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), ids = all.map(s => s.id).filter(id => g.steps.includes(id) || g.add.includes(id))
-  return [title, `${oops}<p class="line">Your AI worked these out for ${many}. Share them, and the next cook who makes that much can use them without asking an AI.</p>
+  return [title, `${oops}<p class="line">You already did the work for ${many}. Leave these here, and the next cook can use less AI. That's a win.</p>
     <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${r.heads ? `<p>“${esc(r.heads)}”</p>` : ''}<ul>${need.map(x => `<li><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</li>`).join('')}${ids.map(line).join('')}</ul></div>
     <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
-    <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Share these steps ${I.next}</button></div>`]
+    <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Leave my steps ${I.next}</button></div>`]
 }
 // once, when GitHub isn't connected yet, the chair looks in to say sharing is possible
 const chairWaits = () => !SHARED && picked && !sheet && localStorage.chefChair !== 'met' && ['signed-out', 'missing'].includes(K.share.account.state) && recipe(picked)
@@ -1553,7 +1564,7 @@ const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (sheet === 'share' || sheet === 'give') { const [h, body] = sheet === 'give' ? giveSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Share these steps' : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
+  if (sheet === 'share' || sheet === 'give') { const [h, body] = sheet === 'give' ? giveSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)

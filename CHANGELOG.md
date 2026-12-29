@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.19.0
+
+When your AI rewrites the steps for more servings or fewer, you can leave those steps for the next cook. You did the work already, so they'll use less AI, and that's a win. We used to call that button "Share these steps", which didn't tell you any of this.
+
+You'll also find it on the last screen, right after dinner, when you know the steps worked.
+
 ## 0.18.0
 
 We added the caipirinha, Brazil's lime and sugarcane cocktail, from Patricia Granek at AtMyTable. You'll need limes, sugar, cachaça and about 5 minutes.
