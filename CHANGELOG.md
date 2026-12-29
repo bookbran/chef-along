@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.20.0
+
+Every time you leave your steps, you add to a cookbook we're all writing. Everybody who picks that many servings can start from your steps and use less AI, so now the thank-you says so.
+
+When other cooks send you hearts, you'll see them on the first screen the next time you open Chef Along. We count hearts for your steps, photos and recipes. We don't track who uses them.
+
 ## 0.19.0
 
 When your AI rewrites the steps for more servings or fewer, you can leave those steps for the next cook. You did the work already, so they'll use less AI, and that's a win. We used to call that button "Share these steps", which didn't tell you any of this.
