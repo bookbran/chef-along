@@ -1,6 +1,6 @@
 {
   "name": "chef-along",
-  "version": "0.14.4",
+  "version": "0.15.0",
   "description": "A follow-along kitchen page: one small step at a time in big type, timers that run beside other steps, and answers right on the page.",
   "author": { "name": "Dan Hahn", "url": "https://github.com/bookbran" },
   "homepage": "https://github.com/bookbran/chef-along",

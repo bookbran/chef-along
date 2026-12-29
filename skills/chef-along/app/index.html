@@ -384,6 +384,13 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .heads.passed { padding: .8rem .9rem; border-radius: 16px; background: var(--up2); }
 .heads.passed > span:first-child { flex: 1 1 20rem; }
 .heads.passed .quiet { background: var(--up); }
+.heads.passed.rework > span:first-child { flex-basis: 12rem; }
+.sheet.fit .foot .quiet { background: var(--up2); padding: .7em 1em; }
+.heads.at-it { flex-wrap: nowrap; }
+.heads.at-it .wheel { margin: .3rem; }
+.heads.passed.at-it > span { flex: 0 1 auto; }
+.heads.passed.at-it > .wheel { flex: none; }
+.sheet.fit .line { font-size: 1.4rem; line-height: 1.4; text-wrap: pretty; }
 .heads .quiet[aria-pressed="true"] { background: var(--up2); color: var(--ink); }
 .heads button.main { background: var(--press); }
 .goes { max-height: 38vh; overflow-y: auto; margin: .9rem 0; padding: .9rem 1.1rem; border-radius: 16px; background: var(--up2); font-size: 1.05rem; line-height: 1.35; }
@@ -934,6 +941,20 @@ function sizePick(r) {
 }
 // both sit over the ingredients, on the recipe and while you cook
 const dials = r => `<div class="dials">${sizePick(r)}${unitsPick(r)}</div>`
+const writtenFor = r => esc(r.sizes.find(x => x.k === 1).say)
+// Nobody has gone over the steps for this size yet, so we ask once before they start.
+// Saying no counts for that size until the page closes.
+const asIs = new Set()
+const unfit = r => !SHARED && r.k !== 1 && !r.tuned && !asIs.has(r.id + r.k) && !!(K.answers || stepsFor(r))
+function fitSheet(r) {
+  const many = esc(r.sizes[r.at].say), job = K.plan.jobs[`tune:${r.id}:${r.k}`], found = stepsFor(r), go = verb(r)
+  const asis = say => `<button class="quiet" data-do="start" data-v="as-is">${say}</button>`, title = `Rewrite the steps for ${many}?`
+  if (job && !job.error) return ['One minute, chef', `<div class="me thinking"><span class="wheel">${POT}</span><div><p>I'm going over the steps for ${many}. Then we ${go}.</p><p class="facts">${esc(job.doing)}.</p></div></div><div class="foot">${asis('Start now')}</div>`]
+  if (job) return ['That one got away from me', `<p class="line">Want me to try again? You can also ${go} with the steps you have. We already changed the amounts.</p><div class="foot">${asis(`Just ${go}`)}<button class="main" data-do="tune">Try again</button></div>`]
+  const why = `This recipe is for ${writtenFor(r)}. We already changed the amounts.`
+  if (found) return [`Want steps for ${many}?`, `<p class="line">This recipe is for ${writtenFor(r)}. We changed the amounts, and ${theirs(found) ? 'you' : esc(found.by)} already shared steps for this size.</p><div class="foot">${asis('No thanks')}${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}<button class="main" data-do="fit-steps" data-v="${found.n}">Use these steps ${I.next}</button></div>`]
+  return [title, `<p class="line">${why} Your AI can work out the pans and batches, too, and then we'll start.</p><div class="foot">${asis('No thanks')}<button class="main" data-do="tune">Rewrite the steps ${I.next}</button></div>`]
+}
 // at a new size: what to watch, and the way to have your AI go over the steps
 function sizeNote(r) {
   if (r.k === 1) return ''
@@ -942,12 +963,12 @@ function sizeNote(r) {
   const undo = '<button class="quiet" data-do="untune">Undo</button>'
   if (r.tuned) { const by = r.stepsBy, mine = by?.name === K.share.account.login
     return `<div class="heads tuned"><span>${heads ? esc(r.heads) : 'I went over the steps for ' + many + '.'}${by ? ` <b>${mine ? 'You shared these steps.' : 'Steps by ' + esc(by.name) + '.'}</b>` : ''}</span><span class="acts-of">${by ? mine ? '' : heartOf(by.n, cooksSteps.find(s => s.n === by.n)?.hearts) + flagOf(by.n, by.name) : r.give ? `<button class="quiet" data-do="give">${sentSteps(r)?.same ? I.tick : I.send}<span>${sentSteps(r)?.same ? 'Shared' : 'Share these steps'}</span></button>` : ''}${undo}</span></div>` }
-  if (job && !job.error) return `<div class="heads"><span>I'm going over the steps for ${many}. You can start cooking.</span></div>`
+  if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm going over the steps for ${many}.</b> ${esc(job.doing)}.</span></div>`
   // somebody's AI already did it for this many people, so nobody has to ask one again
   const found = stepsFor(r)
   if (found) return `<div class="heads passed"><span><b>${theirs(found) ? 'You' : esc(found.by)} already shared steps for ${many}.</b>${found.say ? ` “${esc(found.say)}”` : ''}${found.extra.length ? ` You'll also need: ${esc(found.extra.join(', '))}.` : ''}${found.hearts ? ` ${found.hearts}\u00a0${found.hearts === 1 ? 'heart' : 'hearts'}.` : ''}</span><span class="acts-of"><button class="main" data-do="use-steps" data-v="${found.n}">Use these steps</button>${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}</span></div>`
   if (!K.answers) return heads && `<div class="heads">${heads}</div>`
-  return `<div class="heads">${job ? '<span>That one got away from me. Try again?</span>' : heads}<button class="quiet" data-do="tune">${POT}<span>Rewrite the steps for ${many}</span></button></div>`
+  return `<div class="heads passed rework"><span><b>${job ? 'That one got away from me. Try again?' : `These steps are for ${writtenFor(r)}.`}</b>${heads && ' ' + heads}</span><span class="acts-of"><button class="main" data-do="tune">Rewrite them for ${many}</button></span></div>`
 }
 async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
 async function fetched() {
@@ -1319,7 +1340,7 @@ function working() {
   for (const [id, j] of Object.entries(K.share.jobs)) { const r = recipe(id); if (j.doing && r) out.push({ id: 'share:' + id, e: r.emoji, name: r.name, now: j.doing, go: 'share', v: id }) }
   return out
 }
-const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : false
+const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : !!w.tune && here().view === 'recipe' && here().r.id === w.v
 function watch() {
   const now = working(), ids = new Set(K.recipes.map(r => r.id))
   for (const w of before?.now || []) {
@@ -1526,6 +1547,7 @@ async function hurry() {
 const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
+  if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'share' || sheet === 'give') { const [h, body] = sheet === 'give' ? giveSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Share these steps' : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
@@ -1768,6 +1790,7 @@ async function follow() {
         const [m, c] = cookNext.split(':'), made = K.plan.msgs[m]?.cards?.[c]?.recipe
         if (made && recipe(made)) { cookNext = null; if (here().view === 'plan') { DO.cookit(made); continue } }
       }
+      if (sheet === 'fit' && here().r?.tuned) { const said = here().r.heads; await DO.start(); if (said) toast(said); continue } // they said rewrite, then cook
       draw()
       if (busy && !K.plan.busy && here().view === 'plan') newest()
       if (busy && !K.plan.busy && reading && here().view === 'plan') speak(K.plan.msgs.at(-1)?.who === 'me' ? K.plan.msgs.at(-1).text : '')
@@ -1908,7 +1931,12 @@ const DO = {
   },
   away: async () => { const id = picked; await act('away', { recipe: id }); DO.shelf(); toast('Gone from your recipes. Look in Put away if you miss it.') },
   keep: () => act('keep', { recipe: picked }),
-  start: async () => { const id = picked, r = recipe(id); if (going(r) || K.live.places[id] === 'done') await act('over', { recipe: id }); act('open', { recipe: id }) },
+  start: async v => {
+    await sizing
+    const id = picked, r = recipe(id); if (v === 'as-is') asIs.add(r.id + r.k); else if (unfit(r)) { sheet = 'fit'; draw(true); $('.sheet h2').tabIndex = -1; return $('.sheet h2').focus() }
+    sheet = null; if (going(r) || K.live.places[id] === 'done') await act('over', { recipe: id }); act('open', { recipe: id })
+  },
+  'fit-steps': async v => { await DO['use-steps'](v); if (sheet === 'fit' && recipe(picked).tuned) DO.start() },
   got: v => { const r = here().r || recipe(picked); lately = v; act('got', { recipe: r.id, item: v }).finally(() => { lately = null }) },
   resume: () => act('open', { recipe: picked }),
   visit: v => act('open', { recipe: v }),
