@@ -10,12 +10,12 @@
   "time": "About 45 minutes",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "All-purpose flour",
       "a": "280 g (2¼ cups)"
     },
     {
-      "e": "🥄",
+      "e": ":baking-soda:",
       "n": "Baking soda",
       "a": "1 tsp"
     },
@@ -35,17 +35,17 @@
       "a": "227 g (1 cup)"
     },
     {
-      "e": "🍚",
+      "e": ":sugar:",
       "n": "White sugar",
       "a": "150 g (¾ cup)"
     },
     {
-      "e": "🟤",
+      "e": ":brown-sugar:",
       "n": "Brown sugar, packed",
       "a": "160 g (¾ cup)"
     },
     {
-      "e": "🍦",
+      "e": ":vanilla:",
       "n": "Vanilla extract",
       "a": "1 tsp"
     },
@@ -60,12 +60,12 @@
       "a": "340 g (2 cups)"
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     },
     {
-      "e": "🍪",
+      "e": ":tray:",
       "n": "Baking sheets",
       "a": "2"
     }
@@ -78,7 +78,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Heat the oven to 375°F (190°C).",
@@ -87,7 +87,7 @@
         {
           "id": "scale",
           "e": [
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Get out your scale.",
@@ -103,7 +103,7 @@
           "id": "dry-bowl",
           "e": [
             "🥣",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Put a medium bowl on the scale.",
@@ -112,7 +112,7 @@
         {
           "id": "flour",
           "e": [
-            "🌾"
+            ":flour:"
           ],
           "move": "pour",
           "do": "Weigh in the flour.",
@@ -126,7 +126,7 @@
         {
           "id": "soda",
           "e": [
-            "🥄"
+            ":baking-soda:"
           ],
           "move": "shake",
           "do": "Add the baking soda.",
@@ -166,7 +166,7 @@
           "id": "whisk",
           "e": [
             "🥣",
-            "🥄"
+            ":whisk:"
           ],
           "move": "stir",
           "do": "Whisk until evenly mixed.",
@@ -182,7 +182,7 @@
           "id": "big-bowl",
           "e": [
             "🥣",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Put a large bowl on the scale.",
@@ -205,7 +205,7 @@
         {
           "id": "white-sugar",
           "e": [
-            "🍚"
+            ":sugar:"
           ],
           "move": "pour",
           "do": "Zero it. Weigh in the white sugar.",
@@ -219,7 +219,7 @@
         {
           "id": "brown-sugar",
           "e": [
-            "🟤"
+            ":brown-sugar:"
           ],
           "move": "drop",
           "do": "Zero it. Weigh in the brown sugar.",
@@ -233,7 +233,7 @@
         {
           "id": "vanilla",
           "e": [
-            "🍦"
+            ":vanilla:"
           ],
           "move": "pour",
           "do": "Add the vanilla.",
@@ -280,7 +280,7 @@
         {
           "id": "add-flour",
           "e": [
-            "🌾",
+            ":flour:",
             "🥣"
           ],
           "move": "stir",
@@ -291,7 +291,7 @@
           "id": "chips-weigh",
           "e": [
             "🍫",
-            "⚖️"
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the chocolate chips.",
@@ -322,7 +322,8 @@
           "id": "sheet-one",
           "e": [
             "🍪",
-            "🥄"
+            "🥄",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Drop spoonfuls onto a bare sheet.",
@@ -332,7 +333,7 @@
           "id": "bake-one",
           "e": [
             "🍪",
-            "🔥"
+            ":oven:"
           ],
           "move": "steam",
           "do": "Bake the first sheet.",
@@ -351,7 +352,8 @@
           "id": "sheet-two",
           "e": [
             "🍪",
-            "🥄"
+            "🥄",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Fill the second sheet.",
@@ -370,7 +372,8 @@
         {
           "id": "rest",
           "e": [
-            "🍪"
+            "🍪",
+            ":tray:"
           ],
           "move": "steam",
           "do": "Let them rest on the sheet.",
@@ -385,7 +388,8 @@
         {
           "id": "rack",
           "e": [
-            "🍪"
+            "🍪",
+            ":rack:"
           ],
           "move": "flip",
           "do": "Move the cookies to a rack.",
@@ -395,7 +399,7 @@
           "id": "bake-rest",
           "e": [
             "🍪",
-            "🔥"
+            ":oven:"
           ],
           "move": "steam",
           "do": "Bake the rest, sheet by sheet.",

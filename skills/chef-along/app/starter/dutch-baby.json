@@ -14,7 +14,7 @@
       "a": "1"
     },
     {
-      "e": "🍬",
+      "e": ":sugar:",
       "n": "Granulated sugar",
       "a": "1 tbsp (13 g)"
     },
@@ -29,7 +29,7 @@
       "a": "½ cup (120 ml)"
     },
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "All-purpose flour",
       "a": "65 g"
     },
@@ -44,7 +44,7 @@
       "a": "30 g"
     },
     {
-      "e": "❄️",
+      "e": ":sugar:",
       "n": "Powdered sugar",
       "a": "2 tbsp (15 g)"
     },
@@ -54,12 +54,12 @@
       "a": ""
     },
     {
-      "e": "🌀",
+      "e": ":blender:",
       "n": "Blender",
       "a": ""
     },
     {
-      "e": "🧀",
+      "e": ":zester:",
       "n": "Zester or fine grater",
       "a": ""
     },
@@ -69,12 +69,12 @@
       "a": ""
     },
     {
-      "e": "🕸️",
+      "e": ":sieve:",
       "n": "Small sieve",
       "a": ""
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     }
@@ -87,7 +87,7 @@
         {
           "id": "rack",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "drop",
           "do": "Set an oven rack in the middle.",
@@ -96,7 +96,8 @@
         {
           "id": "skillet",
           "e": [
-            "🍳"
+            "🍳",
+            ":oven:"
           ],
           "move": "drop",
           "do": "Put the empty skillet on the rack.",
@@ -105,7 +106,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥",
+            ":oven:",
             "🍳"
           ],
           "move": "sizzle",
@@ -121,7 +122,7 @@
         {
           "id": "sugar",
           "e": [
-            "🍬",
+            ":sugar:",
             "🥣"
           ],
           "move": "pour",
@@ -136,7 +137,8 @@
         {
           "id": "zest",
           "e": [
-            "🍋"
+            "🍋",
+            ":zester:"
           ],
           "move": "shake",
           "do": "Zest the lemon into the sugar.",
@@ -171,7 +173,8 @@
         {
           "id": "eggs",
           "e": [
-            "🥚"
+            "🥚",
+            ":blender:"
           ],
           "move": "drop",
           "do": "Crack 3 eggs into the blender.",
@@ -195,8 +198,8 @@
         {
           "id": "flour",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the flour and add it.",
@@ -223,7 +226,7 @@
           "id": "lemon-sugar",
           "e": [
             "🍋",
-            "🍬"
+            ":sugar:"
           ],
           "move": "pour",
           "do": "Tip in the lemon sugar.",
@@ -232,7 +235,7 @@
         {
           "id": "blend",
           "e": [
-            "🌀"
+            ":blender:"
           ],
           "move": "shake",
           "do": "Blend until smooth.",
@@ -241,7 +244,7 @@
         {
           "id": "scrape",
           "e": [
-            "🥄"
+            ":spatula:"
           ],
           "move": "stir",
           "do": "Scrape down the sides.",
@@ -250,7 +253,7 @@
         {
           "id": "blend-again",
           "e": [
-            "🌀"
+            ":blender:"
           ],
           "move": "shake",
           "do": "Blend once more, briefly.",
@@ -280,7 +283,7 @@
           "id": "butter-weigh",
           "e": [
             "🧈",
-            "⚖️"
+            ":scale:"
           ],
           "move": "chop",
           "do": "Weigh out the butter.",
@@ -293,8 +296,8 @@
         {
           "id": "sieve",
           "e": [
-            "❄️",
-            "🕸️"
+            ":sugar:",
+            ":sieve:"
           ],
           "move": "drop",
           "do": "Get out the sieve and powdered sugar.",
@@ -340,7 +343,7 @@
         {
           "id": "bake",
           "e": [
-            "🔥",
+            ":oven:",
             "🥞"
           ],
           "move": "steam",
@@ -392,8 +395,8 @@
         {
           "id": "snow",
           "e": [
-            "❄️",
-            "🕸️"
+            ":sugar:",
+            ":sieve:"
           ],
           "move": "shake",
           "do": "Sift on the powdered sugar.",

@@ -10,12 +10,12 @@
   "added": "2026-12-28",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "White bread flour",
       "a": "900 g, plus some for dusting"
     },
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "Whole wheat flour",
       "a": "100 g"
     },
@@ -35,7 +35,7 @@
       "a": "20 g"
     },
     {
-      "e": "🫧",
+      "e": ":yeast:",
       "n": "Instant dried yeast",
       "a": "1/8 tsp, then 3/4 tsp"
     },
@@ -45,7 +45,7 @@
       "a": "780 g"
     },
     {
-      "e": "🥘",
+      "e": ":pot:",
       "n": "Lidded Dutch ovens",
       "a": "2, or 1 used twice"
     },
@@ -77,8 +77,8 @@
         {
           "id": "t-flour",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh white flour into the tub.",
@@ -91,7 +91,7 @@
         {
           "id": "t-yeast",
           "e": [
-            "🫧",
+            ":yeast:",
             "🥄"
           ],
           "move": "shake",
@@ -107,7 +107,7 @@
           "id": "t-water",
           "e": [
             "💧",
-            "⚖️"
+            ":scale:"
           ],
           "move": "pour",
           "do": "Pour in warm water.",
@@ -131,7 +131,7 @@
           "id": "t-sleep",
           "e": [
             "😴",
-            "🥣"
+            ":covered-bowl:"
           ],
           "move": "steam",
           "do": "Cover it and go to bed.",
@@ -161,8 +161,8 @@
         {
           "id": "d-ww",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh in the whole wheat flour.",
@@ -175,8 +175,8 @@
         {
           "id": "d-white",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Add the white flour.",
@@ -190,7 +190,7 @@
           "id": "d-germ",
           "e": [
             "🌱",
-            "⚖️"
+            ":scale:"
           ],
           "move": "shake",
           "do": "Add the wheat germ.",
@@ -204,7 +204,7 @@
           "id": "d-bran",
           "e": [
             "🟤",
-            "⚖️"
+            ":scale:"
           ],
           "move": "shake",
           "do": "Add the wheat bran.",
@@ -218,7 +218,7 @@
           "id": "d-salt",
           "e": [
             "🧂",
-            "⚖️"
+            ":scale:"
           ],
           "move": "shake",
           "do": "Add the salt.",
@@ -231,7 +231,7 @@
         {
           "id": "d-yeast",
           "e": [
-            "🫧",
+            ":yeast:",
             "🥄"
           ],
           "move": "shake",
@@ -276,7 +276,7 @@
           "id": "w-tip",
           "e": [
             "🥣",
-            "🌾"
+            ":flour:"
           ],
           "move": "pour",
           "do": "Tip all of it into the dry mix.",
@@ -296,7 +296,7 @@
           "id": "w-rest",
           "e": [
             "😴",
-            "🥣"
+            ":covered-bowl:"
           ],
           "move": "steam",
           "do": "Cover the dough and let it rest.",
@@ -312,7 +312,7 @@
           "id": "w-fold1",
           "e": [
             "✋",
-            "🥣"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Fold the dough.",
@@ -322,7 +322,7 @@
           "id": "w-rest2",
           "e": [
             "😴",
-            "🥣"
+            ":covered-bowl:"
           ],
           "move": "steam",
           "do": "Cover it for another half hour.",
@@ -338,7 +338,7 @@
           "id": "w-fold2",
           "e": [
             "✋",
-            "🥣"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Fold it one more time.",
@@ -348,7 +348,7 @@
           "id": "w-rise",
           "e": [
             "🎈",
-            "🥣"
+            ":covered-bowl:"
           ],
           "move": "steam",
           "do": "Cover it and let it grow.",
@@ -369,7 +369,7 @@
         {
           "id": "s-dust",
           "e": [
-            "🌾",
+            ":flour:",
             "🧺"
           ],
           "move": "shake",
@@ -379,8 +379,8 @@
         {
           "id": "s-tip",
           "e": [
-            "🌾",
-            "🥣"
+            ":flour:",
+            ":dough:"
           ],
           "move": "pour",
           "do": "Tip the dough onto a floured counter.",
@@ -390,7 +390,7 @@
           "id": "s-half",
           "e": [
             "🔪",
-            "🍞"
+            ":dough:"
           ],
           "move": "chop",
           "do": "Cut the dough in two.",
@@ -400,7 +400,7 @@
           "id": "s-ball",
           "e": [
             "✋",
-            "🍞"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Pull each half into a tight ball.",
@@ -409,7 +409,7 @@
         {
           "id": "s-in",
           "e": [
-            "🍞",
+            ":dough:",
             "🧺"
           ],
           "move": "drop",
@@ -420,7 +420,7 @@
           "id": "s-proof",
           "e": [
             "😴",
-            "🍞"
+            ":dough:"
           ],
           "move": "steam",
           "do": "Cover them with a towel.",
@@ -438,8 +438,8 @@
         {
           "id": "s-oven",
           "e": [
-            "🔥",
-            "🥘"
+            ":oven:",
+            ":pot:"
           ],
           "move": "sizzle",
           "do": "Heat the Dutch ovens at 475°F.",
@@ -454,8 +454,8 @@
         {
           "id": "b-in",
           "e": [
-            "🍞",
-            "🥘"
+            ":dough:",
+            ":pot:"
           ],
           "move": "drop",
           "do": "Turn each loaf into a hot pot.",
@@ -464,8 +464,8 @@
         {
           "id": "b-lid",
           "e": [
-            "🥘",
-            "🔥"
+            ":pot:",
+            ":oven:"
           ],
           "move": "steam",
           "do": "Lids on, and back in the oven.",
@@ -480,7 +480,7 @@
         {
           "id": "b-off",
           "e": [
-            "🥘",
+            ":pot:",
             "💨"
           ],
           "move": "steam",
@@ -508,7 +508,8 @@
           "id": "b-rack",
           "e": [
             "🍞",
-            "🧤"
+            "🧤",
+            ":rack:"
           ],
           "move": "drop",
           "do": "Move the loaves to a rack.",

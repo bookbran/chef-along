@@ -223,6 +223,7 @@ http.createServer((req, res) => {
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
     if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
     const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])

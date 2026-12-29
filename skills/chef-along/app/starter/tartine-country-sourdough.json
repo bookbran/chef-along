@@ -9,17 +9,17 @@
   "time": "About 2 weeks",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "White bread flour",
       "a": "1900 g"
     },
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "Whole wheat flour",
       "a": "1200 g, plus extra for dusting"
     },
     {
-      "e": "🍚",
+      "e": ":flour:",
       "n": "Rice flour",
       "a": "100 g"
     },
@@ -34,7 +34,7 @@
       "a": "20 g"
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     },
@@ -64,7 +64,7 @@
       "a": "3 or more"
     },
     {
-      "e": "🍲",
+      "e": ":pot:",
       "n": "Lidded Dutch oven or cast iron pot",
       "a": ""
     },
@@ -79,7 +79,7 @@
       "a": ""
     },
     {
-      "e": "🍽️",
+      "e": ":rack:",
       "n": "Wire rack",
       "a": ""
     }
@@ -92,8 +92,8 @@
         {
           "id": "mix-white",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the white flour into a big tub.",
@@ -106,8 +106,8 @@
         {
           "id": "mix-wheat",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Add the whole wheat flour.",
@@ -131,7 +131,7 @@
           "id": "jar-flour",
           "e": [
             "🫙",
-            "🌾"
+            ":flour:"
           ],
           "move": "pour",
           "do": "Put flour mix in a small jar.",
@@ -168,7 +168,7 @@
         {
           "id": "jar-wait",
           "e": [
-            "🫙",
+            ":starter:",
             "🫧"
           ],
           "move": "steam",
@@ -179,7 +179,7 @@
         {
           "id": "feed-discard",
           "e": [
-            "🫙",
+            ":starter:",
             "🥄"
           ],
           "move": "drop",
@@ -189,8 +189,8 @@
         {
           "id": "feed-add",
           "e": [
-            "🫙",
-            "🌾"
+            ":starter:",
+            ":flour:"
           ],
           "move": "pour",
           "do": "Add 50 g flour mix and 50 g water.",
@@ -203,7 +203,7 @@
         {
           "id": "feed-week",
           "e": [
-            "🫙",
+            ":starter:",
             "📅"
           ],
           "move": "stir",
@@ -220,7 +220,7 @@
           "id": "leaven-spoon",
           "e": [
             "🥄",
-            "🫙"
+            ":starter:"
           ],
           "move": "drop",
           "do": "Put 1 tablespoon of starter in a bowl.",
@@ -246,7 +246,7 @@
         {
           "id": "leaven-flour",
           "e": [
-            "🌾",
+            ":flour:",
             "✋"
           ],
           "move": "stir",
@@ -260,7 +260,7 @@
         {
           "id": "leaven-rest",
           "e": [
-            "🥣",
+            ":covered-bowl:",
             "😴"
           ],
           "move": "steam",
@@ -321,7 +321,7 @@
         {
           "id": "dough-white",
           "e": [
-            "🌾"
+            ":flour:"
           ],
           "move": "pour",
           "do": "Add the white bread flour.",
@@ -334,7 +334,7 @@
         {
           "id": "dough-wheat",
           "e": [
-            "🌾"
+            ":flour:"
           ],
           "move": "pour",
           "do": "Add the whole wheat flour.",
@@ -357,7 +357,7 @@
         {
           "id": "autolyse",
           "e": [
-            "🥣",
+            ":covered-bowl:",
             "⏲️"
           ],
           "move": "steam",
@@ -410,7 +410,7 @@
         {
           "id": "first-rest",
           "e": [
-            "🥣",
+            ":covered-bowl:",
             "🌡️"
           ],
           "move": "steam",
@@ -427,7 +427,7 @@
           "id": "fold",
           "e": [
             "✋",
-            "🥣"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Stretch and fold all four sides.",
@@ -437,7 +437,7 @@
         {
           "id": "bulk",
           "e": [
-            "🥣",
+            ":dough:",
             "🔁"
           ],
           "move": "flip",
@@ -460,7 +460,7 @@
           "id": "turn-out",
           "e": [
             "🥣",
-            "🍞"
+            ":dough:"
           ],
           "move": "drop",
           "do": "Turn the dough out onto the counter.",
@@ -471,7 +471,8 @@
           "id": "cut",
           "e": [
             "🔪",
-            "🌾"
+            ":dough:",
+            ":flour:"
           ],
           "move": "chop",
           "do": "Flour the top and cut it in two.",
@@ -481,7 +482,7 @@
           "id": "preshape",
           "e": [
             "✋",
-            "🍞"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Fold each piece into a taut round.",
@@ -490,7 +491,7 @@
         {
           "id": "bench",
           "e": [
-            "🍞",
+            ":dough:",
             "😴"
           ],
           "move": "steam",
@@ -511,7 +512,7 @@
           "id": "dust-mix",
           "e": [
             "🍚",
-            "🌾"
+            ":flour:"
           ],
           "move": "stir",
           "do": "Mix whole wheat and rice flour.",
@@ -534,8 +535,8 @@
         {
           "id": "flip-rounds",
           "e": [
-            "🍞",
-            "🌾"
+            ":dough:",
+            ":flour:"
           ],
           "move": "flip",
           "do": "Dust the rounds and flip them over.",
@@ -546,7 +547,7 @@
           "id": "shape-folds",
           "e": [
             "✋",
-            "🍞"
+            ":dough:"
           ],
           "move": "flip",
           "do": "Fold bottom, sides, then top to center.",
@@ -555,7 +556,7 @@
         {
           "id": "shape-ball",
           "e": [
-            "🍞",
+            ":dough:",
             "🤲"
           ],
           "move": "bounce",
@@ -566,7 +567,7 @@
           "id": "into-baskets",
           "e": [
             "🧺",
-            "🍞"
+            ":dough:"
           ],
           "move": "drop",
           "do": "Set the loaves in seam side up.",
@@ -576,6 +577,7 @@
           "id": "proof",
           "e": [
             "🧺",
+            ":dough:",
             "⏲️"
           ],
           "move": "steam",
@@ -608,8 +610,8 @@
         {
           "id": "preheat",
           "e": [
-            "🔥",
-            "🍲"
+            ":oven:",
+            ":pot:"
           ],
           "move": "sizzle",
           "do": "Heat the lidded pot in a 500°F oven.",
@@ -624,8 +626,8 @@
         {
           "id": "dust-top",
           "e": [
-            "🍞",
-            "🌾"
+            ":dough:",
+            ":flour:"
           ],
           "move": "shake",
           "do": "Dust the top of one loaf.",
@@ -635,7 +637,7 @@
         {
           "id": "load",
           "e": [
-            "🍲",
+            ":pot:",
             "🧤"
           ],
           "move": "drop",
@@ -646,7 +648,7 @@
           "id": "score",
           "e": [
             "🔪",
-            "🍞"
+            ":dough:"
           ],
           "move": "chop",
           "do": "Score the top a few times.",
@@ -655,8 +657,8 @@
         {
           "id": "bake-lid",
           "e": [
-            "🍲",
-            "🔥"
+            ":pot:",
+            ":oven:"
           ],
           "move": "steam",
           "do": "Cover, bake, and turn down to 450°F.",
@@ -689,7 +691,8 @@
           "id": "rack",
           "e": [
             "🍞",
-            "🧤"
+            "🧤",
+            ":rack:"
           ],
           "move": "bounce",
           "do": "Move the loaf to a wire rack.",
@@ -710,8 +713,8 @@
         {
           "id": "reheat",
           "e": [
-            "🍲",
-            "🔥"
+            ":pot:",
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Clean out the pot and reheat it to 500°F.",
@@ -726,7 +729,7 @@
         {
           "id": "load-2",
           "e": [
-            "🍞",
+            ":dough:",
             "🧤"
           ],
           "move": "drop",
@@ -738,7 +741,7 @@
           "id": "score-2",
           "e": [
             "🔪",
-            "🍞"
+            ":dough:"
           ],
           "move": "chop",
           "do": "Score the second loaf.",
@@ -747,8 +750,8 @@
         {
           "id": "bake-lid-2",
           "e": [
-            "🍲",
-            "🔥"
+            ":pot:",
+            ":oven:"
           ],
           "move": "steam",
           "do": "Cover, bake, and turn down to 450°F.",
@@ -781,6 +784,7 @@
           "id": "rack-2",
           "e": [
             "🍞",
+            ":rack:",
             "😋"
           ],
           "move": "bounce",

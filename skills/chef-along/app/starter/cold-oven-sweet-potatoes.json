@@ -26,7 +26,7 @@
       "a": "½ tsp"
     },
     {
-      "e": "🤎",
+      "e": ":cinnamon:",
       "n": "Ground cinnamon",
       "a": "½ tsp"
     },
@@ -41,7 +41,7 @@
       "a": ""
     },
     {
-      "e": "🖌️",
+      "e": ":brush:",
       "n": "Pastry brush",
       "a": ""
     },
@@ -56,7 +56,7 @@
       "a": ""
     },
     {
-      "e": "⬛",
+      "e": ":tray:",
       "n": "Baking tray",
       "a": ""
     },
@@ -74,6 +74,7 @@
         {
           "id": "oven-off",
           "e": [
+            ":oven:",
             "❄️"
           ],
           "move": "drop",
@@ -122,7 +123,7 @@
         {
           "id": "tray",
           "e": [
-            "⬛"
+            ":tray:"
           ],
           "move": "drop",
           "do": "Get out a baking tray.",
@@ -138,7 +139,7 @@
           "id": "oil-one",
           "e": [
             "🫒",
-            "🖌️"
+            ":brush:"
           ],
           "move": "stir",
           "do": "Brush the cut sides with oil.",
@@ -204,7 +205,7 @@
           "id": "oil-two",
           "e": [
             "🫒",
-            "🖌️"
+            ":brush:"
           ],
           "move": "stir",
           "do": "Brush on the rest of the oil.",
@@ -224,7 +225,7 @@
           "id": "face-down",
           "e": [
             "🍠",
-            "⬛"
+            ":tray:"
           ],
           "move": "flip",
           "do": "Lay the halves cut side down on the tray.",
@@ -233,7 +234,8 @@
         {
           "id": "in",
           "e": [
-            "⬛",
+            ":tray:",
+            ":oven:",
             "❄️"
           ],
           "move": "drop",
@@ -243,7 +245,7 @@
         {
           "id": "oven-on",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Set the oven to 425°F (220°C).",
@@ -270,7 +272,7 @@
           "id": "more",
           "e": [
             "🍠",
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Bake longer if they're not ready.",
@@ -287,7 +289,7 @@
           "id": "out",
           "e": [
             "🧤",
-            "⬛"
+            ":tray:"
           ],
           "move": "drop",
           "do": "Take the tray out of the oven.",
@@ -305,7 +307,7 @@
         {
           "id": "cinnamon",
           "e": [
-            "🤎",
+            ":cinnamon:",
             "🍠"
           ],
           "move": "shake",

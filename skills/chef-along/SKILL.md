@@ -56,7 +56,7 @@ The Share button on a recipe makes it a public page on the cook's own GitHub, on
 
 - **One move per step.** Get out a bowl. Squeeze 2 limes. If `do` holds two jobs, make it two steps.
 - **`do`**: up to 48 letters, starts with a verb. **`how`**: up to 130 letters, says what to look for, with a little fun in it. Never a joke in place of the instruction.
-- **`e`**: 1 to 4 emoji, the main one first. **`move`**: bounce, squeeze, pour, shake, stir, chop, sizzle, flip, steam or drop, whichever the hands are doing.
+- **`e`**: 1 to 4 emoji, the main one first. For kitchen things that have no emoji, name one of our drawings with colons, like `:sieve:` or `:tray:`, here or in `need`. The names are in `app/art.js`. **`move`**: bounce, squeeze, pour, shake, stir, chop, sizzle, flip, steam or drop, whichever the hands are doing.
 - **`parts`**: 3 to 6, each with a one or two word name and its own light, bright `color`.
 - **Order it the way a good cook would:** the slow thing starts first, and chopping happens while it goes.
 - **Amounts**, unless `kitchen.md` says otherwise. `"kind": "cook"` compares to a thing in the kitchen or the hand: a coffee mug, a shot glass (about 3 tablespoons), a soup spoon, a handful, water up to the first knuckle. Work out the real amount first, then find what matches it. `"kind": "bake"` gives every amount a `measure`: `tool` is `scale`, `spoon` or `pitcher`, with `amount`, an optional `also`, and `cups` as a number for the pitcher, which draws the cup filled to that line.

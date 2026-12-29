@@ -9,7 +9,7 @@
   "time": "About 3 hours",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "Bread flour",
       "a": "250 g"
     },
@@ -49,12 +49,12 @@
       "a": "about 3 soup spoons"
     },
     {
-      "e": "🥫",
+      "e": ":soy-sauce:",
       "n": "Soy sauce",
       "a": "about 1 soup spoon"
     },
     {
-      "e": "🟤",
+      "e": ":brown-sugar:",
       "n": "Brown sugar",
       "a": "about 1 soup spoon"
     },
@@ -69,7 +69,7 @@
       "a": "a few grinds"
     },
     {
-      "e": "🌱",
+      "e": ":green-onion:",
       "n": "Scallions",
       "a": "2"
     },
@@ -84,12 +84,12 @@
       "a": "2"
     },
     {
-      "e": "🍬",
+      "e": ":sugar:",
       "n": "Sugar",
       "a": "a heaped teaspoon or so"
     },
     {
-      "e": "🍶",
+      "e": ":vinegar:",
       "n": "Black vinegar",
       "a": "a small splash"
     },
@@ -117,7 +117,7 @@
         {
           "id": "flour",
           "e": [
-            "🌾",
+            ":flour:",
             "🥣"
           ],
           "move": "pour",
@@ -161,7 +161,7 @@
         {
           "id": "mix",
           "e": [
-            "🌾",
+            ":flour:",
             "💧"
           ],
           "move": "stir",
@@ -171,7 +171,8 @@
         {
           "id": "knead",
           "e": [
-            "👐"
+            "👐",
+            ":dough:"
           ],
           "move": "bounce",
           "do": "Knead the dough.",
@@ -186,7 +187,7 @@
         {
           "id": "rest-one",
           "e": [
-            "🥣",
+            ":covered-bowl:",
             "😴"
           ],
           "move": "drop",
@@ -277,7 +278,8 @@
         {
           "id": "knead-two",
           "e": [
-            "👐"
+            "👐",
+            ":dough:"
           ],
           "move": "bounce",
           "needs": "rest-one",
@@ -294,7 +296,7 @@
           "id": "cut-dough",
           "e": [
             "🔪",
-            "🥖"
+            ":dough:"
           ],
           "move": "chop",
           "do": "Cut the dough into 6 pieces.",
@@ -304,7 +306,7 @@
           "id": "logs",
           "e": [
             "👐",
-            "🥖"
+            ":dough:"
           ],
           "move": "bounce",
           "do": "Roll each piece into a short log.",
@@ -314,7 +316,7 @@
           "id": "oil-dough",
           "e": [
             "🫗",
-            "🥖"
+            ":dough:"
           ],
           "move": "pour",
           "do": "Coat the logs in oil and cover them.",
@@ -400,7 +402,7 @@
         {
           "id": "scallions",
           "e": [
-            "🌱",
+            ":green-onion:",
             "🔪"
           ],
           "move": "chop",
@@ -556,7 +558,7 @@
           "e": [
             "🐟",
             "🍋‍🟩",
-            "🍶"
+            ":vinegar:"
           ],
           "move": "stir",
           "do": "Mix the sauce seasonings in a cup.",
@@ -648,6 +650,7 @@
           "id": "toss",
           "e": [
             "🍜",
+            ":colander:",
             "🥣"
           ],
           "move": "shake",

@@ -34,6 +34,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--go); outlin
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-wrap: balance; }
 .em { font-family: var(--emoji); line-height: 1; font-weight: 400; }
+.art { display: block; width: 1.18em; height: 1.18em; }  /* the size an emoji takes up */
+:is(.tile, .clock, .rang) .art { margin: 0 auto; }
 * { scrollbar-width: auto; scrollbar-color: var(--dim) var(--bg); }
 ::-webkit-scrollbar { width: 13px; height: 13px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -612,6 +614,7 @@ html.shared .done h1 { font-size: 3.2rem; }
 <div class="app" id="app"><div id="rails" role="status"></div><div id="view"></div>
 <div class="corner" id="corner" hidden><button class="tool" data-do="look" aria-label="Light or dark colors"></button><button class="tool" data-do="full" aria-label="Full screen"></button></div>
 <input type="file" id="photos" accept="image/*" multiple hidden></div>
+<script src="/art.js"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
 const inAstrolabe = parent !== window
@@ -699,11 +702,16 @@ const SPOTS = {
   3: [[50, 42, 46], [26, 76, 24], [75, 75, 24]],
   4: [[33, 34, 33], [68, 34, 33], [33, 68, 33], [68, 68, 33]]
 }
+// an emoji, or one of our drawings when a recipe names it like :sieve: (art.js)
+function face(x) {
+  const n = Art.nameIn(x)
+  return !n ? esc(x) : Art.DRAWN[n] ? `<img class="art" src="${Art.pic(n)}" alt="" decoding="sync" draggable="false">` : '🍽️'
+}
 function plate(e, move, color) {
   const at = SPOTS[Math.min(e.length, 4)]
   return `<div class="plate" style="--part:${esc(color)}" aria-hidden="true">${e.slice(0, 4).map((x, i) => {
     const [l, t, s] = at[i]
-    return `<div class="em" style="--i:${i};left:${l}%;top:${t}%;translate:-50% -50%;font-size:${s}cqw"><span class="${i === 0 && move ? 'm-' + esc(move) : ''}">${esc(x)}</span></div>`
+    return `<div class="em" style="--i:${i};left:${l}%;top:${t}%;translate:-50% -50%;font-size:${s}cqw"><span class="${i === 0 && move ? 'm-' + esc(move) : ''}">${face(x)}</span></div>`
   }).join('')}</div>`
 }
 const smallPlate = r => `<div class="plate" style="--part:${esc(r.color)}" aria-hidden="true"><span class="em">${esc(r.emoji)}</span></div>`
@@ -878,7 +886,7 @@ function offer(c, key) {
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const isOut = (r, n) => !!K.live.got?.[r.id]?.includes(n)
-const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.n); return `<button class="tile${lately === x.n ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.n)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${esc(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
+const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.n); return `<button class="tile${lately === x.n ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.n)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
 const outCount = r => { const n = r.need.filter(x => isOut(r, x.n)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
 
 // ── one step ──
@@ -981,10 +989,10 @@ function railsView(work) {
   return rang.map(t => {
     const to = K.ahead.targets[t.id], r = recipe(t.recipe), here2 = K.live.at?.recipe === t.recipe && K.live.at.step === to
     const away = K.live.at?.recipe !== t.recipe
-    return `<div class="rang" role="alert"><span class="em">${esc(t.e || '⏰')}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(t.then)}</p></div>
+    return `<div class="rang" role="alert"><span class="em">${face(t.e || '⏰')}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(t.then)}</p></div>
       <div class="acts"><button class="quiet" data-do="more" data-v="${t.id}">+1 min</button>${away && r ? `<button class="main" data-do="visit" data-v="${t.recipe}">Take me there ${I.next}</button>`
         : to && !here2 ? `<button class="main" data-do="jump" data-v="${t.id}">Take me there ${I.next}</button>` : `<button class="main" data-do="untimer" data-v="${t.id}">Did it</button>`}</div></div>`
-  }).join('') + (on.length + work.length + news.length ? `<div class="clocks">${news.map(n => `<div class="clock news"><span class="em" aria-hidden="true">${esc(n.e)}</span><span><span>${esc(n.name)}</span><small>${esc(n.say)}</small></span>${n.press ? `<button class="main" data-do="see" data-v="${esc(n.id)}">${n.press}</button>` : ''}<button class="x" data-do="seen" data-v="${esc(n.id)}" aria-label="Close">${I.x}</button></div>`).join('')}${work.map(w => `<button class="clock work" data-do="watch" data-v="${esc(w.id)}"><span class="wheel on"><span class="em" aria-hidden="true">${esc(w.e)}</span></span><span><span>${esc(w.name)}</span><span class="now" aria-live="off" data-now="${esc(w.id)}"></span></span></button>`).join('')}${on.map(t => `<button class="clock" data-do="clock" data-v="${t.id}" aria-label="${esc(t.label)} timer"><span class="em" aria-hidden="true">${esc(t.e || '⏰')}</span><span><span>${esc(t.label)}</span><b data-clock="${t.id}"></b></span><i data-bar="${t.id}"></i></button>`).join('')}</div>` : '')
+  }).join('') + (on.length + work.length + news.length ? `<div class="clocks">${news.map(n => `<div class="clock news"><span class="em" aria-hidden="true">${esc(n.e)}</span><span><span>${esc(n.name)}</span><small>${esc(n.say)}</small></span>${n.press ? `<button class="main" data-do="see" data-v="${esc(n.id)}">${n.press}</button>` : ''}<button class="x" data-do="seen" data-v="${esc(n.id)}" aria-label="Close">${I.x}</button></div>`).join('')}${work.map(w => `<button class="clock work" data-do="watch" data-v="${esc(w.id)}"><span class="wheel on"><span class="em" aria-hidden="true">${esc(w.e)}</span></span><span><span>${esc(w.name)}</span><span class="now" aria-live="off" data-now="${esc(w.id)}"></span></span></button>`).join('')}${on.map(t => `<button class="clock" data-do="clock" data-v="${t.id}" aria-label="${esc(t.label)} timer"><span class="em" aria-hidden="true">${face(t.e || '⏰')}</span><span><span>${esc(t.label)}</span><b data-clock="${t.id}"></b></span><i data-bar="${t.id}"></i></button>`).join('')}</div>` : '')
 }
 let railsDrawn = ''
 function drawRails() {

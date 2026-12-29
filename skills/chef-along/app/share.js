@@ -50,7 +50,9 @@ function build(r, address) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">`)
   swap('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')
   const cook = fs.readFileSync(path.join(HERE, 'cook.js'), 'utf8')
-  swap('<script>\n', `<script>\n${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
+  swap('<script src="/art.js"></script>\n', '')
+  const art = fs.readFileSync(path.join(HERE, 'art.js'), 'utf8')
+  swap('<script>\n', `<script>\n${art}\n${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
   return page
 }
 

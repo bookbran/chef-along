@@ -20,12 +20,12 @@
       "a": "a soup spoon"
     },
     {
-      "e": "🟤",
+      "e": ":spice:",
       "n": "Five-spice powder",
       "a": "a small spoon"
     },
     {
-      "e": "🍬",
+      "e": ":sugar:",
       "n": "Sugar",
       "a": "a shot glass"
     },
@@ -35,7 +35,7 @@
       "a": "a shot glass"
     },
     {
-      "e": "🥢",
+      "e": ":soy-sauce:",
       "n": "Soy sauce",
       "a": "a shot glass"
     },
@@ -55,7 +55,7 @@
       "a": "a soup spoon"
     },
     {
-      "e": "🫗",
+      "e": ":sesame-oil:",
       "n": "Sesame oil",
       "a": "a soup spoon"
     },
@@ -177,7 +177,7 @@
         {
           "id": "spices",
           "e": [
-            "🟤",
+            ":spice:",
             "⚫"
           ],
           "move": "shake",
@@ -187,7 +187,7 @@
         {
           "id": "sugar",
           "e": [
-            "🍬",
+            ":sugar:",
             "🥃"
           ],
           "move": "pour",
@@ -207,7 +207,7 @@
         {
           "id": "soy",
           "e": [
-            "🥢",
+            ":soy-sauce:",
             "🥃"
           ],
           "move": "pour",
@@ -237,7 +237,7 @@
         {
           "id": "sesame",
           "e": [
-            "🫗",
+            ":sesame-oil:",
             "🥄"
           ],
           "move": "pour",
@@ -323,7 +323,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "needs": "soak",
@@ -344,7 +344,8 @@
         {
           "id": "foil",
           "e": [
-            "🥘"
+            ":foil:",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Line a baking pan with foil.",
@@ -354,7 +355,7 @@
           "id": "lay",
           "e": [
             "🐖",
-            "🥘"
+            ":tray:"
           ],
           "move": "drop",
           "do": "Lay the strips on the foil.",
@@ -374,7 +375,7 @@
           "id": "roast",
           "e": [
             "🐖",
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Roast the pork.",
@@ -409,7 +410,7 @@
         {
           "id": "brush-top",
           "e": [
-            "🖌️",
+            ":brush:",
             "🍯"
           ],
           "move": "stir",
@@ -420,7 +421,7 @@
         {
           "id": "glaze-one",
           "e": [
-            "🔥",
+            ":oven:",
             "🍯"
           ],
           "move": "sizzle",
@@ -446,7 +447,7 @@
         {
           "id": "brush-two",
           "e": [
-            "🖌️",
+            ":brush:",
             "🍯"
           ],
           "move": "stir",
@@ -456,7 +457,7 @@
         {
           "id": "glaze-two",
           "e": [
-            "🔥",
+            ":oven:",
             "🍖"
           ],
           "move": "sizzle",
@@ -481,7 +482,7 @@
         {
           "id": "rack",
           "e": [
-            "🥅"
+            ":rack:"
           ],
           "move": "drop",
           "do": "Set out a rack for resting.",
@@ -502,7 +503,8 @@
           "id": "rest",
           "e": [
             "🍖",
-            "⏲️"
+            "⏲️",
+            ":rack:"
           ],
           "move": "steam",
           "do": "Rest the pork on the rack.",

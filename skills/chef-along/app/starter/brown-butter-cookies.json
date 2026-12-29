@@ -9,18 +9,18 @@
   "time": "40 minutes, plus a night in the fridge",
   "need": [
     { "e": "🧈", "n": "Unsalted butter", "a": "225 g" },
-    { "e": "🟤", "n": "Dark brown sugar", "a": "200 g" },
-    { "e": "🍬", "n": "White sugar", "a": "100 g" },
+    { "e": ":brown-sugar:", "n": "Dark brown sugar", "a": "200 g" },
+    { "e": ":sugar:", "n": "White sugar", "a": "100 g" },
     { "e": "🥚", "n": "Large eggs", "a": "2" },
-    { "e": "🍦", "n": "Vanilla", "a": "2 tsp" },
-    { "e": "🌾", "n": "All-purpose flour", "a": "280 g" },
-    { "e": "🥄", "n": "Baking soda", "a": "1 tsp" },
+    { "e": ":vanilla:", "n": "Vanilla", "a": "2 tsp" },
+    { "e": ":flour:", "n": "All-purpose flour", "a": "280 g" },
+    { "e": ":baking-soda:", "n": "Baking soda", "a": "1 tsp" },
     { "e": "🧂", "n": "Fine sea salt", "a": "1 tsp" },
-    { "e": "🌽", "n": "Cornstarch", "a": "1 tsp" },
+    { "e": ":cornstarch:", "n": "Cornstarch", "a": "1 tsp" },
     { "e": "🍫", "n": "Good chocolate", "a": "300 g" },
     { "e": "🧂", "n": "Flaky salt", "a": "a few pinches" },
-    { "e": "⚖️", "n": "Kitchen scale", "a": "" },
-    { "e": "📄", "n": "Parchment paper", "a": "" }
+    { "e": ":scale:", "n": "Kitchen scale", "a": "" },
+    { "e": ":parchment:", "n": "Parchment paper", "a": "" }
   ],
   "parts": [
     {
@@ -38,24 +38,24 @@
       "name": "Dry bowl",
       "color": "#ffe9b8",
       "steps": [
-        { "id": "flour", "e": ["🌾"], "move": "pour", "do": "Weigh the flour into a second bowl.", "how": "Bowl on the scale, press zero, then flour.", "measure": { "tool": "scale", "amount": "280 g", "also": "2¼ cups" } },
-        { "id": "soda", "e": ["🥄"], "move": "shake", "do": "Add the baking soda.", "how": "Soda this time, not powder. Level the spoon.", "measure": { "tool": "spoon", "amount": "1 tsp" } },
+        { "id": "flour", "e": [":flour:"], "move": "pour", "do": "Weigh the flour into a second bowl.", "how": "Bowl on the scale, press zero, then flour.", "measure": { "tool": "scale", "amount": "280 g", "also": "2¼ cups" } },
+        { "id": "soda", "e": [":baking-soda:"], "move": "shake", "do": "Add the baking soda.", "how": "Soda this time, not powder. Level the spoon.", "measure": { "tool": "spoon", "amount": "1 tsp" } },
         { "id": "salt", "e": ["🧂"], "move": "shake", "do": "Add the fine sea salt.", "how": "Only have coarse salt? Use half as much.", "measure": { "tool": "spoon", "amount": "1 tsp" } },
-        { "id": "cornstarch", "e": ["🌽"], "move": "shake", "do": "Add the cornstarch.", "how": "It keeps the middles soft.", "measure": { "tool": "spoon", "amount": "1 tsp" } },
-        { "id": "whisk", "e": ["🥣", "🥄"], "move": "stir", "do": "Whisk the dry stuff.", "how": "10 seconds, then set it aside." }
+        { "id": "cornstarch", "e": [":cornstarch:"], "move": "shake", "do": "Add the cornstarch.", "how": "It keeps the middles soft.", "measure": { "tool": "spoon", "amount": "1 tsp" } },
+        { "id": "whisk", "e": ["🥣", ":whisk:"], "move": "stir", "do": "Whisk the dry stuff.", "how": "10 seconds, then set it aside." }
       ]
     },
     {
       "name": "Dough",
       "color": "#e8b98a",
       "steps": [
-        { "id": "brown-sugar", "needs": "butter-bowl", "e": ["🟤", "🥣"], "move": "pour", "do": "Weigh brown sugar into the butter.", "how": "Butter bowl on the scale, press zero.", "measure": { "tool": "scale", "amount": "200 g", "also": "1 cup, packed" } },
-        { "id": "white-sugar", "e": ["🍬"], "move": "pour", "do": "Zero it. Add the white sugar.", "how": "Same bowl.", "measure": { "tool": "scale", "amount": "100 g", "also": "½ cup" } },
-        { "id": "gloss", "e": ["🥣", "🥄"], "move": "stir", "do": "Whisk until it's glossy.", "how": "About a minute. A little workout." },
-        { "id": "egg-one", "e": ["🥚"], "move": "drop", "do": "Whisk in the first egg.", "how": "All the way in before the next one." },
-        { "id": "egg-two", "e": ["🥚"], "move": "drop", "do": "Whisk in the second egg.", "how": "It should look thick and shiny." },
-        { "id": "vanilla", "e": ["🍦"], "move": "pour", "do": "Whisk in the vanilla.", "how": "Sniff the bowl. You earned it.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
-        { "id": "fold", "e": ["🥣", "🌾"], "move": "stir", "do": "Fold in the dry bowl.", "how": "Spatula now. Stop while you still see a few streaks of flour." },
+        { "id": "brown-sugar", "needs": "butter-bowl", "e": [":brown-sugar:", "🥣"], "move": "pour", "do": "Weigh brown sugar into the butter.", "how": "Butter bowl on the scale, press zero.", "measure": { "tool": "scale", "amount": "200 g", "also": "1 cup, packed" } },
+        { "id": "white-sugar", "e": [":sugar:"], "move": "pour", "do": "Zero it. Add the white sugar.", "how": "Same bowl.", "measure": { "tool": "scale", "amount": "100 g", "also": "½ cup" } },
+        { "id": "gloss", "e": ["🥣", ":whisk:"], "move": "stir", "do": "Whisk until it's glossy.", "how": "About a minute. A little workout." },
+        { "id": "egg-one", "e": ["🥚", ":whisk:"], "move": "drop", "do": "Whisk in the first egg.", "how": "All the way in before the next one." },
+        { "id": "egg-two", "e": ["🥚", ":whisk:"], "move": "drop", "do": "Whisk in the second egg.", "how": "It should look thick and shiny." },
+        { "id": "vanilla", "e": [":vanilla:", ":whisk:"], "move": "pour", "do": "Whisk in the vanilla.", "how": "Sniff the bowl. You earned it.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
+        { "id": "fold", "e": ["🥣", ":flour:"], "move": "stir", "do": "Fold in the dry bowl.", "how": "Spatula now. Stop while you still see a few streaks of flour." },
         { "id": "chocolate", "e": ["🍫", "🔪"], "move": "chop", "do": "Chop the chocolate.", "how": "Chunks and shards. Keep a small handful for the tops.", "measure": { "tool": "scale", "amount": "300 g", "also": "about 2 cups" } },
         { "id": "chocolate-in", "e": ["🍫", "🥣"], "move": "stir", "do": "Fold the chocolate in.", "how": "The last streaks of flour disappear here." },
         { "id": "chill", "e": ["🧊", "🍪", "😴"], "move": "drop", "do": "Cover it. Put it in the fridge.", "how": "A full day is best, up to three. In a rush? One hour. I'll hold your place." }
@@ -65,12 +65,12 @@
       "name": "Bake",
       "color": "#ff9f6e",
       "steps": [
-        { "id": "oven", "e": ["🔥"], "move": "sizzle", "do": "Welcome back. Oven to 375°F.", "how": "Rack in the middle." },
-        { "id": "sheet", "e": ["📄"], "move": "drop", "do": "Line a baking sheet.", "how": "Parchment paper, flat as you can get it." },
+        { "id": "oven", "e": [":oven:"], "move": "sizzle", "do": "Welcome back. Oven to 375°F.", "how": "Rack in the middle." },
+        { "id": "sheet", "e": [":parchment:", ":tray:"], "move": "drop", "do": "Line a baking sheet.", "how": "Parchment paper, flat as you can get it." },
         { "id": "balls", "e": ["🍪"], "move": "bounce", "do": "Roll the dough into balls.", "how": "Weigh the first one, then match it by eye. Set them two fingers apart, or a bit more.", "measure": { "tool": "scale", "amount": "60 g", "also": "a golf ball and then some" } },
         { "id": "tops", "e": ["🍫", "🧂"], "move": "shake", "do": "Press chocolate on top. Add flaky salt.", "how": "Two or three pieces each, and a tiny pinch." },
-        { "id": "bake", "e": ["🍪", "🔥"], "move": "steam", "do": "Into the oven.", "how": "Turn the pan around about halfway through.", "timer": { "min": 9, "label": "Cookies", "then": "Edges golden, middles a bit underdone? Out they come. If not, one more minute.", "wait": true } },
-        { "id": "rest", "e": ["🍪"], "move": "steam", "do": "Leave them on the hot pan.", "how": "They finish cooking right there. Be strong.", "timer": { "min": 5, "label": "Cookies resting", "then": "Move the cookies to a rack.", "wait": true } },
+        { "id": "bake", "e": ["🍪", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Turn the pan around about halfway through.", "timer": { "min": 9, "label": "Cookies", "then": "Edges golden, middles a bit underdone? Out they come. If not, one more minute.", "wait": true } },
+        { "id": "rest", "e": ["🍪", ":tray:"], "move": "steam", "do": "Leave them on the hot pan.", "how": "They finish cooking right there. Be strong.", "timer": { "min": 5, "label": "Cookies resting", "then": "Move the cookies to a rack.", "wait": true } },
         { "id": "eat", "e": ["🍪", "🥛", "😋"], "move": "bounce", "do": "Pour some milk. Eat one warm.", "how": "Freeze leftover dough balls. Bake them from frozen, 2 minutes longer." }
       ]
     }

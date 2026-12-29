@@ -14,12 +14,12 @@
       "a": "360 ml (1½ cups)"
     },
     {
-      "e": "🦠",
+      "e": ":yeast:",
       "n": "Instant yeast",
       "a": "2¼ tsp"
     },
     {
-      "e": "🍯",
+      "e": ":brown-sugar:",
       "n": "Brown sugar",
       "a": "1 tbsp"
     },
@@ -34,7 +34,7 @@
       "a": "70 g (28 g dough, 42 g brushing)"
     },
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "All-purpose flour",
       "a": "540 g, plus a little if sticky"
     },
@@ -49,7 +49,7 @@
       "a": "9 cups (about 2.1 liters)"
     },
     {
-      "e": "🥄",
+      "e": ":baking-soda:",
       "n": "Baking soda",
       "a": "½ cup"
     },
@@ -59,22 +59,22 @@
       "a": "for sprinkling"
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     },
     {
-      "e": "🍲",
+      "e": ":pot:",
       "n": "Large stainless or enameled pot, not aluminum",
       "a": ""
     },
     {
-      "e": "🍳",
+      "e": ":spatula:",
       "n": "Slotted spatula",
       "a": ""
     },
     {
-      "e": "📄",
+      "e": ":tray:",
       "n": "2 baking sheets and parchment",
       "a": ""
     }
@@ -88,7 +88,7 @@
           "id": "butter-weigh",
           "e": [
             "🧈",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Weigh the butter for the dough.",
@@ -127,7 +127,7 @@
         {
           "id": "yeast",
           "e": [
-            "🦠"
+            ":yeast:"
           ],
           "move": "shake",
           "do": "Add the yeast.",
@@ -140,7 +140,7 @@
         {
           "id": "sugar",
           "e": [
-            "🍯"
+            ":brown-sugar:"
           ],
           "move": "drop",
           "do": "Add the brown sugar.",
@@ -184,8 +184,8 @@
         {
           "id": "flour",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the flour in another bowl.",
@@ -200,7 +200,7 @@
           "id": "mix",
           "e": [
             "🥣",
-            "🌾"
+            ":flour:"
           ],
           "move": "stir",
           "do": "Stir in the flour.",
@@ -209,7 +209,8 @@
         {
           "id": "knead",
           "e": [
-            "👐"
+            "👐",
+            ":dough:"
           ],
           "move": "bounce",
           "do": "Knead the dough.",
@@ -239,7 +240,7 @@
         {
           "id": "rise",
           "e": [
-            "🥣",
+            ":covered-bowl:",
             "😴"
           ],
           "move": "steam",
@@ -261,7 +262,8 @@
         {
           "id": "line",
           "e": [
-            "📄"
+            ":parchment:",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Line two baking sheets with parchment.",
@@ -270,7 +272,7 @@
         {
           "id": "grease",
           "e": [
-            "📄",
+            ":parchment:",
             "🫗"
           ],
           "move": "shake",
@@ -296,7 +298,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Heat the oven to 450°F (230°C).",
@@ -312,7 +314,7 @@
           "id": "cut",
           "e": [
             "🔪",
-            "🥣"
+            ":dough:"
           ],
           "move": "chop",
           "do": "Cut the dough into 8 equal pieces.",
@@ -356,7 +358,7 @@
         {
           "id": "soda",
           "e": [
-            "🥄",
+            ":baking-soda:",
             "🍲"
           ],
           "move": "shake",
@@ -381,8 +383,9 @@
         {
           "id": "lift",
           "e": [
-            "🍳",
-            "🥨"
+            ":spatula:",
+            "🥨",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Lift them out onto the sheets.",
@@ -408,7 +411,7 @@
           "id": "bake",
           "e": [
             "🥨",
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Bake the pretzels.",
@@ -428,7 +431,7 @@
           "id": "brush-weigh",
           "e": [
             "🧈",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Weigh the butter for brushing.",
@@ -452,7 +455,7 @@
         {
           "id": "brush",
           "e": [
-            "🖌️",
+            ":brush:",
             "🥨"
           ],
           "move": "stir",

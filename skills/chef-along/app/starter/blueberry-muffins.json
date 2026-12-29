@@ -8,28 +8,28 @@
   "serves": "12 muffins",
   "time": "About 45 minutes",
   "need": [
-    { "e": "🌾", "n": "All-purpose flour", "a": "240 g" },
-    { "e": "🍬", "n": "Sugar", "a": "150 g" },
-    { "e": "🥄", "n": "Baking powder", "a": "2 tsp" },
+    { "e": ":flour:", "n": "All-purpose flour", "a": "240 g" },
+    { "e": ":sugar:", "n": "Sugar", "a": "150 g" },
+    { "e": ":baking-powder:", "n": "Baking powder", "a": "2 tsp" },
     { "e": "🧂", "n": "Salt", "a": "½ tsp" },
     { "e": "🧈", "n": "Butter", "a": "115 g" },
     { "e": "🥚", "n": "Large eggs", "a": "2" },
     { "e": "🥛", "n": "Milk", "a": "¾ cup" },
-    { "e": "🍦", "n": "Vanilla", "a": "2 tsp" },
+    { "e": ":vanilla:", "n": "Vanilla", "a": "2 tsp" },
     { "e": "🍋", "n": "Lemon, for zest", "a": "1, if you like" },
     { "e": "🫐", "n": "Blueberries", "a": "220 g" },
-    { "e": "🍚", "n": "Coarse sugar", "a": "1 to 2 tbsp" },
-    { "e": "⚖️", "n": "Kitchen scale", "a": "" },
-    { "e": "🧁", "n": "12-cup muffin tin", "a": "" }
+    { "e": ":sugar:", "n": "Coarse sugar", "a": "1 to 2 tbsp" },
+    { "e": ":scale:", "n": "Kitchen scale", "a": "" },
+    { "e": ":muffin-tin:", "n": "12-cup muffin tin", "a": "" }
   ],
   "parts": [
     {
       "name": "Set up",
       "color": "#ffb7a1",
       "steps": [
-        { "id": "oven", "e": ["🔥"], "move": "sizzle", "do": "Turn the oven to 400°F.", "how": "Rack in the middle." },
-        { "id": "tin", "e": ["🧁"], "move": "drop", "do": "Line the muffin tin.", "how": "12 paper cups. No papers? Butter each cup well." },
-        { "id": "scale", "e": ["⚖️"], "move": "drop", "do": "Get out your scale.", "how": "Set it to grams. Spoons and the Pyrex pitcher too." },
+        { "id": "oven", "e": [":oven:"], "move": "sizzle", "do": "Turn the oven to 400°F.", "how": "Rack in the middle." },
+        { "id": "tin", "e": [":muffin-tin:"], "move": "drop", "do": "Line the muffin tin.", "how": "12 paper cups. No papers? Butter each cup well." },
+        { "id": "scale", "e": [":scale:"], "move": "drop", "do": "Get out your scale.", "how": "Set it to grams. Spoons and the Pyrex pitcher too." },
         { "id": "butter-weigh", "e": ["🧈"], "move": "drop", "do": "Weigh the butter.", "how": "In a bowl that can go in the microwave. Zero the scale with the bowl on it.", "measure": { "tool": "scale", "amount": "115 g", "also": "1 stick" } },
         { "id": "butter-melt", "e": ["🧈", "🔥"], "move": "steam", "do": "Melt the butter.", "how": "20 seconds at a time. Then let it sit so it won't cook the eggs." }
       ]
@@ -38,12 +38,12 @@
       "name": "Dry bowl",
       "color": "#ffe39a",
       "steps": [
-        { "id": "big-bowl", "e": ["🥣", "⚖️"], "move": "drop", "do": "Put a big bowl on the scale.", "how": "Press zero. Everything dry goes in here." },
-        { "id": "flour", "e": ["🌾"], "move": "pour", "do": "Weigh in the flour.", "how": "Spoon it in slowly for the last bit.", "measure": { "tool": "scale", "amount": "240 g", "also": "2 cups" } },
-        { "id": "sugar", "e": ["🍬"], "move": "pour", "do": "Zero it. Weigh in the sugar.", "how": "Same bowl, right on top.", "measure": { "tool": "scale", "amount": "150 g", "also": "¾ cup" } },
-        { "id": "powder", "e": ["🥄"], "move": "shake", "do": "Add the baking powder.", "how": "Level the spoon with a knife. Powder, not soda.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
+        { "id": "big-bowl", "e": ["🥣", ":scale:"], "move": "drop", "do": "Put a big bowl on the scale.", "how": "Press zero. Everything dry goes in here." },
+        { "id": "flour", "e": [":flour:"], "move": "pour", "do": "Weigh in the flour.", "how": "Spoon it in slowly for the last bit.", "measure": { "tool": "scale", "amount": "240 g", "also": "2 cups" } },
+        { "id": "sugar", "e": [":sugar:"], "move": "pour", "do": "Zero it. Weigh in the sugar.", "how": "Same bowl, right on top.", "measure": { "tool": "scale", "amount": "150 g", "also": "¾ cup" } },
+        { "id": "powder", "e": [":baking-powder:"], "move": "shake", "do": "Add the baking powder.", "how": "Level the spoon with a knife. Powder, not soda.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
         { "id": "salt", "e": ["🧂"], "move": "shake", "do": "Add the salt.", "how": "Level spoon here too.", "measure": { "tool": "spoon", "amount": "½ tsp" } },
-        { "id": "whisk-dry", "e": ["🥣", "🥄"], "move": "stir", "do": "Whisk it all together.", "how": "10 seconds. You're spreading the powder around." }
+        { "id": "whisk-dry", "e": ["🥣", ":whisk:"], "move": "stir", "do": "Whisk it all together.", "how": "10 seconds. You're spreading the powder around." }
       ]
     },
     {
@@ -53,9 +53,9 @@
         { "id": "second-bowl", "e": ["🥣"], "move": "drop", "do": "Get out a second bowl.", "how": "Medium. Pour in the melted butter. It should feel warm, not hot." },
         { "id": "eggs", "e": ["🥚", "🥚"], "move": "drop", "do": "Crack in 2 eggs.", "how": "Large ones." },
         { "id": "milk", "e": ["🥛"], "move": "pour", "do": "Pour in the milk.", "how": "Pyrex pitcher on the counter. Get your eyes level with the line.", "measure": { "tool": "pitcher", "amount": "¾ cup", "also": "180 ml", "cups": 0.75 } },
-        { "id": "vanilla", "e": ["🍦"], "move": "pour", "do": "Add the vanilla.", "how": "Now it smells like a bakery.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
-        { "id": "zest", "e": ["🍋"], "move": "shake", "do": "Zest a lemon over the bowl.", "how": "Yellow part only, the white is bitter. No lemon? Skip on by." },
-        { "id": "whisk-wet", "e": ["🥣", "🥄"], "move": "stir", "do": "Whisk until it's smooth.", "how": "No streaks of egg." }
+        { "id": "vanilla", "e": [":vanilla:"], "move": "pour", "do": "Add the vanilla.", "how": "Now it smells like a bakery.", "measure": { "tool": "spoon", "amount": "2 tsp" } },
+        { "id": "zest", "e": ["🍋", ":zester:"], "move": "shake", "do": "Zest a lemon over the bowl.", "how": "Yellow part only, the white is bitter. No lemon? Skip on by." },
+        { "id": "whisk-wet", "e": ["🥣", ":whisk:"], "move": "stir", "do": "Whisk until it's smooth.", "how": "No streaks of egg." }
       ]
     },
     {
@@ -63,7 +63,7 @@
       "color": "#c9b2ff",
       "steps": [
         { "id": "combine", "e": ["🥣", "🥣"], "move": "pour", "do": "Pour the wet into the dry.", "how": "All of it, in one go." },
-        { "id": "fold", "e": ["🥣", "🥄"], "move": "stir", "do": "Fold gently. Stop early.", "how": "Quit when the flour barely disappears. Lumps are good. Lumps are tender." },
+        { "id": "fold", "e": ["🥣", ":spatula:"], "move": "stir", "do": "Fold gently. Stop early.", "how": "Quit when the flour barely disappears. Lumps are good. Lumps are tender." },
         { "id": "berries", "e": ["🫐"], "move": "drop", "do": "Weigh out the blueberries.", "how": "Frozen? Use them straight from the freezer.", "measure": { "tool": "scale", "amount": "220 g", "also": "1½ cups" } },
         { "id": "berries-in", "e": ["🫐", "🥣"], "move": "stir", "do": "Fold the berries in.", "how": "Five or six slow turns. Try not to pop them." }
       ]
@@ -72,12 +72,12 @@
       "name": "Bake",
       "color": "#ff9f6e",
       "steps": [
-        { "id": "fill", "e": ["🧁", "🥄"], "move": "drop", "do": "Fill the 12 cups.", "how": "Nearly to the top. That's how you get big domes." },
-        { "id": "top", "e": ["🧁", "🍚"], "move": "shake", "do": "Sprinkle on coarse sugar.", "how": "A pinch on each. Crackly tops ahead.", "measure": { "tool": "spoon", "amount": "1 to 2 tbsp" } },
-        { "id": "bake", "e": ["🧁", "🔥"], "move": "steam", "do": "Into the oven.", "how": "Middle rack. Go sit down.", "timer": { "min": 20, "label": "Muffins", "then": "Poke one with a toothpick. Wet batter on it? Give them 2 or 3 more minutes.", "wait": true } },
+        { "id": "fill", "e": [":muffin-tin:", "🥄"], "move": "drop", "do": "Fill the 12 cups.", "how": "Nearly to the top. That's how you get big domes." },
+        { "id": "top", "e": ["🧁", ":sugar:"], "move": "shake", "do": "Sprinkle on coarse sugar.", "how": "A pinch on each. Crackly tops ahead.", "measure": { "tool": "spoon", "amount": "1 to 2 tbsp" } },
+        { "id": "bake", "e": ["🧁", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Middle rack. Go sit down.", "timer": { "min": 20, "label": "Muffins", "then": "Poke one with a toothpick. Wet batter on it? Give them 2 or 3 more minutes.", "wait": true } },
         { "id": "test", "e": ["🧁", "🥢"], "move": "bounce", "do": "Poke one with a toothpick.", "how": "Golden top, no wet batter on the pick. Berry juice doesn't count." },
         { "id": "cool", "e": ["🧁"], "move": "steam", "do": "Let them sit in the tin.", "how": "They firm up while they wait.", "timer": { "min": 5, "label": "Cooling", "then": "Move the muffins to a rack.", "wait": true } },
-        { "id": "rack", "e": ["🧁", "😋"], "move": "bounce", "do": "Move them to a rack. Eat one.", "how": "Split it open. Butter is allowed." }
+        { "id": "rack", "e": ["🧁", ":rack:", "😋"], "move": "bounce", "do": "Move them to a rack. Eat one.", "how": "Split it open. Butter is allowed." }
       ]
     }
   ]

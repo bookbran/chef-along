@@ -10,7 +10,7 @@
   "time": "About 3 and a half hours",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "All-purpose flour",
       "a": "160 g (1¼ cups)"
     },
@@ -65,17 +65,17 @@
       "a": "as needed"
     },
     {
-      "e": "🍬",
+      "e": ":sugar:",
       "n": "Granulated sugar",
       "a": "75 g (¼ cup plus 2 tbsp)"
     },
     {
-      "e": "🟤",
+      "e": ":cinnamon:",
       "n": "Ground cinnamon",
       "a": "1¼ tsp"
     },
     {
-      "e": "🌽",
+      "e": ":cornstarch:",
       "n": "Cornstarch",
       "a": "2 tsp"
     },
@@ -85,7 +85,7 @@
       "a": "2 tbsp"
     },
     {
-      "e": "🍦",
+      "e": ":vanilla:",
       "n": "Vanilla extract",
       "a": "½ tsp"
     },
@@ -110,12 +110,12 @@
       "a": ""
     },
     {
-      "e": "📄",
+      "e": ":parchment:",
       "n": "Parchment paper",
       "a": ""
     },
     {
-      "e": "🍪",
+      "e": ":tray:",
       "n": "2 baking sheets",
       "a": ""
     },
@@ -125,12 +125,12 @@
       "a": ""
     },
     {
-      "e": "⚙️",
+      "e": ":blender:",
       "n": "Food processor",
       "a": ""
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     }
@@ -143,8 +143,8 @@
         {
           "id": "flour",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the flour into a big bowl.",
@@ -171,7 +171,8 @@
         {
           "id": "whisk",
           "e": [
-            "🥣"
+            "🥣",
+            ":whisk:"
           ],
           "move": "stir",
           "do": "Whisk the flour and salt.",
@@ -228,7 +229,7 @@
         {
           "id": "disk",
           "e": [
-            "🥧"
+            ":dough:"
           ],
           "move": "squeeze",
           "do": "Press the dough into a disk.",
@@ -238,7 +239,7 @@
           "id": "rest",
           "e": [
             "🧊",
-            "🥧"
+            ":dough:"
           ],
           "move": "drop",
           "do": "Chill the dough.",
@@ -308,7 +309,8 @@
           "id": "sheet",
           "e": [
             "🍎",
-            "🍏"
+            "🍏",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Arrange the slices on a sheet by color.",
@@ -343,7 +345,8 @@
         {
           "id": "roll",
           "e": [
-            "🥧"
+            ":rolling-pin:",
+            ":dough:"
           ],
           "move": "flip",
           "do": "Roll the dough into a 12-inch circle.",
@@ -353,6 +356,7 @@
         {
           "id": "drape",
           "e": [
+            ":rolling-pin:",
             "🥧"
           ],
           "move": "drop",
@@ -419,7 +423,7 @@
         {
           "id": "rack",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "drop",
           "do": "Set a rack at the bottom of the oven.",
@@ -428,7 +432,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Heat the oven to 425°F.",
@@ -464,7 +468,7 @@
           "id": "puree",
           "e": [
             "🍎",
-            "⚙️"
+            ":blender:"
           ],
           "move": "shake",
           "do": "Purée the 2 cups of apple.",
@@ -474,7 +478,7 @@
           "id": "c-pot",
           "e": [
             "🍲",
-            "🍬"
+            ":sugar:"
           ],
           "move": "pour",
           "do": "Put the purée and dry things in a pot.",
@@ -499,7 +503,7 @@
         {
           "id": "c-vanilla",
           "e": [
-            "🍦"
+            ":vanilla:"
           ],
           "move": "pour",
           "do": "Take it off the heat and add vanilla.",
@@ -543,7 +547,7 @@
         {
           "id": "brush",
           "e": [
-            "🖌️",
+            ":brush:",
             "🥧"
           ],
           "move": "stir",
@@ -554,7 +558,7 @@
         {
           "id": "paper",
           "e": [
-            "📄",
+            ":parchment:",
             "🥧"
           ],
           "move": "drop",
@@ -573,7 +577,7 @@
         {
           "id": "tray",
           "e": [
-            "🍪",
+            ":tray:",
             "🥧"
           ],
           "move": "drop",
@@ -584,7 +588,7 @@
           "id": "blind",
           "e": [
             "🥧",
-            "🔥"
+            ":oven:"
           ],
           "move": "steam",
           "do": "Bake the crust with the beans in.",
@@ -600,7 +604,7 @@
           "id": "unbean",
           "e": [
             "🫘",
-            "📄"
+            ":parchment:"
           ],
           "move": "flip",
           "do": "Lift out the parchment and beans.",
@@ -610,7 +614,7 @@
           "id": "blind-two",
           "e": [
             "🥧",
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Bake the empty crust until set.",
@@ -625,7 +629,7 @@
         {
           "id": "down",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "bounce",
           "do": "Turn the oven down to 375°F.",
@@ -695,8 +699,8 @@
         {
           "id": "topping",
           "e": [
-            "🍬",
-            "🟤"
+            ":sugar:",
+            ":cinnamon:"
           ],
           "move": "stir",
           "do": "Whisk the sugar, cinnamon and salt.",
@@ -705,7 +709,7 @@
         {
           "id": "sprinkle",
           "e": [
-            "🍬",
+            ":sugar:",
             "🥧"
           ],
           "move": "shake",
@@ -715,7 +719,7 @@
         {
           "id": "brush-two",
           "e": [
-            "🖌️",
+            ":brush:",
             "🥧"
           ],
           "move": "stir",
@@ -726,7 +730,7 @@
           "id": "bake",
           "e": [
             "🥧",
-            "🔥"
+            ":oven:"
           ],
           "move": "steam",
           "do": "Bake the pie on its sheet.",
@@ -752,7 +756,7 @@
           "id": "finish",
           "e": [
             "🥧",
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Bake until golden and tender.",
@@ -767,7 +771,8 @@
         {
           "id": "cool",
           "e": [
-            "🥧"
+            "🥧",
+            ":rack:"
           ],
           "move": "steam",
           "do": "Cool the pie on a rack.",

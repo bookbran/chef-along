@@ -34,12 +34,12 @@
       "a": "1 soup spoon"
     },
     {
-      "e": "🟤",
+      "e": ":spice:",
       "n": "Ground cumin",
       "a": "half a soup spoon"
     },
     {
-      "e": "🔴",
+      "e": ":spice:",
       "n": "Paprika, smoked if you have it",
       "a": "half a soup spoon"
     },
@@ -225,7 +225,7 @@
         {
           "id": "cumin",
           "e": [
-            "🟤",
+            ":spice:",
             "🥄"
           ],
           "move": "shake",
@@ -235,7 +235,7 @@
         {
           "id": "paprika",
           "e": [
-            "🔴",
+            ":spice:",
             "🥄"
           ],
           "move": "shake",
@@ -319,7 +319,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥",
+            ":oven:",
             "🍞"
           ],
           "move": "drop",
@@ -410,7 +410,7 @@
           "id": "bread",
           "e": [
             "🍞",
-            "🔥"
+            ":oven:"
           ],
           "move": "drop",
           "do": "Put the bread in to warm.",

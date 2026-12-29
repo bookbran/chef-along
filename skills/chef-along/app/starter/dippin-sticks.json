@@ -10,17 +10,17 @@
   "time": "About 2 hours, with freezing",
   "need": [
     {
-      "e": "🌾",
+      "e": ":flour:",
       "n": "All-purpose flour",
       "a": "250 g"
     },
     {
-      "e": "🥄",
+      "e": ":baking-soda:",
       "n": "Baking soda",
       "a": "¾ tsp"
     },
     {
-      "e": "🥄",
+      "e": ":baking-powder:",
       "n": "Baking powder",
       "a": "¼ tsp"
     },
@@ -35,7 +35,7 @@
       "a": "170 g"
     },
     {
-      "e": "🍬",
+      "e": ":brown-sugar:",
       "n": "Dark brown sugar, packed",
       "a": "265 g"
     },
@@ -45,7 +45,7 @@
       "a": "1"
     },
     {
-      "e": "🍦",
+      "e": ":vanilla:",
       "n": "Vanilla extract",
       "a": "1 tbsp"
     },
@@ -60,17 +60,17 @@
       "a": "1 glass each"
     },
     {
-      "e": "⚖️",
+      "e": ":scale:",
       "n": "Kitchen scale",
       "a": ""
     },
     {
-      "e": "📄",
+      "e": ":parchment:",
       "n": "Parchment paper",
       "a": ""
     },
     {
-      "e": "🍽️",
+      "e": ":tray:",
       "n": "Baking sheets",
       "a": "2"
     },
@@ -80,7 +80,7 @@
       "a": ""
     },
     {
-      "e": "🥄",
+      "e": ":spatula:",
       "n": "Flat spatulas",
       "a": "2"
     }
@@ -94,7 +94,7 @@
           "id": "butter-out",
           "e": [
             "🧈",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Weigh the butter into a big bowl.",
@@ -108,7 +108,8 @@
         {
           "id": "line-sheets",
           "e": [
-            "📄"
+            ":parchment:",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Line 2 baking sheets with parchment.",
@@ -123,8 +124,8 @@
         {
           "id": "flour",
           "e": [
-            "🌾",
-            "⚖️"
+            ":flour:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the flour into a medium bowl.",
@@ -138,7 +139,7 @@
         {
           "id": "soda",
           "e": [
-            "🥄"
+            ":baking-soda:"
           ],
           "move": "shake",
           "do": "Add the baking soda.",
@@ -151,7 +152,7 @@
         {
           "id": "powder",
           "e": [
-            "🥄"
+            ":baking-powder:"
           ],
           "move": "shake",
           "do": "Add the baking powder.",
@@ -178,7 +179,7 @@
           "id": "whisk-dry",
           "e": [
             "🥣",
-            "🥄"
+            ":whisk:"
           ],
           "move": "stir",
           "do": "Whisk the dry bowl.",
@@ -193,8 +194,8 @@
         {
           "id": "sugar",
           "e": [
-            "🍬",
-            "⚖️"
+            ":brown-sugar:",
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the brown sugar onto the butter.",
@@ -209,7 +210,7 @@
           "id": "cream",
           "e": [
             "🧈",
-            "🍬"
+            ":brown-sugar:"
           ],
           "move": "stir",
           "do": "Cream the butter and sugar.",
@@ -227,7 +228,7 @@
         {
           "id": "vanilla",
           "e": [
-            "🍦"
+            ":vanilla:"
           ],
           "move": "pour",
           "do": "Add the vanilla.",
@@ -250,7 +251,7 @@
         {
           "id": "add-dry",
           "e": [
-            "🌾",
+            ":flour:",
             "🥣"
           ],
           "move": "pour",
@@ -270,7 +271,7 @@
           "id": "chips-weigh",
           "e": [
             "🍫",
-            "⚖️"
+            ":scale:"
           ],
           "move": "pour",
           "do": "Weigh the mini chips.",
@@ -285,7 +286,7 @@
           "id": "chips-fold",
           "e": [
             "🍫",
-            "🥄"
+            ":spatula:"
           ],
           "move": "stir",
           "do": "Fold in the chips.",
@@ -301,7 +302,7 @@
           "id": "balls",
           "e": [
             "🍪",
-            "⚖️"
+            ":scale:"
           ],
           "move": "drop",
           "do": "Portion the dough into balls.",
@@ -315,7 +316,7 @@
         {
           "id": "fold-paper",
           "e": [
-            "📄",
+            ":parchment:",
             "🍪"
           ],
           "move": "flip",
@@ -335,7 +336,8 @@
         {
           "id": "move-log",
           "e": [
-            "🍪"
+            "🍪",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Move the log to the other lined sheet.",
@@ -344,7 +346,7 @@
         {
           "id": "rest-logs",
           "e": [
-            "📄",
+            ":parchment:",
             "🍪"
           ],
           "move": "squeeze",
@@ -371,7 +373,7 @@
         {
           "id": "oven",
           "e": [
-            "🔥"
+            ":oven:"
           ],
           "move": "sizzle",
           "do": "Heat the oven to 375°F.",
@@ -381,7 +383,8 @@
           "id": "space",
           "e": [
             "🍪",
-            "📄"
+            ":parchment:",
+            ":tray:"
           ],
           "move": "drop",
           "do": "Space frozen logs on a lined sheet.",
@@ -391,7 +394,7 @@
           "id": "bake",
           "e": [
             "🍪",
-            "🔥"
+            ":oven:"
           ],
           "move": "steam",
           "do": "Slide them into the oven.",
@@ -427,7 +430,8 @@
         {
           "id": "cool",
           "e": [
-            "🍪"
+            "🍪",
+            ":tray:"
           ],
           "move": "steam",
           "do": "Let them cool on the sheet.",
