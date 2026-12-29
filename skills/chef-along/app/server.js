@@ -78,8 +78,8 @@ function recipes() {
     try {
       const r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
       r.id = f.slice(0, -5); r.mine = dir === MINE
-      // a starter they changed still says what kind of food it is, and who loved it
-      if (r.mine && !(r.tags && r.loved)) { const was = readJson(path.join(STARTER, f), {}); r.tags ||= was.tags; r.loved ||= was.loved }
+      // a starter they changed still says what kind of food it is, and who loved it or made it viral
+      if (r.mine && !(r.tags && r.loved)) { const was = readJson(path.join(STARTER, f), {}); r.tags ||= was.tags; r.loved ||= was.loved; r.viral ||= was.viral }
       r.tags = tagsOf(r)
       const p = problems(r)
       if (p.length) bad.push({ file: f, problems: p })

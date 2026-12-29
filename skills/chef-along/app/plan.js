@@ -288,7 +288,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
       const at = live().places[r.id], on = at && r.parts.some(p => p.steps.some(s => s.id === at)) ? at : null
       const { id, mine, ...body } = r
       const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
-      next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; next.tags ||= r.tags
+      next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; if (r.viral) next.viral = r.viral; next.tags ||= r.tags
       delete next.id; delete next.mine
       writeSafe(path.join(MINE, id + '.json'), next)
     })

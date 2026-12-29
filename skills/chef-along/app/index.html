@@ -772,8 +772,8 @@ const CATS = {
   drinks: { name: 'Drinks', emoji: '🍹', color: '#a9c1ff' }, quick: { name: 'Under an hour', emoji: '⏱️', color: '#c9b3ff', also: 'quick fast easy' }
 }
 const FROM = {
-  mine: { name: 'My recipes', has: r => r.mine && !r.loved }, loved: { name: 'Loved on Reddit', has: r => !!r.loved },
-  start: { name: 'Good ones to start with', short: 'Starters', has: r => !r.mine && !r.loved }, made: { name: 'Made it', has: r => madeOf(r.id).length > 0 }
+  mine: { name: 'My recipes', has: r => r.mine && !r.loved && !r.viral }, viral: { name: 'Viral in 2026', short: 'Viral', has: r => !!r.viral }, loved: { name: 'Loved on Reddit', has: r => !!r.loved },
+  start: { name: 'Good ones to start with', short: 'Starters', has: r => !r.mine && !r.loved && !r.viral }, made: { name: 'Made it', has: r => madeOf(r.id).length > 0 }
 }
 const put = r => K.live.off.includes(r.id)
 // looking at step one and turning back isn't a start
@@ -791,7 +791,7 @@ function search(q) {
   if (!words.length) return { full: [], near: [] }
   const hits = K.recipes.filter(r => !put(r) && (!cat || isCat(r, cat))).map(r => {
     const kinds = Object.entries(CATS).filter(([id]) => isCat(r, id)).map(([, c]) => c.name + ' ' + (c.also || '')).join(' ')
-    const fields = [[r.name, 8], [kinds + (r.kind === 'bake' ? ' baking' : ' cooking') + (r.loved ? ' reddit loved' : ''), 5], [r.need.map(n => n.n).join(' '), 3], [r.tagline + ' ' + (r.from || ''), 2]].map(([t, n]) => [plain(t).split(/[^a-z0-9]+/), n])
+    const fields = [[r.name, 8], [kinds + (r.kind === 'bake' ? ' baking' : ' cooking') + (r.loved ? ' reddit loved' : '') + (r.viral ? ' viral trending popular ' + r.viral : ''), 5], [r.need.map(n => n.n).join(' '), 3], [r.tagline + ' ' + (r.from || ''), 2]].map(([t, n]) => [plain(t).split(/[^a-z0-9]+/), n])
     const got = words.map(w => Math.max(0, ...fields.map(([ws, n]) => ws.some(x => w.some(v => x.startsWith(v))) ? n : 0)))
     return { r, n: got.filter(Boolean).length, score: got.reduce((a, b) => a + b, 0) }
   }).filter(h => h.n).sort((a, b) => b.n - a.n || b.score - a.score)
@@ -825,7 +825,7 @@ function findsView() {
     return bar + (rs.length ? grid(rs) : `<div role="status"><h2 class="found">No ${kind === 'Under an hour' ? 'recipes under an hour' : kind.toLowerCase()} here yet.</h2><p>Name a craving up there, and we'll find you one.</p></div>`)
   }
   const now = on.filter(going), group = (name, rs, id) => rs.length ? `<section class="group"><header><h2>${name}</h2>${rs.length > 5 && id ? `<button class="quiet" data-do="from" data-v="${id}">See all ${rs.length}</button>` : ''}</header><div class="row-of" data-row="${id || 'now'}">${rs.map(card).join('')}</div></section>` : ''
-  return bar + group('Keep going', now) + ['mine', 'loved', 'start'].map(id => group(FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)), id)).join('')
+  return bar + group('Keep going', now) + ['mine', 'viral', 'loved', 'start'].map(id => group(FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)), id)).join('')
 }
 // only the recipes change while someone types, never the box they are typing in
 function refind() {
