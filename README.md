@@ -2,18 +2,19 @@
 
 Follow recipes one small step at a time, in type you can read from across the kitchen.
 
-![A recipe for coconut curry beef broth bowls in Chef Along, with a photo by The Recipe Critic](docs/chef-along.jpg)
+![The first screen of Chef Along, which asks How about coconut curry beef broth bowls, with a photo by The Recipe Critic](docs/chef-along.jpg)
 
 **[Cook the chicken sausage rice bowl right now](https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/)**, on your phone or laptop, with nothing to install.
 
 Say you're on step four of a recipe, with chicken on your hands, and step four has six jobs in it. One of them starts with "meanwhile." You've been cooking for three minutes and you're already behind.
 
-So we broke recipes into very small steps. Your first step might be "Get out a bowl," and most people can get out a bowl. You press Next, and then you squeeze two limes. You keep doing one small job after another, and at the end you have dinner, and you never had to find your place in a paragraph.
+So we broke recipes into very small steps. Your first step might be "Get out a bowl," and most people can get out a bowl. You click Next, and then you squeeze two limes. You keep doing one small job after another, and at the end you have dinner, and you never had to find your place in a paragraph.
 
 We measure cooking and baking differently, too. When you cook, you can be pretty relaxed about amounts. We'll tell you to add 2 tablespoons of soy sauce, a pinch of salt, and a handful of cilantro, and nobody's checking the size of your hand. If you pour a little extra, you're still having dinner.
 
 Baking is chemistry, and nobody should relax around chemistry. If you guess at the flour, you might make twelve blueberry paperweights. So when you bake, we give you grams for your scale, measuring spoons, and a picture of a measuring cup filled to the line.
 
+- **Get ideas.** We'll suggest a dish on the first screen, with a big photo. Click What else? until one sounds good. If you stopped halfway through a recipe, you can go back to your step from there.
 - **Find recipes fast.** Pick dinner, bread, cookies or recipes under an hour, or type an ingredient, and you'll see what you can make.
 - **Gather your ingredients.** Tap each ingredient as you set it on the counter, and you'll see what's missing before you turn on the stove.
 - **Cook for more people, or fewer.** Click plus or minus above the ingredients, and we'll change the amounts in the list and in the steps, and the timers that need it. Then click Rewrite the steps, and your AI will plan the pans and batches for you. Dinners go one person at a time. Baking goes by the batch, because nobody can crack two thirds of an egg.
@@ -22,7 +23,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Ask from any step.** Type a question, and you'll read a short answer on the same page. Swap an ingredient, and your agent can rewrite the rest of the recipe to match.
 - **Paste links.** Find recipes on websites, Instagram, TikTok or YouTube, and your agent turns them into small steps.
 - **Take photos.** Add pictures of cookbook pages or Grandma's recipe cards.
-- **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you press a button to save it or start cooking.
+- **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you click a button to save it or start cooking.
 - **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook, we'll credit them on the page and link to their recipe.
 - **See the finished dish.** For recipes from other websites, you'll see the photo from the cook's page on the plate. Add a photo of the one you made, and it goes on the plate from then on.
 - **Cook what other people share.** Tick "Let other cooks see it in Chef Along" when you share a recipe, and it shows up under From other cooks in everybody's kitchen. You can heart recipes and photos, comment on them, and flag posts that don't belong. The photos with the most hearts go on everybody's plates.
@@ -59,8 +60,8 @@ You'll need Node 18 or newer. Chef Along uses no other packages.
 - You'll find your recipes, your kitchen notes and the list of dishes you've made in `tools/chef-along`, in your project folder. Updates never touch them.
 - If you have Claude Code, each question you ask on the page runs `claude` once, under your sign-in, and counts toward your plan. Claude gets the recipe, the step you're on, your running timers, your earlier questions about the recipe, and your kitchen notes (allergies included). Without Claude Code, your question goes to your Astrolabe chat.
 - When you talk about what to cook, Claude gets your words, your photos and your kitchen notes, and can search the web and read recipe pages. Claude can't open your files or run commands. Your computer opens the links you paste, and only public pages.
-- When you press the microphone, your browser turns your speech into text. Chrome and Edge send the sound to Google and Microsoft to do that. You'll see the words in the box, and you decide when to send them.
-- When you press Share and then Get a link, Chef Along puts that recipe on a public web page on your GitHub, in a repository called `recipes` (or `chef-along-recipes`, if you already have one). We use GitHub's `gh` program and your sign-in there, and the first time, we make the repository and turn on GitHub Pages. We send the recipe and leave your kitchen notes, questions and history on your computer. Nothing goes out until you press the button. When you take a page down, people can still find old copies in the repository's history.
+- When you click the microphone, your browser turns your speech into text. Chrome and Edge send the sound to Google and Microsoft to do that. You'll see the words in the box, and you decide when to send them.
+- When you press Share and then Get a link, Chef Along puts that recipe on a public web page on your GitHub, in a repository called `recipes` (or `chef-along-recipes`, if you already have one). We use GitHub's `gh` program and your sign-in there, and the first time, we make the repository and turn on GitHub Pages. We send the recipe and leave your kitchen notes, questions and history on your computer. Nothing goes out until you click the button. When you take a page down, people can still find old copies in the repository's history.
 - To show you photos, your computer opens the pages your recipes came from and keeps copies of the photos with your temporary files for a month. Photos you add stay in `tools/chef-along/photos`. We put them on the pages you share only when you tick the box for it.
 - To show you recipes and photos from other cooks, your computer reads [our page on GitHub](https://github.com/bookbran/chef-along/issues), and loads their pictures from their GitHub pages.
 - When you let other cooks see a recipe or a photo, we post it on that page from your GitHub account, and anybody can see it. Hearts, comments and flags come from your account too. You can take back a recipe or a photo whenever you like, and people could still find old copies.

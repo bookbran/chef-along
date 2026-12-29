@@ -88,52 +88,92 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 #big footer .credit { flex-basis: 7rem; font-size: .95rem !important; }
 #big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
 
-/* the front: what sounds good, with the plates above the box and the recipes below it */
-.front { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 0 2rem; }
-.front > * { width: min(100%, 76rem); margin-inline: auto; padding-inline: 1.6rem; }
-.hello { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; }
-.hello h1 { font-size: clamp(2rem, 5cqw, 3.2rem); text-align: center; }
-.cats { display: flex; justify-content: safe center; gap: .4rem; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: .25rem; }
+/* the front: one big dish to say yes to, then rows of the rest. The box stays up top in one slim line */
+.front { flex: 1; min-height: 0; overflow: hidden auto; padding-bottom: 2.4rem; }
+.front > * { width: min(100%, 78rem); margin-inline: auto; padding-inline: 1.6rem; }
+.top { position: sticky; top: 0; z-index: 2; background: var(--bg); display: flex; align-items: center; gap: .9rem; padding-block: .8rem .7rem; }
+.brand { flex: none; display: flex; align-items: center; gap: .5rem; font: 400 1.45rem/1 var(--fun); border-radius: 12px; white-space: nowrap; }
+.brand .pot { width: 2.7rem; height: 2.7rem; }
+.brand:hover .pot { filter: brightness(1.2); }
+.front .say { flex: 1; min-width: 0; display: flex; align-items: center; gap: .3rem; background: var(--up); border-radius: 18px; padding: .3rem; }
+.front .say:focus-within { box-shadow: 0 0 0 3px var(--go); }
+.front .say > svg { flex: none; width: 1.5rem; height: 1.5rem; margin-left: .75rem; fill: none; stroke: var(--word); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.front .say:has(.shots) { flex-wrap: wrap; }
+.front .say .shots { flex: 1 0 100%; padding: .3rem; }
+.front .say textarea { flex: 1 1 9rem; width: auto; background: none; font-size: 1.25rem; line-height: 1.3; padding: .55rem .5rem; }
+.front .say textarea:focus-visible { outline: none; }
+.front .say textarea::placeholder { white-space: nowrap; }
+.front .say .row { flex: none; gap: .3rem; }
+.front .say .tool { width: 2.7rem; height: 2.7rem; background: none; }
+.front .say .tool:hover { background: var(--up2); }
+.front .say .tool[aria-pressed="true"] { background: var(--press); }
+.front .say .main { min-height: 2.7rem; padding-block: .4em; border-radius: 13px; }
+.front .say:not(:has(.shots)):has(textarea:placeholder-shown) .main { display: none; } /* nothing to send yet */
+.top > .quiet { flex: none; background: var(--up); padding-block: .95rem; border-radius: 16px; }
+.top > .quiet:hover { background: var(--up2); }
+.tab .top { padding-right: 9rem; }
+.app:has(.front) .corner { opacity: 1; right: max(1.2rem, (100cqw - 78rem) / 2 + 1.6rem); }
+.app:has(.front) .corner .tool { box-shadow: none; background: var(--up); }
+.finds { padding-top: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+
+.hero { --dish: min(26rem, 49cqh, 38cqw); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 0 2.2rem 0 2.8rem; margin-block: calc(var(--dish) * .04); border-radius: 34px; min-height: calc(var(--dish) * .92); background: var(--part); color: #2c1020; }
+.idea { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .45rem; padding-block: 1.2rem; container-type: inline-size; }
+.idea .ask { font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
+.idea h1 { font-size: clamp(2.2rem, min(290cqw / var(--n), 9.4cqh), 5.6rem); line-height: .98; margin-bottom: .35rem; }
+.idea .line { font-size: 1.3rem; line-height: 1.3; font-weight: 600; text-wrap: pretty; max-width: 34rem; }
+.idea .facts { font-size: 1.1rem; font-weight: 700; }
+.idea .do { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; width: 100%; }
+.idea .main { background: #2c1020; color: #fff1e0; white-space: nowrap; flex: none; font-size: 1.5rem; padding: .7em 1em; }
+.idea .quiet { flex: none; box-shadow: inset 0 0 0 .14rem currentColor; color: inherit; font-size: 1.15rem; font-weight: 800; padding: .95rem 1.1rem; border-radius: 16px; }
+.idea .quiet:hover { background: rgba(44,16,32,.13); }
+@container (max-width: 640px) { .idea .do { flex-wrap: wrap; } .hero .idea .by { margin-left: 0; } }
+.hero .big-dish { border-radius: 50%; }
+.hero .plate { width: var(--dish); transition: transform .35s cubic-bezier(.2,.9,.3,1.4); }
+.hero .plate .em { font-size: 56cqw; }
+.hero .big-dish:hover .plate { transform: rotate(-4deg) scale(1.02); }
+.hero .by { flex: 0 1 auto; margin-left: auto; padding-left: .8rem; font-size: .95rem; font-weight: 700; min-width: 0; white-space: nowrap; }
+.hero .by span { min-width: 0; }
+.hero:has(.photo.here) .by { display: flex; }
+
+.cats { display: flex; justify-content: space-between; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; }
 .cats::-webkit-scrollbar, .row-of::-webkit-scrollbar { display: none; }
-.cats button { flex: none; display: grid; justify-items: center; gap: .4rem; min-width: 5.2rem; padding: .6rem .45rem .55rem; border-radius: 18px; background: var(--up); color: var(--word); font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; transition: background .15s; }
-.cats button:hover { background: var(--up2); }
-.cats .plate { width: 3.5rem; box-shadow: inset 0 0 0 3px rgba(255,255,255,.4); transition: transform .25s cubic-bezier(.2,.9,.3,1.5); }
+.cats button { flex: 1 0 auto; display: grid; justify-items: center; gap: .5rem; min-width: 4.7rem; padding: .3rem .1rem; border-radius: 18px; font-weight: 700; font-size: 1.08rem; line-height: 1.1; text-align: center; white-space: nowrap; }
+.cats .plate { width: 4.3rem; box-shadow: inset 0 0 0 .22rem rgba(255,255,255,.42); transition: transform .25s cubic-bezier(.2,.9,.3,1.5); }
 .cats .plate .em, .card .plate .em { font-size: 56cqw; }
-.cats button:hover .plate { transform: rotate(-8deg) scale(1.05); }
-.cats button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); }
-.front .say { width: min(100%, 54rem); display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; background: var(--up); border-radius: 24px; padding: .6rem; }
-.front .say .shots { flex: 1 0 100%; padding: .2rem; }
-.front .say textarea { flex: 1 1 16rem; width: auto; font-size: 1.3rem; line-height: 1.3; min-height: 3.2rem; padding: .75rem .9rem; border-radius: 16px; }
-.front .say .row { flex: none; gap: .4rem; margin-left: auto; }
-.front .say .main { min-height: 3.2rem; padding-block: .5em; border-radius: 16px; white-space: nowrap; }
-.finds { padding-top: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-.from { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; }
-.from button { padding: .5rem .9rem; border-radius: 12px; font-weight: 700; color: var(--word); background: var(--up); }
-.from button:hover { background: var(--up2); }
-.from button[aria-pressed="true"] { background: var(--press); color: var(--press-ink); }
-.from small { font-size: .9rem; margin-left: .3rem; opacity: .85; }
-.found { font: 400 1.5rem/1.15 var(--fun); text-align: center; text-wrap: balance; }
-.found + p { text-align: center; color: var(--dim); font-size: 1.15rem; margin-top: .4rem; }
-.group { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
-.group header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.6rem; }
-.group h2 { font-size: 1.6rem; }
-.row-of { display: flex; gap: .8rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; scroll-snap-type: x proximity; }
-.row-of .card { flex: 0 0 12.4rem; scroll-snap-align: start; scroll-margin: .3rem; }
-.all-of { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.4rem, 12.4rem)); justify-content: center; gap: .8rem; }
-.card { background: var(--up); border-radius: 20px; padding: .5rem .5rem .9rem; display: flex; flex-direction: column; gap: .65rem; transition: transform .18s, background .15s; }
-.card:hover { background: var(--up2); transform: translateY(-.2rem); }
-.dish { display: grid; place-items: center; padding: .7rem .5rem; border-radius: 15px; background: color-mix(in srgb, var(--part) 30%, var(--up)); }
-.card .plate { width: 8.6rem; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
-.card:hover .plate { transform: rotate(-6deg) scale(1.05); }
-.card .words-of { padding: 0 .5rem; display: grid; gap: .3rem; }
-.card b { font-weight: 800; font-size: 1.18rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
-.card small { font-size: .92rem; line-height: 1.25; color: var(--dim); }
+.cats button:hover .plate { transform: rotate(-8deg) scale(1.07); }
+.cats button[aria-pressed="true"] { color: var(--word); }
+.cats button[aria-pressed="true"] .plate { outline: .28rem solid var(--press); outline-offset: .2rem; }
+.found { font: 400 2rem/1.1 var(--fun); text-wrap: balance; }
+.found + p { color: var(--dim); font-size: 1.2rem; margin-top: .4rem; }
+.group { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .8rem; }
+.group header, .page { display: flex; align-items: center; gap: .3rem 1rem; min-height: 2.8rem; }
+.group header { justify-content: space-between; }
+.group h2 { font-size: 2rem; }
+.page { flex-wrap: wrap; }
+.page h1 { font-size: 3rem; }
+.page span { color: var(--dim); font-weight: 700; font-size: 1.2rem; }
+.page .quiet { background: var(--up); margin-right: .3rem; }
+.page .quiet:hover { background: var(--up2); }
+.few { display: flex; flex-wrap: wrap; gap: 1.9rem 3rem; }
+.few .group { flex: none; max-width: 100%; }
+.row-of { display: flex; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; scroll-snap-type: x proximity; }
+.row-of .card { flex: 0 0 14.1rem; scroll-snap-align: start; scroll-margin: .3rem; }
+.all-of { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.4rem, 1fr)); gap: 1.6rem 1.1rem; }
+.put-away { justify-self: center; }
+.card { border-radius: 24px; display: flex; flex-direction: column; gap: .7rem; }
+.dish { display: grid; place-items: center; padding: .9rem; border-radius: 24px; background: color-mix(in srgb, var(--part) 30%, var(--up)); transition: background .15s; }
+.card:hover .dish { background: color-mix(in srgb, var(--part) 48%, var(--up)); }
+.card .plate { width: 100%; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+.card:hover .plate { transform: rotate(-5deg) scale(1.04); }
+.card .words-of { padding: 0 .3rem; display: grid; gap: .3rem; }
+.card b { font-weight: 800; font-size: 1.3rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
+.card small { font-size: 1.02rem; line-height: 1.25; color: var(--dim); }
 /* who took the photo, or shared the recipe: one quiet line, always */
-.card .sig { font-size: .78rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .sig { font-size: .84rem; font-weight: 600; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .by { align-items: center; gap: .32rem; }
 .by span { overflow: hidden; text-overflow: ellipsis; }
 .by svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
-.card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--bg); overflow: hidden; margin-top: .2rem; }
+.card .so-far { display: block; height: .45rem; border-radius: .3rem; background: var(--up); overflow: hidden; margin-top: .2rem; }
 .card .so-far i { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--go); }
 
 /* one recipe, open: laid out like the steps that follow it */
@@ -413,6 +453,11 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 .toast { position: absolute; left: 50%; bottom: 7rem; translate: -50% 0; background: var(--ink); color: var(--bg); padding: .8rem 1.2rem; border-radius: 12px; font-size: 1.1rem; font-weight: 700; z-index: 6; }
 
 @container app (max-width: 1150px) {
+  .top > .quiet { padding: .8rem; border-radius: 50%; }
+  .top > .quiet span, .idea .line { display: none; }
+  .cats { gap: 0; }
+  .cats button { font-size: 1rem; min-width: 4.6rem; }
+  .top > .quiet svg { width: 1.5rem; height: 1.5rem; }
   .bar.busy .quiet svg + span { display: none; }
   .bar.busy .quiet svg { width: 1.7em; height: 1.7em; }
 }
@@ -439,6 +484,30 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .bar .quiet svg { width: 1.7em; height: 1.7em; }
   .plan { padding: .6rem 1rem 1rem; }
   .front > * { padding-inline: 1rem; }
+  .top { flex-wrap: wrap; gap: .5rem; padding-block: .5rem .6rem; }
+  .tab .top { padding-right: 1rem; }
+  .tab .top > .quiet { margin-right: 6rem; }
+  .front .say { order: 3; flex-basis: 100%; }
+  .front .say textarea { font-size: 1.1rem; }
+  .top > .quiet { margin-left: auto; padding: .5rem; }
+  .finds { gap: 1.5rem; }
+  .hero { --dish: min(74cqw, 38cqh); height: auto; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .9rem; padding: 1.2rem 1.1rem 1.3rem; margin-block: 0; border-radius: 28px; }
+  .hero .big-dish { order: -1; }
+  .idea { justify-items: center; text-align: center; gap: .4rem; }
+  .idea .ask { font-size: 1.15rem; }
+  .idea { width: 100%; padding: 0; }
+  .idea h1 { font-size: clamp(2rem, 12cqw, 3.4rem); }
+  .idea .do { flex-wrap: wrap; justify-content: center; }
+  .hero .by { padding: .2rem 0 0; flex-basis: 100%; justify-content: center; }
+  .app:has(.front) .corner { top: calc(var(--rails, 0px) + .6rem); }
+  .idea .main { font-size: 1.45rem; }
+  .cats { justify-content: flex-start; margin-inline: -1rem; padding-inline: 1rem; }
+  .cats button { flex: none; min-width: 5rem; }
+  .cats .plate { width: 3.9rem; }
+  .group h2 { font-size: 1.7rem; }
+  .page h1 { font-size: 2.2rem; }
+  .page .quiet { flex: none; margin: 0; padding: .7rem; border-radius: 50%; }
+  .page .quiet span { display: none; }
   .stage.look { display: flex; flex-direction: column; align-items: stretch; gap: .9rem; padding: .7rem 1rem 0; }
   .about { flex: none; grid-template: auto / 5.4rem minmax(0, 1fr); align-items: center; }
   .serve { height: 5.4rem; }
@@ -455,16 +524,10 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 }
 @container app (max-width: 480px) {
   .bar { padding-inline: .9rem; flex-wrap: wrap; }
-  .hello h1 { padding-inline: 2.6rem; }
-  .cats { justify-content: flex-start; width: calc(100% + 2rem); max-width: none; padding-inline: 1rem; }
-  .front .say textarea { flex-basis: 100%; }
-  .front .say .row { width: 100%; }
-  .from { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
-  .from button { flex: none; }
   .row-of { margin-inline: -1rem; padding-inline: 1rem; scroll-padding: 1rem; }
-  .row-of .card { flex-basis: 10.6rem; }
-  .all-of { grid-template-columns: 1fr 1fr; }
-  .all-of .card .plate, .row-of .card .plate { width: 8.2rem; }
+  .row-of .card { flex-basis: 11.4rem; }
+  .all-of { grid-template-columns: 1fr 1fr; gap: 1.3rem .8rem; }
+  .dish { padding: .6rem; }
   .peek-in { flex-wrap: wrap; justify-content: flex-end; }
   .peek-in p { flex: 1 1 60%; }
   .bar .quiet { padding: .6rem .4rem; }
@@ -476,10 +539,14 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .heads button { white-space: normal; text-align: left; }
 }
 @container app (max-height: 740px) and (min-width: 761px) {
-  .front { padding-top: .6rem; }
-  .hello { gap: .6rem; }
-  .hello h1 { font-size: 2.2rem; }
-  .cats .plate { width: 2.9rem; }
+  .top { padding-block: .6rem .4rem; }
+  .finds { padding-top: .2rem; gap: .9rem; }
+  .hero { --dish: min(26rem, 44cqh, 38cqw); }
+  .cats .plate { width: 3.5rem; }
+  .cats button { gap: .3rem; }
+  .group { gap: .5rem; }
+  .group header { min-height: 2.4rem; }
+  .idea { padding-block: .85rem .95rem; gap: .35rem; }
   .plan .say textarea { height: 3rem; }
   .foot .main { font-size: 1.4rem; }
 }
@@ -648,7 +715,6 @@ html.shared .done h1 { font-size: 3.2rem; }
   .done h1 { font-size: 2.6rem; }
   .done > .plate { width: min(11rem, 24cqh); }
   .done p { font-size: 1.3rem; }
-  .tab .hello h1 { width: 100%; text-align: left; padding: 0 6.4rem 0 0; }
   .bar.busy .quiet { padding-inline: .32rem; }
   .sheet input { font-size: 1.15rem; padding-inline: .8rem; }
   .sheet form .main { font-size: 1.25rem; padding-inline: .9em; }
@@ -745,6 +811,8 @@ const I = {
   need: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.6zM8 9l3-6m5 6-3-6"/></svg>',
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  look: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>',
+  again: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 4v7h-7"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg>',
@@ -949,10 +1017,10 @@ function sharedDone(r) {
 }
 function shelfView() {
   if (SHARED) return sharedView(recipe(SHARED.id))
-  return `<div class="front"><section class="hello"><h1>What sounds good?</h1>
-      <div class="cats" role="group" aria-label="Kinds of food">${catsHere().map(([id, c]) => `<button data-do="cat" data-v="${id}" aria-pressed="${cat === id}">${smallPlate(c)}<span>${c.name}</span></button>`).join('')}</div>
-      ${sayBox('Search your recipes, paste a link, or name a craving')}</section>
-    <section class="finds" id="finds">${findsView()}</section></div>`
+  return `<div class="front"><header class="top"><button class="brand" data-do="front" aria-label="Chef Along, back to the first page">${POT}<span>Chef Along</span></button>
+      ${sayBox(app.clientWidth < 1150 ? 'Search or paste a link' : 'What sounds good? Search or paste a link')}
+      ${K.plan.msgs.length ? `<button class="quiet" data-do="plan" aria-label="Our chat">${I.ask}<span>Our chat</span></button>` : ''}</header>
+    <main class="finds" id="finds">${findsView()}</main></div>`
 }
 const CATS = {
   dinner: { name: 'Dinner', emoji: '🍜', color: '#ffd166' }, breakfast: { name: 'Breakfast', emoji: '🍳', color: '#ff9f80', also: 'brunch morning' },
@@ -973,6 +1041,34 @@ const going = r => { const p = K.live.places[r.id]; return !!p && p !== 'done' &
 const quick = r => { const t = r.time || ''; if (/night|day|week|plus|freez|chill/i.test(t)) return false; const m = /(\d+)\s*min/i.exec(t); return /hour/i.test(t) ? /^\D*\b(1|an) hour$/i.test(t.trim()) : !!m && +m[1] <= 60 }
 const isCat = (r, id) => id === 'quick' ? quick(r) : (r.tags || []).includes(id)
 const catsHere = () => Object.entries(CATS).filter(([id]) => cat === id || K.recipes.some(r => !put(r) && isCat(r, id)))
+const catsRow = () => `<div class="cats" role="group" aria-label="Kinds of food">${catsHere().map(([id, c]) => `<button data-do="cat" data-v="${id}" aria-pressed="${cat === id}">${smallPlate(c)}<span>${c.name}</span></button>`).join('')}</div>`
+// The big dish up top: what they were cooking in the last two days, or an idea that fits
+// the time of day. The ideas come in a new order every day, photos first, and never
+// one they said once was enough.
+let idea = { day: '', id: '', seen: [] }
+const mealNow = () => { const h = new Date().getHours(); return h >= 4 && h < 11 ? 'breakfast' : 'dinner' }
+const cooking = () => K.recipes.filter(r => !put(r) && going(r)).sort((a, b) => (K.live.when?.[b.id] || 0) - (K.live.when?.[a.id] || 0))
+function ideas() {
+  const day = new Date().toDateString(), meal = mealNow(), luck = r => { let h = 7; for (const c of day + r.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
+  const rank = r => (isCat(r, meal) ? 0 : 2) + (photoBy(r) ? 0 : 1)
+  return K.recipes.filter(r => !put(r) && !going(r) && madeOf(r.id).at(-1)?.verdict !== 'Once was enough').sort((a, b) => rank(a) - rank(b) || luck(a) - luck(b))
+}
+function heroOf() {
+  const day = new Date().toDateString() + mealNow(), all = ideas(), on = cooking()[0]
+  if (idea.day !== day) idea = { day, id: '', seen: [] }
+  if (!idea.id && on && Date.now() - (K.live.when?.[on.id] || 0) < 48 * 36e5) return on
+  return all.find(r => r.id === idea.id) || all[0] || on
+}
+function heroView() {
+  const r = heroOf(); if (!r) return ''
+  const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, name = r.name + (n < 0 ? '?' : '')
+  return `<section class="hero" data-v="${r.id}" style="--part:${esc(r.color)}"><div class="idea" style="--n:${Math.max(name.length, ...name.split(' ').map(w => w.length * 2))}">
+      <p class="ask">${n < 0 ? 'How about' : 'You\'re on step ' + (n + 1) + ' of ' + all.length}</p><h1>${esc(name)}</h1>
+      ${n < 0 ? `<p class="line">${esc(r.tagline)}</p>` : ''}
+      <div class="do">${n < 0 ? `<button class="main" data-do="pick" data-v="${r.id}">See the recipe ${I.next}</button>` : `<button class="main" data-do="visit" data-v="${r.id}">Keep ${r.kind === 'bake' ? 'baking' : 'cooking'} ${I.next}</button>`}
+        ${ideas().length > 1 ? `<button class="quiet" data-do="another">${I.again}<span>What else?</span></button>` : ''}${photoFrom(r) ? `<span class="by" title="Photo by ${esc(photoFrom(r))}" aria-label="Photo by ${esc(photoFrom(r))}">${I.photo}<span>${esc(photoFrom(r))}</span></span>` : ''}</div></div>
+    <button class="big-dish" data-do="pick" data-v="${r.id}" aria-label="See the recipe for ${esc(r.name)}" tabindex="-1">${dishPlate(r).replace('"lazy"', '"eager"')}</button></section>`
+}
 const plain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '')
 const SKIP = new Set('a an and the i im id ive have some with for of to in on my me we want like something recipe recipes make making made cook bake that is it or need craving'.split(' '))
 // Every word has to start a word in the recipe. A hit in the name counts most, then the
@@ -1005,23 +1101,27 @@ function findsView() {
     const { full, near } = search(draft), ws = plain(draft).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !SKIP.has(w)), shared = ws.length ? others.filter(o => ws.every(w => plain(o.name + ' ' + o.tags.join(' ') + ' ' + o.from).split(/[^a-z0-9]+/).some(x => x.startsWith(w)))) : []
     const more = shared.length ? `<section class="group"><header><h2>From other cooks</h2></header><div class="all-of">${shared.map(cookCard).join('')}</div></section>` : ''
     const said = draft.trim().length > 40 ? 'that' : `"${esc(draft.trim())}"`
-    if (full.length) return `<div role="status"><h2 class="found">${full.length === 1 ? 'One recipe' : full.length + ' recipes'} for ${said}${kind ? ' in ' + kind : ''}</h2></div>${grid(full)}${more}`
-    return `<div role="status"><h2 class="found">${near.length ? 'These come close.' : `You don't have a recipe for ${said} yet.`}</h2><p>Press Let's go, and we'll find you one.</p></div>${near.length ? grid(near) : ''}${more}`
+    if (full.length) return `${cat ? catsRow() : ''}<div role="status"><h2 class="found">${full.length === 1 ? 'One recipe' : full.length + ' recipes'} for ${said}${kind ? ' in ' + kind : ''}</h2></div>${grid(full)}${more}`
+    return `<div role="status"><h2 class="found">${near.length ? 'These come close.' : `You don't have a recipe for ${said} yet.`}</h2><p>Click Let's go, and we'll find you one.</p></div>${near.length ? grid(near) : ''}${more}`
   }
   const on = K.recipes.filter(r => !put(r)), gone = K.recipes.filter(put)
   if (from === 'cooks' ? !others.length : from === 'away' ? !gone.length : from && !on.some(FROM[from].has)) from = ''
-  const tabs = Object.entries(FROM).map(([id, f]) => [id, f.short || f.name, on.filter(r => f.has(r) && inKind(r)).length, on.some(f.has)]).filter(t => t[3])
-  if (others.length) tabs.push(['cooks', 'Other cooks', cooksFor().length])
-  if (gone.length) tabs.push(['away', 'Put away', gone.filter(inKind).length])
-  const bar = `<nav class="from" aria-label="Which recipes">${[['', 'All recipes', on.filter(inKind).length], ...tabs].map(([id, name, n]) => `<button data-do="from" data-v="${id}" aria-pressed="${from === id}">${name}<small>${n}</small></button>`).join('')}${K.plan.msgs.length ? `<button data-do="plan">Our chat</button>` : ''}</nav>`
-  if (from || cat) {
-    if (from === 'cooks') return bar + (cooksFor().length ? `<div class="all-of">${cooksFor().map(cookCard).join('')}</div>` : `<div role="status"><h2 class="found">No ${kind.toLowerCase()} from other cooks yet.</h2></div>`)
-    const rs = (from === 'away' ? gone : on.filter(r => !from || FROM[from].has(r))).filter(inKind)
-    return bar + (rs.length ? grid(rs) : `<div role="status"><h2 class="found">No ${kind === 'Under an hour' ? 'recipes under an hour' : kind.toLowerCase()} here yet.</h2><p>Name a craving up there, and we'll find you one.</p></div>`)
+  // everything of one kind, or everything in one row, on a page of its own
+  const page = (name, n) => `<header class="page"><button class="quiet" data-do="front" aria-label="All recipes">${I.back}<span>All recipes</span></button><h1>${name}</h1><span>${n} ${n === 1 ? 'recipe' : 'recipes'}</span></header>`
+  if (from === 'cooks') return page('From other cooks', others.length) + `<div class="all-of">${others.map(cookCard).join('')}</div>`
+  if (from) { const rs = from === 'away' ? gone : on.filter(FROM[from].has); return page(from === 'away' ? 'Put away' : FROM[from].name, rs.length) + grid(rs) }
+  if (cat) {
+    const rs = on.filter(inKind), them = cooksFor()
+    return catsRow() + page(kind, rs.length) + (rs.length ? grid(rs) : `<div role="status"><h2 class="found">Nothing here yet.</h2><p>Name a craving up there, and we'll find you one.</p></div>`)
+      + (them.length ? `<section class="group"><header><h2>From other cooks</h2></header><div class="all-of">${them.map(cookCard).join('')}</div></section>` : '')
   }
-  const now = on.filter(going), group = (name, rs, id) => rs.length ? `<section class="group"><header><h2>${name}</h2>${rs.length > 5 && id ? `<button class="quiet" data-do="from" data-v="${id}">See all ${rs.length}</button>` : ''}</header><div class="row-of" data-row="${id || 'now'}">${rs.map(card).join('')}</div></section>` : ''
-  const cooks = others.length ? `<section class="group"><header><h2>From other cooks</h2>${others.length > 5 ? `<button class="quiet" data-do="from" data-v="cooks">See all ${others.length}</button>` : ''}</header><div class="row-of" data-row="cooks">${others.slice(0, 12).map(cookCard).join('')}</div></section>` : ''
-  return bar + group('Keep going', now) + ['mine', 'viral', 'loved', 'start'].map(id => group(FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)), id) + (id === 'mine' ? cooks : '')).join('')
+  const hero = heroOf(), row = (id, name, rs, one = card) => ({ n: rs.length, html: `<section class="group"><header><h2>${name}</h2>${rs.length > 5 && id !== 'now' ? `<button class="quiet" data-do="from" data-v="${id}">See all ${rs.length}</button>` : ''}</header><div class="row-of" data-row="${id}">${rs.slice(0, 12).map(one).join('')}</div></section>` })
+  const rows = [row('now', 'Keep going', cooking().filter(r => r !== hero)), ...['mine', 'viral', 'loved', 'start'].map(id => row(id, FROM[id].name, on.filter(r => FROM[id].has(r) && !going(r)))),
+    row('cooks', 'From other cooks', others, cookCard), row('made', 'Make it again', on.filter(r => FROM.made.has(r) && !going(r)))].filter(x => x.n)
+  // a row of one or two shares its line, below the full ones
+  const few = rows.filter(x => x.n < 3), full = rows.filter(x => x.n > 2)
+  return heroView() + catsRow() + full.map(x => x.html).join('') + (few.length ? `<div class="few">${few.map(x => x.html).join('')}</div>` : '')
+    + (gone.length ? `<button class="quiet put-away" data-do="from" data-v="away">${I.away}<span>Put away</span></button>` : '')
 }
 // only the recipes change while someone types, never the box they are typing in
 function refind() {
@@ -1044,7 +1144,7 @@ function recipeView(r) {
 const canHear = !!(window.SpeechRecognition || window.webkitSpeechRecognition)
 const micButton = box => canHear ? `<button type="button" class="tool" data-do="mic" data-v="${box}" aria-label="Talk" title="Talk" aria-pressed="${hearing === box}">${I.mic}</button>` : ''
 function sayBox(hint) {
-  return `<form class="say" data-form="say">${shots.length ? `<div class="shots">${shots.map((s, i) => `<button type="button" data-do="unshot" data-v="${i}" aria-label="Take this photo out"><img src="${s.thumb}" alt=""><span class="x">${I.x}</span></button>`).join('')}</div>` : ''}
+  return `<form class="say" data-form="say">${shots.length ? `<div class="shots">${shots.map((s, i) => `<button type="button" data-do="unshot" data-v="${i}" aria-label="Take this photo out"><img src="${s.thumb}" alt=""><span class="x">${I.x}</span></button>`).join('')}</div>` : ''}${planning ? '' : I.look}
     <textarea id="tell" name="q" rows="${planning ? 2 : 1}" maxlength="6000" placeholder="${esc(hint)}" aria-label="What sounds good?">${esc(draft)}</textarea>
     <div class="row">${micButton('#tell')}${K.answers ? `<button type="button" class="tool" data-do="photo" aria-label="Add photos" title="Add photos">${I.photo}</button>` : ''}
       ${hearing === '#tell' ? '<span class="hearing">I\'m listening.</span>' : ''}<button class="main"><span>${planning ? 'Send' : goWord()}</span> ${I.next}</button></div></form>`
@@ -1385,6 +1485,7 @@ function paint(force) {
   const inBox = document.activeElement?.matches?.('.sheet input')
   drawn = h.view === 'plan' ? planThread() : same
   const telling = document.activeElement?.id === 'tell', onTile = document.activeElement?.closest?.('.tile')?.dataset.v
+  const held = document.activeElement?.closest?.('.front button'), onFront = held && `.front ${held.closest('.hero') ? '.hero ' : ''}[data-do="${held.dataset.do}"]${held.dataset.v ? `[data-v="${held.dataset.v}"]` : ''}`
   const y = $('.need')?.scrollTop, rows = [...document.querySelectorAll('.row-of')].map(x => [x.dataset.row, x.scrollLeft])
   if ($('.front')) frontY = $('.front').scrollTop
   view.innerHTML = html; setOut()
@@ -1396,6 +1497,7 @@ function paint(force) {
   way = 'go-in'
   opened = !!sheet
   const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight
+  if (onFront) $(onFront)?.focus({ preventScroll: true })
   if (inBox) $('.sheet input')?.focus()
   if (onTile) [...document.querySelectorAll('.tile')].find(t => t.dataset.v === onTile)?.focus({ preventScroll: true })
   if (telling && $('#tell')) { const t = $('#tell'); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }
@@ -1431,7 +1533,7 @@ function cue() {
   if (low) $('.more span', box).textContent = n ? n + ' more' : 'More'
 }
 app.addEventListener('scroll', e => { if (e.target.closest?.('#pantry')) cue() }, true)
-{ const ro = new ResizeObserver(() => { fit(); cue(); cue() }); ro.observe(app); ro.observe(view) }
+{ const ro = new ResizeObserver(() => { fit(); cue(); cue(); grow() }); ro.observe(app); ro.observe(view) }
 document.fonts?.ready.then(() => { fit(); cue() })
 document.fonts?.addEventListener('loadingdone', () => { fit(); cue() }) // each font arrives when it's first used
 
@@ -1602,16 +1704,33 @@ function go(d) {
   act('next', { recipe: h.r.id, step: h.s ? h.s.id : h.view })
 }
 // the plate you press grows into the recipe, and shrinks back into its card
-function glide(id, change) {
+function glide(id, change, hit) {
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
-  const plateOf = () => $('.look .plate') || $(`.card[data-v="${id}"] .plate`)
+  const plateOf = () => $('.look .plate') || (hit?.isConnected ? $('.plate', hit) : $(`:is(.hero, .card)[data-v="${id}"] .plate`))
   const was = plateOf(); if (was) was.style.viewTransitionName = 'dish'
   document.startViewTransition(() => { if (was) was.style.viewTransitionName = ''; change(); const now = plateOf(); if (now) now.style.viewTransitionName = 'dish' })
     .finished.finally(() => { const p = plateOf(); if (p) p.style.viewTransitionName = '' })
 }
+// the plate rolls off, and the next idea rolls in
+let dealing = false
+async function deal() {
+  const keys = document.activeElement?.dataset?.do === 'another', all = ideas(), was = heroOf(), seen = [...idea.seen, was.id], next = all.find(r => !seen.includes(r.id)) || all.find(r => r !== was), calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const roll = (frames, o) => calm ? null : $('.hero .plate')?.animate(frames, { duration: 300, fill: 'both', ...o })
+  if (photoAt(next)) new Image().src = photoAt(next)
+  await roll([{}, { transform: 'translateX(60cqw) rotate(200deg)' }], { easing: 'cubic-bezier(.6,0,.9,.5)' })?.finished
+  idea = { ...idea, id: next.id, seen: all.every(r => seen.includes(r.id)) ? [] : seen }; if (!$('.hero')) return
+  $('.hero').outerHTML = heroView(); setOut(); if (keys) $('[data-do="another"]')?.focus({ preventScroll: true })
+  roll([{ transform: 'translateX(60cqw) rotate(200deg)' }, {}], { duration: 520, fill: 'none', easing: 'cubic-bezier(.2,.9,.3,1.1)' })
+}
+// to a page of one kind and back to where they were on the front
+let homeY = 0
+function turn(change) {
+  if (!cat && !from) homeY = $('.front')?.scrollTop || 0
+  change(); draw(true); $('.front').scrollTop = !cat && !from ? homeY : 0
+}
 // done cooking: the list opens at the top, and Back never leads to the recipe just left
-function homeward() { picked = null; frontY = 0; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
-function leave() { const id = picked; if (!id) return draw(true); glide(id, () => { picked = null; draw(true); $(`.card[data-v="${id}"]`)?.focus({ preventScroll: true }) }) }
+function homeward() { picked = null; frontY = 0; idea.id = ''; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
+function leave() { const id = picked; if (!id) return draw(true); glide(id, () => { picked = null; draw(true); $(`.hero[data-v="${id}"] .main, .card[data-v="${id}"]`)?.focus({ preventScroll: true }) }) }
 // the browser's Back button closes a recipe too
 addEventListener('popstate', e => {
   if (SHARED || !K) return
@@ -1654,8 +1773,12 @@ const DO = {
     await resized(); follow()
   },
   untune: async () => { await sizing; try { await post('/api/size', { recipe: (here().r || recipe(picked)).id, undo: true }); await resized() } catch { toast('That didn\'t save. Try it once more.') } },
-  cat: v => { cat = cat === v ? '' : v; draw(true) },
-  from: v => { from = v; draw(true) },
+  cat: v => turn(() => { cat = cat === v ? '' : v; from = '' }),
+  from: v => turn(() => { from = v; cat = '' }),
+  front: () => { draft = ''; turn(() => { if (!cat && !from) homeY = 0; cat = from = '' }) },
+  another: async () => {
+    if (dealing) return; dealing = true; try { await deal() } finally { dealing = false }
+  },
   plan: () => { planning = true; draw(true); newest() },
   planagain: async () => { try { await post('/api/plan', { again: true }); await load(); draw(true); follow() } catch { toast('That didn\'t send. Try it once more.') } },
   planover: async () => { try { await post('/api/plan-over') } catch { return toast('One second. I\'m still answering.') } cookNext = null; planning = false; await load(); draw(true); $('#tell')?.focus() },
@@ -1676,10 +1799,10 @@ const DO = {
   'no-photo': async () => { const r = here().r; if (K.share.photos?.[r.id]) sharingNow('photo', { recipe: r.id, yes: false }); try { await post('/api/photo', { recipe: r.id, photo: null }); await load(); $('#big').close(); draw(true) } catch { toast('I couldn\'t take that photo out.') } },
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
-  pick: v => {
+  pick: (v, on) => {
     if (!inAstrolabe) history.pushState({ recipe: v }, '')
     if (hearing) hush()
-    glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) })
+    glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) }, on?.closest('.hero, .card'))
   },
   away: async () => { const id = picked; await act('away', { recipe: id }); DO.shelf(); toast('Gone from your recipes. Look in Put away if you miss it.') },
   keep: () => act('keep', { recipe: picked }),
@@ -1798,7 +1921,7 @@ async function question(q) {
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-do]'); if (!b) return
   if (e.detail) b.blur()
-  DO[b.dataset.do](b.dataset.v)
+  DO[b.dataset.do](b.dataset.v, b)
 })
 app.addEventListener('submit', e => {
   e.preventDefault()

@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.12.0
+
+We redesigned the first screen. You'll see one big dish at the top, with an idea for breakfast in the morning and for dinner the rest of the day. Click What else? and we'll roll in another plate. If you left a recipe halfway through, you'll see that dish up there, and you can click Keep cooking to go back to your step.
+
+We moved search to one line at the top, and it stays there while you scroll. We made the recipe photos bigger, and we took out the row of buttons that repeated the headings below it. Click dinner, bread or cookies, and you'll get a page with only those recipes.
+
 ## 0.11.0
 
 Cook for more people, or fewer. Click plus or minus above the ingredients, and we'll change the amounts in the list, the steps and the answers you get. Dinners go one person at a time, from one to twelve. Baking goes by the batch, because nobody can crack two thirds of an egg. We'll remember the numbers you pick, and we put the buttons on the pages you share, too. We change the timers when the food needs it. Sauces and onions take longer when you make more, and noodles don't. We hold back the rice water, too, because twice the rice with twice the water is soup. Our two big breads only come in one size.

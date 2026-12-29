@@ -30,7 +30,7 @@ Write the answers to `tools/chef-along/kitchen.md` in their own words, a line ea
 
 ## What sounds good?
 
-The first screen has one box. As the cook types, it searches their recipes by name, kind of food and ingredient, and the button beside it looks for a new one. Where Claude Code is on this computer, the page talks a dish over by itself. The cook types, speaks, pastes a recipe link or adds photos, and buttons under the answer keep the recipe for later or start it now. The conversation is in `tools/chef-along/plan.json`. Read it when they mention a dish they talked over there. Without Claude Code, what they typed comes to this chat, and you write the recipe as below.
+The first screen suggests one dish in big type: the one they were cooking in the last two days, or an idea for the time of day that skips anything they rated Once was enough. The rest of their recipes are in rows below it. The box is at the top. As the cook types, it searches their recipes by name, kind of food and ingredient, and the button beside it looks for a new one. Where Claude Code is on this computer, the page talks a dish over by itself. The cook types, speaks, pastes a recipe link or adds photos, and buttons under the answer keep the recipe for later or start it now. The conversation is in `tools/chef-along/plan.json`. Read it when they mention a dish they talked over there. Without Claude Code, what they typed comes to this chat, and you write the recipe as below.
 
 ## Questions from the kitchen
 

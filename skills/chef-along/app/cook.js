@@ -62,7 +62,7 @@ function move(s, b, { find, made }) {
   if (rid && !r) throw new Error('no recipe called ' + rid)
   if (r) ready(s, r)
   const place = step => {
-    s.at = { recipe: r.id, step }; s.places[r.id] = step
+    s.at = { recipe: r.id, step }; s.places[r.id] = step; s.when = { ...s.when, [r.id]: Date.now() }
     // walking onto the step a ringing timer was asking for answers that timer
     s.timers = s.timers.filter(t => !(t.recipe === r.id && t.endsAt <= Date.now() && target(s, r, t) === step))
   }
@@ -73,7 +73,7 @@ function move(s, b, { find, made }) {
     return true
   }
   const forget = () => {
-    for (const k of ['places', 'done', 'past', 'back', 'got']) delete s[k][r.id]
+    for (const k of ['places', 'done', 'past', 'back', 'got', 'when']) delete s[k]?.[r.id]
     if (s.at && s.at.recipe === r.id) s.at = null
     s.timers = s.timers.filter(t => t.recipe !== r.id)
     for (const k of Object.keys(s.talk)) if (k.startsWith(r.id + '/')) delete s.talk[k]
