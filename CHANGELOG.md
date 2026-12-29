@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.7.0
+
+Paste a link, and you'll see a wheel turning from the moment you press the button, with a line about what we're working on: reading the page, listing the ingredients, writing step 12. Go cook another recipe in the meantime. The wheel stays along the top, and you'll get a note when your new recipe is ready. We also brightened the buttons, with butter yellow words in the dark and tomato red in the light.
+
 ## 0.6.0
 
 Share any recipe, even when you got it from another cook's page. Your friends will get small steps, timers and an ingredient list to tap, and we'll credit the cook and link to their recipe. We also gave shared pages the look of the ones in your kitchen.

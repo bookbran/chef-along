@@ -185,6 +185,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
     const photos = sent && sent.id === p.id && sent.n === p.msgs.length ? sent.photos : last.photos || []
     if (photos.length) now.doing = photos.length > 1 ? 'Looking at your photos' : 'Looking at your photo'
     const read = await links(last.text)
+    if (read.some(r => r.ok)) now.doing = 'Working out the recipe'
     const looked = new Set(read.filter(r => r.ok).map(r => r.url))
     const onEvent = j => {
       if (!now) return
@@ -247,6 +248,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
     let made = null, bad = ['that was not one JSON object']
     try { made = tidy(jsonIn(r.text)); bad = wrong(made) } catch {}
     if (bad.length) {
+      job.check = !!made // with nothing to check yet, it is still writing
       const fix = await go({ text: `WHAT IT HAS TO STAY WITH:\n${first.text}\n\nFix this recipe. Change only what is wrong with it.${form}\nWRONG WITH IT:\n${bad.join('\n')}\n\nTHE RECIPE:\n${(made ? JSON.stringify(made) : r.text).slice(0, 60000)}` })
       try { const again = tidy(jsonIn(fix.text)); if (!made || wrong(again).length <= bad.length) { made = again; bad = wrong(again) } } catch {}
     }
@@ -260,6 +262,8 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
     const job = { n: 0, raw: '' }; jobs.set(key, job)
     work(job).then(() => jobs.delete(key), () => { job.error = true })
   }
+  // what the page says beside the wheel
+  const stage = j => j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
   const today = () => new Date().toLocaleDateString('en-CA')
 
   function make({ m, c }) {
@@ -299,7 +303,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
       return {
         id: p.id, busy: !!now, doing: now?.doing || '', text: now ? spoken(now.text) : '',
         msgs: p.msgs.map(m => ({ ...m, photos: (m.photos || []).length, read: (m.read || []).map(u => ({ u, host: hostOf(u) })) })),
-        jobs: Object.fromEntries([...jobs].map(([k, j]) => [k, { n: j.n, error: !!j.error }]))
+        jobs: Object.fromEntries([...jobs].map(([k, j]) => [k, { n: j.n, doing: stage(j), error: !!j.error }]))
       }
     },
     readLink
