@@ -180,7 +180,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
   // is the page up, with these words on it?
   async function seen(url, want) {
     const where = (REACH ? url.replace(/^https:\/\/[^/]+/, REACH) : url) + '?' + Date.now()
-    try { const r = await fetch(where, { signal: AbortSignal.timeout(10000) }); return want ? r.ok && (await r.text()).includes(`content="${want}"`) : r.status === 404 } catch { return false }
+    try { const r = await fetch(where, { signal: AbortSignal.timeout(10000) }); return want === true ? r.ok : want ? r.ok && (await r.text()).includes(`content="${want}"`) : r.status === 404 } catch { return false }
   }
   async function until(url, want) {
     for (let i = 0; i < 50; i++) { if (await seen(url, want)) return true; await new Promise(ok => setTimeout(ok, REACH ? 50 : 5000)) }
@@ -207,11 +207,47 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
     if (!book().recipes[id]) throw new Error('share it first')
     work(id, yes ? 'Sending it over' : 'Taking it back', async () => { await tell(find(id), yes); await Cooks.list(true) })
   }
+  // One photo of theirs, for the plates in other kitchens. A new photo is a new post, so
+  // each one gets looked at, and it starts with no hearts.
+  async function takePhotoBack(id) {
+    const p = book().photos?.[id]; if (!p) return
+    if (account.state !== 'signed-in') await check()
+    if (account.login !== p.login) throw new Error(`You shared this photo as ${p.login}, so connect that GitHub account to take it back.`)
+    await api('PATCH', `${POSTS}/${p.post}`, { state: 'closed' })
+    const place = await home(p.login)
+    if (await api('GET', `repos/${place.full}/contents/${p.file}`)) await save(place, { [p.file]: null }, 'Take back a photo')
+    const b = book(); delete b.photos[id]; writeSafe(FILE, b)
+  }
+  function showPhoto(id, yes, picture) {
+    const r = find(id), mine = own(id), pic = jpeg(picture), what = r && Cooks.dish(r)
+    if (yes && !(mine && pic && what)) throw new Error('no photo to share')
+    work('photo/' + id, yes ? 'Sending your photo over' : 'Taking your photo back', async () => {
+      await takePhotoBack(id)
+      if (yes) {
+        if (account.state !== 'signed-in') await check()
+        if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
+        const login = account.login, place = await home(login), file = `photos/${id}-${hash(mine)}.jpg`, url = `https://${login.toLowerCase()}.github.io/${place.name}/${file}`
+        await save(place, { [file]: pic, 'chef-along.json': mark(place.marked), '.nojekyll': '', 'README.md': README }, 'Share a photo of ' + r.name)
+        if (!await api('GET', `repos/${place.full}/pages`)) await api('POST', `repos/${place.full}/pages`, { source: { branch: place.branch, path: '/' } })
+        if (!await until(url, true)) throw new Error('GitHub is taking a while with your photo. Try again in a few minutes.')
+        const post = (await api('POST', POSTS, Cooks.photoPost(r, url, what))).number, b = book()
+        b.photos = { ...b.photos, [id]: { post, file, login, mark: hash(mine) } }; writeSafe(FILE, b)
+      }
+      await Cooks.list(true)
+    })
+  }
   async function heart({ n, on }) {
     if (!Number.isInteger(n) || n < 1) throw new Error('which recipe?')
     const had = book().hearts?.[n]
     if (on) { const h = await api('POST', `${POSTS}/${n}/reactions`, { content: 'heart' }), b = book(); b.hearts = { ...b.hearts, [n]: h.id }; writeSafe(FILE, b) }
     else if (had) { await api('DELETE', `${POSTS}/${n}/reactions/${had}`); const b = book(); delete b.hearts[n]; writeSafe(FILE, b) }
+    return Cooks.list(true)
+  }
+  // a flag hides it here for good. With GitHub connected, it counts for everybody
+  async function flag({ n }) {
+    if (!Number.isInteger(n) || n < 1) throw new Error('which one?')
+    if (account.state === 'signed-in') await api('POST', `${POSTS}/${n}/reactions`, { content: 'confused' })
+    const b = book(); b.flags = { ...b.flags, [n]: true }; writeSafe(FILE, b)
     return Cooks.list(true)
   }
   function publish(r, card, picture, forCooks) {
@@ -254,12 +290,13 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
     view() {
       const b = book()
       if (account.state === 'unknown') check()
-      return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
+      return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), flags: Object.keys(b.flags || {}).map(Number),
+        photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
         photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
     // the page exactly as it would go out, on this computer only
     preview(id, withPhoto) { const r = find(id); if (!r) return null; const b = book(), mine = withPhoto && own(id); return build(r, b.recipes[id]?.url || addressOf(account.login || 'you', b.repo || 'recipes', id), mine && { at: `/photo/${id}?${hash(mine)}`, mark: hash(mine) }) },
-    heart,
+    heart, flag,
     act(b) {
       if (b.op === 'connect') return void connect()
       if (b.op === 'cancel') return cancel()
@@ -267,6 +304,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       const r = find(b.recipe)
       if (b.op === 'down') return down(b.recipe)
       if (!r) throw new Error('no recipe called ' + b.recipe)
+      if (b.op === 'photo') return showPhoto(r.id, !!b.yes, b.photo)
       if (b.op === 'cooks') return cooks(r.id, !!b.yes)
       if (b.op !== 'publish') throw new Error('unknown op')
       publish(r, b.card, b.photo, !!b.cooks)

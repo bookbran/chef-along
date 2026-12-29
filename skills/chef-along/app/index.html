@@ -72,17 +72,19 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .serve .see:not(:has(.photo.here)) { pointer-events: none; }
 .add-photo { position: absolute; right: 2%; bottom: 2%; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--up2); color: var(--word); box-shadow: 0 .2rem .8rem rgba(0,0,0,.3); }
 .add-photo svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.serve .holder { position: relative; width: min(92cqw, 96cqh); aspect-ratio: 1; }
+/* the plate reaches up beside All recipes, so only the plate itself takes a press */
+.serve:has(.holder) { pointer-events: none; }
+.serve .holder { pointer-events: auto; position: relative; width: min(92cqw, 96cqh); aspect-ratio: 1; }
 .serve .holder .plate { width: 100%; }
 .look:has(.photo.here) .add-photo { display: none; }
 #big { width: fit-content; max-width: 94vw; max-height: 94vh; margin: auto; padding: 0; border: 0; border-radius: 24px; background: var(--up); color: var(--ink); overflow: hidden; }
 #big::backdrop { background: rgba(18,8,14,.82); }
 #big[open] { display: flex; flex-direction: column; }
-#big img { display: block; align-self: center; min-width: min(94vw, 34rem); max-width: 100%; flex: 0 1 auto; min-height: 0; max-height: 78vh; object-fit: contain; background: #140a10; }
+#big > img { display: block; align-self: center; min-width: min(94vw, 34rem); max-width: 100%; flex: 0 1 auto; min-height: 0; max-height: 78vh; object-fit: contain; background: #140a10; }
 #big footer { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .8rem 1rem .9rem 1.4rem; }
 #big footer > a { text-decoration: none; }
 #big footer p a { color: inherit; text-underline-offset: .2em; }
-#big footer p { flex: 1 1 12rem; font-size: 1.15rem; line-height: 1.3; }
+#big footer p { flex: 1 1 9rem; font-size: 1.15rem; line-height: 1.3; }
 #big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
 
 /* the front: what sounds good, with the plates above the box and the recipes below it */
@@ -194,6 +196,14 @@ input::placeholder { color: var(--dim); opacity: 1; }
 .pick[aria-checked="true"] .tick { background: var(--hot); box-shadow: none; }
 .pick[aria-checked="true"] .tick svg { opacity: 1; }
 
+#big > .pick { width: 0; min-width: calc(100% - 2.4rem); margin: .9rem 1.2rem 0; }
+#big .going { display: flex; align-items: center; gap: .8rem; margin: 1rem 1.6rem 0; font-size: 1.1rem; font-weight: 650; }
+#big .going svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.3; }
+.strip { flex: none; display: flex; gap: .7rem; padding: .9rem 1.2rem .2rem; overflow-x: auto; width: 0; min-width: 100%; }
+.strip button { position: relative; flex: none; width: 4.4rem; height: 4.4rem; border-radius: 50%; padding: .25rem; }
+.strip button[aria-pressed="true"] { background: var(--hot); }
+.strip img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 80%; }
+.strip small { position: absolute; right: -.2rem; bottom: -.1rem; min-width: 1.6rem; padding: .1rem .4rem; border-radius: 1rem; background: var(--press); color: var(--press-ink); font-size: .9rem; font-weight: 750; text-align: center; }
 .pick .em { flex: none; width: 3.6rem; font-size: 2.5rem; line-height: 1; text-align: center; }
 .pick + .pick { margin-top: -.3rem; }
 #big .plate { width: min(60vw, 46vh, 24rem); margin: 2rem 4.5rem 1.2rem; align-self: center; }
@@ -689,6 +699,7 @@ const I = {
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  flag: '<svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-2.500 8 2.500 12 0v9c-4 2.500-8-2.500-12 0"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7.200 4.300 4.300 0 0 1 20 9.300C20 15 12 20 12 20Z"/></svg>',
   send: '<svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M6 12v8h12v-8"/></svg>',
   photo: '<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>',
@@ -775,10 +786,22 @@ function plate(e, move, color) {
   }).join('')}</div>`
 }
 // The finished dish. Theirs if they took one, or else the photo on the page the recipe came from (photos.js)
-const inPhoto = new Set(), noPhoto = new Set() // which ones loaded, and which recipes have none
-const photoBy = r => SHARED ? (r.photo && !noPhoto.has(r.id) ? 'you' : '') : K.photos?.[r.id] ? 'you' : linked(r) && !noPhoto.has(r.id) ? 'cook' : ''
-const photoAt = r => SHARED ? r.photo : `/photo/${r.id}${K.photos?.[r.id] ? '?' + K.photos[r.id] : ''}`
-const photo = r => photoBy(r) ? `<img class="photo" data-of="${r.id}" src="${photoAt(r)}" alt="" loading="lazy" draggable="false">` : ''
+const inPhoto = new Set(), noPhoto = new Set() // the addresses that loaded, and the ones that didn't
+let cooksPhotos = [] // from other kitchens, the most loved first (cooks.js)
+// Every photo we have of a dish, and the first one is on the plate. Theirs always wins in
+// their kitchen. Another cook's takes the plate when it's empty, or once enough people love
+// it to replace the photo from the recipe's page.
+const LOVED = 3
+function photosOf(r) {
+  if (SHARED) return r.photo && !noPhoto.has(r.photo) ? [{ by: 'you', src: r.photo }] : []
+  const mine = K.photos?.[r.id], sent = K.share.photos?.[r.id], what = r.dish
+  const them = what ? cooksPhotos.filter(p => p.dish === what && !(mine && sent?.post === p.n)).map(p => ({ by: 'cooks', src: p.url, p })) : []
+  return [...(mine ? [{ by: 'you', src: `/photo/${r.id}?${mine}` }] : []), ...them.filter(x => x.p.hearts >= LOVED), ...(linked(r) ? [{ by: 'cook', src: `/photo/${r.id}?cook` }] : []), ...them.filter(x => x.p.hearts < LOVED)].filter(x => !noPhoto.has(x.src))
+}
+const photoBy = r => photosOf(r)[0]?.by || ''
+const photoAt = r => photosOf(r)[0]?.src || ''
+const photo = r => photoBy(r) ? `<img class="photo" data-of="${r.id}" src="${esc(photoAt(r))}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">` : ''
+const photoFrom = r => { const x = photosOf(r)[0]; return x?.by === 'cook' ? cookOf(r) : x?.by === 'cooks' ? theirs(x.p) ? 'you' : x.p.by : '' }
 const dishPlate = r => smallPlate(r).replace(/<\/div>$/, () => photo(r) + '</div>')
 // a photo that already loaded once shows right away when the page is drawn again
 function setOut() { for (const i of document.querySelectorAll('.photo:not(.here)')) if (inPhoto.has(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; i.classList.add('here') } }
@@ -787,7 +810,10 @@ app.addEventListener('load', e => {
   inPhoto.add(i.getAttribute('src')); i.classList.add('here')
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) i.animate([{ opacity: 0 }, { opacity: 1 }], 350)
 }, true)
-app.addEventListener('error', e => { const i = e.target; if (i.matches?.('.photo')) { noPhoto.add(i.dataset.of); i.remove() } }, true)
+app.addEventListener('error', e => { const i = e.target; if (!i.matches?.('.photo')) return
+  noPhoto.add(i.getAttribute('src'))
+  const r = SHARED || K.recipes.find(r => r.id === i.dataset.of), next = r && photoAt(r)
+  next ? i.src = next : i.remove() }, true)
 const smallPlate = r => `<div class="plate" style="--part:${esc(r.color)}" aria-hidden="true"><span class="em">${esc(r.emoji)}</span></div>`
 // a glass measuring cup, filled to the line
 function pitcher(cups, color) {
@@ -815,7 +841,7 @@ function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
   return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}</p></div></section>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}${!SHARED && photoBy(r) === 'cooks' ? '<br>Photo by ' + esc(photoFrom(r)) : ''}</p></div></section>
       <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span></header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
@@ -888,7 +914,7 @@ const goWord = () => isLink(draft) ? 'Add this recipe' : searching() && !shots.l
 function card(r) {
   const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, last = madeOf(r.id).at(-1)
   return `<button class="card" data-do="pick" data-v="${r.id}" style="--part:${esc(r.color)}"><span class="dish">${dishPlate(r)}</span><span class="words-of"><b>${esc(r.name)}</b>
-    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoBy(r) === 'cook' ? `<small class="by">Photo by ${esc(cookOf(r))}</small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
+    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoFrom(r) ? `<small class="by">Photo by ${esc(photoFrom(r))}</small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
 }
 const grid = rs => `<div class="all-of">${rs.map(card).join('')}</div>`
 function findsView() {
@@ -1099,13 +1125,16 @@ function doneView(r) {
 }
 // ── from other cooks ── (cooks.js)
 let others = [], askedAt = 0
+const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok) }
+let flagging = 0
+const flagOf = (n, by) => by === K.share.account.login ? '' : `<button class="quiet" data-do="flag" data-v="${n}" aria-label="Flag this">${I.flag}<span>${flagging === n ? K.share.account.state === 'signed-in' ? 'Flag it with your GitHub name?' : 'Hide it from my kitchen?' : 'Flag'}</span></button>`
 async function lookAround() {
   if (SHARED || Date.now() - askedAt < 6e5) return
   askedAt = Date.now()
-  try { others = await (await fetch('/api/cooks')).json(); here().view === 'shelf' ? refind() : draw() } catch {}
+  try { fromKitchens(await (await fetch('/api/cooks')).json()); here().view === 'shelf' ? refind() : draw() } catch {}
 }
 const theirs = o => o.by === K.share.account.login
-const photoOf = o => noPhoto.has('cooks/' + o.n) ? '' : `<img class="photo" data-of="cooks/${o.n}" src="${esc(o.url)}photo.jpg" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`
+const photoOf = o => noPhoto.has(o.url + 'photo.jpg') ? '' : `<img class="photo" data-of="cooks/${o.n}" src="${esc(o.url)}photo.jpg" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`
 const cookCard = o => `<button class="card" data-do="cook" data-v="${o.n}" style="--part:${esc(o.color)}"><span class="dish">${smallPlate(o).replace(/<\/div>$/, () => photoOf(o) + '</div>')}</span><span class="words-of"><b>${esc(o.name)}</b>
     <small>${esc(o.time)}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.hearts ? `<br>${o.hearts} ${o.hearts === 1 ? 'heart' : 'hearts'}` : ''}</small></span></button>`
 function cookFoot(o) {
@@ -1113,8 +1142,31 @@ function cookFoot(o) {
   return `<p>${esc(o.name)}<small>${[esc(o.serves), esc(o.time)].filter(Boolean).join(' · ')}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.from ? ', recipe from ' + esc(o.from) : ''}</small></p>
     ${K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${o.n}" aria-pressed="${!!on}" aria-label="Heart">${face}</button>` : `<a class="quiet" href="${post}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${face}</a>`}
     <a class="quiet" href="${post}" target="_blank" rel="noopener noreferrer">${I.ask}<span>${o.said ? o.said + (o.said === 1 ? ' comment' : ' comments') : 'Comment'}</span></a>
-    <a class="main" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">See the recipe ${I.next}</a>`
+    ${flagOf(o.n, o.by)}<a class="main" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">See the recipe ${I.next}</a>`
 }
+// ── all the photos of one dish ──
+let album = null // { id, src } while the window is open
+let albumDrawn = ''
+const heartFace = (n, on) => `${on ? I.heart.replace('<path', '<path class="full"') : I.heart}<span>${n || 'Heart'}</span>`
+const postOf = n => 'https://github.com/bookbran/chef-along/issues/' + n
+function photoYes(r) {
+  const sent = K.share.photos?.[r.id], on = !!sent?.same, job = K.share.jobs['photo/' + r.id], up = on && cooksPhotos.find(p => p.n === sent.post)
+  if (!r.dish) return ''
+  if (job?.doing) return `<p class="going"><span class="wheel">${I.photo}</span>${esc(job.doing)}. You can keep cooking.</p>`
+  return `<button class="pick" role="checkbox" aria-checked="${on}" data-do="show-photo"><span class="em">🧑‍🍳</span><span><b>Let other cooks see your photo</b><small>${job?.error ? esc(job.error) : up ? 'Other cooks can see it now.' + (up.hearts ? ` It has ${up.hearts} ${up.hearts === 1 ? 'heart' : 'hearts'}.` : '') : on ? 'We\'ll look at it first, and then other cooks can see it.' : 'Cooks can heart it, and the photos with the most hearts go on everybody\'s plates. It\'ll be public on your GitHub, and people could still find the old copy after you take it back.'}</small></span><span class="tick">${I.tick}</span></button>`
+}
+function seeAlbum() {
+  const r = SHARED || recipe(album.id), all = r ? photosOf(r) : [], x = all.find(x => x.src === album.src) || all[0]
+  if (!x) return $('#big').close()
+  const on = x.p && K.share.hearts?.includes(x.p.n), yours = x.by === 'you'
+  const heart = !x.p ? '' : K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${x.p.n}" aria-pressed="${!!on}" aria-label="Heart">${heartFace(x.p.hearts, on)}</button>` : `<a class="quiet" href="${postOf(x.p.n)}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${heartFace(x.p.hearts)}</a>`
+  const strip = all.length > 1 ? `<div class="strip" role="group" aria-label="Photos of this dish">${all.map(y => `<button data-do="see-one" data-v="${esc(y.src)}" aria-pressed="${y === x}" aria-label="${y.by === 'you' ? 'Your photo' : 'Photo by ' + esc(y.p ? y.p.by : cookOf(r))}"><img src="${esc(y.src)}" alt="" referrerpolicy="no-referrer">${y.p?.hearts ? `<small>${y.p.hearts}</small>` : ''}</button>`).join('')}</div>` : ''
+  const flag = x.p ? flagOf(x.p.n, x.p.by) : ''
+  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
+  if (html !== albumDrawn || !$('#big').innerHTML) $('#big').innerHTML = albumDrawn = html
+}
+// a photo that won't load steps aside for the next one
+$('#big').addEventListener('error', e => { if (album && e.target.matches('img')) { noPhoto.add(e.target.getAttribute('src')); seeAlbum() } }, true)
 // ── sharing a recipe ──
 // The chair is Astrolabe's background helper. It turns up here when sharing needs a hand.
 const CHAIR = '<svg class="chair" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--steam)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10v29M33 10v29M15 10Q24 6 33 10M21 9.500v15M27 9.500v15M12.500 24.500h23M15 32.500h18"/></g></svg>'
@@ -1181,11 +1233,11 @@ const sharingNow = async (op, more = {}) => {
   await load(); draw(true); hurry()
 }
 // quicker looks while GitHub is working
-let hurrying = false
+let hurrying = false, told = ''
 async function hurry() {
   if (hurrying) return
   hurrying = true
-  try { while (Object.values(K.share.jobs).some(j => j.doing) || (sheet === 'share' && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround() }
+  try { while (Object.values(K.share.jobs).some(j => j.doing) || (sheet === 'share' && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround(); const bad = Object.entries(K.share.jobs).find(([k, j]) => k.startsWith('photo/') && j.error); if (bad && bad[1].error !== told) toast(told = bad[1].error) }
 }
 const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
@@ -1226,7 +1278,7 @@ function here() {
 let way = 'go-in'
 // a wheel keeps its place when the page under it is drawn again
 const roll = () => { for (const el of document.querySelectorAll('.wheel')) for (const a of el.getAnimations({ subtree: true })) if (a.animationName === 'spin') a.startTime = 0 }
-function draw(force) { paint(force); roll(); if (here().view === 'shelf' || sheet === 'share') lookAround() }
+function draw(force) { paint(force); roll(); if (album) seeAlbum(); if (here().view === 'shelf' || sheet === 'share') lookAround() }
 function paint(force) {
   drawRails()
   const h = here()
@@ -1334,7 +1386,7 @@ const cantOpen = 'I can\'t open that kind of photo. A screenshot of it works.'
 async function myPhoto(f, r) {
   if (!f || !r) return
   let full; try { full = (await shrink(f))(1600, .86) } catch { return toast(cantOpen) }
-  try { await post('/api/photo', { recipe: r.id, photo: full }); await load(); $('#big').close(); draw(true); toast('Looks good. That\'s the picture for this recipe now.') } catch { toast('I couldn\'t save that photo.') }
+  try { await post('/api/photo', { recipe: r.id, photo: full }); await load(); draw(true); toast('Looks good. That\'s the picture for this recipe now.'); r.dish ? DO['see-photo']() : $('#big').close() } catch { toast('I couldn\'t save that photo.') }
 }
 async function addPhotos(files) {
   for (const f of [...files].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name))) {
@@ -1354,7 +1406,8 @@ function redrawBox() {
 }
 $('#photos').addEventListener('change', e => { addPhotos(e.target.files); e.target.value = '' })
 $('#mine').addEventListener('change', e => { myPhoto(e.target.files[0], here().r); e.target.value = '' })
-$('#big').addEventListener('click', e => { if (e.target.matches('#big, img')) $('#big').close() })
+$('#big').addEventListener('click', e => { if (e.target.matches('#big, #big > img')) $('#big').close() })
+$('#big').addEventListener('close', () => { album = null; flagging = 0 })
 const plating = () => !SHARED && ['recipe', 'done'].includes(here().view) && !sheet
 const taking = () => K?.answers && ['shelf', 'plan'].includes(here().view) && !sheet
 addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && taking()) { e.preventDefault(); addPhotos(f) } else if (f.length && plating()) { e.preventDefault(); myPhoto(f[0], here().r) } })
@@ -1498,13 +1551,17 @@ const DO = {
   cookit: v => { picked = v; planning = false; if (hearing) hush(); act('open', { recipe: v }) },
   photo: () => $('#photos').click(),
   'my-photo': () => $('#mine').click(),
-  'see-photo': () => {
-    const r = here().r || SHARED, yours = photoBy(r) === 'you'
-    $('#big').innerHTML = `<img src="${photoAt(r)}" alt="${esc(r.name)}"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button><footer><p>${SHARED ? esc(r.name) : yours ? 'You made this.' : 'Photo by ' + credit(r)}</p>${SHARED ? '' : `${yours ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${yours ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
-    $('#big').showModal()
-  },
+  'see-photo': () => { album = { id: (here().r || SHARED).id, src: '' }; albumDrawn = ''; seeAlbum(); if (!$('#big').open) $('#big').showModal() },
   'close-photo': () => $('#big').close(),
-  'no-photo': async () => { const r = here().r; try { await post('/api/photo', { recipe: r.id, photo: null }); await load(); $('#big').close(); draw(true) } catch { toast('I couldn\'t take that photo out.') } },
+  'see-one': v => { album.src = v; seeAlbum() },
+  'show-photo': async () => {
+    const r = here().r, yes = !K.share.photos?.[r.id]?.same
+    if (yes && K.share.account.state !== 'signed-in') { $('#big').close(); return DO.share() }
+    let photo = ''
+    if (yes) try { photo = (await shrink(await (await fetch(photosOf(r)[0].src)).blob()))(1600, .86) } catch { return toast('I couldn\'t open your photo. Try it once more.') }
+    await sharingNow('photo', { recipe: r.id, yes, photo })
+  },
+  'no-photo': async () => { const r = here().r; if (K.share.photos?.[r.id]) sharingNow('photo', { recipe: r.id, yes: false }); try { await post('/api/photo', { recipe: r.id, photo: null }); await load(); $('#big').close(); draw(true) } catch { toast('I couldn\'t take that photo out.') } },
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
   pick: v => {
@@ -1528,10 +1585,18 @@ const DO = {
     $('#big').innerHTML = `${pic ? `<img src="${esc(o.url)}photo.jpg" alt="${esc(o.name)}" referrerpolicy="no-referrer">` : smallPlate(o)}<button class="x" data-do="close-photo" aria-label="Close">${I.x}</button><footer>${cookFoot(o)}</footer>`
     $('#big').showModal()
   },
+  flag: async v => {
+    const n = +v, o = others.find(o => o.n === n), again = () => { if (album) seeAlbum(); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o) }
+    if (flagging !== n) { flagging = n; return again() }
+    flagging = 0
+    try { const all = await post('/api/flag', { n }); await load(); fromKitchens(all) } catch { again(); return toast('That flag didn\'t go through. Try it once more.') }
+    if (o) $('#big').close(); draw(true); refind()
+    toast(K.share.account.state === 'signed-in' ? 'Thanks. You won\'t see it again, and we\'ll take a look.' : 'You won\'t see it again. Connect GitHub to flag it for other cooks too.')
+  },
   heart: async v => {
     const n = +v, on = !K.share.hearts.includes(n)
-    try { others = await post('/api/heart', { n, on }); await load() } catch { return toast('That heart didn\'t go through. Try it once more.') }
-    const o = others.find(o => o.n === n); if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o)
+    try { fromKitchens(await post('/api/heart', { n, on })); await load() } catch { return toast('That heart didn\'t go through. Try it once more.') }
+    const o = others.find(o => o.n === n); if (album) draw(true); else if (o && $('#big').open) $('#big footer').innerHTML = cookFoot(o)
     refind()
   },
   pic: () => { const r = recipe(sharedOne()); picks[r.id] = !picOn(r); draw(true); $('.pick')?.focus() },

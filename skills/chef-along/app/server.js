@@ -102,6 +102,7 @@ if (process.argv.includes('--check')) {
 const live = () => Cook.fresh(readJson(LIVE, {}))
 const find = id => recipes().good.find(r => r.id === id)
 const { stepOf, addTalk } = Cook
+const Cooks = require('./cooks.js')
 const photos = require('./photos.js')({ DATA, find })
 
 function act(b) {
@@ -224,18 +225,18 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => ({ ...r, dish: Cooks.dish(r) })), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
     if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
     const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])
     if (jpg) return send(res, 200, jpg, 'image/jpeg')
     const dish = /^\/photo\/([a-z0-9-]+)$/.exec(url)
-    if (dish) return void photos.read(dish[1]).catch(() => null).then(p => {
+    if (dish) return void photos.read(dish[1], /\?cook$/.test(req.url) ? 'cook' : '').catch(() => null).then(p => {
       if (!p) return send(res, 404, { ok: false })
       res.writeHead(200, { 'content-type': p.type, 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' }); res.end(p.body)
     })
-    if (url === '/api/cooks') return void require('./cooks.js').list().then(all => send(res, 200, all))
+    if (url === '/api/cooks') return void Cooks.list().then(all => send(res, 200, all))
     const look = /^\/share\/([a-z0-9-]+)$/.exec(url), page = look && share.preview(look[1], /\?photo$/.test(req.url))
     if (page) return send(res, 200, page, 'text/html; charset=utf-8')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
@@ -247,11 +248,11 @@ http.createServer((req, res) => {
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
   const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
-  if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart')) {
+  if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart' || url === '/api/flag')) {
     const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' || url === '/api/photo' ? 4e6 : 1e5 // photos are big
     let size = 0
     req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
-    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/heart') return void share.heart(b).then(all => send(res, 200, all), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/heart' || url === '/api/flag') return void share[url.slice(5)](b).then(all => send(res, 200, all), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
     return
   }
   send(res, 404, { ok: false })
