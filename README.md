@@ -2,7 +2,7 @@
 
 Follow recipes one small step at a time, in type you can read from across the kitchen.
 
-![A Chef Along step in big type, with a big Next button](docs/chef-along.jpg)
+![A recipe for coconut curry beef broth bowls in Chef Along, with a photo by The Recipe Critic](docs/chef-along.jpg)
 
 **[Cook the chicken sausage rice bowl right now](https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/)**, on your phone or laptop, with nothing to install.
 
