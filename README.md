@@ -22,6 +22,8 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Take photos.** Add pictures of cookbook pages or Grandma's recipe cards.
 - **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you press a button to save it or start cooking.
 - **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook, we'll credit them on the page and link to their recipe.
+- **See the finished dish.** For recipes from other websites, you'll see the photo from the cook's page on the plate. Add a photo of the one you made, and it goes on the plate from then on.
+- **Cook what other people share.** Tick "Let other cooks see it in Chef Along" when you share a recipe, and it shows up under From other cooks in everybody's kitchen. You can heart recipes and photos, comment on them, and flag posts that don't belong. The photos with the most hearts go on everybody's plates.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
 I included 44 recipes to start with:
@@ -57,6 +59,18 @@ You'll need Node 18 or newer. Chef Along uses no other packages.
 - When you talk about what to cook, Claude gets your words, your photos and your kitchen notes, and can search the web and read recipe pages. Claude can't open your files or run commands. Your computer opens the links you paste, and only public pages.
 - When you press the microphone, your browser turns your speech into text. Chrome and Edge send the sound to Google and Microsoft to do that. You'll see the words in the box, and you decide when to send them.
 - When you press Share and then Get a link, Chef Along puts that recipe on a public web page on your GitHub, in a repository called `recipes` (or `chef-along-recipes`, if you already have one). We use GitHub's `gh` program and your sign-in there, and the first time, we make the repository and turn on GitHub Pages. We send the recipe and leave your kitchen notes, questions and history on your computer. Nothing goes out until you press the button. When you take a page down, people can still find old copies in the repository's history.
+- To show you photos, your computer opens the pages your recipes came from and keeps copies of the photos with your temporary files for a month. Photos you add stay in `tools/chef-along/photos`. We put them on the pages you share only when you tick the box for it.
+- To show you recipes and photos from other cooks, your computer reads [our page on GitHub](https://github.com/bookbran/chef-along/issues), and loads their pictures from their GitHub pages.
+- When you let other cooks see a recipe or a photo, we post it on that page from your GitHub account, and anybody can see it. Hearts, comments and flags come from your account too. You can take back a recipe or a photo whenever you like, and people could still find old copies.
+
+## Who looks at what you share
+
+Nobody checks what you send to people you know. When you press Get a link, you decide who gets that link.
+
+When you let other cooks see your recipes and photos, we look at them. Claude reads your post on Dan's computer and checks that it's food and fit for everybody. Your first post waits for that check, which can take a day. After that your posts show up right away, and Claude still looks at all of them, and at new comments. Dan decides about any post Claude isn't sure of. If two cooks flag a post, we hide it until Dan looks.
+
+## Your screen
+
 - While you cook, Chef Along keeps your screen awake, with a short PowerShell script on Windows and `caffeinate` on Macs. On Linux, you'll want to change your screen timeout yourself.
 
 ## Credits

@@ -2,6 +2,14 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.9.0
+
+You'll see photos of the finished dish on the plates. For recipes from other websites, we show the photo from the cook's page. Click the camera on the plate to add a photo of the dish you made.
+
+You can also cook what other people share. Look for From other cooks on the first screen, starting with Brian's harvest bread. Click the heart on recipes and photos you like, leave comments on GitHub, and click the flag on posts that don't belong. When you let other cooks see your recipes and photos, Claude checks that they're food and fit for everybody, and Dan decides when Claude isn't sure. Nobody checks the links you send to friends.
+
+We also fixed the oil in our recipes. A few said "oil" and left you guessing, and now they say vegetable, olive or toasted sesame. The rice ones say white rice, because brown rice takes a lot longer.
+
 ## 0.8.0
 
 We added 30 recipes from the year's viral and favorites lists (Google, TikTok, NYT Cooking, Food & Wine, Bon Appétit), like Golden Diner pancakes, dumpling lasagna, hot honey salmon, million dollar cucumber salad, and a Japanese cheesecake with two ingredients. You'll find them in a group called Viral in 2026. We credit the cooks and link to their pages.
