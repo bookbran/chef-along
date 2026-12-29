@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.20.1
+
+When your AI rewrites the steps for more servings or fewer, we don't talk about pans anymore, because you don't need one for a caipirinha.
+
 ## 0.20.0
 
 Every time you leave your steps, you add to a cookbook we're all writing. Everybody who picks that many servings can start from your steps and use less AI, so now the thank-you says so.

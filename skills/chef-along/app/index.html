@@ -976,7 +976,7 @@ function fitSheet(r) {
   if (job) return ['That one got away from me', `<p class="line">Want me to try again? You can also ${go} with the steps you have. We already changed the amounts.</p><div class="foot">${asis(`Just ${go}`)}<button class="main" data-do="tune">Try again</button></div>`]
   const why = `This recipe makes ${writtenFor(r)}. We already changed the amounts.`
   if (found) return [`Want steps for ${many}?`, `<p class="line">This recipe makes ${writtenFor(r)}. We changed the amounts, and ${theirs(found) ? 'you' : esc(found.by)} already shared steps for this size.</p><div class="foot">${asis('No thanks')}${K.answers ? '<button class="quiet" data-do="tune">Ask my AI</button>' : ''}<button class="main" data-do="fit-steps" data-v="${found.n}">Use these steps ${I.next}</button></div>`]
-  return [title, `<p class="line">${why} Your AI can work out the pans and batches, too, and then we'll start.</p><div class="foot">${asis('No thanks')}<button class="main" data-do="tune">Rewrite the steps ${I.next}</button></div>`]
+  return [title, `<p class="line">${why} Your AI can fix any steps that need to change, and then we'll start.</p><div class="foot">${asis('No thanks')}<button class="main" data-do="tune">Rewrite the steps ${I.next}</button></div>`]
 }
 // at a new size: what to watch, and the way to have your AI go over the steps
 function sizeNote(r) {

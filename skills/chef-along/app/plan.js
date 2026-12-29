@@ -269,7 +269,7 @@ ${AMOUNTS}`
     work(job).then(() => jobs.delete(key), () => { job.error = true })
   }
   // what the page says beside the wheel
-  const stage = (j, key) => key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Checking the pans and timers' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
+  const stage = (j, key) => key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Reading through the steps' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
   const today = () => new Date().toLocaleDateString('en-CA')
 
   function make({ m, c }) {
