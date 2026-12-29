@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.14.3
+
+We put more space between the button that changes your recipe and the buttons below it.
+
 ## 0.14.2
 
 We moved the button that changes your recipe to the right, under the answer.
