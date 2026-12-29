@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.14.1
+
+We tightened up the card you see when you ask a question. The answer fills the card now, and on laptops the card is only as wide as the words need. You can read long answers from the first line, and we made more room for the words on phones.
+
 ## 0.14.0
 
 Bring that recipe you've been meaning to make. When you're new here, you'll see an empty plate and a box for your recipe at the top of the first screen. Paste a link or a TikTok, or add a photo, and we'll break it into tiny steps for you. No more "wait, where was I?"

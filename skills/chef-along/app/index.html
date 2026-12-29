@@ -323,16 +323,17 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .pot { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pot); flex: none; }
 
 /* the back and forth */
-.sheet.talk { top: 1rem; }
-.sheet.talk h2 { font-size: 1.7rem; }
-.talk small { display: block; color: var(--dim); font-size: 1rem; margin-bottom: .15rem; }
-.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem; padding-right: .4rem; }
+.sheet.talk { width: min(100% - 2rem, 52rem); margin: 0 auto; padding-block: 1rem 1.2rem; gap: .75rem; } /* as wide as a comfortable line, as tall as the talk */
+.sheet.talk h2 { font-size: 1.45rem; line-height: 1.2; }
+.talk small { color: var(--dim); font-size: 1rem; margin-right: .5rem; }
+.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem; padding-right: .4rem; }
 .thread > :first-child { margin-top: auto; }
-.you { align-self: flex-end; max-width: 80%; background: var(--up2); border-radius: 18px 18px 5px 18px; padding: .7rem 1.1rem; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.you { align-self: flex-end; max-width: 80%; background: var(--up2); border-radius: 18px 18px 5px 18px; padding: .5rem 1rem; font-size: 1.2rem; line-height: 1.3; font-weight: 700; }
 .me { display: flex; gap: 1rem; align-items: flex-start; }
+.me > div { flex: 1; min-width: 0; }
 .me .pot { width: 3.2rem; height: 3.2rem; }
-.me p { font-size: 1.75rem; line-height: 1.34; font-weight: 650; max-width: 32ch; text-wrap: pretty; padding-top: .3rem; white-space: pre-line; }
-.me .main { font-size: 1.15rem; border-radius: 12px; margin-top: .8rem; }
+.me p { font-size: 1.75rem; line-height: 1.34; font-weight: 650; text-wrap: pretty; padding-top: .3rem; white-space: pre-line; }
+.me .main { font-size: 1.15rem; border-radius: 12px; margin-top: .8rem; white-space: nowrap; }
 .me.thinking .pot { animation: shake .6s infinite; }
 .me.thinking p { color: var(--dim); }
 /* the wheel: it turns around whatever is being worked on */
@@ -399,6 +400,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .units button:hover { color: var(--word); }
 .units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sheet.talk header { align-items: flex-start; }
 .sheet h2 { font-size: 2rem; }
 .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
 .quick button { color: var(--word); background: var(--up2); border-radius: 14px; padding: 1rem; font-size: 1.25rem; font-weight: 700; display: flex; gap: .7rem; align-items: center; line-height: 1.15; }
@@ -407,7 +409,7 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .mins { grid-template-columns: repeat(5, 1fr); }
 .mins button { flex-direction: column; gap: 0; align-items: center; font-size: 1.1rem; }
 .mins b { font: 400 2.8rem/1 var(--fun); }
-.sheet form { display: flex; gap: .6rem; }
+.sheet form { display: flex; align-items: center; gap: .6rem; }
 .sheet input { font-size: 1.35rem; padding: .9rem 1rem; }
 .sheet form .main { font-size: 1.4rem; border-radius: 12px; }
 
@@ -767,6 +769,12 @@ html.shared .done h1 { font-size: 3.2rem; }
 /* phones: the plate goes up top in the middle, with the name under it */
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) {
   .add-photo { width: 2rem; height: 2rem; right: -8%; bottom: -8%; }
+  .sheet.talk { padding: 1rem; width: auto; inset-inline: .5rem; bottom: .5rem; }
+  .talk small { display: block; }
+  .me { gap: .6rem; }
+  .me .pot { width: 2.2rem; height: 2.2rem; }
+  .me p { font-size: 1.45rem; padding-top: .15rem; }
+  .me .main { font-size: 1.05rem; padding-inline: .8em; }
   .add-photo svg { width: 1.1rem; height: 1.1rem; }
   .look:has(.photo.here) .about { grid-template: auto auto auto auto / minmax(0, 1fr); gap: .35rem; }
   .look:has(.photo.here) .serve { height: min(54cqw, 26cqh); margin-top: -2.6rem; }
@@ -799,6 +807,13 @@ html.shared .done h1 { font-size: 3.2rem; }
 /* a phone on its side */
 @container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) {
   .bar { padding: .2rem 1rem .5rem; align-items: center; }
+  .sheet.talk { max-height: calc(100% - 1rem); bottom: .5rem; padding: .7rem 1rem; gap: .6rem; }
+  .sheet.talk h2 { font-size: 1.25rem; }
+  .talk small, .talk .chips { display: none; }
+  .talk .x { padding: 0; }
+  .talk input { padding-block: .5rem; }
+  .me .pot { width: 2.2rem; height: 2.2rem; }
+  .me p { font-size: 1.4rem; line-height: 1.28; padding-top: .15rem; }
   .bar .main { font-size: 1.4rem; }
   .bar .next { flex-direction: row; align-items: center; gap: .8rem; }
   .bar .peek { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; }
@@ -1234,6 +1249,8 @@ const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; re
 
 // ── one step ──
 const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="var(--body)"/><path d="M7 25H11M37 25H41" fill="none" stroke="var(--body)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="var(--lid)"/></svg>`
+// the newest answer from its first line, even when it's longer than the card
+const latest = th => { const m = th?.lastElementChild; if (m) th.scrollTop += m.getBoundingClientRect().top - th.getBoundingClientRect().top }
 const lastTalk = key => { const t = (K.live.talk[key] || []).at(-1); return t && !t.tucked ? t : null }
 const clockFor = (r, s) => K.live.timers.find(t => t.recipe === r.id && t.step === s.id && !t.own)
 function cookView(r, id) {
@@ -1552,7 +1569,7 @@ function paint(force) {
   corner(h)
   if (h.view === 'plan' && shown === 'plan' && !force) { // the box stays put while the conversation grows
     const th = $('#plan'), words = planThread()
-    if (words !== drawn) { const low = th.scrollHeight - th.scrollTop - th.clientHeight < 120; drawn = words; th.innerHTML = words; if (low) th.scrollTop = th.scrollHeight }
+    if (words !== drawn) { const low = th.scrollHeight - th.scrollTop - th.clientHeight < 120; drawn = words; th.innerHTML = words; if (low) latest(th) }
     return
   }
   const html = h.view === 'plan' ? planView() : h.view === 'shelf' ? shelfView() : h.view === 'recipe' ? recipeView(h.r) + sheetView(h.r, null) + peekView() : h.view === 'done' ? doneView(h.r) + sheetView(h.r, null) : h.view === 'wait' ? waitView(h.r) + sheetView(h.r, null) : cookView(h.r, h.s.id) + sheetView(h.r, h.s)
@@ -1576,7 +1593,7 @@ function paint(force) {
   shown = spot
   way = 'go-in'
   opened = !!sheet
-  const th = $('.thread'); if (th) th.scrollTop = th.scrollHeight
+  latest($('.thread'))
   if (onFront) $(onFront)?.focus({ preventScroll: true })
   if (inBox) $('.sheet input')?.focus()
   if (onTile) [...document.querySelectorAll('.tile')].find(t => t.dataset.v === onTile)?.focus({ preventScroll: true })
@@ -1995,7 +2012,7 @@ async function question(q) {
         mine.a = mine.raw.replace(/\n\s*(C|CH|CHA|CHAN|CHANG|CHANGE|CHANGE:[^]*)$/, '').trim()
         const p = $('#now p'); if (!p || !mine.a) continue
         $('#now').classList.remove('thinking'); p.textContent = mine.a
-        const th = $('.thread'); th.scrollTop = th.scrollHeight
+        latest($('.thread'))
       }
     }
   } catch {}
