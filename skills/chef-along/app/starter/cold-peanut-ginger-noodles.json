@@ -1,0 +1,276 @@
+{
+  "tags": [
+    "dinner",
+    "sides"
+  ],
+  "name": "Cold peanut ginger noodles",
+  "kind": "cook",
+  "emoji": "🥜",
+  "color": "#e8b98a",
+  "tagline": "Slurpy, nutty and gingery, and ready before the takeout menu is open",
+  "serves": "4 people",
+  "time": "20 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://jessicaseinfeld.com/recipes/cold-peanut-noodles",
+  "from": "Jessica Seinfeld",
+  "need": [
+    {
+      "e": "🍜",
+      "n": "Soba noodles or thin spaghetti",
+      "a": "12 oz, most of a box"
+    },
+    {
+      "e": "🥜",
+      "n": "Smooth peanut butter",
+      "a": "6 soup spoons"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce, low salt",
+      "a": "a full shot glass and a splash"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Rice vinegar",
+      "a": "a full shot glass and a splash"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Toasted sesame oil",
+      "a": "a full shot glass and a splash"
+    },
+    {
+      "e": ":brown-sugar:",
+      "n": "Dark brown sugar",
+      "a": "1 heaping soup spoon"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece as long as your finger"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Chili garlic paste",
+      "a": "1 to 2 soup spoons"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a tiny pinch"
+    },
+    {
+      "e": "🥒",
+      "n": "English cucumber",
+      "a": "1"
+    },
+    {
+      "e": "🥜",
+      "n": "Roasted salted peanuts",
+      "a": "a handful"
+    },
+    {
+      "e": "🌿",
+      "n": "Cilantro",
+      "a": "a handful"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Noodles",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "steam",
+          "do": "Put a big pot of water on to boil.",
+          "how": "Lid on, so it boils sooner."
+        },
+        {
+          "id": "noodles",
+          "e": [
+            "🍜",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Noodles into the boiling water.",
+          "how": "Soba is fast and spaghetti is slower, so check the packet.",
+          "timer": {
+            "min": 6,
+            "label": "Noodles",
+            "then": "Bite one. Tender with a little chew? Drain.",
+            "wait": true,
+            "meanwhile": [
+              "ginger",
+              "pb",
+              "soy",
+              "rest",
+              "whisk"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#e8b98a",
+      "steps": [
+        {
+          "id": "ginger",
+          "e": [
+            "🫚",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate the ginger.",
+          "how": "You want 2 soup spoons. Hold it over the bowl to catch the juice."
+        },
+        {
+          "id": "pb",
+          "e": [
+            "🥜",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "6 soup spoons of peanut butter in a bowl.",
+          "how": "Wet the spoon first and it slides right off."
+        },
+        {
+          "id": "soy",
+          "e": [
+            ":soy-sauce:",
+            ":vinegar:",
+            ":sesame-oil:"
+          ],
+          "move": "pour",
+          "do": "Add soy, vinegar and sesame oil.",
+          "how": "A full shot glass and a splash of each."
+        },
+        {
+          "id": "rest",
+          "e": [
+            ":brown-sugar:",
+            ":chili-paste:"
+          ],
+          "move": "drop",
+          "do": "Sugar, ginger, chili paste and salt.",
+          "how": "Start with 1 soup spoon of chili paste."
+        },
+        {
+          "id": "whisk",
+          "e": [
+            "🥣",
+            ":whisk:"
+          ],
+          "move": "stir",
+          "do": "Whisk until it's smooth.",
+          "how": "It looks broken at first. Keep going."
+        }
+      ]
+    },
+    {
+      "name": "Chill",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s8",
+          "e": [
+            "🍜",
+            ":colander:",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Drain the noodles and rinse them cold.",
+          "how": "Swish with your hand until they feel cool all the way through.",
+          "needs": "noodles"
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🍜",
+            ":colander:"
+          ],
+          "move": "shake",
+          "do": "Shake off the water.",
+          "how": "Shake it again. Water thins the sauce."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍜",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Noodles and sauce into a big bowl.",
+          "how": "Toss with tongs until there are no dry spots."
+        }
+      ]
+    },
+    {
+      "name": "Crunch",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s11",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the cucumber small.",
+          "how": "Cut it into 4 long strips, then slice across."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🥜",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a handful of peanuts.",
+          "how": "Rough pieces, some big and some small."
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s13",
+          "e": [
+            "🍜",
+            "🥒"
+          ],
+          "move": "drop",
+          "do": "Fill the bowls. Cucumber on top.",
+          "how": "Stir the noodles once more first, because sauce sinks."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🥜",
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Peanuts and cilantro over that.",
+          "how": "Now it crunches."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Slurp.",
+          "how": "Loudly is fine."
+        }
+      ]
+    }
+  ]
+}

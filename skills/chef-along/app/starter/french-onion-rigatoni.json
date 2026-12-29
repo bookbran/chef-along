@@ -1,0 +1,304 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "One-pot French onion rigatoni",
+  "kind": "cook",
+  "emoji": "🧅",
+  "color": "#e8b060",
+  "tagline": "French onion soup went and became a pasta, melted Gruyère and all",
+  "serves": "4 people",
+  "time": "About 1 hour",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.loveandlemons.com/french-onion-pasta/",
+  "from": "Love and Lemons",
+  "need": [
+    {
+      "e": "🧅",
+      "n": "Yellow onions",
+      "a": "2 medium"
+    },
+    {
+      "e": "🍝",
+      "n": "Mezzi rigatoni or other short pasta",
+      "a": "half a box, 8 oz"
+    },
+    {
+      "e": "🧀",
+      "n": "Gruyère, shredded",
+      "a": "2 big handfuls"
+    },
+    {
+      "e": "🥣",
+      "n": "Vegetable broth",
+      "a": "most of a 32 oz carton"
+    },
+    {
+      "e": "🍷",
+      "n": "Dry white wine",
+      "a": "a full shot glass and a splash"
+    },
+    {
+      "e": "🥛",
+      "n": "Heavy cream",
+      "a": "a full shot glass and a splash"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "3 cloves"
+    },
+    {
+      "e": "🌿",
+      "n": "Dried thyme",
+      "a": "a big pinch"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Balsamic vinegar",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Tamari or soy sauce",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "3 soup spoons"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a pinch of each, plus to taste"
+    },
+    {
+      "e": "🌿",
+      "n": "Parsley (optional)",
+      "a": "a small handful"
+    },
+    {
+      "e": "🍳",
+      "n": "Big deep pan with a lid",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Onions",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 2 onions thin.",
+          "how": "Half moons. Breathe through your mouth, it helps a bit."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🫒",
+            "🧅"
+          ],
+          "move": "sizzle",
+          "do": "2 soup spoons of oil and the onions in.",
+          "how": "Medium heat, with a pinch of salt and pepper."
+        },
+        {
+          "id": "onions",
+          "e": [
+            "🧅",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Cook them until they're soft and brown.",
+          "how": "Stir now and then. Getting dark too soon? Turn it down.",
+          "timer": {
+            "min": 20,
+            "label": "Onions",
+            "then": "Soft, brown and sweet? Garlic goes in.",
+            "wait": true,
+            "meanwhile": [
+              "garlic",
+              "cheese",
+              "wine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meanwhile",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "garlic",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 3 cloves of garlic.",
+          "how": "Stay close enough to stir the onions."
+        },
+        {
+          "id": "cheese",
+          "e": [
+            "🧀",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Shred the Gruyère.",
+          "how": "2 big handfuls. Your fingers will want some."
+        },
+        {
+          "id": "wine",
+          "e": [
+            "🍷",
+            ":vinegar:"
+          ],
+          "move": "pour",
+          "do": "Mix the wine and balsamic in a cup.",
+          "how": "A full shot glass and a splash, and 1 soup spoon. No wine? Use broth."
+        }
+      ]
+    },
+    {
+      "name": "Flavor",
+      "color": "#f0b27a",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🧄",
+            "🌿"
+          ],
+          "move": "stir",
+          "do": "Last spoon of oil, garlic and thyme in.",
+          "how": "1 minute, until it smells like a bistro.",
+          "needs": "onions"
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🍷",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in the wine and balsamic.",
+          "how": "Scrape the brown bits off the bottom while it bubbles away."
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            "🍝",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pasta, broth and tamari in.",
+          "how": "Most of the carton. Keep the rest in case it gets dry."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍳",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bring it to a boil.",
+          "how": "Push the pasta under."
+        },
+        {
+          "id": "lid",
+          "e": [
+            "🍳",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat down low.",
+          "how": "Stir every few minutes so it doesn't stick.",
+          "timer": {
+            "min": 20,
+            "label": "Rigatoni",
+            "then": "Lid off and stir.",
+            "wait": true
+          }
+        },
+        {
+          "id": "open",
+          "e": [
+            "🍝",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Lid off. Simmer until it's tender.",
+          "how": "Bite one. It should have a little chew, with some saucy broth left.",
+          "timer": {
+            "min": 5,
+            "label": "Lid off",
+            "then": "Tender? Cream next.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Melt",
+      "color": "#fff0c2",
+      "steps": [
+        {
+          "id": "s13",
+          "e": [
+            "🥛",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Stir in the cream.",
+          "how": "Heat off now."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🧀",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Rain in the cheese as you stir.",
+          "how": "A small handful at a time, so it melts into the sauce."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🧂",
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Taste for salt. Parsley on top.",
+          "how": "The cheese is salty, so taste first."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍝",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Eat it while the cheese still stretches.",
+          "how": "Lift the fork high. Show off."
+        }
+      ]
+    }
+  ]
+}

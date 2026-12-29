@@ -1,0 +1,315 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Longevity noodles",
+  "kind": "cook",
+  "emoji": "🍜",
+  "color": "#f7c873",
+  "tagline": "Long noodles for a long life, tossed with golden mushrooms. No cutting allowed",
+  "serves": "4 people",
+  "time": "About 35 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://omnivorescookbook.com/longevity-noodles/",
+  "from": "Omnivore's Cookbook",
+  "need": [
+    {
+      "e": "🍜",
+      "n": "Thick Shanghai noodles or udon, or dried yi mein",
+      "a": "12 oz"
+    },
+    {
+      "e": "🍄",
+      "n": "Dried shiitake mushrooms",
+      "a": "6"
+    },
+    {
+      "e": "🍄",
+      "n": "Oyster mushrooms",
+      "a": "half a pound, 2 big handfuls"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Garlic chives, or 4 green onions",
+      "a": "8 stalks"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "2 cloves"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb tip"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Dark soy sauce",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🦪",
+      "n": "Oyster sauce",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "a big pinch"
+    },
+    {
+      "e": "🍶",
+      "n": "Shaoxing wine or dry sherry",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🥜",
+      "n": "Peanut or vegetable oil",
+      "a": "2 soup spoons"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Soak",
+      "color": "#d9c2a0",
+      "steps": [
+        {
+          "id": "soak",
+          "e": [
+            "🍄",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Cover the dried shiitakes in warm water.",
+          "how": "They float, so set a small plate on top.",
+          "timer": {
+            "min": 18,
+            "label": "Shiitakes",
+            "then": "Soft all the way through? Slice them.",
+            "wait": true,
+            "meanwhile": [
+              "oyster",
+              "chives",
+              "garlic",
+              "sauce",
+              "boil",
+              "noodles",
+              "drain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "oyster",
+          "e": [
+            "🍄",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Tear the oyster mushrooms into strips.",
+          "how": "Bite size. Tearing is more fun than chopping."
+        },
+        {
+          "id": "chives",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the chives as long as your thumb.",
+          "how": "Cut these all you like. The noodles stay whole."
+        },
+        {
+          "id": "garlic",
+          "e": [
+            "🧄",
+            "🫚"
+          ],
+          "move": "chop",
+          "do": "Chop the garlic and ginger small.",
+          "how": "One little pile for both."
+        },
+        {
+          "id": "sauce",
+          "e": [
+            ":soy-sauce:",
+            "🦪",
+            ":sugar:"
+          ],
+          "move": "stir",
+          "do": "Mix dark soy, oyster sauce and sugar.",
+          "how": "2 soup spoons, 1 soup spoon, a big pinch. Stir until the sugar is gone."
+        }
+      ]
+    },
+    {
+      "name": "Noodles",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "boil",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "steam",
+          "do": "Boil a big pot of water.",
+          "how": "Plenty of room, because long noodles tangle."
+        },
+        {
+          "id": "noodles",
+          "e": [
+            "🍜",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Noodles in, whole.",
+          "how": "Don't snap them. That's the luck. Check the packet for the time.",
+          "timer": {
+            "min": 4,
+            "label": "Noodles",
+            "then": "Loose and tender? Drain them.",
+            "wait": true
+          }
+        },
+        {
+          "id": "drain",
+          "e": [
+            "🍜",
+            ":colander:",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Drain and rinse them cold.",
+          "how": "Rinse off the starch so they don't clump. Shake them dry."
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🍄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the soaked shiitakes thin.",
+          "how": "Squeeze them out first. Save 2 soup spoons of the water.",
+          "needs": "soak"
+        }
+      ]
+    },
+    {
+      "name": "Fry",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🥜",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in your widest pan, high.",
+          "how": "A wok if you have one."
+        },
+        {
+          "id": "brown",
+          "e": [
+            "🍄",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Oyster mushrooms in.",
+          "how": "Spread them out and let them brown.",
+          "timer": {
+            "min": 3,
+            "label": "Mushrooms",
+            "then": "Golden edges? Shiitakes next.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🍄",
+            "🔥"
+          ],
+          "move": "stir",
+          "do": "Add the shiitakes.",
+          "how": "1 minute."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🧄",
+            "🫚"
+          ],
+          "move": "stir",
+          "do": "Garlic and ginger in.",
+          "how": "30 seconds."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🍶",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Add the wine and mushroom water.",
+          "how": "Scrape up what's stuck to the pan."
+        }
+      ]
+    },
+    {
+      "name": "Toss",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🍜",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Noodles in. Toss them around.",
+          "how": "Lift with tongs so they don't break."
+        },
+        {
+          "id": "s16",
+          "e": [
+            ":soy-sauce:",
+            "🍜"
+          ],
+          "move": "pour",
+          "do": "Drizzle on the sauce.",
+          "how": "Keep tossing until every noodle turns brown."
+        },
+        {
+          "id": "s17",
+          "e": [
+            ":green-onion:",
+            "🍜"
+          ],
+          "move": "flip",
+          "do": "Chives in. Toss for 2 minutes.",
+          "how": "They wilt and the sauce soaks in."
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🍜",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Slurp each noodle whole.",
+          "how": "Biting is legal. Slurping is luckier."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "tags": [
+    "drinks"
+  ],
+  "name": "Raspberry danish latte",
+  "kind": "cook",
+  "emoji": "🍓",
+  "color": "#ff9bb0",
+  "tagline": "A small Minnesota coffee shop put a danish in a glass and shared the recipe with everybody",
+  "serves": "2 iced lattes",
+  "time": "About 40 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://littlejoycoffee.substack.com/p/raspberry-danish-latte",
+  "from": "Little Joy Coffee",
+  "need": [
+    {
+      "e": "🍓",
+      "n": "Fresh raspberries",
+      "a": "1 small box and a handful, plus 2 for the top"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar for the syrup",
+      "a": "two thirds of a mug"
+    },
+    {
+      "e": ":vanilla:",
+      "n": "Vanilla",
+      "a": "a capful, plus a few drops"
+    },
+    {
+      "e": "🧀",
+      "n": "Cream cheese",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🥛",
+      "n": "Heavy cream",
+      "a": "a full shot glass"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar for the foam",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🥛",
+      "n": "Whole milk",
+      "a": "a mug and a half"
+    },
+    {
+      "e": "☕",
+      "n": "Espresso, or very strong coffee",
+      "a": "2 doubles, about a shot glass and a bit each"
+    },
+    {
+      "e": "🧊",
+      "n": "Ice",
+      "a": "2 big glasses full"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a tiny pinch"
+    },
+    {
+      "e": ":sieve:",
+      "n": "Small strainer",
+      "a": ""
+    },
+    {
+      "e": ":whisk:",
+      "n": "Hand frother or small whisk",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Syrup",
+      "color": "#ff9bb0",
+      "steps": [
+        {
+          "id": "soft",
+          "e": [
+            "🧀",
+            "☀️"
+          ],
+          "move": "drop",
+          "do": "Take out 2 soup spoons of cream cheese.",
+          "how": "Put it in a cup on the counter. It needs to go soft for the foam.",
+          "timer": {
+            "min": 20,
+            "label": "Cream cheese",
+            "then": "Soft? It's ready for the sugar."
+          }
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍓",
+            ":sugar:"
+          ],
+          "move": "pour",
+          "do": "Raspberries and sugar into a small pot.",
+          "how": "Two thirds of a mug of sugar. We're making syrup for a few drinks."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🍓",
+            ":whisk:"
+          ],
+          "move": "squeeze",
+          "do": "Mash them with a whisk.",
+          "how": "Keep going until it's a red slush."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Add a splash of water.",
+          "how": "About 2 soup spoons."
+        },
+        {
+          "id": "simmer",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Simmer it gently.",
+          "how": "Medium-low, small bubbles, a stir now and then.",
+          "timer": {
+            "min": 10,
+            "label": "Raspberry syrup",
+            "then": "No whole berries left? Heat off.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🍓",
+            ":sieve:"
+          ],
+          "move": "squeeze",
+          "do": "Push it through a strainer.",
+          "how": "Press hard with a spoon. You want the pulp and none of the seeds."
+        },
+        {
+          "id": "s7",
+          "e": [
+            ":vanilla:",
+            "🍓"
+          ],
+          "move": "stir",
+          "do": "Stir in a capful of vanilla.",
+          "how": "Then taste it. Hello, danish."
+        },
+        {
+          "id": "cool",
+          "e": [
+            "❄️",
+            "🍓"
+          ],
+          "move": "steam",
+          "do": "Let the syrup cool.",
+          "how": "Hot syrup melts the ice. The fridge speeds it up.",
+          "timer": {
+            "min": 10,
+            "label": "Syrup cooling",
+            "then": "Cool enough? Build the drinks.",
+            "wait": true,
+            "meanwhile": [
+              "mash",
+              "cream",
+              "froth"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Foam",
+      "color": "#fff0c2",
+      "steps": [
+        {
+          "id": "mash",
+          "e": [
+            "🧀",
+            ":sugar:"
+          ],
+          "move": "stir",
+          "do": "Mash sugar into the soft cream cheese.",
+          "how": "1 soup spoon of sugar. Go until it's smooth, since lumps now are lumps later.",
+          "needs": "soft"
+        },
+        {
+          "id": "cream",
+          "e": [
+            "🥛",
+            "🧀"
+          ],
+          "move": "pour",
+          "do": "Add the cream and a splash of milk.",
+          "how": "A full shot glass of cream, a few drops of vanilla, a tiny pinch of salt.",
+          "needs": "soft"
+        },
+        {
+          "id": "froth",
+          "e": [
+            ":whisk:",
+            "🥛"
+          ],
+          "move": "stir",
+          "do": "Froth it until it's silky.",
+          "how": "You want it thick and still pourable, like melted ice cream.",
+          "needs": "soft"
+        }
+      ]
+    },
+    {
+      "name": "Build",
+      "color": "#d9b38c",
+      "steps": [
+        {
+          "id": "s12",
+          "e": [
+            "☕"
+          ],
+          "move": "steam",
+          "do": "Make the espresso.",
+          "how": "2 doubles. No machine? Make coffee twice as strong as usual.",
+          "needs": "cool"
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🧊",
+            "🥛"
+          ],
+          "move": "drop",
+          "do": "Fill 2 big glasses with ice.",
+          "how": "Right to the top."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🍓",
+            "🧊"
+          ],
+          "move": "pour",
+          "do": "Pour syrup over the ice.",
+          "how": "Most of a shot glass in each. The rest keeps for a week in the fridge.",
+          "needs": "cool"
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Pour in the milk.",
+          "how": "About two thirds of a mug each. Pour slowly and you'll get stripes."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "☕",
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Pour in the espresso.",
+          "how": "Over the ice, nice and slow. Look at those layers."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥛",
+            "🍓"
+          ],
+          "move": "drop",
+          "do": "Foam on top, then a raspberry.",
+          "how": "Spoon it on so it floats."
+        },
+        {
+          "id": "s18",
+          "e": [
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Take a photo, then stir and sip.",
+          "how": "In that order."
+        }
+      ]
+    }
+  ]
+}

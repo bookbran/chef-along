@@ -1,0 +1,334 @@
+{
+  "tags": [
+    "dinner",
+    "sides"
+  ],
+  "name": "Creamy street corn chicken pasta salad",
+  "kind": "cook",
+  "emoji": "🌽",
+  "color": "#ffe066",
+  "tagline": "Charred corn, lime and salty cheese, and enough chicken to call it dinner",
+  "serves": "6 people",
+  "time": "About 25 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://realfoodwholelife.com/recipes/corn-pasta-salad/",
+  "from": "Real Food Whole Life",
+  "need": [
+    {
+      "e": "🍝",
+      "n": "Short pasta, like elbows or bow ties",
+      "a": "half a box, 8 oz"
+    },
+    {
+      "e": "🌽",
+      "n": "Corn, frozen or cut off the cob",
+      "a": "2 heaped mugs, or 4 ears"
+    },
+    {
+      "e": "🍗",
+      "n": "Cooked chicken, like a rotisserie",
+      "a": "2 big handfuls"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Plain Greek yogurt",
+      "a": "half a mug, heaped"
+    },
+    {
+      "e": "🥚",
+      "n": "Mayonnaise",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🍋",
+      "n": "Lime",
+      "a": "1"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic powder",
+      "a": "a big pinch"
+    },
+    {
+      "e": ":spice:",
+      "n": "Mild chili powder",
+      "a": "a big pinch"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a couple of pinches, plus some for the pasta water"
+    },
+    {
+      "e": "🧅",
+      "n": "Red onion",
+      "a": "a quarter"
+    },
+    {
+      "e": "🌿",
+      "n": "Cilantro",
+      "a": "a handful"
+    },
+    {
+      "e": "🧀",
+      "n": "Cotija or feta",
+      "a": "a big handful, crumbled"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":spice:",
+      "n": "Tajín (optional)",
+      "a": "a few shakes"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Pasta",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "steam",
+          "do": "Put a big pot of salty water on to boil.",
+          "how": "Salty like the sea on a mild day."
+        },
+        {
+          "id": "pasta",
+          "e": [
+            "🍝",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Pasta into the boiling water.",
+          "how": "Your bag might say another number. Trust the bag.",
+          "timer": {
+            "min": 9,
+            "label": "Pasta",
+            "then": "Bite one. Tender? Drain it, don't rinse.",
+            "wait": true,
+            "meanwhile": [
+              "oil",
+              "corn",
+              "corn2",
+              "onion",
+              "cilantro",
+              "cubes",
+              "d1",
+              "d2",
+              "d3",
+              "d4",
+              "d5"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Corn",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "oil",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in a big pan, high.",
+          "how": "You want it nice and hot, with the fan on."
+        },
+        {
+          "id": "corn",
+          "e": [
+            "🌽",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Corn in. Then hands off.",
+          "how": "It pops a bit. Leave it alone so it chars.",
+          "timer": {
+            "min": 4,
+            "label": "Corn",
+            "then": "Brown spots? Give it a stir.",
+            "wait": true,
+            "meanwhile": [
+              "onion",
+              "cilantro"
+            ]
+          }
+        },
+        {
+          "id": "corn2",
+          "e": [
+            "🌽",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir and cook it a bit more.",
+          "how": "2 or 3 minutes. Dark spots are flavor.",
+          "needs": "corn",
+          "canTime": "Corn, part two"
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "onion",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the red onion tiny.",
+          "how": "A quarter of one is plenty."
+        },
+        {
+          "id": "cilantro",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a handful of cilantro.",
+          "how": "Stems and all."
+        },
+        {
+          "id": "cubes",
+          "e": [
+            "🍗",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the chicken into small cubes.",
+          "how": "About the size of the corn's bigger cousin."
+        }
+      ]
+    },
+    {
+      "name": "Dressing",
+      "color": "#fff0c2",
+      "steps": [
+        {
+          "id": "d1",
+          "e": [
+            ":yogurt:",
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Yogurt and mayo into your biggest bowl.",
+          "how": "Half a mug of yogurt, heaped, and 2 soup spoons of mayo."
+        },
+        {
+          "id": "d2",
+          "e": [
+            "🍋",
+            ":zester:"
+          ],
+          "move": "shake",
+          "do": "Zest the lime into it.",
+          "how": "Green part only."
+        },
+        {
+          "id": "d3",
+          "e": [
+            "🍋",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze in all the juice.",
+          "how": "Roll the lime on the counter first and it gives up more."
+        },
+        {
+          "id": "d4",
+          "e": [
+            "🧄",
+            ":spice:",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Garlic powder, chili powder and salt.",
+          "how": "A big pinch, a big pinch, a couple of small pinches."
+        },
+        {
+          "id": "d5",
+          "e": [
+            "🥣",
+            ":whisk:"
+          ],
+          "move": "stir",
+          "do": "Whisk until it's smooth.",
+          "how": "Dip a finger. It should taste a bit too strong, because pasta is shy."
+        }
+      ]
+    },
+    {
+      "name": "Toss",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "🍝",
+            ":colander:"
+          ],
+          "move": "pour",
+          "do": "Drain the pasta. Skip the rinse.",
+          "how": "Warm pasta soaks up the dressing.",
+          "needs": "pasta"
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🍝",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pasta and corn into the bowl.",
+          "how": "Still warm is perfect."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍗",
+            "🧅"
+          ],
+          "move": "drop",
+          "do": "Add the chicken and onion.",
+          "how": "Toss until all of it is coated."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🌿",
+            "🧀"
+          ],
+          "move": "stir",
+          "do": "Fold in the cilantro and cheese.",
+          "how": "Keep a little cheese back for the top."
+        },
+        {
+          "id": "s18",
+          "e": [
+            ":spice:",
+            "🌽"
+          ],
+          "move": "bounce",
+          "do": "Shake on Tajín and eat.",
+          "how": "Warm tonight, cold tomorrow. Good both ways."
+        }
+      ]
+    }
+  ]
+}

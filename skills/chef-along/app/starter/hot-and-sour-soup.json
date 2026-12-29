@@ -1,0 +1,346 @@
+{
+  "tags": [
+    "soups",
+    "dinner"
+  ],
+  "name": "Hot and sour soup",
+  "kind": "cook",
+  "emoji": "🍲",
+  "color": "#ff8a65",
+  "tagline": "Peppery, tangy, full of egg ribbons, and the top dish at Food & Wine in 2026",
+  "serves": "4 people",
+  "time": "About 50 minutes, mostly soaking",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://norecipes.com/hot-and-sour-soup/",
+  "from": "No Recipes",
+  "need": [
+    {
+      "e": "🍄",
+      "n": "Dried shiitake mushrooms",
+      "a": "8"
+    },
+    {
+      "e": "🍄",
+      "n": "Dried wood ear mushrooms",
+      "a": "a small handful"
+    },
+    {
+      "e": "🐖",
+      "n": "Pork loin",
+      "a": "a piece the size of a deck of cards"
+    },
+    {
+      "e": ":tofu:",
+      "n": "Soft tofu",
+      "a": "half a block"
+    },
+    {
+      "e": "🎋",
+      "n": "Canned bamboo shoots",
+      "a": "a handful"
+    },
+    {
+      "e": "🥚",
+      "n": "Eggs",
+      "a": "2"
+    },
+    {
+      "e": "🍗",
+      "n": "Chicken stock, low salt",
+      "a": "1 carton, 32 oz"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Chinese black vinegar",
+      "a": "a shot glass and a half"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "2 soup spoons and a splash"
+    },
+    {
+      "e": "🍶",
+      "n": "Shaoxing wine or dry sherry",
+      "a": "a splash"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Potato starch or cornstarch",
+      "a": "2 soup spoons and a pinch"
+    },
+    {
+      "e": "⚪",
+      "n": "White pepper",
+      "a": "a big pinch"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Toasted sesame oil",
+      "a": "a drizzle"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "2"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "to taste"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Soak",
+      "color": "#d9c2a0",
+      "steps": [
+        {
+          "id": "soak",
+          "e": [
+            "🍄",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Rinse the mushrooms and cover with water.",
+          "how": "Mostly covered is enough, about a mug and a half. We're keeping that water.",
+          "timer": {
+            "min": 30,
+            "label": "Mushrooms",
+            "then": "Soft all the way through? Slice them.",
+            "wait": true,
+            "meanwhile": [
+              "pork",
+              "porkmix",
+              "tofu",
+              "bamboo",
+              "green",
+              "egg",
+              "slurry"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get ready",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "pork",
+          "e": [
+            "🐖",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the pork into matchsticks.",
+          "how": "Thin slices first, then stack them and slice again."
+        },
+        {
+          "id": "porkmix",
+          "e": [
+            "🐖",
+            ":soy-sauce:"
+          ],
+          "move": "stir",
+          "do": "Toss it with soy, wine and starch.",
+          "how": "A splash, a splash and a pinch. Then wash your hands and the board."
+        },
+        {
+          "id": "tofu",
+          "e": [
+            ":tofu:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the tofu into small cubes.",
+          "how": "Gently. It's wobbly."
+        },
+        {
+          "id": "bamboo",
+          "e": [
+            "🎋",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the bamboo shoots into thin strips.",
+          "how": "Rinse them first."
+        },
+        {
+          "id": "green",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 2 green onions fine.",
+          "how": "These go on at the end."
+        },
+        {
+          "id": "egg",
+          "e": [
+            "🥚",
+            ":whisk:"
+          ],
+          "move": "stir",
+          "do": "Beat 2 eggs in a cup with a spout.",
+          "how": "Until it's all one yellow."
+        },
+        {
+          "id": "slurry",
+          "e": [
+            ":cornstarch:",
+            "💧"
+          ],
+          "move": "stir",
+          "do": "Mix 2 soup spoons of starch with water.",
+          "how": "A shot glass and a splash of cold water. It sinks, so you'll stir it again later."
+        }
+      ]
+    },
+    {
+      "name": "Broth",
+      "color": "#ffc98a",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            "🍄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the soaked mushrooms thin.",
+          "how": "Cut off the hard stems. Save the water.",
+          "needs": "soak"
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍄",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Mushroom water and stock into a pot.",
+          "how": "Most of a mug of that water. Leave the gritty bit at the bottom behind."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🍄",
+            "🎋"
+          ],
+          "move": "drop",
+          "do": "Mushrooms and bamboo shoots in.",
+          "how": "Medium-high heat."
+        },
+        {
+          "id": "s12",
+          "e": [
+            ":soy-sauce:",
+            "⚪"
+          ],
+          "move": "shake",
+          "do": "2 soup spoons of soy and white pepper.",
+          "how": "The pepper is the hot part. A big pinch now, more later."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bring it to a boil.",
+          "how": "Then taste it for salt."
+        }
+      ]
+    },
+    {
+      "name": "Thicken",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            ":cornstarch:",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Stir the starch again and pour it in.",
+          "how": "Stir the soup the whole time, and it turns silky."
+        },
+        {
+          "id": "porkin",
+          "e": [
+            "🐖",
+            ":tofu:"
+          ],
+          "move": "drop",
+          "do": "Pork and tofu in.",
+          "how": "Stir gently so the tofu stays in cubes.",
+          "timer": {
+            "min": 3,
+            "label": "Pork",
+            "then": "Boiling again, and no pink pork? Egg time.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🥚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Pour in the egg in a thin string.",
+          "how": "From up high, moving around the pot. Don't stir for a few seconds. Ribbons."
+        }
+      ]
+    },
+    {
+      "name": "Sour",
+      "color": "#ff8a65",
+      "steps": [
+        {
+          "id": "s17",
+          "e": [
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Turn off the heat.",
+          "how": "Vinegar goes in last so it stays bright."
+        },
+        {
+          "id": "s18",
+          "e": [
+            ":vinegar:",
+            ":sesame-oil:"
+          ],
+          "move": "pour",
+          "do": "Add the black vinegar and sesame oil.",
+          "how": "A shot glass and a half, and a drizzle."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Taste it.",
+          "how": "Hotter? White pepper. More sour? Vinegar."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🍲",
+            ":green-onion:"
+          ],
+          "move": "bounce",
+          "do": "Into bowls, green onions on top.",
+          "how": "It clears your head right out."
+        }
+      ]
+    }
+  ]
+}

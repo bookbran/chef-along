@@ -1,0 +1,317 @@
+{
+  "tags": [
+    "dinner",
+    "snacks"
+  ],
+  "name": "Blanket dumplings",
+  "kind": "cook",
+  "emoji": "🥟",
+  "color": "#ffd9a8",
+  "tagline": "Tuck pork under a wrapper, steam it, then crisp the bottom. No folding school required",
+  "serves": "4 people, 24 dumplings",
+  "time": "About 35 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.spendwithpennies.com/blanket-dumplings/",
+  "from": "Spend With Pennies",
+  "need": [
+    {
+      "e": "🐖",
+      "n": "Ground pork",
+      "a": "1 lb"
+    },
+    {
+      "e": "🥟",
+      "n": "Round dumpling wrappers",
+      "a": "24"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "5"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "1 clove"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "2 soup spoons, plus more to dip"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Toasted sesame oil",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Cornstarch",
+      "a": "a big pinch"
+    },
+    {
+      "e": "⚫",
+      "n": "Black pepper",
+      "a": "a few grinds"
+    },
+    {
+      "e": "🫒",
+      "n": "Vegetable oil",
+      "a": "a small drizzle for each batch"
+    },
+    {
+      "e": "💧",
+      "n": "Water",
+      "a": "half a mug for each batch"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Chili crisp",
+      "a": "a few spoonfuls"
+    },
+    {
+      "e": "🍳",
+      "n": "Big nonstick pan with a lid",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Filling",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 5 green onions fine.",
+          "how": "Save a small pinch of green for the top."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🫚",
+            "🧄",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate the ginger and garlic.",
+          "how": "Peel the ginger with the edge of a spoon. It feels like a magic trick."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🐖",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Pork into a big bowl.",
+          "how": "Add the onions, ginger and garlic."
+        },
+        {
+          "id": "s4",
+          "e": [
+            ":soy-sauce:",
+            ":sesame-oil:"
+          ],
+          "move": "pour",
+          "do": "Add soy sauce and sesame oil.",
+          "how": "2 soup spoons of soy, 1 of sesame oil."
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":cornstarch:",
+            "⚫"
+          ],
+          "move": "shake",
+          "do": "Add cornstarch and pepper.",
+          "how": "A big pinch and a few grinds. Cornstarch keeps it juicy."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🥣",
+            "🖐️"
+          ],
+          "move": "stir",
+          "do": "Mix until it's sticky.",
+          "how": "One hand, one direction, about a minute. Then wash up."
+        }
+      ]
+    },
+    {
+      "name": "Tuck in",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🐖",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Make 24 little mounds on a plate.",
+          "how": "A heaping soup spoon each, about the size of a walnut."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🥟"
+          ],
+          "move": "drop",
+          "do": "Lay a wrapper over each mound.",
+          "how": "Goodnight, dumpling."
+        },
+        {
+          "id": "tuck",
+          "e": [
+            "🥟",
+            "🤏"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze the wrapper around the sides.",
+          "how": "Pick it up and cup it. The bottom stays open."
+        }
+      ]
+    },
+    {
+      "name": "Steam",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat a drizzle of oil in the pan.",
+          "how": "Medium-high."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🥟",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Set in half of them, open side down.",
+          "how": "Leave a finger of space between them, or they'll stick together."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "💧",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in half a mug of water.",
+          "how": "Stand back, it hisses. Pour around them."
+        },
+        {
+          "id": "steam",
+          "e": [
+            "🍳",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on.",
+          "how": "The steam cooks the pork all the way through.",
+          "timer": {
+            "min": 8,
+            "label": "Dumplings",
+            "then": "Cut one open. No pink, 160°F? Lid off.",
+            "wait": true,
+            "meanwhile": [
+              "dip"
+            ]
+          }
+        },
+        {
+          "id": "dip",
+          "e": [
+            ":soy-sauce:",
+            ":chili-paste:"
+          ],
+          "move": "stir",
+          "do": "Mix soy sauce and chili crisp to dip.",
+          "how": "A small bowl, about half and half."
+        }
+      ]
+    },
+    {
+      "name": "Crisp",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🥟",
+            "🌡️"
+          ],
+          "move": "bounce",
+          "do": "Cut one open and check it.",
+          "how": "No pink inside. A thermometer should say 160°F.",
+          "needs": "steam"
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍳",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Lid off. Let the water cook away.",
+          "how": "Listen for the bubbling to turn into sizzling. That's the crispy part starting.",
+          "canTime": "Crisping"
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥟",
+            "🍽️"
+          ],
+          "move": "flip",
+          "do": "Lift them onto a plate.",
+          "how": "A thin spatula. Peek at that golden bottom."
+        },
+        {
+          "id": "second",
+          "e": [
+            "🥟",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Cook the second half the same way.",
+          "how": "More oil, more water, lid on. You're an expert now.",
+          "timer": {
+            "min": 8,
+            "label": "Second batch",
+            "then": "Lid off, let them crisp up.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s19",
+          "e": [
+            ":green-onion:",
+            "🥟"
+          ],
+          "move": "shake",
+          "do": "Green onions on top. Dip and eat.",
+          "how": "They're lava inside for the first minute."
+        }
+      ]
+    }
+  ]
+}

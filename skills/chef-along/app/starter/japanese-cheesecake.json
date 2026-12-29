@@ -1,0 +1,168 @@
+{
+  "tags": [
+    "dessert",
+    "snacks"
+  ],
+  "name": "2-ingredient Japanese cheesecake",
+  "kind": "cook",
+  "emoji": "🍰",
+  "color": "#ffd9a0",
+  "tagline": "Cookies and yogurt go to bed, and you wake up to cheesecake",
+  "serves": "1 person",
+  "time": "5 minutes, plus a night in the fridge",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.allrecipes.com/japanese-cheesecake-trend-12018402",
+  "from": "Allrecipes",
+  "need": [
+    {
+      "e": ":yogurt:",
+      "n": "Thick Greek yogurt or skyr",
+      "a": "1 small tub, about half a mug"
+    },
+    {
+      "e": "🍪",
+      "n": "Biscoff cookies",
+      "a": "5, plus 1 to crumble"
+    },
+    {
+      "e": "🫐",
+      "n": "Berries (optional)",
+      "a": "a small handful"
+    },
+    {
+      "e": "🥄",
+      "n": "A spoon",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Pick",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":yogurt:"
+          ],
+          "move": "drop",
+          "do": "Get out a tub of thick Greek yogurt.",
+          "how": "Full fat tastes the most like cheesecake. Vanilla or plain, both work."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍪"
+          ],
+          "move": "drop",
+          "do": "Count out 5 Biscoff cookies.",
+          "how": "Oreos or graham crackers work too. Keep 1 extra for the top."
+        }
+      ]
+    },
+    {
+      "name": "Tuck in",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s3",
+          "e": [
+            ":yogurt:",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir the yogurt until it's smooth.",
+          "how": "Mix in any water sitting on top."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🍪",
+            ":yogurt:"
+          ],
+          "move": "drop",
+          "do": "Slide the cookies in, standing up.",
+          "how": "Like books on a shelf. Snap them in half if your tub is short."
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":yogurt:",
+            "🥄"
+          ],
+          "move": "shake",
+          "do": "Smooth yogurt over the tops.",
+          "how": "Cover every cookie, because dry spots stay crunchy."
+        }
+      ]
+    },
+    {
+      "name": "Chill",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s6",
+          "e": [
+            ":yogurt:"
+          ],
+          "move": "squeeze",
+          "do": "Put the lid on.",
+          "how": "No lid? Plastic wrap or a small plate."
+        },
+        {
+          "id": "chill",
+          "e": [
+            "❄️",
+            "😴"
+          ],
+          "move": "drop",
+          "do": "Into the fridge overnight.",
+          "how": "5 hours is the least it needs. Two nights makes it softer.",
+          "timer": {
+            "min": 300,
+            "label": "Cheesecake",
+            "then": "Spoon through a cookie. Soft? It's ready.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s8",
+          "e": [
+            "🍪",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Crumble the last cookie on top.",
+          "how": "Crunch on the top, soft underneath.",
+          "needs": "chill"
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🫐"
+          ],
+          "move": "drop",
+          "do": "Drop on a few berries.",
+          "how": "They cut the sweetness. Skip them if you like."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍰",
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Dig all the way to the bottom.",
+          "how": "Get cookie and yogurt in the same bite."
+        }
+      ]
+    }
+  ]
+}

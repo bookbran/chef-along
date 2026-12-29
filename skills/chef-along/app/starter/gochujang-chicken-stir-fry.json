@@ -1,0 +1,365 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Gochujang chicken stir-fry",
+  "kind": "cook",
+  "emoji": "🌶️",
+  "color": "#ff7f66",
+  "tagline": "Blistered green beans and saucy red chicken, another 2026 favorite at Bon Appétit",
+  "serves": "4 people",
+  "time": "About 30 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.bonappetit.com/recipe/gochujang-chicken-stir-fry",
+  "from": "Bon Appétit",
+  "need": [
+    {
+      "e": "🍗",
+      "n": "Boneless, skinless chicken breasts",
+      "a": "1 lb, about 2"
+    },
+    {
+      "e": "🟢",
+      "n": "Green beans",
+      "a": "2 big handfuls, 12 oz"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "6"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "6 cloves"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Gochujang, Korean chili paste",
+      "a": "3 soup spoons"
+    },
+    {
+      "e": "🍶",
+      "n": "Mirin",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Seasoned rice vinegar",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Cornstarch",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🫒",
+      "n": "Vegetable oil",
+      "a": "a shot glass"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Toasted sesame oil",
+      "a": "a small drizzle"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a pinch of each"
+    },
+    {
+      "e": "🍚",
+      "n": "Rice",
+      "a": "a mug and a half, dry"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍚",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Rinse a mug and a half of rice.",
+          "how": "Swish and drain a few times."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Rice in a pot with 2 mugs of water.",
+          "how": "Bring it to a boil, lid off."
+        },
+        {
+          "id": "rice",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat way down low.",
+          "how": "Set it and turn your back on it.",
+          "timer": {
+            "min": 14,
+            "label": "Rice",
+            "then": "Turn it off and leave the lid on."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🧄",
+            "🫚",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate the garlic. Then the ginger.",
+          "how": "2 separate piles. A third of the garlic is for the chicken."
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut 5 green onions into thumb lengths.",
+          "how": "Keep the white parts and the green parts apart."
+        },
+        {
+          "id": "s6",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the last one thin.",
+          "how": "That's the sprinkle for the top."
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🟢",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Trim the green beans. Cut them in half.",
+          "how": "Line up a bunch and cut them all at once."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🍗",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the chicken into bite-size pieces.",
+          "how": "Do this last, so the board needs one good wash."
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🍗",
+            ":cornstarch:"
+          ],
+          "move": "stir",
+          "do": "Toss it with cornstarch, salt, pepper.",
+          "how": "Add that third of the garlic. Hands work best. Then wash them."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            ":chili-paste:",
+            ":vinegar:"
+          ],
+          "move": "stir",
+          "do": "Mix gochujang, mirin and vinegar.",
+          "how": "3 soup spoons, 1 and 1."
+        },
+        {
+          "id": "s11",
+          "e": [
+            ":soy-sauce:",
+            ":sugar:"
+          ],
+          "move": "stir",
+          "do": "Add soy, sugar and a spoon of water.",
+          "how": "1 soup spoon of each. Stir until it's glossy."
+        }
+      ]
+    },
+    {
+      "name": "Blister",
+      "color": "#c5e063",
+      "steps": [
+        {
+          "id": "s12",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat a third of the oil, high.",
+          "how": "Your biggest pan. Wait for it to shimmer."
+        },
+        {
+          "id": "beans",
+          "e": [
+            "🟢",
+            ":green-onion:"
+          ],
+          "move": "sizzle",
+          "do": "Beans and white onion parts in.",
+          "how": "Medium-high. Don't touch them.",
+          "timer": {
+            "min": 2,
+            "label": "Green beans",
+            "then": "Dark spots? Toss them.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🟢",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Toss, then leave them again.",
+          "how": "2 more minutes, for a few more dark spots."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🧄",
+            "🫚",
+            ":green-onion:"
+          ],
+          "move": "stir",
+          "do": "Garlic, ginger and green tops in.",
+          "how": "Stir for a minute, until the onions start to char."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🟢",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Tip it all onto a big plate.",
+          "how": "Wipe out any burnt bits with a paper towel."
+        }
+      ]
+    },
+    {
+      "name": "Chicken",
+      "color": "#ff9f80",
+      "steps": [
+        {
+          "id": "s17",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Add the rest of the oil.",
+          "how": "Same pan, medium-high."
+        },
+        {
+          "id": "chicken",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Chicken in, one layer.",
+          "how": "Spread it out and leave it.",
+          "timer": {
+            "min": 4,
+            "label": "Chicken",
+            "then": "Brown underneath? Stir it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🍗",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir until there's no pink.",
+          "how": "2 or 3 minutes. Cut open a big piece, or look for 165°F."
+        },
+        {
+          "id": "s20",
+          "e": [
+            ":chili-paste:",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Beans back in, sauce over it all.",
+          "how": "Medium heat. Stir until it clings, about 2 minutes."
+        },
+        {
+          "id": "s21",
+          "e": [
+            ":sesame-oil:",
+            ":green-onion:"
+          ],
+          "move": "shake",
+          "do": "Heat off. Sesame oil and green onion.",
+          "how": "A small drizzle goes a long way."
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🍚",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Fluff the rice, pile it on, eat.",
+          "how": "Water won't help with the heat. Rice will.",
+          "needs": "rice"
+        }
+      ]
+    }
+  ]
+}

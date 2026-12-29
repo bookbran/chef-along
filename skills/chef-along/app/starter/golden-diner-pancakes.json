@@ -1,0 +1,519 @@
+{
+  "tags": [
+    "breakfast"
+  ],
+  "name": "Golden Diner pancakes",
+  "kind": "bake",
+  "emoji": "🥞",
+  "color": "#ffc94d",
+  "tagline": "The big fluffy ones people line up for in Chinatown, New York, and yours has no line",
+  "serves": "6 big pancakes",
+  "time": "About 2 hours, mostly rising",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.karenskitchenstories.com/2026/04/golden-diner-pancakes-with-maple-honey.html",
+  "from": "Karen's Kitchen Stories, after Sam Yoo",
+  "need": [
+    {
+      "e": ":flour:",
+      "n": "All-purpose flour",
+      "a": "260 g"
+    },
+    {
+      "e": ":yeast:",
+      "n": "Instant yeast",
+      "a": "2¼ tsp"
+    },
+    {
+      "e": "🥛",
+      "n": "Buttermilk",
+      "a": "1¼ cups"
+    },
+    {
+      "e": "💧",
+      "n": "Water",
+      "a": "¼ cup plus 1½ tbsp"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "2 tbsp plus 65 g"
+    },
+    {
+      "e": ":baking-soda:",
+      "n": "Baking soda",
+      "a": "¾ tsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "1¾ tsp"
+    },
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "2"
+    },
+    {
+      "e": "🫒",
+      "n": "Neutral oil",
+      "a": "¼ cup, plus a little for the pan"
+    },
+    {
+      "e": "🧈",
+      "n": "Unsalted butter",
+      "a": "226 g, half of it soft"
+    },
+    {
+      "e": "🍯",
+      "n": "Honey",
+      "a": "3 tbsp plus ⅓ cup"
+    },
+    {
+      "e": "🍁",
+      "n": "Maple syrup",
+      "a": "3½ tbsp"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "1 tsp"
+    },
+    {
+      "e": "🫐",
+      "n": "Mixed berries",
+      "a": "400 g"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Cornstarch",
+      "a": "1½ tsp"
+    },
+    {
+      "e": "🍋",
+      "n": "Lemon, for zest (optional)",
+      "a": "1"
+    },
+    {
+      "e": ":scale:",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": "🍳",
+      "n": "Small nonstick pan, 7 or 8 inches",
+      "a": ""
+    },
+    {
+      "e": "🌡️",
+      "n": "Kitchen thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Yeast",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":flour:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh half the flour into a bowl.",
+          "how": "Medium bowl, with room to grow.",
+          "measure": {
+            "tool": "scale",
+            "amount": "130 g",
+            "also": "1 cup"
+          }
+        },
+        {
+          "id": "s2",
+          "e": [
+            ":yeast:",
+            ":flour:"
+          ],
+          "move": "shake",
+          "do": "Whisk in the yeast.",
+          "how": "One regular packet is this much.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2¼ tsp"
+          }
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🥛",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Buttermilk and water into a small pot.",
+          "how": "Measure the buttermilk, then add ¼ cup of water to it.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1¼ cups",
+            "also": "plus ¼ cup water",
+            "cups": 1.25
+          }
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🥛",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Warm it gently to about 100°F.",
+          "how": "Like a baby's bath. Any hotter can hurt the yeast."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🥛",
+            ":flour:"
+          ],
+          "move": "stir",
+          "do": "Pour it into the flour and whisk.",
+          "how": "Go until it's smooth."
+        },
+        {
+          "id": "rise",
+          "e": [
+            ":covered-bowl:",
+            "😴"
+          ],
+          "move": "steam",
+          "do": "Cover it and let it bubble up.",
+          "how": "A warm spot. It gets puffy and smells a little like bread.",
+          "timer": {
+            "min": 60,
+            "label": "Pancake batter",
+            "then": "Puffy and bubbly? Turn on the oven.",
+            "wait": true,
+            "meanwhile": [
+              "b1",
+              "b2",
+              "syr1",
+              "syr2",
+              "syr3",
+              "c1",
+              "c2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Honey butter",
+      "color": "#fff0c2",
+      "steps": [
+        {
+          "id": "b1",
+          "e": [
+            "🧈",
+            "🍯"
+          ],
+          "move": "drop",
+          "do": "Weigh the soft butter. Add honey.",
+          "how": "Weigh the butter, then add 3 tbsp of honey.",
+          "measure": {
+            "tool": "scale",
+            "amount": "113 g",
+            "also": "1 stick"
+          }
+        },
+        {
+          "id": "b2",
+          "e": [
+            "🧈",
+            "🍁"
+          ],
+          "move": "stir",
+          "do": "Add maple and salt. Whisk it fluffy.",
+          "how": "2 tbsp of maple syrup and ¾ tsp of salt. Leave it on the counter.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2 tbsp",
+            "also": "plus ¾ tsp salt"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Syrup, berries",
+      "color": "#ffb7c4",
+      "steps": [
+        {
+          "id": "syr1",
+          "e": [
+            "🧈",
+            "🍲"
+          ],
+          "move": "drop",
+          "do": "The other stick of butter into a small pot.",
+          "how": "Medium-low heat.",
+          "measure": {
+            "tool": "scale",
+            "amount": "113 g",
+            "also": "1 stick"
+          }
+        },
+        {
+          "id": "syr2",
+          "e": [
+            "🍯",
+            "🍁",
+            ":soy-sauce:"
+          ],
+          "move": "pour",
+          "do": "Add honey, maple, soy sauce and salt.",
+          "how": "1½ tbsp of maple, 1 tsp of soy, ½ tsp of salt. Soy sauce is the secret here.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "⅓ cup honey",
+            "cups": 0.33
+          }
+        },
+        {
+          "id": "syr3",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "stir",
+          "do": "Butter melted? Whisk in the water.",
+          "how": "Keep whisking until it's one smooth syrup. Then keep it warm.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1½ tbsp"
+          }
+        },
+        {
+          "id": "c1",
+          "e": [
+            "🫐",
+            ":sugar:"
+          ],
+          "move": "shake",
+          "do": "Toss berries, sugar and cornstarch.",
+          "how": "400 g of berries and 1½ tsp of cornstarch. Slice any strawberries.",
+          "measure": {
+            "tool": "scale",
+            "amount": "65 g sugar",
+            "also": "⅓ cup"
+          }
+        },
+        {
+          "id": "c2",
+          "e": [
+            "🫐",
+            "🔥"
+          ],
+          "move": "stir",
+          "do": "Cook the berries until they start to pop.",
+          "how": "2 or 3 minutes on medium-high. Then take them off the heat.",
+          "canTime": "Berries"
+        }
+      ]
+    },
+    {
+      "name": "Batter",
+      "color": "#ffd28a",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 350°F.",
+          "how": "Set a rack over a baking sheet and slide it in.",
+          "needs": "rise"
+        },
+        {
+          "id": "s15",
+          "e": [
+            ":flour:",
+            ":sugar:"
+          ],
+          "move": "pour",
+          "do": "Weigh the rest of the flour. Add sugar.",
+          "how": "2 tbsp of sugar. A clean bowl.",
+          "measure": {
+            "tool": "scale",
+            "amount": "130 g",
+            "also": "1 cup"
+          }
+        },
+        {
+          "id": "s16",
+          "e": [
+            ":baking-soda:",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Whisk in the baking soda and salt.",
+          "how": "Soda, not powder.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "¾ tsp",
+            "also": "plus ½ tsp salt"
+          }
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥚",
+            "🫒"
+          ],
+          "move": "stir",
+          "do": "Whisk 2 eggs and the oil in a big bowl.",
+          "how": "Until it's one color.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "¼ cup oil",
+            "also": "60 ml",
+            "cups": 0.25
+          }
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🥣",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour in the bubbly yeast batter.",
+          "how": "Stir it gently into the eggs."
+        },
+        {
+          "id": "s19",
+          "e": [
+            ":flour:",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Fold in the dry bowl.",
+          "how": "Stop when the flour is gone. A few lumps are fine."
+        }
+      ]
+    },
+    {
+      "name": "Cook",
+      "color": "#ffc94d",
+      "steps": [
+        {
+          "id": "s20",
+          "e": [
+            "🍳",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Oil a small pan. Medium heat.",
+          "how": "Wipe it around with a paper towel."
+        },
+        {
+          "id": "one",
+          "e": [
+            "🥞",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Batter in, about ⅓ inch deep.",
+          "how": "Tilt the pan so it reaches the edges.",
+          "timer": {
+            "min": 3,
+            "label": "Side one",
+            "then": "Golden underneath? Flip it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "two",
+          "e": [
+            "🥞",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip it.",
+          "how": "Go for it. Flip like nobody's watching.",
+          "timer": {
+            "min": 2,
+            "label": "Side two",
+            "then": "Golden? Into the oven.",
+            "wait": true
+          }
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🥞",
+            ":oven:"
+          ],
+          "move": "steam",
+          "do": "Finish it on the rack in the oven.",
+          "how": "The oven cooks the thick middle.",
+          "timer": {
+            "min": 4,
+            "label": "Pancake in the oven",
+            "then": "Peek inside with a knife. No wet batter? Done.",
+            "wait": true,
+            "meanwhile": [
+              "more"
+            ]
+          }
+        },
+        {
+          "id": "more",
+          "e": [
+            "🥞",
+            "🥞"
+          ],
+          "move": "sizzle",
+          "do": "Cook the rest the same way.",
+          "how": "Each one gets a few minutes in the oven."
+        }
+      ]
+    },
+    {
+      "name": "Stack",
+      "color": "#ffb347",
+      "steps": [
+        {
+          "id": "s25",
+          "e": [
+            "🥞",
+            "🍁"
+          ],
+          "move": "pour",
+          "do": "Stack 2. Pour on warm syrup.",
+          "how": "Let it run down the sides.",
+          "needs": "oven"
+        },
+        {
+          "id": "s26",
+          "e": [
+            "🫐",
+            "🧈"
+          ],
+          "move": "drop",
+          "do": "Berries, then a big scoop of honey butter.",
+          "how": "Zest a little lemon over it if you have one."
+        },
+        {
+          "id": "s27",
+          "e": [
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Eat it hot.",
+          "how": "Nobody else had to wait two hours in line. You did, but at home."
+        }
+      ]
+    }
+  ]
+}

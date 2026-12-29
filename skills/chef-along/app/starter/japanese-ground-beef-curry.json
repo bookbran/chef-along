@@ -1,0 +1,316 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Japanese ground beef curry",
+  "kind": "cook",
+  "emoji": "🍛",
+  "color": "#f5b041",
+  "tagline": "Keema curry, thick and savory, with a runny egg if you feel like it",
+  "serves": "3 people",
+  "time": "About 30 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://norecipes.com/keema-curry-japanese-dry-curry/",
+  "from": "No Recipes",
+  "need": [
+    {
+      "e": "🥩",
+      "n": "Ground beef",
+      "a": "1 lb"
+    },
+    {
+      "e": "🧅",
+      "n": "Onion",
+      "a": "1 big one"
+    },
+    {
+      "e": "🥕",
+      "n": "Carrot",
+      "a": "1"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "3 cloves"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb"
+    },
+    {
+      "e": ":spice:",
+      "n": "Curry powder",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🍫",
+      "n": "Cocoa powder",
+      "a": "a big pinch"
+    },
+    {
+      "e": ":baking-soda:",
+      "n": "Baking soda",
+      "a": "a small pinch"
+    },
+    {
+      "e": "🍅",
+      "n": "Ketchup",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🟤",
+      "n": "Worcestershire sauce",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🫒",
+      "n": "Oil",
+      "a": "1 soup spoon, plus a drizzle for eggs"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a couple of pinches"
+    },
+    {
+      "e": "🍚",
+      "n": "Rice",
+      "a": "a big mug, dry"
+    },
+    {
+      "e": "🥚",
+      "n": "Eggs (optional)",
+      "a": "3"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍚",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Rinse a big mug of rice.",
+          "how": "Swish and drain a few times."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Rice in a pot, plus a mug and a half of water.",
+          "how": "Bring it to a boil with the lid off."
+        },
+        {
+          "id": "rice",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat way down low.",
+          "how": "Leave it be.",
+          "timer": {
+            "min": 14,
+            "label": "Rice",
+            "then": "Turn it off and leave the lid on."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grate",
+      "color": "#ffc98a",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🧅",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Grate the onion into a cold wide pan.",
+          "how": "Big holes. You may cry. It's worth it."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🥕",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Grate the carrot into the pan.",
+          "how": "It melts in and turns sweet."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🧄",
+            "🫚",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate in the garlic and ginger.",
+          "how": "3 cloves and a thumb."
+        },
+        {
+          "id": "s7",
+          "e": [
+            ":baking-soda:",
+            "🍳"
+          ],
+          "move": "shake",
+          "do": "Sprinkle on a small pinch of baking soda.",
+          "how": "It helps the onion go brown in minutes. A small pinch, no more."
+        }
+      ]
+    },
+    {
+      "name": "Curry paste",
+      "color": "#ffb347",
+      "steps": [
+        {
+          "id": "paste",
+          "e": [
+            "🍳",
+            "🔥"
+          ],
+          "move": "stir",
+          "do": "Medium-high heat. Keep stirring.",
+          "how": "The water cooks off and it turns into a thick paste.",
+          "timer": {
+            "min": 8,
+            "label": "Onion paste",
+            "then": "Thick, with no puddles? Add the oil.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Add the oil and turn it to medium.",
+          "how": "Stir until the paste is golden and shiny, about 2 minutes."
+        },
+        {
+          "id": "s10",
+          "e": [
+            ":spice:",
+            "🍫"
+          ],
+          "move": "stir",
+          "do": "Stir in the curry powder and cocoa.",
+          "how": "30 seconds. Cocoa makes it taste like it cooked all day."
+        }
+      ]
+    },
+    {
+      "name": "Beef",
+      "color": "#ff9f80",
+      "steps": [
+        {
+          "id": "beef",
+          "e": [
+            "🥩",
+            "🍳"
+          ],
+          "move": "chop",
+          "do": "Beef in. Break it up small.",
+          "how": "Work it into the paste until there's no pink left.",
+          "timer": {
+            "min": 5,
+            "label": "Beef",
+            "then": "No pink? Sauces next.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🍅",
+            ":soy-sauce:",
+            "🟤"
+          ],
+          "move": "pour",
+          "do": "Ketchup, soy and Worcestershire in.",
+          "how": "2 soup spoons of ketchup, 1 each of the others."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🧂",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Salt it and stir until it's thick.",
+          "how": "A minute or so. It should sit on a spoon without running off."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🥚",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Fry 3 eggs in another pan.",
+          "how": "A drizzle of oil. A runny yolk is extra sauce, and a firm one is safest for little kids.",
+          "canTime": "Eggs"
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🍚",
+            "🍚"
+          ],
+          "move": "drop",
+          "do": "Fluff the rice. Fill 3 bowls.",
+          "how": "About a baseball each.",
+          "needs": "rice"
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍛",
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Curry on the rice, egg on the curry.",
+          "how": "Set it down gently. You're so close."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥚",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Pop the yolk and eat.",
+          "how": "Best moment of the whole dinner."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "tags": [
+    "dessert"
+  ],
+  "name": "Dot cakes",
+  "kind": "bake",
+  "emoji": "🎂",
+  "color": "#ff9ecb",
+  "tagline": "Tiny cakes under a crunchy coat of rainbow dots, Google's top viral recipe of 2026",
+  "serves": "8 little cakes",
+  "time": "About 1½ hours, with cooling",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.tasteofhome.com/article/homemade-dot-cake-recipe/",
+  "from": "Taste of Home",
+  "need": [
+    {
+      "e": "📦",
+      "n": "Yellow cake mix",
+      "a": "1 box"
+    },
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "3, or what your box says"
+    },
+    {
+      "e": "🫒",
+      "n": "Vegetable oil",
+      "a": "½ cup, or what your box says"
+    },
+    {
+      "e": "💧",
+      "n": "Water",
+      "a": "1 cup, or what your box says"
+    },
+    {
+      "e": "🧈",
+      "n": "Butter, for the pan",
+      "a": "1 tbsp"
+    },
+    {
+      "e": "🍦",
+      "n": "Vanilla frosting",
+      "a": "1 tub, 16 oz"
+    },
+    {
+      "e": "🌈",
+      "n": "Rainbow nonpareils",
+      "a": "1 cup"
+    },
+    {
+      "e": ":dish:",
+      "n": "9 x 13 inch pan",
+      "a": ""
+    },
+    {
+      "e": "⭕",
+      "n": "Round cutter, about 3 inches",
+      "a": ""
+    },
+    {
+      "e": "🫙",
+      "n": "Short jars or ramekins as wide as the cutter",
+      "a": "8"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Batter",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 350°F.",
+          "how": "Rack in the middle. If your box says a different number, go with the box."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🧈",
+            ":dish:"
+          ],
+          "move": "shake",
+          "do": "Butter the 9 x 13 pan.",
+          "how": "Corners too. Corners are where cake likes to stay behind.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp"
+          }
+        },
+        {
+          "id": "s3",
+          "e": [
+            "📦",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Tip the cake mix into a big bowl.",
+          "how": "Squash any lumps with a fork."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🥚",
+            "🥚",
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Crack in 3 eggs.",
+          "how": "Check the box first. Some brands want a different number."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🫒"
+          ],
+          "move": "pour",
+          "do": "Pour in the oil.",
+          "how": "Get your eyes level with the line.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "½ cup",
+            "also": "120 ml",
+            "cups": 0.5
+          }
+        },
+        {
+          "id": "s6",
+          "e": [
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Pour in the water.",
+          "how": "Same pitcher. The oil already greased it for you.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1 cup",
+            "also": "240 ml",
+            "cups": 1
+          }
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🥣",
+            ":whisk:"
+          ],
+          "move": "stir",
+          "do": "Beat it for 2 minutes.",
+          "how": "A hand mixer or a strong arm. You want it smooth and a bit glossy."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ffd28a",
+      "steps": [
+        {
+          "id": "s8",
+          "e": [
+            "🥣",
+            ":dish:"
+          ],
+          "move": "pour",
+          "do": "Pour it into the pan.",
+          "how": "Tilt the pan until the batter reaches every corner."
+        },
+        {
+          "id": "bake",
+          "e": [
+            "🍰",
+            ":oven:"
+          ],
+          "move": "steam",
+          "do": "Into the oven.",
+          "how": "Middle rack. Lick the spoon only if you're fine with raw egg.",
+          "timer": {
+            "min": 26,
+            "label": "Cake",
+            "then": "Poke the middle with a toothpick. Clean? It's done.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍰",
+            "🥢"
+          ],
+          "move": "bounce",
+          "do": "Poke the middle with a toothpick.",
+          "how": "Clean pick, springy top. Wet batter? Give it 3 more minutes."
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🍰"
+          ],
+          "move": "steam",
+          "do": "Let it cool all the way.",
+          "how": "Warm cake melts frosting, and then you have cake soup.",
+          "timer": {
+            "min": 40,
+            "label": "Cooling",
+            "then": "Feel the bottom of the pan. Cool? Start cutting.",
+            "wait": true,
+            "meanwhile": [
+              "dots",
+              "jars"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Set up",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "dots",
+          "e": [
+            "🌈",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour the nonpareils into a wide bowl.",
+          "how": "Wider than your jars. Do it over a tray, because they roll.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1 cup",
+            "cups": 1
+          }
+        },
+        {
+          "id": "jars",
+          "e": [
+            "🫙"
+          ],
+          "move": "drop",
+          "do": "Line up 8 jars or ramekins.",
+          "how": "About as wide as your cutter, so the cake fits snugly."
+        }
+      ]
+    },
+    {
+      "name": "Build",
+      "color": "#a9e0c9",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "⭕",
+            "🍰"
+          ],
+          "move": "squeeze",
+          "do": "Cut 8 circles of cake.",
+          "how": "Press straight down, then lift. The scraps are the cook's snack.",
+          "needs": "cool"
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🍰",
+            "🫙"
+          ],
+          "move": "drop",
+          "do": "Set a circle in each jar.",
+          "how": "Press gently until it sits flat."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍦",
+            "🫙"
+          ],
+          "move": "shake",
+          "do": "Frost right up to the rim.",
+          "how": "A thick layer, about as deep as your finger is wide."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🍦",
+            "🔪"
+          ],
+          "move": "shake",
+          "do": "Scrape the tops flat.",
+          "how": "Drag a butter knife across the rim. Flat tops pick up the most dots."
+        }
+      ]
+    },
+    {
+      "name": "Dot",
+      "color": "#ff9ecb",
+      "steps": [
+        {
+          "id": "s18",
+          "e": [
+            "🫙",
+            "🌈"
+          ],
+          "move": "flip",
+          "do": "Dip each top into the dots.",
+          "how": "Upside down, straight in, with a gentle press. Best part."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🌈",
+            "👀"
+          ],
+          "move": "shake",
+          "do": "Fill in any bald spots.",
+          "how": "Pinch up more dots and pat them on."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🎂",
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Grab a spoon and dig in.",
+          "how": "Listen for the crunch."
+        }
+      ]
+    }
+  ]
+}

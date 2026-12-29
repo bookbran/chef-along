@@ -1,0 +1,351 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Hot honey-glazed salmon",
+  "kind": "cook",
+  "emoji": "🍯",
+  "color": "#ff9a5c",
+  "tagline": "Sticky, spicy and a little charred, Bon Appétit's biggest hit of the year",
+  "serves": "4 people",
+  "time": "About 35 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.bonappetit.com/recipe/hot-honey-glazed-salmon",
+  "from": "Bon Appétit",
+  "need": [
+    {
+      "e": "🐟",
+      "n": "Salmon, 1 big piece with skin",
+      "a": "1½ lb"
+    },
+    {
+      "e": "🍯",
+      "n": "Honey",
+      "a": "not quite 2 shot glasses"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "White wine vinegar",
+      "a": "not quite 2 shot glasses"
+    },
+    {
+      "e": "🌶️",
+      "n": "Sriracha or other chili sauce",
+      "a": "1 shot glass"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce, low salt",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "3 cloves"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a few pinches"
+    },
+    {
+      "e": "🍚",
+      "n": "Rice",
+      "a": "a mug and a half, dry"
+    },
+    {
+      "e": "🥒",
+      "n": "Cucumber",
+      "a": "1"
+    },
+    {
+      "e": "🥑",
+      "n": "Avocado",
+      "a": "1"
+    },
+    {
+      "e": "🔴",
+      "n": "Radishes",
+      "a": "4"
+    },
+    {
+      "e": ":foil:",
+      "n": "Foil",
+      "a": "1 big sheet"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍚",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Rinse a mug and a half of rice.",
+          "how": "Swish and drain a few times."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Rice in a pot with 2 mugs of water.",
+          "how": "Bring it to a boil, lid off."
+        },
+        {
+          "id": "rice",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat way down low.",
+          "how": "It looks after itself now.",
+          "timer": {
+            "min": 14,
+            "label": "Rice",
+            "then": "Turn it off and leave the lid on."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Glaze",
+      "color": "#ffb347",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🧄",
+            "🤜"
+          ],
+          "move": "squeeze",
+          "do": "Smash 3 cloves of garlic.",
+          "how": "Flat of the knife, one good thump. Take off the skins."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🍯",
+            ":vinegar:"
+          ],
+          "move": "pour",
+          "do": "Honey and vinegar into a nonstick pan.",
+          "how": "Not quite 2 shot glasses of each. Same glass, honey second."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🌶️",
+            ":soy-sauce:",
+            "🧄"
+          ],
+          "move": "pour",
+          "do": "Add sriracha, soy, garlic and salt.",
+          "how": "A shot glass, 2 soup spoons, and a tiny pinch."
+        },
+        {
+          "id": "glaze",
+          "e": [
+            "🍯",
+            "🔥"
+          ],
+          "move": "stir",
+          "do": "Bubble it on medium until it's syrupy.",
+          "how": "Stir often. It foams a lot.",
+          "timer": {
+            "min": 9,
+            "label": "Glaze",
+            "then": "Thick like honey? Heat off.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🧄",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Fish out the garlic.",
+          "how": "Let the glaze sit for a few minutes. It gets thicker."
+        },
+        {
+          "id": "save",
+          "e": [
+            "🍯",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Save 2 soup spoons in a small bowl.",
+          "how": "That's for the end, and it never touches the raw fish."
+        }
+      ]
+    },
+    {
+      "name": "Salmon",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn on the broiler.",
+          "how": "Rack in the middle of the oven."
+        },
+        {
+          "id": "s11",
+          "e": [
+            ":foil:",
+            "🐟"
+          ],
+          "move": "drop",
+          "do": "Line a pan with foil. Salmon goes on.",
+          "how": "Skin side down. Fold the foil up around it like a little boat."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🐟",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Sprinkle it with salt.",
+          "how": "A pinch or two."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🍯",
+            "🐟",
+            ":brush:"
+          ],
+          "move": "shake",
+          "do": "Brush on half of the glaze.",
+          "how": "Thick, all the way to the edges."
+        },
+        {
+          "id": "one",
+          "e": [
+            "🐟",
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Under the broiler.",
+          "how": "Stay in the kitchen. Broilers are fast.",
+          "timer": {
+            "min": 6,
+            "label": "Salmon",
+            "then": "Brush on the rest of the glaze.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🍯",
+            "🐟",
+            ":brush:"
+          ],
+          "move": "shake",
+          "do": "Brush on the rest of the glaze.",
+          "how": "Use up what's in the pan. The small bowl is still off limits."
+        },
+        {
+          "id": "two",
+          "e": [
+            "🐟",
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Back under the broiler.",
+          "how": "Dark spots are fine. That's the sugar.",
+          "timer": {
+            "min": 6,
+            "label": "Salmon, part two",
+            "then": "Flakes with a fork, 145°F? Take it out.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🐟",
+            "🍴"
+          ],
+          "move": "bounce",
+          "do": "Check the thickest part.",
+          "how": "It should flake, or read 145°F. Otherwise 2 more minutes."
+        }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s18",
+          "e": [
+            "🥒",
+            "🔴"
+          ],
+          "move": "chop",
+          "do": "Slice the cucumber and radishes thin.",
+          "how": "The salmon can rest while you chop."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🥑",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the avocado.",
+          "how": "Last, so it stays green."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🍯",
+            "🐟"
+          ],
+          "move": "pour",
+          "do": "Spoon the saved glaze over the salmon.",
+          "how": "Look how shiny."
+        },
+        {
+          "id": "s21",
+          "e": [
+            "🍚",
+            "🐟"
+          ],
+          "move": "drop",
+          "do": "Rice in bowls, big flakes of salmon.",
+          "how": "Leave the skin behind on the foil.",
+          "needs": "rice"
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🥒",
+            "🥑",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Vegetables on top. Eat.",
+          "how": "Cold and crunchy meets hot and sticky."
+        }
+      ]
+    }
+  ]
+}

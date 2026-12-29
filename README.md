@@ -24,8 +24,9 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook, we'll credit them on the page and link to their recipe.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
-I included fourteen recipes to start with:
+I included 44 recipes to start with:
 
+- **Viral in 2026:** 30 dishes from the year's viral and favorites lists, including Golden Diner pancakes, dumpling lasagna, gochujang chicken stir-fry, hot honey salmon, million dollar cucumber salad, and a Japanese cheesecake with two ingredients.
 - **From Reddit's most upvoted posts of 2026:** an ombré apple pie, chocolate chip dippin' sticks, chocolate chip cookies with MSG, char siu pork, and sweet potatoes you start in a cold oven.
 - **Bread:** the Tartine country loaf that [Michael Pollan calls his favorite](https://x.com/michaelpollan/status/706675919994429444), a harvest bread, and soft pretzels.
 - **Dinner:** lemongrass chicken over hand-pulled biang biang noodles, shakshuka, and a chicken sausage rice bowl.

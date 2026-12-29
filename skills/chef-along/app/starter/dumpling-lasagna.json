@@ -1,0 +1,355 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Dumpling lasagna",
+  "kind": "cook",
+  "emoji": "🥟",
+  "color": "#ffc98a",
+  "tagline": "Pork dumplings for people who would like to skip the folding",
+  "serves": "4 people",
+  "time": "About 45 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.allrecipes.com/viral-pork-dumpling-lasagna-recipe-11883823",
+  "from": "Allrecipes, after @april_eatz",
+  "need": [
+    {
+      "e": "🐖",
+      "n": "Ground pork",
+      "a": "1 lb"
+    },
+    {
+      "e": "🥬",
+      "n": "Cabbage, chopped very fine (optional)",
+      "a": "a handful"
+    },
+    {
+      "e": "🥟",
+      "n": "Wonton wrappers",
+      "a": "8, or enough for 2 layers"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "4"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "1 clove"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb tip"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🦪",
+      "n": "Oyster sauce",
+      "a": "most of a soup spoon"
+    },
+    {
+      "e": "🍶",
+      "n": "Rice wine",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Sesame oil",
+      "a": "most of a soup spoon"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a small pinch of each"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Chili crisp",
+      "a": "a few spoonfuls"
+    },
+    {
+      "e": "⚪",
+      "n": "Sesame seeds",
+      "a": "a sprinkle"
+    },
+    {
+      "e": ":dish:",
+      "n": "9 inch square baking dish, and a bigger pan it fits inside",
+      "a": ""
+    },
+    {
+      "e": ":foil:",
+      "n": "Foil",
+      "a": "1 big sheet"
+    },
+    {
+      "e": "🌡️",
+      "n": "Meat thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 375°F.",
+          "how": "Rack in the middle."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🫖",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Put a full kettle on to boil.",
+          "how": "This is the bath your lasagna sits in."
+        }
+      ]
+    },
+    {
+      "name": "Filling",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s3",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 4 green onions thin.",
+          "how": "Save a small pile of the green ends for the top."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🧄",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate the garlic and ginger.",
+          "how": "Tiny bits. Nobody wants to meet a big chunk of ginger."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🥬",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a handful of cabbage very fine.",
+          "how": "Then squeeze it in your fist over the sink. Less water, better filling."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🐖",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Pork into a big bowl.",
+          "how": "Break it up a bit with your fingers."
+        },
+        {
+          "id": "s7",
+          "e": [
+            ":soy-sauce:",
+            "🍶"
+          ],
+          "move": "pour",
+          "do": "Add soy sauce and rice wine.",
+          "how": "2 soup spoons of soy, 1 of wine."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🦪",
+            ":sesame-oil:"
+          ],
+          "move": "pour",
+          "do": "Add oyster sauce and sesame oil.",
+          "how": "Not quite a full soup spoon of each."
+        },
+        {
+          "id": "s9",
+          "e": [
+            ":green-onion:",
+            "🧄",
+            "🥬"
+          ],
+          "move": "drop",
+          "do": "In go the onions, garlic, ginger, cabbage.",
+          "how": "Plus a small pinch of salt and pepper."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🥣",
+            "🖐️"
+          ],
+          "move": "stir",
+          "do": "Mix it with your hand.",
+          "how": "Stir in one direction until it turns sticky. Wash up after."
+        }
+      ]
+    },
+    {
+      "name": "Layers",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s11",
+          "e": [
+            "🐖",
+            ":dish:"
+          ],
+          "move": "squeeze",
+          "do": "Press half the pork into the dish.",
+          "how": "Flat and even, right into the corners."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🥟"
+          ],
+          "move": "drop",
+          "do": "Lay wonton wrappers over the pork.",
+          "how": "One layer. Overlapping a little is fine."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🐖",
+            ":dish:"
+          ],
+          "move": "squeeze",
+          "do": "Press on the rest of the pork.",
+          "how": "Dot it around first, then pat it flat."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🥟",
+            "🥟"
+          ],
+          "move": "drop",
+          "do": "Lay on the last wrappers.",
+          "how": "Cover all of the pork like a blanket."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "💧",
+            "🥟"
+          ],
+          "move": "pour",
+          "do": "Pour half a mug of water over the top.",
+          "how": "Press the wrappers down so they get wet. Dry ones go tough."
+        }
+      ]
+    },
+    {
+      "name": "Steam",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s16",
+          "e": [
+            ":foil:",
+            ":dish:"
+          ],
+          "move": "squeeze",
+          "do": "Cover it tight with foil.",
+          "how": "Pinch all the way around. You're trapping steam."
+        },
+        {
+          "id": "s17",
+          "e": [
+            ":dish:",
+            "🫖"
+          ],
+          "move": "pour",
+          "do": "Set it in the big pan. Add hot water.",
+          "how": "Halfway up the dish. Pour it with the pan already on the oven rack."
+        },
+        {
+          "id": "bake",
+          "e": [
+            ":oven:",
+            "🥟"
+          ],
+          "move": "steam",
+          "do": "Bake it.",
+          "how": "Slide the rack in slowly. That's hot water in there.",
+          "timer": {
+            "min": 20,
+            "label": "Dumpling lasagna",
+            "then": "Check the middle. You want 160°F.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🌡️",
+            "🥟"
+          ],
+          "move": "bounce",
+          "do": "Check the middle for 160°F.",
+          "how": "Not there yet? Foil back on for 5 more minutes."
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s20",
+          "e": [
+            ":chili-paste:",
+            "🥟"
+          ],
+          "move": "pour",
+          "do": "Spoon chili crisp all over.",
+          "how": "Be generous. This is the good part."
+        },
+        {
+          "id": "s21",
+          "e": [
+            ":green-onion:",
+            "⚪"
+          ],
+          "move": "shake",
+          "do": "Green onions and sesame seeds on top.",
+          "how": "Now it looks like the video."
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🥟",
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Scoop big squares into bowls.",
+          "how": "Spoon some of the juice from the dish on top."
+        }
+      ]
+    }
+  ]
+}

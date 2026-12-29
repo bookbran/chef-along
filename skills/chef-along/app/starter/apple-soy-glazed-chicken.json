@@ -1,0 +1,385 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Apple soy glazed chicken",
+  "kind": "cook",
+  "emoji": "🍎",
+  "color": "#ff8f7a",
+  "tagline": "Golden chicken thighs in a sweet soy sauce, with soft garlic and melty apples",
+  "serves": "4 people",
+  "time": "About 40 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://tiffycooks.com/asian-soy-glazed-apple-chicken/",
+  "from": "Tiffy Cooks",
+  "need": [
+    {
+      "e": "🍗",
+      "n": "Chicken thighs, skin on",
+      "a": "6"
+    },
+    {
+      "e": "🍎",
+      "n": "Big apple",
+      "a": "1"
+    },
+    {
+      "e": "🧅",
+      "n": "Red onion",
+      "a": "1"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "6 cloves"
+    },
+    {
+      "e": "🍲",
+      "n": "Chicken stock",
+      "a": "most of a mug"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "most of a shot glass"
+    },
+    {
+      "e": "🦪",
+      "n": "Oyster sauce",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🍯",
+      "n": "Honey",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Dark soy sauce (optional)",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🫒",
+      "n": "Oil",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a few pinches"
+    },
+    {
+      "e": "🍚",
+      "n": "Rice",
+      "a": "a mug and a half, dry"
+    },
+    {
+      "e": "🌡️",
+      "n": "Meat thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍚",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Rinse a mug and a half of rice.",
+          "how": "Swish and drain a few times."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Rice in a pot with 2 mugs of water.",
+          "how": "Bring it to a boil with the lid off."
+        },
+        {
+          "id": "rice",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat way down low.",
+          "how": "No peeking.",
+          "timer": {
+            "min": 14,
+            "label": "Rice",
+            "then": "Turn it off and leave the lid on."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the red onion.",
+          "how": "Half moons, not too thin."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🧄",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Peel 6 cloves of garlic.",
+          "how": "Leave them whole. They go soft and sweet."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🍎",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the apple into thick wedges.",
+          "how": "About 8. Thin ones turn into applesauce. Leave the skin on."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#ffc98a",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🍲",
+            ":soy-sauce:"
+          ],
+          "move": "pour",
+          "do": "Mix the stock and soy sauce.",
+          "how": "Most of a mug of stock, most of a shot glass of soy."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🦪",
+            "🍯"
+          ],
+          "move": "stir",
+          "do": "Stir in oyster sauce and honey.",
+          "how": "2 soup spoons of each. Dark soy goes in now too, for color."
+        }
+      ]
+    },
+    {
+      "name": "Sear",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            "🍗",
+            "🧻"
+          ],
+          "move": "shake",
+          "do": "Pat the chicken dry.",
+          "how": "Dry skin turns golden. Wet skin steams."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍗",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Salt and pepper both sides.",
+          "how": "Then wash your hands."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in a big deep pan.",
+          "how": "Medium-high."
+        },
+        {
+          "id": "skin",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Chicken in, skin side down.",
+          "how": "Leave it alone until it lets go of the pan.",
+          "timer": {
+            "min": 4,
+            "label": "Skin side",
+            "then": "Golden? Flip it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "flip",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip it.",
+          "how": "Color is all we want right now. It finishes cooking in the sauce.",
+          "timer": {
+            "min": 2,
+            "label": "Side two",
+            "then": "Lift it out onto a plate.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🍗",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Lift the chicken onto a plate.",
+          "how": "Pour off some fat if the pan looks like a pond."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🧅",
+            "🧄"
+          ],
+          "move": "sizzle",
+          "do": "Onion and garlic into the same pan.",
+          "how": "A minute or two, until they start to color."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍎",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Apple wedges in.",
+          "how": "One minute. Turn them once."
+        }
+      ]
+    },
+    {
+      "name": "Simmer",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "s17",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Chicken back in, skin side up.",
+          "how": "Tuck it between the apples."
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🍲",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour the sauce around it.",
+          "how": "Around, so the skin stays out of the bath."
+        },
+        {
+          "id": "simmer",
+          "e": [
+            "🍳",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat to medium-low.",
+          "how": "A gentle bubble.",
+          "timer": {
+            "min": 20,
+            "label": "Chicken",
+            "then": "Check for 165°F next to the bone.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🌡️",
+            "🍗"
+          ],
+          "move": "bounce",
+          "do": "Check for 165°F by the bone.",
+          "how": "Not there yet? Lid on, 5 more minutes."
+        },
+        {
+          "id": "s21",
+          "e": [
+            "🍳",
+            "🔥"
+          ],
+          "move": "sizzle",
+          "do": "Sauce thin? Boil it with the lid off.",
+          "how": "2 or 3 minutes, until it coats a spoon.",
+          "canTime": "Sauce"
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s22",
+          "e": [
+            "🍚",
+            "🍚"
+          ],
+          "move": "drop",
+          "do": "Fluff the rice and fill 4 bowls.",
+          "how": "It's been waiting patiently.",
+          "needs": "rice"
+        },
+        {
+          "id": "s23",
+          "e": [
+            "🍗",
+            "🍎"
+          ],
+          "move": "pour",
+          "do": "Chicken on top, then apples and sauce.",
+          "how": "Make sure everybody gets a garlic clove."
+        },
+        {
+          "id": "s24",
+          "e": [
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Mash the garlic into the rice. Eat.",
+          "how": "You'll be glad you did."
+        }
+      ]
+    }
+  ]
+}

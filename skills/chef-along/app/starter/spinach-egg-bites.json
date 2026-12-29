@@ -1,0 +1,351 @@
+{
+  "tags": [
+    "breakfast",
+    "snacks"
+  ],
+  "name": "Spinach egg bites",
+  "kind": "bake",
+  "emoji": "🥚",
+  "color": "#ffe08a",
+  "tagline": "The coffee shop kind, made at home, and breakfast is done until Thursday",
+  "serves": "12 egg bites",
+  "time": "About 45 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://onceuponachef.com/recipes/spinach-egg-bites.html",
+  "from": "Once Upon a Chef",
+  "need": [
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "6"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Cottage cheese, 4%",
+      "a": "1¼ cups"
+    },
+    {
+      "e": "🧀",
+      "n": "Gruyère, shredded",
+      "a": "1¼ cups"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Cornstarch",
+      "a": "2 tbsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a scant ½ tsp"
+    },
+    {
+      "e": "⚫",
+      "n": "Black pepper",
+      "a": "⅛ tsp"
+    },
+    {
+      "e": "🌶️",
+      "n": "Hot sauce",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🌿",
+      "n": "Baby spinach",
+      "a": "30 g"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions, dark green part",
+      "a": "2"
+    },
+    {
+      "e": "🫒",
+      "n": "Cooking spray",
+      "a": "a lot"
+    },
+    {
+      "e": ":muffin-tin:",
+      "n": "12-cup nonstick muffin pan",
+      "a": ""
+    },
+    {
+      "e": ":dish:",
+      "n": "9 x 13 baking dish, metal or ceramic",
+      "a": ""
+    },
+    {
+      "e": ":blender:",
+      "n": "Blender",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🫖",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Put a full kettle on to boil.",
+          "how": "This makes a little sauna in your oven."
+        },
+        {
+          "id": "s2",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 300°F.",
+          "how": "One rack in the middle, one at the bottom."
+        },
+        {
+          "id": "s3",
+          "e": [
+            ":dish:",
+            "🫖"
+          ],
+          "move": "pour",
+          "do": "Pour hot water into the 9 x 13 dish.",
+          "how": "Set it on the bottom rack first, then fill it halfway. Skip glass, since it can crack."
+        },
+        {
+          "id": "s4",
+          "e": [
+            ":muffin-tin:",
+            "🫒"
+          ],
+          "move": "shake",
+          "do": "Spray the muffin pan like you mean it.",
+          "how": "Sides too. Egg sticks to anything."
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s5",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Weigh the spinach and chop it fine.",
+          "how": "A big handful. Tiny pieces spread out better.",
+          "measure": {
+            "tool": "scale",
+            "amount": "30 g",
+            "also": "⅔ cup, packed"
+          }
+        },
+        {
+          "id": "s6",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the dark green onion tops.",
+          "how": "Thin little rings. Save the white ends for tomorrow."
+        }
+      ]
+    },
+    {
+      "name": "Blend",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🥚",
+            ":blender:"
+          ],
+          "move": "drop",
+          "do": "Crack 6 eggs into the blender.",
+          "how": "Fish out any shell now. The blender won't."
+        },
+        {
+          "id": "s8",
+          "e": [
+            ":yogurt:",
+            ":blender:"
+          ],
+          "move": "drop",
+          "do": "Add the cottage cheese.",
+          "how": "Full fat makes them creamy.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1¼ cups",
+            "cups": 1.25
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🧀",
+            ":blender:"
+          ],
+          "move": "drop",
+          "do": "Add the shredded Gruyère.",
+          "how": "Cheddar or Monterey Jack works too.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1¼ cups",
+            "cups": 1.25
+          }
+        },
+        {
+          "id": "s10",
+          "e": [
+            ":cornstarch:"
+          ],
+          "move": "shake",
+          "do": "Add the cornstarch.",
+          "how": "Level spoons. It keeps the eggs from weeping.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2 tbsp"
+          }
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🧂",
+            "⚫"
+          ],
+          "move": "shake",
+          "do": "Add the salt and pepper.",
+          "how": "Stop a little short of a full half teaspoon.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "scant ½ tsp",
+            "also": "plus ⅛ tsp pepper"
+          }
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🌶️"
+          ],
+          "move": "shake",
+          "do": "Add the hot sauce.",
+          "how": "You won't taste heat. It wakes up the cheese.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "s13",
+          "e": [
+            ":blender:"
+          ],
+          "move": "stir",
+          "do": "Blend until it's smooth.",
+          "how": "30 seconds."
+        }
+      ]
+    },
+    {
+      "name": "Fill",
+      "color": "#c5e063",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            ":blender:",
+            ":muffin-tin:"
+          ],
+          "move": "pour",
+          "do": "Pour it into the 12 cups.",
+          "how": "About three quarters full."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🌿",
+            ":green-onion:"
+          ],
+          "move": "shake",
+          "do": "Sprinkle on spinach and green onion.",
+          "how": "A pinch in each cup."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🥄",
+            ":muffin-tin:"
+          ],
+          "move": "squeeze",
+          "do": "Poke the greens under.",
+          "how": "Use the back of a spoon, so they don't all float."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "bake",
+          "e": [
+            ":muffin-tin:",
+            ":oven:"
+          ],
+          "move": "steam",
+          "do": "Into the oven, middle rack.",
+          "how": "Watch out for the steam when you open the door.",
+          "timer": {
+            "min": 22,
+            "label": "Egg bites",
+            "then": "Set in the middle? Take them out.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🥚",
+            "👀"
+          ],
+          "move": "bounce",
+          "do": "Give the pan a wiggle.",
+          "how": "Set in the middle and pulling away from the edges. Sloshy? 3 more minutes."
+        },
+        {
+          "id": "rest",
+          "e": [
+            ":muffin-tin:"
+          ],
+          "move": "steam",
+          "do": "Let them sit in the pan.",
+          "how": "They puff up, then sink. That's normal.",
+          "timer": {
+            "min": 5,
+            "label": "Resting",
+            "then": "Run a spoon around each one and lift.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🥄",
+            "🥚"
+          ],
+          "move": "bounce",
+          "do": "Lift them out and eat one warm.",
+          "how": "The rest keep in the fridge for a few days."
+        }
+      ]
+    }
+  ]
+}

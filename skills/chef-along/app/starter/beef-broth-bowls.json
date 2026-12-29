@@ -1,0 +1,411 @@
+{
+  "tags": [
+    "dinner",
+    "soups"
+  ],
+  "name": "Coconut curry beef broth bowls",
+  "kind": "cook",
+  "emoji": "🍲",
+  "color": "#ffb35c",
+  "tagline": "Sweet garlicky beef and rice, with creamy red curry broth poured over the top",
+  "serves": "4 people",
+  "time": "About 30 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://therecipecritic.com/beef-broth-bowls/",
+  "from": "The Recipe Critic",
+  "need": [
+    {
+      "e": "🍚",
+      "n": "Jasmine rice",
+      "a": "a mug and a half, dry"
+    },
+    {
+      "e": "🥩",
+      "n": "Lean ground beef",
+      "a": "1 lb"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "2 cloves"
+    },
+    {
+      "e": "🫚",
+      "n": "Ginger",
+      "a": "a piece the size of your thumb tip"
+    },
+    {
+      "e": "🥥",
+      "n": "Coconut milk, full fat",
+      "a": "1 can, about 13.5 oz"
+    },
+    {
+      "e": "🍗",
+      "n": "Chicken broth",
+      "a": "most of a mug"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Thai red curry paste",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": ":brown-sugar:",
+      "n": "Brown sugar",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🍯",
+      "n": "Honey",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": ":cornstarch:",
+      "n": "Cornstarch",
+      "a": "a small pinch pile, about 1 teaspoon"
+    },
+    {
+      "e": ":sesame-oil:",
+      "n": "Sesame oil",
+      "a": "a small drizzle"
+    },
+    {
+      "e": "🥒",
+      "n": "Cucumber",
+      "a": "1"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Rice vinegar",
+      "a": "a good splash"
+    },
+    {
+      "e": "🥕",
+      "n": "Carrot",
+      "a": "1"
+    },
+    {
+      "e": "🌿",
+      "n": "Cilantro",
+      "a": "a handful"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a pinch"
+    },
+    {
+      "e": ":chili-paste:",
+      "n": "Chili crisp (optional)",
+      "a": "a spoonful each"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍚",
+            "💧"
+          ],
+          "move": "shake",
+          "do": "Rinse a mug and a half of rice.",
+          "how": "Swish and drain until the water looks less like milk."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍚",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Rice in a pot with 2 mugs of water.",
+          "how": "Give it one stir so none of it sticks."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bring it to a boil.",
+          "how": "Big bubbles, lid off."
+        },
+        {
+          "id": "rice",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat way down low.",
+          "how": "Leave the lid alone. The steam is cooking the rice.",
+          "timer": {
+            "min": 14,
+            "label": "Rice",
+            "then": "Turn it off and leave the lid on."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crunchy bits",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s5",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the cucumber thin.",
+          "how": "Coins, about as thick as a nickel."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🥒",
+            ":vinegar:"
+          ],
+          "move": "shake",
+          "do": "Splash on rice vinegar and a pinch of salt.",
+          "how": "Toss it in a bowl. That's a quick pickle."
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🥕",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Grate the carrot.",
+          "how": "The big holes on the grater. Watch your knuckles."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a handful of cilantro.",
+          "how": "Stems too. They taste great."
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 2 cloves of garlic small.",
+          "how": "Smack them with the flat of the knife and the skins slide off."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🫚",
+            ":zester:"
+          ],
+          "move": "chop",
+          "do": "Grate the ginger.",
+          "how": "Skin and all is fine if it's washed."
+        }
+      ]
+    },
+    {
+      "name": "Beef",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "sauce",
+          "e": [
+            ":soy-sauce:",
+            ":brown-sugar:"
+          ],
+          "move": "stir",
+          "do": "Mix the soy sauce and brown sugar.",
+          "how": "2 soup spoons of each in a small bowl. Stir until it looks like syrup."
+        },
+        {
+          "id": "beef",
+          "e": [
+            "🥩",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Beef into a hot pan with sesame oil.",
+          "how": "Press it flat and leave it alone, so the bottom goes brown.",
+          "timer": {
+            "min": 4,
+            "label": "Beef",
+            "then": "Brown underneath? Break it up.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🥩",
+            "🥄"
+          ],
+          "move": "chop",
+          "do": "Break it up and keep cooking.",
+          "how": "Small crumbles, no pink left anywhere, about 4 more minutes.",
+          "canTime": "Beef, side two"
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🧄",
+            "🫚"
+          ],
+          "move": "stir",
+          "do": "Garlic and ginger in.",
+          "how": "30 seconds. Your kitchen smells amazing now."
+        },
+        {
+          "id": "s15",
+          "e": [
+            ":soy-sauce:",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour the sauce over the beef.",
+          "how": "Stir for a minute until it's sticky and shiny. Then heat off."
+        }
+      ]
+    },
+    {
+      "name": "Broth",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s16",
+          "e": [
+            ":chili-paste:",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Curry paste into a medium pot.",
+          "how": "2 soup spoons, medium heat. Stir it for 30 seconds to wake it up."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥥",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Pour in the can of coconut milk.",
+          "how": "Whisk until the red and white turn orange."
+        },
+        {
+          "id": "s18",
+          "e": [
+            ":cornstarch:",
+            "🍗"
+          ],
+          "move": "stir",
+          "do": "Stir the cornstarch into the cold broth.",
+          "how": "Do it cold so you don't get lumps. Most of a mug of broth."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🍗",
+            "🍯"
+          ],
+          "move": "pour",
+          "do": "Broth and honey into the pot.",
+          "how": "2 soup spoons of honey. Whisk again."
+        },
+        {
+          "id": "broth",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Simmer it gently.",
+          "how": "Small lazy bubbles. A hard boil can split the coconut milk.",
+          "timer": {
+            "min": 3,
+            "label": "Broth",
+            "then": "Taste it. Turn off the heat.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s21",
+          "e": [
+            "🍚",
+            "🍚"
+          ],
+          "move": "drop",
+          "do": "Fluff the rice. Fill 4 bowls.",
+          "how": "About a baseball of rice each.",
+          "needs": "rice"
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🥩",
+            "🍚"
+          ],
+          "move": "drop",
+          "do": "Beef on one side.",
+          "how": "Share it out before anybody starts eating from the pan."
+        },
+        {
+          "id": "s23",
+          "e": [
+            "🍲",
+            "🍚"
+          ],
+          "move": "pour",
+          "do": "Ladle the broth around the rice.",
+          "how": "You're building a little island."
+        },
+        {
+          "id": "s24",
+          "e": [
+            "🥒",
+            "🥕",
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Pile on cucumber, carrot and cilantro.",
+          "how": "Cold crunch against hot broth is the whole trick."
+        },
+        {
+          "id": "s25",
+          "e": [
+            ":chili-paste:",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Chili crisp on top. Eat.",
+          "how": "A spoonful each, or keep walking if you don't like heat."
+        }
+      ]
+    }
+  ]
+}

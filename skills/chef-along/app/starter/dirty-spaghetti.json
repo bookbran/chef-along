@@ -1,0 +1,342 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "One-pot dirty spaghetti",
+  "kind": "cook",
+  "emoji": "🍝",
+  "color": "#ff9f6e",
+  "tagline": "Beef, sausage and Cajun spice, and the spaghetti cooks right in the same pot",
+  "serves": "4 people",
+  "time": "About 40 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.tasteofhome.com/recipes/dirty-spaghetti/",
+  "from": "Taste of Home",
+  "need": [
+    {
+      "e": "🍝",
+      "n": "Spaghetti",
+      "a": "half a box, 8 oz"
+    },
+    {
+      "e": "🥩",
+      "n": "Lean ground beef",
+      "a": "half a pound"
+    },
+    {
+      "e": "🌭",
+      "n": "Andouille sausage, fully cooked",
+      "a": "half a pack, about 6 oz"
+    },
+    {
+      "e": "🧅",
+      "n": "Onion",
+      "a": "1"
+    },
+    {
+      "e": "🌿",
+      "n": "Celery",
+      "a": "2 stalks"
+    },
+    {
+      "e": "🫑",
+      "n": "Red bell pepper",
+      "a": "half"
+    },
+    {
+      "e": "🫑",
+      "n": "Green bell pepper",
+      "a": "half"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "3 cloves"
+    },
+    {
+      "e": "🍅",
+      "n": "Tomato paste",
+      "a": "3 soup spoons"
+    },
+    {
+      "e": ":spice:",
+      "n": "Cajun seasoning",
+      "a": "half a soup spoon"
+    },
+    {
+      "e": "🥣",
+      "n": "Beef broth, low salt",
+      "a": "1 carton, 32 oz"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "a small drizzle"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "to taste"
+    },
+    {
+      "e": ":pot:",
+      "n": "Big deep pan or pot with a lid",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the onion.",
+          "how": "Small squares."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 2 stalks of celery.",
+          "how": "Same size as the onion, more or less."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🫑",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop half of each pepper.",
+          "how": "The other halves are tomorrow's snack."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 3 cloves of garlic.",
+          "how": "Keep it in a separate pile."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🌭",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the sausage into small chunks.",
+          "how": "Fork size, so you get one in most bites."
+        }
+      ]
+    },
+    {
+      "name": "Brown",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s6",
+          "e": [
+            "🫒",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Heat a drizzle of oil in a big pot.",
+          "how": "Medium-high."
+        },
+        {
+          "id": "beef",
+          "e": [
+            "🥩",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Brown the beef.",
+          "how": "Break it into small crumbles as it goes.",
+          "timer": {
+            "min": 5,
+            "label": "Beef",
+            "then": "No pink left? Sausage and vegetables go in.",
+            "wait": true
+          }
+        },
+        {
+          "id": "veg",
+          "e": [
+            "🌭",
+            "🧅",
+            "🫑"
+          ],
+          "move": "sizzle",
+          "do": "Sausage, onion, celery and peppers in.",
+          "how": "Stir until they go soft.",
+          "timer": {
+            "min": 4,
+            "label": "Vegetables",
+            "then": "Soft? Garlic goes in.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🧄"
+          ],
+          "move": "stir",
+          "do": "Stir in the garlic.",
+          "how": "30 seconds."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#ff9f80",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🍅",
+            "🍲"
+          ],
+          "move": "stir",
+          "do": "Add 3 soup spoons of tomato paste.",
+          "how": "Stir until it turns from bright red to brick red."
+        },
+        {
+          "id": "s11",
+          "e": [
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Shake in the Cajun seasoning.",
+          "how": "Half a soup spoon. Let it cook for a minute."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🥣",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Pour in most of the broth.",
+          "how": "About three quarters of the carton. Scrape the bottom of the pot."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🍲",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Bring it to a boil.",
+          "how": "Taste the broth. Salty already? Skip the salt later."
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "🍝",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Snap the spaghetti in half.",
+          "how": "Don't tell Italy."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🍝",
+            "🍲"
+          ],
+          "move": "stir",
+          "do": "Push it all under the broth.",
+          "how": "Stir so the strands don't hold hands."
+        },
+        {
+          "id": "lid",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat to medium-low.",
+          "how": "A gentle simmer.",
+          "timer": {
+            "min": 6,
+            "label": "Spaghetti",
+            "then": "Take the lid off and stir.",
+            "wait": true
+          }
+        },
+        {
+          "id": "open",
+          "e": [
+            "🍲",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Lid off. Simmer and stir.",
+          "how": "Stir every couple of minutes. Add more broth if it looks dry.",
+          "timer": {
+            "min": 5,
+            "label": "Lid off",
+            "then": "Bite a strand. A little firm? It's ready.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s18",
+          "e": [
+            "🍝"
+          ],
+          "move": "bounce",
+          "do": "Bite a strand.",
+          "how": "You want a little chew. Still crunchy? 2 more minutes."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🧂",
+            "🍲"
+          ],
+          "move": "shake",
+          "do": "Taste, then salt and pepper.",
+          "how": "Sausage is salty, so go slow."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🍝",
+            "😋"
+          ],
+          "move": "drop",
+          "do": "Twirl it into bowls.",
+          "how": "One pot to wash. You did that."
+        }
+      ]
+    }
+  ]
+}

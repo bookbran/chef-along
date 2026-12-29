@@ -1,0 +1,336 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Creamy salmon orzo",
+  "kind": "cook",
+  "emoji": "🐟",
+  "color": "#ffa98f",
+  "tagline": "One pan, burst tomatoes and a whole round of garlic cheese melted into the pasta",
+  "serves": "4 people",
+  "time": "About 35 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://thewoodenskillet.com/salmon-orzo/",
+  "from": "The Wooden Skillet",
+  "need": [
+    {
+      "e": "🐟",
+      "n": "Salmon fillets, about 1 inch thick",
+      "a": "4"
+    },
+    {
+      "e": "🍚",
+      "n": "Orzo",
+      "a": "a full mug and a bit"
+    },
+    {
+      "e": "🧀",
+      "n": "Boursin garlic and herb cheese",
+      "a": "1 round, about 5 oz"
+    },
+    {
+      "e": "🍅",
+      "n": "Cherry tomatoes",
+      "a": "1 small box"
+    },
+    {
+      "e": "🌿",
+      "n": "Baby spinach",
+      "a": "2 big handfuls"
+    },
+    {
+      "e": "🧅",
+      "n": "Yellow onion",
+      "a": "half"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "1 clove"
+    },
+    {
+      "e": "🍲",
+      "n": "Chicken broth",
+      "a": "2 mugs and a bit, plus splashes"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a few pinches"
+    },
+    {
+      "e": "🧀",
+      "n": "Parmesan",
+      "a": "a small handful, grated"
+    },
+    {
+      "e": "🍳",
+      "n": "Big deep pan that can go in the oven",
+      "a": ""
+    },
+    {
+      "e": "🌡️",
+      "n": "Meat thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Get ready",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 415°F.",
+          "how": "Between 400 and 425 on a dial is close enough."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop half an onion small.",
+          "how": "Small bits melt into the sauce."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the garlic.",
+          "how": "1 clove, since the cheese has plenty."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Roughly chop the spinach.",
+          "how": "A few cuts through the pile."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🐟",
+            "🧻"
+          ],
+          "move": "shake",
+          "do": "Pat the salmon dry.",
+          "how": "Dry fish gets a crust."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🐟",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Salt and pepper all over.",
+          "how": "Both sides."
+        }
+      ]
+    },
+    {
+      "name": "Salmon",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in your oven-safe pan.",
+          "how": "Medium-high. Flick in a drop of water. Sizzle? Ready."
+        },
+        {
+          "id": "sear",
+          "e": [
+            "🐟",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Salmon in, skin side up.",
+          "how": "Don't move it.",
+          "timer": {
+            "min": 4,
+            "label": "Salmon",
+            "then": "Golden underneath? Flip it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🐟",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip it over.",
+          "how": "A thin spatula and some confidence."
+        },
+        {
+          "id": "oven",
+          "e": [
+            "🍳",
+            ":oven:"
+          ],
+          "move": "steam",
+          "do": "The whole pan goes in the oven.",
+          "how": "Hang a towel by the stove, because that handle is about to be hot.",
+          "timer": {
+            "min": 8,
+            "label": "Salmon in the oven",
+            "then": "Check the thick part for 145°F.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🌡️",
+            "🐟"
+          ],
+          "move": "bounce",
+          "do": "Check the thick part for 145°F.",
+          "how": "It should flake with a fork. Otherwise 2 more minutes."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🐟",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Lift the salmon onto a plate.",
+          "how": "Peel off the skin if it comes easily. Leave the towel on that handle."
+        }
+      ]
+    },
+    {
+      "name": "Orzo",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s13",
+          "e": [
+            "🍅",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Tomatoes into the pan, medium heat.",
+          "how": "Roll them around for a minute."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🧅",
+            "🧄"
+          ],
+          "move": "sizzle",
+          "do": "Add the onion and garlic.",
+          "how": "2 minutes, until soft."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🍚",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in the orzo and broth.",
+          "how": "2 mugs and a bit of broth, and 2 pinches of salt."
+        },
+        {
+          "id": "orzo",
+          "e": [
+            "🍳",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on and simmer.",
+          "how": "Stir it often and scrape the bottom, because orzo sticks.",
+          "timer": {
+            "min": 9,
+            "label": "Orzo",
+            "then": "Nearly tender? Turn the heat down.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Creamy",
+      "color": "#ffd9b8",
+      "steps": [
+        {
+          "id": "s17",
+          "e": [
+            "🍅",
+            "🥄"
+          ],
+          "move": "squeeze",
+          "do": "Squash the tomatoes with a fork.",
+          "how": "Aim away from your shirt."
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🧀",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Stir in the whole round of cheese.",
+          "how": "Low heat. It goes creamy in about a minute."
+        },
+        {
+          "id": "s19",
+          "e": [
+            "🌿",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Stir in the spinach.",
+          "how": "It shrinks to almost nothing. Too thick? A splash of broth."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🐟",
+            "🍳"
+          ],
+          "move": "drop",
+          "do": "Set the salmon back on top.",
+          "how": "2 minutes to warm through."
+        },
+        {
+          "id": "s21",
+          "e": [
+            "🧀",
+            "😋"
+          ],
+          "move": "shake",
+          "do": "Parmesan on top. Eat from the pan.",
+          "how": "Or use plates, if you have company."
+        }
+      ]
+    }
+  ]
+}

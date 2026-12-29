@@ -1,0 +1,220 @@
+{
+  "tags": [
+    "dessert"
+  ],
+  "name": "Two-ingredient chocolate mousse",
+  "kind": "cook",
+  "emoji": "🍫",
+  "color": "#c69c7b",
+  "tagline": "Chocolate and hot water, whipped over ice until it turns into mousse",
+  "serves": "3 small bowls",
+  "time": "15 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.cbc.ca/1.5030020",
+  "from": "CBC",
+  "need": [
+    {
+      "e": "🍫",
+      "n": "Semisweet chocolate",
+      "a": "170 g"
+    },
+    {
+      "e": "☕",
+      "n": "Hot water, coffee or red wine",
+      "a": "⅓ cup"
+    },
+    {
+      "e": "🧊",
+      "n": "Ice",
+      "a": "a big bowlful"
+    },
+    {
+      "e": "🧂",
+      "n": "Flaky salt (optional)",
+      "a": "a pinch"
+    },
+    {
+      "e": "🥣",
+      "n": "2 big bowls, one that sits inside the other",
+      "a": ""
+    },
+    {
+      "e": ":mixer:",
+      "n": "Hand mixer",
+      "a": ""
+    },
+    {
+      "e": ":scale:",
+      "n": "Kitchen scale",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🧊",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Half fill a big bowl with ice and water.",
+          "how": "This is what turns it from sauce into mousse."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Get out a bowl that sits inside it.",
+          "how": "Metal is best. The bottom should touch the ice water."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Set out 3 small bowls and a spoon.",
+          "how": "Mousse waits for nobody."
+        }
+      ]
+    },
+    {
+      "name": "Melt",
+      "color": "#c69c7b",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🍫",
+            ":scale:"
+          ],
+          "move": "chop",
+          "do": "Weigh the chocolate and chop it small.",
+          "how": "Two ingredients, so the amounts matter. Small bits melt evenly.",
+          "measure": {
+            "tool": "scale",
+            "amount": "170 g",
+            "also": "1 cup, chopped"
+          }
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🍫",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Chocolate into the empty bowl.",
+          "how": "Keep it away from the ice for now."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "☕",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Heat the water until it steams.",
+          "how": "Coffee tastes even better. Then measure it.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "⅓ cup",
+            "also": "80 ml",
+            "cups": 0.33
+          }
+        },
+        {
+          "id": "s7",
+          "e": [
+            "☕",
+            "🍫"
+          ],
+          "move": "pour",
+          "do": "Pour it over the chocolate.",
+          "how": "All at once. Let it sit for 30 seconds."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🍫",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir until it's smooth.",
+          "how": "It looks like chocolate soup. Have faith."
+        }
+      ]
+    },
+    {
+      "name": "Whip",
+      "color": "#ffd9b8",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            "🥣",
+            "🧊"
+          ],
+          "move": "drop",
+          "do": "Set the bowl in the ice water.",
+          "how": "Careful that no water splashes in."
+        },
+        {
+          "id": "s10",
+          "e": [
+            ":mixer:",
+            "🍫"
+          ],
+          "move": "stir",
+          "do": "Beat it with the mixer.",
+          "how": "Watch closely. It goes from soup to frosting fast, in a minute or two.",
+          "canTime": "Whipping"
+        },
+        {
+          "id": "s11",
+          "e": [
+            "👀",
+            "🍫"
+          ],
+          "move": "bounce",
+          "do": "Stop when it holds a soft peak.",
+          "how": "Too stiff or grainy? Melt it again and start over. It forgives you."
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s12",
+          "e": [
+            "🍫",
+            "🥄"
+          ],
+          "move": "drop",
+          "do": "Scoop it into bowls right away.",
+          "how": "It keeps getting firmer."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🧂",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "A pinch of flaky salt. Eat.",
+          "how": "Tell people it took all day."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Dirty cabbage",
+  "kind": "cook",
+  "emoji": "🥬",
+  "color": "#a9d86e",
+  "tagline": "Louisiana dirty rice, except cabbage showed up and did the rice's job",
+  "serves": "6 people",
+  "time": "About 55 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.tasteofhome.com/recipes/dirty-cabbage/",
+  "from": "Taste of Home",
+  "need": [
+    {
+      "e": "🥬",
+      "n": "Green cabbage",
+      "a": "1 medium head"
+    },
+    {
+      "e": "🥩",
+      "n": "Ground beef",
+      "a": "1 lb"
+    },
+    {
+      "e": "🌭",
+      "n": "Andouille sausage, fully cooked",
+      "a": "1 pack, about 12 oz"
+    },
+    {
+      "e": "🧅",
+      "n": "Onion",
+      "a": "1"
+    },
+    {
+      "e": "🫑",
+      "n": "Red bell pepper",
+      "a": "half"
+    },
+    {
+      "e": "🫑",
+      "n": "Green bell pepper",
+      "a": "half"
+    },
+    {
+      "e": "🌿",
+      "n": "Celery",
+      "a": "1 stalk"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic",
+      "a": "3 cloves"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":spice:",
+      "n": "Cajun seasoning",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":spice:",
+      "n": "Smoked paprika",
+      "a": "2 pinches"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "2 pinches"
+    },
+    {
+      "e": "⚫",
+      "n": "Black pepper",
+      "a": "a few grinds"
+    },
+    {
+      "e": ":spice:",
+      "n": "Cayenne and chili flakes",
+      "a": "a small pinch of each"
+    },
+    {
+      "e": ":pot:",
+      "n": "Big pot with a lid",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🧅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the onion.",
+          "how": "Small squares. Neatness doesn't count."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🫑",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop half a red and half a green pepper.",
+          "how": "About the same size as the onion."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the celery thin.",
+          "how": "Onion, pepper and celery are how most Cajun dinners start."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🧄",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 3 cloves of garlic small.",
+          "how": "Keep it in a separate pile. It goes in later."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🌭",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the sausage into coins.",
+          "how": "About as thick as your little finger."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🥬",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the cabbage into ribbons.",
+          "how": "Quarter it, cut out the hard core, then slice. It'll look like too much. It isn't."
+        }
+      ]
+    },
+    {
+      "name": "Brown",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s7",
+          "e": [
+            "🫒",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in your biggest pot.",
+          "how": "1 soup spoon, medium-high."
+        },
+        {
+          "id": "beef",
+          "e": [
+            "🥩",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Brown the beef.",
+          "how": "Break it up small.",
+          "timer": {
+            "min": 6,
+            "label": "Beef",
+            "then": "No pink left? Scoop it onto a plate.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🥩",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Scoop the beef onto a plate.",
+          "how": "Use a slotted spoon and leave the drippings behind."
+        },
+        {
+          "id": "sausage",
+          "e": [
+            "🌭",
+            "🍲"
+          ],
+          "move": "sizzle",
+          "do": "Sausage into the same pot.",
+          "how": "Stir now and then until the edges go dark.",
+          "timer": {
+            "min": 7,
+            "label": "Sausage",
+            "then": "Dark edges? Put it with the beef.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🌭",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Put the sausage with the beef.",
+          "how": "Eating one coin is called quality control."
+        }
+      ]
+    },
+    {
+      "name": "Soften",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "veg",
+          "e": [
+            "🧅",
+            "🫑",
+            "🌿"
+          ],
+          "move": "sizzle",
+          "do": "Onion, peppers and celery in.",
+          "how": "Turn it down to medium. Scrape up the brown bits as they soften.",
+          "timer": {
+            "min": 5,
+            "label": "Vegetables",
+            "then": "Soft and shiny? Garlic goes in.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🧄"
+          ],
+          "move": "stir",
+          "do": "Stir in the garlic.",
+          "how": "30 seconds, until you can smell it."
+        }
+      ]
+    },
+    {
+      "name": "Cabbage",
+      "color": "#c5e063",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "🥬",
+            "🍲"
+          ],
+          "move": "drop",
+          "do": "Pile in the cabbage.",
+          "how": "It comes right to the top. Add half, stir, then the rest."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🌶️",
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Cajun seasoning and smoked paprika.",
+          "how": "1 soup spoon of Cajun, 2 pinches of paprika."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🧂",
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Salt, pepper, cayenne, chili flakes.",
+          "how": "Go easy on salt if your Cajun mix is salty."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥩",
+            "🌭"
+          ],
+          "move": "drop",
+          "do": "Beef and sausage back in.",
+          "how": "Stir from the bottom so the spice gets everywhere."
+        },
+        {
+          "id": "simmer",
+          "e": [
+            ":pot:",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Lid on. Heat to medium-low.",
+          "how": "Give it a stir every 5 minutes or so.",
+          "timer": {
+            "min": 27,
+            "label": "Dirty cabbage",
+            "then": "Soft cabbage, no squeak? Turn it off.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s19",
+          "e": [
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Taste it.",
+          "how": "More salt? More heat? You're the boss."
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🥬",
+            "😋"
+          ],
+          "move": "drop",
+          "do": "Big scoops into bowls.",
+          "how": "Tomorrow's lunch is going to be great too."
+        }
+      ]
+    }
+  ]
+}

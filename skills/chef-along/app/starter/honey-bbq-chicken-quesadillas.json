@@ -1,0 +1,330 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Cheesy honey BBQ chicken quesadillas",
+  "kind": "cook",
+  "emoji": "🧀",
+  "color": "#ffb347",
+  "tagline": "Sticky chicken and a lot of melted cheese in a crispy tortilla",
+  "serves": "4 people",
+  "time": "About 25 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://ifyougiveagirlagrill.com/2025/05/30/blackstone-hot-honey-bbq-chicken-quesadillas",
+  "from": "If You Give a Girl a Grill",
+  "need": [
+    {
+      "e": "🍗",
+      "n": "Boneless, skinless chicken thighs",
+      "a": "1 lb, about 5"
+    },
+    {
+      "e": "🫓",
+      "n": "Big flour tortillas, burrito size",
+      "a": "4"
+    },
+    {
+      "e": "🧀",
+      "n": "Shredded cheese, cheddar or a mix",
+      "a": "6 big handfuls"
+    },
+    {
+      "e": "🥫",
+      "n": "BBQ sauce",
+      "a": "a shot glass, plus more to drizzle"
+    },
+    {
+      "e": "🍯",
+      "n": "Hot honey",
+      "a": "2 soup spoons, plus more to drizzle"
+    },
+    {
+      "e": ":spice:",
+      "n": "BBQ rub",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a pinch of each"
+    },
+    {
+      "e": "🫒",
+      "n": "Cooking oil",
+      "a": "a drizzle"
+    },
+    {
+      "e": "🌿",
+      "n": "Cilantro (optional)",
+      "a": "a handful"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Sour cream",
+      "a": "a few spoonfuls, to dip"
+    },
+    {
+      "e": "🌡️",
+      "n": "Meat thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Get ready",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🍗",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the chicken into small pieces.",
+          "how": "About the size of a grape. Small pieces means sticky edges in every bite."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍗",
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Toss it with BBQ rub, salt and pepper.",
+          "how": "1 soup spoon of rub. Then wash your hands, the knife and the board."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop a handful of cilantro.",
+          "how": "On a clean board. Not a cilantro person? Skip it."
+        }
+      ]
+    },
+    {
+      "name": "Chicken",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat a drizzle of oil in a big pan.",
+          "how": "Medium-high."
+        },
+        {
+          "id": "chicken",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Chicken in, one layer.",
+          "how": "Stir it a couple of times.",
+          "timer": {
+            "min": 6,
+            "label": "Chicken",
+            "then": "Cut a big piece. No pink? Sauce time.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🌡️",
+            "🍗"
+          ],
+          "move": "bounce",
+          "do": "Check a big piece for 165°F.",
+          "how": "No pink in the middle. Not there? 2 more minutes."
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🥫",
+            "🍯"
+          ],
+          "move": "pour",
+          "do": "Add the BBQ sauce and hot honey.",
+          "how": "A shot glass of sauce, 2 soup spoons of honey. Plain honey works too."
+        },
+        {
+          "id": "sticky",
+          "e": [
+            "🍗",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir until it's sticky.",
+          "how": "It should cling to the chicken like it means it.",
+          "timer": {
+            "min": 2,
+            "label": "Sticky chicken",
+            "then": "Shiny and thick? Take it out of the pan.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🍗",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Scoop the chicken into a bowl.",
+          "how": "Try one piece. For science."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🍳",
+            "🧻"
+          ],
+          "move": "shake",
+          "do": "Wipe out the pan.",
+          "how": "Leftover sauce burns, and then your tortilla tastes like a campfire."
+        }
+      ]
+    },
+    {
+      "name": "Fill",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s11",
+          "e": [
+            "🫓",
+            "🧀"
+          ],
+          "move": "shake",
+          "do": "Cheese on half of each tortilla.",
+          "how": "A big handful each. Cheese is the glue."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🍗",
+            "🫓"
+          ],
+          "move": "drop",
+          "do": "Chicken over the cheese.",
+          "how": "Split it between the 4."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🥫",
+            "🌿"
+          ],
+          "move": "pour",
+          "do": "Drizzle more sauce. Add cilantro.",
+          "how": "A thin zigzag. Too much and it slides out the side."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🧀",
+            "🫓"
+          ],
+          "move": "shake",
+          "do": "More cheese, then fold them over.",
+          "how": "Half a handful each. Press down with your palm."
+        }
+      ]
+    },
+    {
+      "name": "Crisp",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "A little oil in the pan, medium-low.",
+          "how": "Low and slow gives the cheese time to melt before the outside burns."
+        },
+        {
+          "id": "one",
+          "e": [
+            "🫓",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Lay in 2 quesadillas.",
+          "how": "Folded sides together in the middle.",
+          "timer": {
+            "min": 2,
+            "label": "Side one",
+            "then": "Golden underneath? Flip them.",
+            "wait": true
+          }
+        },
+        {
+          "id": "two",
+          "e": [
+            "🫓",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip them.",
+          "how": "Flip toward the folded side so the filling stays home.",
+          "timer": {
+            "min": 2,
+            "label": "Side two",
+            "then": "Crisp and melty? Onto the board.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🫓",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Cook the other 2 the same way.",
+          "how": "They cook faster now, since the pan is hot.",
+          "canTime": "Second pair"
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s19",
+          "e": [
+            "🫓",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Rest a minute, then cut into wedges.",
+          "how": "Cut too soon and the cheese runs for it."
+        },
+        {
+          "id": "s20",
+          "e": [
+            ":yogurt:",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Dip in sour cream.",
+          "how": "A last zigzag of honey is allowed."
+        }
+      ]
+    }
+  ]
+}

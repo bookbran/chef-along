@@ -1,0 +1,387 @@
+{
+  "tags": [
+    "dessert"
+  ],
+  "name": "Lemon-blueberry magic pudding cake",
+  "kind": "bake",
+  "emoji": "🍋",
+  "color": "#ffe34d",
+  "tagline": "One batter goes in, and cake on top of pudding comes out",
+  "serves": "6 people",
+  "time": "About 1¼ hours",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://domesticdreamboat.com/blueberry-lemon-pudding-cake",
+  "from": "Domestic Dreamboat",
+  "need": [
+    {
+      "e": "🥚",
+      "n": "Large eggs",
+      "a": "3"
+    },
+    {
+      "e": "🍋",
+      "n": "Lemon",
+      "a": "1 or 2, for 1 tsp zest and ¼ cup juice"
+    },
+    {
+      "e": "🧈",
+      "n": "Unsalted butter",
+      "a": "1 tbsp, plus a little for the dish"
+    },
+    {
+      "e": ":vanilla:",
+      "n": "Vanilla",
+      "a": "1 tsp"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "150 g"
+    },
+    {
+      "e": ":flour:",
+      "n": "All-purpose flour",
+      "a": "60 g"
+    },
+    {
+      "e": "🧂",
+      "n": "Kosher salt",
+      "a": "½ tsp"
+    },
+    {
+      "e": "🥛",
+      "n": "Milk",
+      "a": "1½ cups"
+    },
+    {
+      "e": "🫐",
+      "n": "Blueberries, fresh or frozen",
+      "a": "150 g"
+    },
+    {
+      "e": ":dish:",
+      "n": "9 inch square baking dish",
+      "a": ""
+    },
+    {
+      "e": ":dish:",
+      "n": "Roasting pan the dish fits inside",
+      "a": ""
+    },
+    {
+      "e": ":scale:",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": ":mixer:",
+      "n": "Hand mixer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#a9c1ff",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":dish:",
+            "💧"
+          ],
+          "move": "pour",
+          "do": "Fill a roasting pan 2 inches deep.",
+          "how": "Water, on the lower middle rack. Check that your dish fits without spilling."
+        },
+        {
+          "id": "s2",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 350°F.",
+          "how": "The water heats up along with it."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🧈",
+            ":dish:"
+          ],
+          "move": "shake",
+          "do": "Butter the 9 inch dish.",
+          "how": "A thin layer. The sides too."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🧈",
+            "🔥"
+          ],
+          "move": "steam",
+          "do": "Melt the butter.",
+          "how": "15 seconds in the microwave.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Yolks",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s5",
+          "e": [
+            "🥚",
+            "🥣",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Split 3 eggs, yolks and whites.",
+          "how": "Yolks in a big bowl, whites in a clean, dry one. One drop of yolk stops them fluffing."
+        },
+        {
+          "id": "s6",
+          "e": [
+            "🍋",
+            ":zester:"
+          ],
+          "move": "shake",
+          "do": "Zest the lemon over the yolks.",
+          "how": "Yellow part only.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tsp"
+          }
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🍋",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Squeeze in the lemon juice.",
+          "how": "Pick out the seeds.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "¼ cup",
+            "also": "60 ml",
+            "cups": 0.25
+          }
+        },
+        {
+          "id": "s8",
+          "e": [
+            ":vanilla:",
+            "🧈"
+          ],
+          "move": "stir",
+          "do": "Add vanilla and melted butter. Whisk.",
+          "how": "Smooth and very yellow.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1 tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Batter",
+      "color": "#ffd9b8",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            ":sugar:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh the sugar into a third bowl.",
+          "how": "Medium.",
+          "measure": {
+            "tool": "scale",
+            "amount": "150 g",
+            "also": "¾ cup"
+          }
+        },
+        {
+          "id": "s10",
+          "e": [
+            ":flour:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Zero it. Weigh in the flour.",
+          "how": "That's a tiny amount of flour. It's right.",
+          "measure": {
+            "tool": "scale",
+            "amount": "60 g",
+            "also": "½ cup"
+          }
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🧂",
+            ":whisk:"
+          ],
+          "move": "shake",
+          "do": "Whisk in the salt.",
+          "how": "Break up any lumps while you're there.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Measure the milk.",
+          "how": "You'll add it in two goes.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1½ cups",
+            "also": "360 ml",
+            "cups": 1.5
+          }
+        },
+        {
+          "id": "s13",
+          "e": [
+            ":flour:",
+            "🥛"
+          ],
+          "move": "stir",
+          "do": "Half the flour in, then half the milk.",
+          "how": "Whisk after each one."
+        },
+        {
+          "id": "s14",
+          "e": [
+            ":flour:",
+            "🥛"
+          ],
+          "move": "stir",
+          "do": "Now the other halves.",
+          "how": "It's thin like pancake batter for ants. That's correct."
+        }
+      ]
+    },
+    {
+      "name": "Fluff",
+      "color": "#e3d4ff",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🥚",
+            ":mixer:"
+          ],
+          "move": "stir",
+          "do": "Whip the egg whites until they're stiff.",
+          "how": "Slow until foamy, then fast for about 2 minutes. Lift the beaters. Do the peaks stand up?"
+        },
+        {
+          "id": "s16",
+          "e": [
+            "☁️",
+            "🥣"
+          ],
+          "move": "stir",
+          "do": "Fold the whites into the batter.",
+          "how": "Big slow scoops from the bottom. Stop when the white streaks are gone."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🫐"
+          ],
+          "move": "drop",
+          "do": "Weigh the blueberries and stir them in.",
+          "how": "They sink. They're supposed to.",
+          "measure": {
+            "tool": "scale",
+            "amount": "150 g",
+            "also": "1 cup"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "s18",
+          "e": [
+            "🥣",
+            ":dish:"
+          ],
+          "move": "pour",
+          "do": "Pour it into the dish.",
+          "how": "Get every bit of fluff."
+        },
+        {
+          "id": "bake",
+          "e": [
+            ":dish:",
+            "💧"
+          ],
+          "move": "drop",
+          "do": "Set the dish into the hot water.",
+          "how": "Pull the rack out first. Lower it slowly, with mitts on.",
+          "timer": {
+            "min": 45,
+            "label": "Pudding cake",
+            "then": "Top set and golden? Take it out.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s20",
+          "e": [
+            "🍰",
+            "👀"
+          ],
+          "move": "bounce",
+          "do": "Look at the top.",
+          "how": "Set and lightly golden. A wobble underneath is the pudding."
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🍰"
+          ],
+          "move": "steam",
+          "do": "Let it cool a little.",
+          "how": "The pudding thickens while it waits.",
+          "timer": {
+            "min": 10,
+            "label": "Cooling",
+            "then": "Get the big spoon.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🍰",
+            "🥄"
+          ],
+          "move": "bounce",
+          "do": "Scoop right to the bottom.",
+          "how": "Cake, then pudding, then blueberries. Ta-da."
+        }
+      ]
+    }
+  ]
+}

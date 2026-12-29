@@ -1,0 +1,263 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Creamy cottage cheese basil pasta",
+  "kind": "cook",
+  "emoji": "🌿",
+  "color": "#b8e08a",
+  "tagline": "A silky green sauce from the blender, and nobody will guess it's cottage cheese",
+  "serves": "2 people",
+  "time": "20 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.waitrose.com/ecom/recipe/creamy-cottage-cheese-basil-bucatini",
+  "from": "Katie Bishop at Waitrose",
+  "need": [
+    {
+      "e": "🍝",
+      "n": "Bucatini or spaghetti",
+      "a": "a bundle as thick as 2 thumbs, about 6 oz"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Cottage cheese",
+      "a": "most of a small tub, half a mug heaped"
+    },
+    {
+      "e": "🌿",
+      "n": "Fresh basil",
+      "a": "1 big bunch, about 2 packed handfuls"
+    },
+    {
+      "e": "🧀",
+      "n": "Parmesan",
+      "a": "a chunk the size of a matchbox, plus some for the top"
+    },
+    {
+      "e": "🍋",
+      "n": "Lemon",
+      "a": "1"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "2 soup spoons, plus a drizzle"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic powder",
+      "a": "a small pinch"
+    },
+    {
+      "e": "🌰",
+      "n": "Pine nuts",
+      "a": "a small handful"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a couple of pinches, plus salt for the water"
+    },
+    {
+      "e": ":blender:",
+      "n": "Blender",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Boil",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":yogurt:",
+            "☀️"
+          ],
+          "move": "drop",
+          "do": "Take the cottage cheese out of the fridge.",
+          "how": "Cold sauce cools the pasta down."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "💧",
+            "🍲"
+          ],
+          "move": "steam",
+          "do": "Put a big pot of salty water on to boil.",
+          "how": "A big pinch of salt. More than feels polite."
+        },
+        {
+          "id": "pasta",
+          "e": [
+            "🍝",
+            "🍲"
+          ],
+          "move": "pour",
+          "do": "Pasta into the boiling water.",
+          "how": "Your box has the exact time. Bucatini takes a bit longer than spaghetti.",
+          "timer": {
+            "min": 9,
+            "label": "Pasta",
+            "then": "Bite a strand. A little firm? Save a mug of water.",
+            "wait": true,
+            "meanwhile": [
+              "nuts",
+              "parm",
+              "zest",
+              "cott",
+              "basil",
+              "blend"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toast",
+      "color": "#ffd1a1",
+      "steps": [
+        {
+          "id": "nuts",
+          "e": [
+            "🌰",
+            "🍳"
+          ],
+          "move": "shake",
+          "do": "Toast the pine nuts in a dry pan.",
+          "how": "Shake it and don't walk away. They go from golden to burnt in a blink.",
+          "canTime": "Pine nuts"
+        }
+      ]
+    },
+    {
+      "name": "Blend",
+      "color": "#b8e08a",
+      "steps": [
+        {
+          "id": "parm",
+          "e": [
+            "🧀",
+            ":blender:"
+          ],
+          "move": "chop",
+          "do": "Blend the parmesan into crumbs.",
+          "how": "Cut it into cubes first. It's loud."
+        },
+        {
+          "id": "zest",
+          "e": [
+            "🍋",
+            ":zester:",
+            ":blender:"
+          ],
+          "move": "shake",
+          "do": "Zest half the lemon into the blender.",
+          "how": "Yellow part only."
+        },
+        {
+          "id": "cott",
+          "e": [
+            ":yogurt:",
+            ":blender:"
+          ],
+          "move": "drop",
+          "do": "Add the cottage cheese and oil.",
+          "how": "Half a mug, heaped, and 2 soup spoons."
+        },
+        {
+          "id": "basil",
+          "e": [
+            "🌿",
+            ":blender:"
+          ],
+          "move": "drop",
+          "do": "Add the basil, garlic powder and salt.",
+          "how": "Save a few of the smallest leaves for the top."
+        },
+        {
+          "id": "blend",
+          "e": [
+            ":blender:"
+          ],
+          "move": "stir",
+          "do": "Blend for 2 whole minutes.",
+          "how": "Longer than you'd think. That's how the lumps disappear.",
+          "timer": {
+            "min": 2,
+            "label": "Sauce",
+            "then": "Silky, no lumps? Taste it.",
+            "wait": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Toss",
+      "color": "#a9e0c9",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🍝",
+            ":colander:",
+            "☕"
+          ],
+          "move": "pour",
+          "do": "Save a mug of pasta water. Drain the rest.",
+          "how": "Set the mug by the sink before you start pouring.",
+          "needs": "pasta"
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🌿",
+            "🍝"
+          ],
+          "move": "pour",
+          "do": "Pasta back in the pot. Sauce over it.",
+          "how": "Heat off, so the sauce stays smooth."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "💧",
+            "🍝"
+          ],
+          "move": "stir",
+          "do": "Toss in splashes of pasta water.",
+          "how": "Stop when the sauce hugs every strand."
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s13",
+          "e": [
+            "🌰",
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Pine nuts, basil leaves, more parmesan.",
+          "how": "Black pepper and a drizzle of oil too."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🍝",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Twirl and eat.",
+          "how": "Wait a bite before you tell anyone what's in it."
+        }
+      ]
+    }
+  ]
+}

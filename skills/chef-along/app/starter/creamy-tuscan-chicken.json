@@ -1,0 +1,313 @@
+{
+  "tags": [
+    "dinner"
+  ],
+  "name": "Creamy Tuscan chicken",
+  "kind": "cook",
+  "emoji": "🍗",
+  "color": "#ffb3a1",
+  "tagline": "Sun-dried tomatoes, spinach and cream, the dish at the top of NYT Cooking's 2026 list",
+  "serves": "4 people",
+  "time": "About 30 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://thebigmansworld.com/tuscan-chicken",
+  "from": "The Big Man's World",
+  "need": [
+    {
+      "e": "🍗",
+      "n": "Small boneless, skinless chicken breasts",
+      "a": "4"
+    },
+    {
+      "e": "🍅",
+      "n": "Sun-dried tomatoes in oil",
+      "a": "a big handful"
+    },
+    {
+      "e": "🌿",
+      "n": "Baby spinach",
+      "a": "2 big handfuls"
+    },
+    {
+      "e": "🧀",
+      "n": "Parmesan, freshly grated",
+      "a": "a big handful"
+    },
+    {
+      "e": "🥛",
+      "n": "Heavy cream",
+      "a": "not quite half a mug"
+    },
+    {
+      "e": "🥛",
+      "n": "Half and half, or whole milk",
+      "a": "not quite half a mug"
+    },
+    {
+      "e": "🍲",
+      "n": "Chicken broth",
+      "a": "half a mug, heaped"
+    },
+    {
+      "e": ":flour:",
+      "n": "Flour",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🌿",
+      "n": "Italian seasoning",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🫒",
+      "n": "Olive oil",
+      "a": "2 soup spoons"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "2 pinches of each"
+    },
+    {
+      "e": "🍞",
+      "n": "Crusty bread or pasta",
+      "a": "enough for 4"
+    },
+    {
+      "e": "🌡️",
+      "n": "Meat thermometer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Get ready",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🧀",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Grate a big handful of parmesan.",
+          "how": "From a block. The kind in a can stays grainy."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🍅",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the sun-dried tomatoes.",
+          "how": "Drain them first. Bite size."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🍗",
+            "🤜"
+          ],
+          "move": "squeeze",
+          "do": "Pound the chicken flat.",
+          "how": "Under plastic wrap, about as thick as your thumb. A rolling pin works."
+        },
+        {
+          "id": "s4",
+          "e": [
+            "🍗",
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Salt and pepper both sides.",
+          "how": "2 pinches of each in total."
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":flour:",
+            "🍗"
+          ],
+          "move": "shake",
+          "do": "Dust the chicken with flour.",
+          "how": "Shake off the extra. Then wash your hands and the counter."
+        }
+      ]
+    },
+    {
+      "name": "Sear",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s6",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in a big pan.",
+          "how": "Medium. 2 soup spoons."
+        },
+        {
+          "id": "one",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Chicken in.",
+          "how": "Leave it alone and let it go golden.",
+          "timer": {
+            "min": 4,
+            "label": "Chicken",
+            "then": "Golden? Flip it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "two",
+          "e": [
+            "🍗",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip it.",
+          "how": "It finishes later in the sauce, so golden is enough.",
+          "timer": {
+            "min": 3,
+            "label": "Side two",
+            "then": "Golden? Onto a plate.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🍗",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Lift it onto a plate.",
+          "how": "Leave all the brown bits in the pan. They're flavor."
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#fff0c2",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🍲",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in the broth.",
+          "how": "Scrape up the brown bits as it bubbles."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🥛",
+            "🍳"
+          ],
+          "move": "pour",
+          "do": "Pour in the cream and half and half.",
+          "how": "Bring it to a gentle bubble."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🌿",
+            "🧀"
+          ],
+          "move": "stir",
+          "do": "Stir in Italian seasoning and parmesan.",
+          "how": "Rain the cheese in slowly so it melts smooth."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🌿",
+            "🍳"
+          ],
+          "move": "stir",
+          "do": "Stir in the spinach, a handful at a time.",
+          "how": "It looks like far too much, and then it disappears."
+        }
+      ]
+    },
+    {
+      "name": "Simmer",
+      "color": "#ffb3a1",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "🍗",
+            "🍅"
+          ],
+          "move": "drop",
+          "do": "Chicken and tomatoes into the sauce.",
+          "how": "Pour in the juice from the plate too."
+        },
+        {
+          "id": "simmer",
+          "e": [
+            "🍳",
+            "⏲️"
+          ],
+          "move": "steam",
+          "do": "Simmer on low.",
+          "how": "The sauce thickens while the chicken finishes.",
+          "timer": {
+            "min": 6,
+            "label": "Tuscan chicken",
+            "then": "Check the thickest one for 165°F.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🌡️",
+            "🍗"
+          ],
+          "move": "bounce",
+          "do": "Check the thickest piece for 165°F.",
+          "how": "Not there? 2 more minutes, then look again."
+        }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#ffc98a",
+      "steps": [
+        {
+          "id": "s17",
+          "e": [
+            "🍗",
+            "🍽️"
+          ],
+          "move": "pour",
+          "do": "Chicken on plates, sauce over the top.",
+          "how": "A lot of sauce. Nobody ever complained about extra."
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🍞",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Mop it up with bread.",
+          "how": "Pasta works too. So does a spoon."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "tags": [
+    "dessert"
+  ],
+  "name": "Yellow cake with chocolate frosting",
+  "kind": "bake",
+  "emoji": "🎂",
+  "color": "#ffd84d",
+  "tagline": "The birthday cake you remember, and one of Google's top 10 viral recipes of 2026",
+  "serves": "12 to 16 slices",
+  "time": "About 3 hours, with cooling",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.tasteofhome.com/recipes/layered-yellow-cake-with-chocolate-buttercream/",
+  "from": "Taste of Home",
+  "need": [
+    {
+      "e": "🧈",
+      "n": "Butter, soft, for the cake",
+      "a": "150 g"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "350 g"
+    },
+    {
+      "e": "🥚",
+      "n": "Large eggs, room temperature",
+      "a": "2"
+    },
+    {
+      "e": ":vanilla:",
+      "n": "Vanilla",
+      "a": "3 tsp"
+    },
+    {
+      "e": ":flour:",
+      "n": "All-purpose flour",
+      "a": "300 g, plus a little for the pans"
+    },
+    {
+      "e": ":baking-powder:",
+      "n": "Baking powder",
+      "a": "2½ tsp"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "½ tsp plus ⅛ tsp"
+    },
+    {
+      "e": "🥛",
+      "n": "Milk",
+      "a": "1¼ cups plus ⅓ cup"
+    },
+    {
+      "e": "🧈",
+      "n": "Butter, soft, for the frosting",
+      "a": "454 g, plus a little for the pans"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Powdered sugar",
+      "a": "450 g"
+    },
+    {
+      "e": "🍫",
+      "n": "Dutch-process cocoa",
+      "a": "45 g"
+    },
+    {
+      "e": ":cake-pan:",
+      "n": "9 inch round cake pans",
+      "a": "2"
+    },
+    {
+      "e": ":scale:",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": ":mixer:",
+      "n": "Hand mixer or stand mixer",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Set up",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "soft",
+          "e": [
+            "🧈",
+            "☀️"
+          ],
+          "move": "drop",
+          "do": "Take the butter out to get soft.",
+          "how": "A finger should leave a dent. Take the eggs out too.",
+          "timer": {
+            "min": 45,
+            "label": "Soft butter",
+            "then": "Press it. A dent? You're ready to start.",
+            "wait": true,
+            "meanwhile": [
+              "pans"
+            ]
+          }
+        },
+        {
+          "id": "pans",
+          "e": [
+            "🧈",
+            ":cake-pan:"
+          ],
+          "move": "shake",
+          "do": "Butter and flour two 9 inch pans.",
+          "how": "Tap out the extra flour. A circle of parchment is extra insurance."
+        },
+        {
+          "id": "s3",
+          "e": [
+            ":oven:"
+          ],
+          "move": "sizzle",
+          "do": "Turn the oven to 350°F.",
+          "how": "Rack in the middle."
+        }
+      ]
+    },
+    {
+      "name": "Batter",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s4",
+          "e": [
+            "🧈",
+            ":scale:"
+          ],
+          "move": "drop",
+          "do": "Weigh the soft butter for the cake.",
+          "how": "Into your mixing bowl.",
+          "needs": "soft",
+          "measure": {
+            "tool": "scale",
+            "amount": "150 g",
+            "also": "⅔ cup"
+          }
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":sugar:"
+          ],
+          "move": "pour",
+          "do": "Zero it. Weigh in the sugar.",
+          "how": "Same bowl.",
+          "measure": {
+            "tool": "scale",
+            "amount": "350 g",
+            "also": "1¾ cups"
+          }
+        },
+        {
+          "id": "cream",
+          "e": [
+            "🧈",
+            ":sugar:",
+            ":mixer:"
+          ],
+          "move": "stir",
+          "do": "Beat until it's pale and fluffy.",
+          "how": "Stop once to scrape the bowl. This is where a tall cake begins.",
+          "timer": {
+            "min": 5,
+            "label": "Butter and sugar",
+            "then": "Pale and fluffy? Eggs next.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🥚",
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Beat in 2 eggs, one at a time.",
+          "how": "Let the first one disappear before the second goes in."
+        },
+        {
+          "id": "s8",
+          "e": [
+            ":vanilla:"
+          ],
+          "move": "pour",
+          "do": "Beat in the vanilla.",
+          "how": "Now it smells like a birthday.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1½ tsp"
+          }
+        },
+        {
+          "id": "s9",
+          "e": [
+            ":flour:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour into a second bowl.",
+          "how": "Spoon it in slowly near the end.",
+          "measure": {
+            "tool": "scale",
+            "amount": "300 g",
+            "also": "2½ cups"
+          }
+        },
+        {
+          "id": "s10",
+          "e": [
+            ":baking-powder:"
+          ],
+          "move": "shake",
+          "do": "Add the baking powder.",
+          "how": "Level spoons.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "2½ tsp"
+          }
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🧂",
+            "🥣"
+          ],
+          "move": "shake",
+          "do": "Add the salt and whisk.",
+          "how": "10 seconds, to spread the powder around.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Measure out the milk.",
+          "how": "Eyes level with the line.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "1¼ cups",
+            "also": "300 ml",
+            "cups": 1.25
+          }
+        },
+        {
+          "id": "s13",
+          "e": [
+            ":flour:",
+            "🥛",
+            ":mixer:"
+          ],
+          "move": "stir",
+          "do": "Beat in flour and milk, taking turns.",
+          "how": "Some flour, some milk, some flour. Start and end with flour."
+        }
+      ]
+    },
+    {
+      "name": "Bake",
+      "color": "#ff9f6e",
+      "steps": [
+        {
+          "id": "s14",
+          "e": [
+            "🥣",
+            ":cake-pan:"
+          ],
+          "move": "pour",
+          "do": "Split the batter between the pans.",
+          "how": "Weigh them if you want layers that match."
+        },
+        {
+          "id": "bake",
+          "e": [
+            ":cake-pan:",
+            ":oven:"
+          ],
+          "move": "steam",
+          "do": "Both pans into the oven.",
+          "how": "Side by side with a gap between them.",
+          "timer": {
+            "min": 26,
+            "label": "Cake layers",
+            "then": "Toothpick in the middle. Clean? They're done.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🍰",
+            "🥢"
+          ],
+          "move": "bounce",
+          "do": "Poke both with a toothpick.",
+          "how": "Clean pick, springy top. Otherwise 3 more minutes."
+        },
+        {
+          "id": "sit",
+          "e": [
+            "🍰"
+          ],
+          "move": "steam",
+          "do": "Let them sit in the pans.",
+          "how": "They're fragile right now.",
+          "timer": {
+            "min": 10,
+            "label": "In the pans",
+            "then": "Flip them out onto a rack.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s18",
+          "e": [
+            "🍰",
+            ":rack:"
+          ],
+          "move": "flip",
+          "do": "Flip them out onto a rack.",
+          "how": "Run a knife around the edge first."
+        },
+        {
+          "id": "cool",
+          "e": [
+            "🍰",
+            "❄️"
+          ],
+          "move": "steam",
+          "do": "Cool them all the way.",
+          "how": "Frosting slides right off warm cake.",
+          "timer": {
+            "min": 60,
+            "label": "Cooling cake",
+            "then": "Cool to the touch? Time to frost.",
+            "wait": true,
+            "meanwhile": [
+              "fbutter",
+              "fsugar",
+              "fcocoa",
+              "fbeat",
+              "fvan",
+              "fmilk",
+              "fluff"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Frosting",
+      "color": "#c69c7b",
+      "steps": [
+        {
+          "id": "fbutter",
+          "e": [
+            "🧈",
+            ":scale:"
+          ],
+          "move": "drop",
+          "do": "Weigh the butter for the frosting.",
+          "how": "Yes, that much. It's a birthday.",
+          "measure": {
+            "tool": "scale",
+            "amount": "454 g",
+            "also": "4 sticks"
+          }
+        },
+        {
+          "id": "fsugar",
+          "e": [
+            ":sugar:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh the powdered sugar.",
+          "how": "Sift it if it's lumpy.",
+          "measure": {
+            "tool": "scale",
+            "amount": "450 g",
+            "also": "4 cups"
+          }
+        },
+        {
+          "id": "fcocoa",
+          "e": [
+            "🍫",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh in the cocoa.",
+          "how": "Same bowl as the sugar.",
+          "measure": {
+            "tool": "scale",
+            "amount": "45 g",
+            "also": "½ cup"
+          }
+        },
+        {
+          "id": "fbeat",
+          "e": [
+            "🧈",
+            "🍫",
+            ":mixer:"
+          ],
+          "move": "stir",
+          "do": "Beat the butter, then add the sugar.",
+          "how": "A big spoonful at a time on low, or you'll look like a ghost."
+        },
+        {
+          "id": "fvan",
+          "e": [
+            ":vanilla:",
+            "🧂"
+          ],
+          "move": "pour",
+          "do": "Beat in the vanilla and salt.",
+          "how": "1½ tsp of vanilla and a tiny ⅛ tsp of salt.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "1½ tsp",
+            "also": "plus ⅛ tsp salt"
+          }
+        },
+        {
+          "id": "fmilk",
+          "e": [
+            "🥛"
+          ],
+          "move": "pour",
+          "do": "Add the milk.",
+          "how": "Drizzle it in with the mixer going.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "⅓ cup",
+            "also": "80 ml",
+            "cups": 0.33
+          }
+        },
+        {
+          "id": "fluff",
+          "e": [
+            "🍫",
+            ":mixer:"
+          ],
+          "move": "stir",
+          "do": "Beat until it's light and fluffy.",
+          "how": "It goes from brown paste to chocolate cloud.",
+          "timer": {
+            "min": 5,
+            "label": "Frosting",
+            "then": "Fluffy and light? Stop."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stack",
+      "color": "#ffd84d",
+      "steps": [
+        {
+          "id": "s27",
+          "e": [
+            "🍰",
+            "🍽️"
+          ],
+          "move": "drop",
+          "do": "Set one layer on a plate.",
+          "how": "Flat side up.",
+          "needs": "cool"
+        },
+        {
+          "id": "s28",
+          "e": [
+            "🍫",
+            "🍰"
+          ],
+          "move": "shake",
+          "do": "Spread frosting on top.",
+          "how": "About as thick as your finger, right to the edge."
+        },
+        {
+          "id": "s29",
+          "e": [
+            "🍰",
+            "🍰"
+          ],
+          "move": "drop",
+          "do": "Set the second layer on top.",
+          "how": "Get down at eye level and check that it's straight."
+        },
+        {
+          "id": "s30",
+          "e": [
+            "🍫",
+            "🎂"
+          ],
+          "move": "shake",
+          "do": "Frost the top and sides.",
+          "how": "Swoops hide everything. Go big on swoops."
+        },
+        {
+          "id": "s31",
+          "e": [
+            "🎂",
+            "😋"
+          ],
+          "move": "chop",
+          "do": "Cut a slice.",
+          "how": "Wipe the knife between cuts if you're showing off."
+        }
+      ]
+    }
+  ]
+}

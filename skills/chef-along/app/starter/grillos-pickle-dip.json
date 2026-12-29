@@ -1,0 +1,279 @@
+{
+  "tags": [
+    "snacks",
+    "sides"
+  ],
+  "name": "Grillo's-style pickle dip",
+  "kind": "cook",
+  "emoji": "🥒",
+  "color": "#b9dd6b",
+  "tagline": "Cold crunchy pickles, ranch and cheese, served right in the pickle tub",
+  "serves": "10 people at a party",
+  "time": "15 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.allrecipes.com/tiktok-grillos-pickle-dip-11908660",
+  "from": "Allrecipes",
+  "need": [
+    {
+      "e": "🥒",
+      "n": "Grillo's pickles, or any cold crunchy dills",
+      "a": "1 quart tub"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Plain Greek yogurt",
+      "a": "a full mug and a bit"
+    },
+    {
+      "e": "🧀",
+      "n": "Whipped cream cheese",
+      "a": "1 tub, 8 oz"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Sour cream",
+      "a": "not quite half a mug"
+    },
+    {
+      "e": "🧀",
+      "n": "Shredded cheddar",
+      "a": "2 big handfuls"
+    },
+    {
+      "e": "🌿",
+      "n": "Ranch seasoning",
+      "a": "1 packet"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "5"
+    },
+    {
+      "e": "🌶️",
+      "n": "Jalapeño",
+      "a": "1"
+    },
+    {
+      "e": "🥓",
+      "n": "Bacon bits",
+      "a": "a handful"
+    },
+    {
+      "e": "🔥",
+      "n": "Hot sauce",
+      "a": "a few shakes"
+    },
+    {
+      "e": "🔴",
+      "n": "Chili flakes",
+      "a": "a pinch"
+    },
+    {
+      "e": "🥔",
+      "n": "Ridged chips or butter crackers",
+      "a": "a big bag"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Chop",
+      "color": "#c5e063",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🥒",
+            "🫙"
+          ],
+          "move": "pour",
+          "do": "Drain the pickles. Save the juice.",
+          "how": "You'll want a splash of it later. Keep the tub too."
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the pickles small.",
+          "how": "About the size of a pea, so they fit on a chip."
+        },
+        {
+          "id": "s3",
+          "e": [
+            "🥒",
+            "🧻"
+          ],
+          "move": "squeeze",
+          "do": "Pat them dry with a towel.",
+          "how": "Wet pickles make soup. We're making dip."
+        },
+        {
+          "id": "s4",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 5 green onions thin.",
+          "how": "White and green parts both go in."
+        },
+        {
+          "id": "s5",
+          "e": [
+            "🌶️",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the jalapeño tiny.",
+          "how": "Scoop out the seeds for less heat. Wash your hands before touching your eyes."
+        }
+      ]
+    },
+    {
+      "name": "Creamy",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s6",
+          "e": [
+            "🧀",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Cream cheese into your biggest bowl.",
+          "how": "Whipped is soft already, so there's no waiting around."
+        },
+        {
+          "id": "s7",
+          "e": [
+            ":yogurt:",
+            "🥛"
+          ],
+          "move": "drop",
+          "do": "Add the yogurt and sour cream.",
+          "how": "A full mug and a bit of yogurt, not quite half a mug of sour cream."
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🌿"
+          ],
+          "move": "shake",
+          "do": "Shake in the ranch packet.",
+          "how": "The whole thing."
+        },
+        {
+          "id": "s9",
+          "e": [
+            "🥣",
+            "🥄"
+          ],
+          "move": "stir",
+          "do": "Stir until it's smooth.",
+          "how": "No white lumps of cream cheese hiding at the bottom."
+        }
+      ]
+    },
+    {
+      "name": "Mix",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s10",
+          "e": [
+            "🥒",
+            ":green-onion:",
+            "🌶️"
+          ],
+          "move": "drop",
+          "do": "Add pickles, onions and jalapeño.",
+          "how": "Look at all that green."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🧀",
+            "🥓"
+          ],
+          "move": "drop",
+          "do": "Add cheddar and bacon bits.",
+          "how": "2 big handfuls of cheese, 1 of bacon."
+        },
+        {
+          "id": "s12",
+          "e": [
+            "🫙",
+            "🥄"
+          ],
+          "move": "pour",
+          "do": "Add a splash of pickle juice.",
+          "how": "1 or 2 soup spoons. Stop when it still holds on to a chip."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🌶️",
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Hot sauce and chili flakes.",
+          "how": "A few shakes and a pinch. Taste as you go."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🥣",
+            ":spatula:"
+          ],
+          "move": "stir",
+          "do": "Fold it all together.",
+          "how": "Then taste it on a chip, because the chip is salty too."
+        }
+      ]
+    },
+    {
+      "name": "Serve",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s15",
+          "e": [
+            "🥣",
+            "🫙"
+          ],
+          "move": "drop",
+          "do": "Spoon it back into the pickle tub.",
+          "how": "Rinse and dry the tub first. The rest can stay in the bowl."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "❄️"
+          ],
+          "move": "steam",
+          "do": "Chill it if you have the time.",
+          "how": "An hour makes it taste even better. Hungry now? Skip it.",
+          "timer": {
+            "min": 60,
+            "label": "Pickle dip",
+            "then": "Give it a stir and get the chips."
+          }
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🥔",
+            "🥒"
+          ],
+          "move": "bounce",
+          "do": "Put out the chips and stand back.",
+          "how": "Take your scoop first."
+        }
+      ]
+    }
+  ]
+}

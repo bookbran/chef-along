@@ -1,0 +1,410 @@
+{
+  "tags": [
+    "snacks",
+    "sides"
+  ],
+  "name": "Crispy green onion pancakes",
+  "kind": "cook",
+  "emoji": "🧅",
+  "color": "#b5e08a",
+  "tagline": "Flaky, chewy, crackly pancakes, and all it takes is flour, water and a bit of rolling",
+  "serves": "6 pancakes",
+  "time": "About 1 hour",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://omnivorescookbook.com/chinese-scallion-pancakes/",
+  "from": "Omnivore's Cookbook",
+  "need": [
+    {
+      "e": ":flour:",
+      "n": "All-purpose flour for the dough",
+      "a": "280 g, plus some for the counter"
+    },
+    {
+      "e": ":flour:",
+      "n": "All-purpose flour for the filling",
+      "a": "45 g"
+    },
+    {
+      "e": "💧",
+      "n": "Boiling water",
+      "a": "½ cup"
+    },
+    {
+      "e": "💧",
+      "n": "Cool water",
+      "a": "¼ cup"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "1¼ tsp"
+    },
+    {
+      "e": "🥜",
+      "n": "Peanut or vegetable oil, for the filling",
+      "a": "¼ cup"
+    },
+    {
+      "e": "🫒",
+      "n": "Oil, for frying",
+      "a": "enough to coat the pan each time"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "8"
+    },
+    {
+      "e": ":soy-sauce:",
+      "n": "Soy sauce",
+      "a": "half a shot glass"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Black vinegar or rice vinegar",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": ":sugar:",
+      "n": "Sugar",
+      "a": "a pinch"
+    },
+    {
+      "e": ":scale:",
+      "n": "Kitchen scale",
+      "a": ""
+    },
+    {
+      "e": ":rolling-pin:",
+      "n": "Rolling pin",
+      "a": ""
+    },
+    {
+      "e": "🍳",
+      "n": "9 inch pan with a lid",
+      "a": ""
+    }
+  ],
+  "parts": [
+    {
+      "name": "Dough",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            ":flour:",
+            ":scale:"
+          ],
+          "move": "pour",
+          "do": "Weigh the flour into a big bowl.",
+          "how": "Dough is the one part we measure.",
+          "measure": {
+            "tool": "scale",
+            "amount": "280 g",
+            "also": "2 cups"
+          }
+        },
+        {
+          "id": "s2",
+          "e": [
+            "🧂"
+          ],
+          "move": "shake",
+          "do": "Add the salt.",
+          "how": "Give it a quick stir.",
+          "measure": {
+            "tool": "spoon",
+            "amount": "½ tsp"
+          }
+        },
+        {
+          "id": "s3",
+          "e": [
+            "💧",
+            "🔥"
+          ],
+          "move": "pour",
+          "do": "Drizzle in the boiling water, stirring.",
+          "how": "Chopsticks or a fork. Hot water makes the pancake tender.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "½ cup",
+            "also": "120 ml",
+            "cups": 0.5
+          }
+        },
+        {
+          "id": "s4",
+          "e": [
+            "💧",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Drizzle in the cool water, stirring.",
+          "how": "Stop when you see shaggy flakes.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "¼ cup",
+            "also": "60 ml",
+            "cups": 0.25
+          }
+        },
+        {
+          "id": "s5",
+          "e": [
+            ":dough:",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Knead it into a ball.",
+          "how": "5 minutes. It starts rough and ends up smoother. Dry bits? A few drops of water.",
+          "canTime": "Kneading"
+        },
+        {
+          "id": "rest",
+          "e": [
+            ":covered-bowl:",
+            "😴"
+          ],
+          "move": "drop",
+          "do": "Cover it and let it rest.",
+          "how": "Rested dough rolls out thin without fighting you.",
+          "timer": {
+            "min": 20,
+            "label": "Dough",
+            "then": "Knead it once more until it's smooth.",
+            "wait": true,
+            "meanwhile": [
+              "onions",
+              "paste",
+              "paste2",
+              "dip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filling",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "onions",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 8 green onions thin.",
+          "how": "Split them down the middle first. Tiny pieces won't poke holes in the dough."
+        },
+        {
+          "id": "paste",
+          "e": [
+            ":flour:",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Weigh the filling flour into a cup.",
+          "how": "A small cup or bowl.",
+          "measure": {
+            "tool": "scale",
+            "amount": "45 g",
+            "also": "⅓ cup"
+          }
+        },
+        {
+          "id": "paste2",
+          "e": [
+            "🥜",
+            "🧂"
+          ],
+          "move": "stir",
+          "do": "Stir in the oil and ¾ tsp of salt.",
+          "how": "It turns into a loose paste. This is what makes the layers.",
+          "measure": {
+            "tool": "pitcher",
+            "amount": "¼ cup",
+            "also": "60 ml",
+            "cups": 0.25
+          }
+        },
+        {
+          "id": "dip",
+          "e": [
+            ":soy-sauce:",
+            ":vinegar:"
+          ],
+          "move": "stir",
+          "do": "Mix the dipping sauce.",
+          "how": "Half a shot glass of soy, 1 soup spoon of vinegar, a splash of water, a pinch of sugar."
+        }
+      ]
+    },
+    {
+      "name": "Roll",
+      "color": "#c9b2ff",
+      "steps": [
+        {
+          "id": "s11",
+          "e": [
+            ":dough:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut the dough into 6 pieces.",
+          "how": "Roll them into balls and keep a towel over the ones you aren't using.",
+          "needs": "rest"
+        },
+        {
+          "id": "s12",
+          "e": [
+            ":rolling-pin:",
+            ":dough:"
+          ],
+          "move": "squeeze",
+          "do": "Roll one into a thin rectangle.",
+          "how": "About as big as a sheet of paper folded in half. Flour the counter."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🥄",
+            ":dough:"
+          ],
+          "move": "shake",
+          "do": "Spread on a spoonful of paste.",
+          "how": "1 soup spoon. Leave a clean strip along the top edge."
+        },
+        {
+          "id": "s14",
+          "e": [
+            ":green-onion:"
+          ],
+          "move": "shake",
+          "do": "Sprinkle on green onions.",
+          "how": "About a sixth of the pile."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🌀"
+          ],
+          "move": "squeeze",
+          "do": "Roll it up into a long tube.",
+          "how": "Start from the long side with the onions. Snug, like a sleeping bag."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🐌"
+          ],
+          "move": "squeeze",
+          "do": "Coil the tube into a snail.",
+          "how": "Tuck the tail underneath and press it down gently."
+        },
+        {
+          "id": "s17",
+          "e": [
+            "🌀",
+            ":rolling-pin:"
+          ],
+          "move": "stir",
+          "do": "Do the other 5 the same way.",
+          "how": "By number three you'll be fast."
+        },
+        {
+          "id": "s18",
+          "e": [
+            ":rolling-pin:",
+            "🥞"
+          ],
+          "move": "squeeze",
+          "do": "Roll each snail into a flat circle.",
+          "how": "About as wide as a small plate. If an onion escapes, wave goodbye."
+        }
+      ]
+    },
+    {
+      "name": "Fry",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s19",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Coat the pan with oil. Medium-high.",
+          "how": "A shiny layer all over the bottom."
+        },
+        {
+          "id": "one",
+          "e": [
+            "🥞",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Pancake in. Lid on. Heat to medium.",
+          "how": "Give the pan a swirl so it doesn't stick.",
+          "timer": {
+            "min": 1,
+            "label": "Side one",
+            "then": "Lid off and flip it.",
+            "wait": true
+          }
+        },
+        {
+          "id": "two",
+          "e": [
+            "🥞",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip it. Lid back on.",
+          "how": "The lid cooks the middle while the oil works on the outside.",
+          "timer": {
+            "min": 1,
+            "label": "Side two",
+            "then": "Lid off. Now crisp it up.",
+            "wait": true
+          }
+        },
+        {
+          "id": "s22",
+          "e": [
+            "🥞",
+            "🔥"
+          ],
+          "move": "flip",
+          "do": "Lid off. Press and flip until golden.",
+          "how": "About 3 more minutes. Press with a spatula for more crunch.",
+          "canTime": "Crisping"
+        },
+        {
+          "id": "s23",
+          "e": [
+            "🥞",
+            "🥞"
+          ],
+          "move": "sizzle",
+          "do": "Fry the rest.",
+          "how": "Fresh oil each time. Turn the heat down if they brown too fast."
+        },
+        {
+          "id": "s24",
+          "e": [
+            "🥞",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Cut into wedges and dip.",
+          "how": "Eat them hot. The first one never makes it to the table."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "tags": [
+    "dinner",
+    "sides"
+  ],
+  "name": "Bang bang chicken salad",
+  "kind": "cook",
+  "emoji": "🥗",
+  "color": "#ff9e80",
+  "tagline": "A creamy, sweet and spicy dressing over chicken and every crunchy vegetable you've got",
+  "serves": "4 people",
+  "time": "About 25 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://www.lindsaypleskot.com/bang-bang-chicken-salad/",
+  "from": "Lindsay Pleskot",
+  "need": [
+    {
+      "e": "🍗",
+      "n": "Cooked chicken, like a rotisserie",
+      "a": "2 big handfuls, shredded"
+    },
+    {
+      "e": "🥬",
+      "n": "Mixed greens",
+      "a": "a big bag, about 4 mugs packed"
+    },
+    {
+      "e": "🥒",
+      "n": "Mini cucumbers",
+      "a": "4"
+    },
+    {
+      "e": "🥕",
+      "n": "Carrot",
+      "a": "1"
+    },
+    {
+      "e": "🌿",
+      "n": "Cilantro",
+      "a": "a big handful"
+    },
+    {
+      "e": "🧅",
+      "n": "Pickled red onion",
+      "a": "a small handful"
+    },
+    {
+      "e": ":yogurt:",
+      "n": "Plain Greek yogurt",
+      "a": "2 shot glasses"
+    },
+    {
+      "e": "🥚",
+      "n": "Mayonnaise",
+      "a": "a shot glass"
+    },
+    {
+      "e": ":vinegar:",
+      "n": "Rice vinegar",
+      "a": "1 soup spoon"
+    },
+    {
+      "e": "🌶️",
+      "n": "Sriracha",
+      "a": "a small squirt, then more to taste"
+    },
+    {
+      "e": "🍯",
+      "n": "Honey",
+      "a": "a small squeeze"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt",
+      "a": "a couple of pinches"
+    },
+    {
+      "e": "🍚",
+      "n": "Cold leftover rice (optional)",
+      "a": "a mug"
+    },
+    {
+      "e": "🫒",
+      "n": "Oil, for the rice (optional)",
+      "a": "2 soup spoons"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Crispy rice",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🫒",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Heat the oil in a wide pan.",
+          "how": "Medium-high. No leftover rice? Skip ahead to the dressing."
+        },
+        {
+          "id": "rice",
+          "e": [
+            "🍚",
+            "🍳"
+          ],
+          "move": "squeeze",
+          "do": "Press the cold rice in flat.",
+          "how": "Like a big rice pancake. Then leave it alone.",
+          "timer": {
+            "min": 6,
+            "label": "Crispy rice",
+            "then": "Golden underneath? Flip it in chunks.",
+            "wait": true,
+            "meanwhile": [
+              "yog",
+              "sri",
+              "whisk",
+              "shred",
+              "cukes",
+              "carrot",
+              "cil",
+              "greens"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dressing",
+      "color": "#ffc6b0",
+      "steps": [
+        {
+          "id": "yog",
+          "e": [
+            ":yogurt:",
+            "🥚"
+          ],
+          "move": "drop",
+          "do": "Yogurt and mayo into a bowl.",
+          "how": "2 shot glasses of yogurt, 1 of mayo."
+        },
+        {
+          "id": "sri",
+          "e": [
+            ":vinegar:",
+            "🌶️",
+            "🍯"
+          ],
+          "move": "pour",
+          "do": "Add vinegar, sriracha and honey.",
+          "how": "1 soup spoon, a small squirt, a small squeeze."
+        },
+        {
+          "id": "whisk",
+          "e": [
+            "🥣",
+            ":whisk:"
+          ],
+          "move": "stir",
+          "do": "Add salt and whisk until smooth.",
+          "how": "Taste it. Want more bang? More sriracha."
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "s6",
+          "e": [
+            "🍚",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Flip the rice in chunks.",
+          "how": "Another few minutes, then let it drain on a paper towel.",
+          "needs": "rice",
+          "canTime": "Rice, side two"
+        },
+        {
+          "id": "shred",
+          "e": [
+            "🍗",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Shred the chicken.",
+          "how": "Fingers beat forks. Leave the skin for the cook."
+        },
+        {
+          "id": "cukes",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice the cucumbers into coins.",
+          "how": "Thin ones."
+        },
+        {
+          "id": "carrot",
+          "e": [
+            "🥕",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Grate the carrot.",
+          "how": "The big holes on the grater."
+        },
+        {
+          "id": "cil",
+          "e": [
+            "🌿",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Roughly chop the cilantro.",
+          "how": "Keep some back for the top."
+        },
+        {
+          "id": "greens",
+          "e": [
+            "🥬",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop the greens a little.",
+          "how": "Fork size, so nobody gets dressing on their chin."
+        }
+      ]
+    },
+    {
+      "name": "Build",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s12",
+          "e": [
+            "🥬",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Greens into 4 bowls.",
+          "how": "Or one giant bowl in the middle of the table."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🍗",
+            "🥕",
+            "🥒"
+          ],
+          "move": "drop",
+          "do": "Chicken, carrot and cucumber on top.",
+          "how": "In piles if you want it pretty."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🍚",
+            "🧅"
+          ],
+          "move": "shake",
+          "do": "Crispy rice and pickled onion.",
+          "how": "The rice goes on last so it stays crunchy."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🥣",
+            "🥗"
+          ],
+          "move": "pour",
+          "do": "Drizzle on the dressing.",
+          "how": "Be generous. That's the bang bang."
+        },
+        {
+          "id": "s16",
+          "e": [
+            "🌿",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Cilantro on top. Toss and eat.",
+          "how": "Get a bit of everything on the fork."
+        }
+      ]
+    }
+  ]
+}

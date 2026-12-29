@@ -1,0 +1,253 @@
+{
+  "tags": [
+    "sides"
+  ],
+  "name": "Million dollar cucumber salad",
+  "kind": "cook",
+  "emoji": "🥒",
+  "color": "#a8dc8c",
+  "tagline": "Cold cucumbers with bacon, cheddar and ranch. It costs a lot less than the name says",
+  "serves": "4 people",
+  "time": "15 minutes",
+  "added": "2026-12-28",
+  "viral": "2026",
+  "source": "https://pattietierney.blogspot.com/2026/05/overcoming-my-million-dollar-recipe.html",
+  "from": "Pattie Tierney at Olla-Podrida",
+  "need": [
+    {
+      "e": "🥒",
+      "n": "English cucumbers",
+      "a": "2"
+    },
+    {
+      "e": "🥓",
+      "n": "Bacon",
+      "a": "5 slices"
+    },
+    {
+      "e": "🧀",
+      "n": "Sharp cheddar, shredded",
+      "a": "a big handful"
+    },
+    {
+      "e": "🥛",
+      "n": "Ranch dressing",
+      "a": "not quite half a mug"
+    },
+    {
+      "e": ":green-onion:",
+      "n": "Green onions",
+      "a": "2"
+    },
+    {
+      "e": "🧄",
+      "n": "Garlic powder",
+      "a": "a big pinch"
+    },
+    {
+      "e": "🌿",
+      "n": "Dried dill",
+      "a": "a big pinch"
+    },
+    {
+      "e": ":spice:",
+      "n": "Cayenne",
+      "a": "a tiny pinch"
+    },
+    {
+      "e": "🧂",
+      "n": "Salt and pepper",
+      "a": "a pinch of each"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Bacon",
+      "color": "#ffb7a1",
+      "steps": [
+        {
+          "id": "s1",
+          "e": [
+            "🥓",
+            "🍳"
+          ],
+          "move": "sizzle",
+          "do": "Lay the bacon in a cold pan.",
+          "how": "Then turn it to medium. Starting cold makes it crispier."
+        },
+        {
+          "id": "bacon",
+          "e": [
+            "🥓",
+            "🍳"
+          ],
+          "move": "flip",
+          "do": "Cook it crisp, flipping now and then.",
+          "how": "It keeps crisping after you take it out.",
+          "timer": {
+            "min": 9,
+            "label": "Bacon",
+            "then": "Crisp? Onto a paper towel.",
+            "wait": true,
+            "meanwhile": [
+              "cuke",
+              "dry",
+              "onion",
+              "cheese"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chop",
+      "color": "#a9e0a0",
+      "steps": [
+        {
+          "id": "cuke",
+          "e": [
+            "🥒",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Slice 2 cucumbers into coins.",
+          "how": "About as thick as a pencil. Leave the peel on."
+        },
+        {
+          "id": "dry",
+          "e": [
+            "🥒",
+            "🧻"
+          ],
+          "move": "shake",
+          "do": "Pat them dry with a towel.",
+          "how": "Dry cucumbers hold on to the ranch."
+        },
+        {
+          "id": "onion",
+          "e": [
+            ":green-onion:",
+            "🔪"
+          ],
+          "move": "chop",
+          "do": "Chop 2 green onions.",
+          "how": "White and green parts."
+        },
+        {
+          "id": "cheese",
+          "e": [
+            "🧀",
+            ":grater:"
+          ],
+          "move": "chop",
+          "do": "Shred a big handful of cheddar.",
+          "how": "Sharp, so you can taste it."
+        },
+        {
+          "id": "s7",
+          "e": [
+            "🥓",
+            "🧻"
+          ],
+          "move": "drop",
+          "do": "Bacon onto a paper towel.",
+          "how": "Let it cool until you can touch it.",
+          "needs": "bacon"
+        },
+        {
+          "id": "s8",
+          "e": [
+            "🥓",
+            "🖐️"
+          ],
+          "move": "squeeze",
+          "do": "Crumble the bacon.",
+          "how": "Count your slices. One tends to go missing."
+        }
+      ]
+    },
+    {
+      "name": "Season",
+      "color": "#ffe39a",
+      "steps": [
+        {
+          "id": "s9",
+          "e": [
+            "🥒",
+            "🥣"
+          ],
+          "move": "drop",
+          "do": "Cucumbers into a big bowl.",
+          "how": "Bigger than you think you need."
+        },
+        {
+          "id": "s10",
+          "e": [
+            "🧄",
+            "🌿",
+            ":spice:"
+          ],
+          "move": "shake",
+          "do": "Garlic powder, dill and cayenne.",
+          "how": "A big pinch, a big pinch, a tiny pinch."
+        },
+        {
+          "id": "s11",
+          "e": [
+            "🧂",
+            "🥒"
+          ],
+          "move": "shake",
+          "do": "Salt, pepper and a toss.",
+          "how": "Until all the coins are speckled."
+        }
+      ]
+    },
+    {
+      "name": "Finish",
+      "color": "#ffd166",
+      "steps": [
+        {
+          "id": "s12",
+          "e": [
+            ":green-onion:",
+            "🥓"
+          ],
+          "move": "drop",
+          "do": "Green onions and bacon in.",
+          "how": "Here comes the money."
+        },
+        {
+          "id": "s13",
+          "e": [
+            "🥛",
+            "🥣"
+          ],
+          "move": "pour",
+          "do": "Pour on the ranch and stir.",
+          "how": "Not quite half a mug."
+        },
+        {
+          "id": "s14",
+          "e": [
+            "🧀",
+            "🥣"
+          ],
+          "move": "shake",
+          "do": "Cheddar on top. One last toss.",
+          "how": "Save a pinch for looks."
+        },
+        {
+          "id": "s15",
+          "e": [
+            "🥒",
+            "😋"
+          ],
+          "move": "bounce",
+          "do": "Eat it right away.",
+          "how": "It's crunchiest in the first ten minutes."
+        }
+      ]
+    }
+  ]
+}
