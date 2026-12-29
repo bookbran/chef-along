@@ -14,6 +14,8 @@ We measure cooking and baking differently, too. When you cook, you can be pretty
 
 Baking is chemistry, and nobody should relax around chemistry. If you guess at the flour, you might make twelve blueberry paperweights. So when you bake, we give you grams for your scale, measuring spoons, and a picture of a measuring cup filled to the line.
 
+- **Find recipes fast.** Pick dinner, bread, cookies or recipes under an hour, or type an ingredient, and you'll see what you can make.
+- **Gather your ingredients.** Tap each ingredient as you set it on the counter, and you'll see what's missing before you turn on the stove.
 - **Set timers and keep cooking.** Your timers count along the top while you carry on with the next step. When one rings, you can go back to that pot with one press.
 - **Ask from any step.** Type a question, and you'll read a short answer on the same page. Swap an ingredient, and your agent can rewrite the rest of the recipe to match.
 - **Paste links.** Find recipes on websites, Instagram, TikTok or YouTube, and your agent turns them into small steps.

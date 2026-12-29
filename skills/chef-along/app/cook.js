@@ -2,7 +2,7 @@
 // server.js uses it for the kitchen page, and a shared recipe page (share.js) carries
 // it along, so both cook the same way. It reads and writes nothing by itself.
 ;(function (root) {
-const fresh = kept => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, off: [], ...kept })
+const fresh = kept => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, off: [], got: {}, ...kept })
 const allSteps = r => r.parts.flatMap(p => p.steps)
 const stepOf = (r, id) => allSteps(r).find(s => s.id === id)
 const idsBefore = (r, id) => { const ids = allSteps(r).map(s => s.id), i = ids.indexOf(id); return i < 0 ? [] : ids.slice(0, i) }
@@ -73,7 +73,7 @@ function move(s, b, { find, made }) {
     return true
   }
   const forget = () => {
-    for (const k of ['places', 'done', 'past', 'back']) delete s[k][r.id]
+    for (const k of ['places', 'done', 'past', 'back', 'got']) delete s[k][r.id]
     if (s.at && s.at.recipe === r.id) s.at = null
     s.timers = s.timers.filter(t => t.recipe !== r.id)
     for (const k of Object.keys(s.talk)) if (k.startsWith(r.id + '/')) delete s.talk[k]
@@ -108,6 +108,11 @@ function move(s, b, { find, made }) {
       if (stepOf(r, was) && was !== to && !s.back[r.id]) s.back[r.id] = was
       place(to)
     }
+  } else if (b.op === 'got') { // an ingredient that's out on the counter, or back in the cupboard
+    if (!(r.need || []).some(x => x.n === b.item)) throw new Error('no ingredient called ' + b.item)
+    if (s.places[r.id] === 'done') forget() // getting ready to make it again
+    const g = s.got[r.id] || []
+    s.got[r.id] = g.includes(b.item) ? g.filter(x => x !== b.item) : [...g, b.item]
   } else if (b.op === 'shelf') s.at = null
   else if (b.op === 'over') forget()
   else if (b.op === 'away') { forget(); s.off = [...new Set([...s.off, r.id])] } // not for them, and never deleted
