@@ -122,7 +122,7 @@
           "how": "Medium-high."
         },
         {
-          "id": "chicken",
+          "pans": true, "id": "chicken",
           "e": [
             "🍗",
             "🍳"
@@ -131,7 +131,7 @@
           "do": "Chicken in, one layer.",
           "how": "Stir it a couple of times.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "same",
             "label": "Chicken",
             "then": "Cut a big piece. No pink? Sauce time.",
             "wait": true
@@ -167,7 +167,7 @@
           "do": "Stir until it's sticky.",
           "how": "It should cling to the chicken like it means it.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "some",
             "label": "Sticky chicken",
             "then": "Shiny and thick? Take it out of the pan.",
             "wait": true
@@ -265,7 +265,7 @@
           "same": true, "do": "Lay in 2 quesadillas.",
           "how": "Folded sides together in the middle.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Side one",
             "then": "Golden underneath? Flip them.",
             "wait": true
@@ -281,7 +281,7 @@
           "do": "Flip them.",
           "how": "Flip toward the folded side so the filling stays home.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Side two",
             "then": "Crisp and melty? Onto the board.",
             "wait": true

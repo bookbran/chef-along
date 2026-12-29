@@ -21,7 +21,7 @@ const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined
 const KEEP = {
   recipe: ['name', 'kind', 'emoji', 'color', 'tagline', 'serves', 'time'],
   need: ['e', 'n', 'a', 'same'],
-  step: ['id', 'e', 'move', 'do', 'how', 'timer', 'canTime', 'measure', 'needs', 'same']
+  step: ['id', 'e', 'move', 'do', 'how', 'timer', 'canTime', 'measure', 'needs', 'same', 'pans']
 }
 const linked = r => /^https?:\/\//.test(r.source || '')
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -54,7 +54,7 @@ function build(r, address, photo) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:${photo ? " 'self'" : ''}; base-uri 'none'; form-action 'none'">`)
   swap('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')
   const cook = fs.readFileSync(path.join(HERE, 'cook.js'), 'utf8')
-  swap('<script src="/art.js"></script>\n<script src="/measure.js"></script>\n<script src="/portions.js"></script>\n', '')
+  swap('<script src="/art.js"></script>\n<script src="/measure.js"></script>\n', '')
   const [art, measure, portions] = ['art.js', 'measure.js', 'portions.js'].map(f => fs.readFileSync(path.join(HERE, f), 'utf8'))
   swap('<script>\n', `<script>\n${art}\n;${measure}\n;${portions}\n;${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
   return page

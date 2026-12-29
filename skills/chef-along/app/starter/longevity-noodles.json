@@ -85,7 +85,7 @@
           "do": "Cover the dried shiitakes in warm water.",
           "how": "They float, so set a small plate on top.",
           "timer": {
-            "min": 18,
+            "min": 18, "grow": "same",
             "label": "Shiitakes",
             "then": "Soft all the way through? Slice them.",
             "wait": true,
@@ -173,7 +173,7 @@
           "do": "Noodles in, whole.",
           "how": "Don't snap them. That's the luck. Check the packet for the time.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Noodles",
             "then": "Loose and tender? Drain them.",
             "wait": true
@@ -218,7 +218,7 @@
           "how": "A wok if you have one."
         },
         {
-          "id": "brown",
+          "pans": true, "id": "brown",
           "e": [
             "🍄",
             "🍳"
@@ -227,7 +227,7 @@
           "do": "Oyster mushrooms in.",
           "how": "Spread them out and let them brown.",
           "timer": {
-            "min": 3,
+            "min": 3, "grow": "same",
             "label": "Mushrooms",
             "then": "Golden edges? Shiitakes next.",
             "wait": true

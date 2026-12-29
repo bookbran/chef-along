@@ -178,7 +178,7 @@
           "do": "Knead the dough.",
           "how": "About 5 minutes, to a medium-firm dough. Lean into it like it owes you money.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Knead",
             "then": "Medium-firm? Time to cover it.",
             "wait": true
@@ -194,7 +194,7 @@
           "do": "Cover the dough and let it rest.",
           "how": "A plate on the bowl works. Start the marinade while it naps.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "First rest",
             "then": "Knead the dough 2 minutes more.",
             "wait": true,
@@ -286,7 +286,7 @@
           "do": "Knead the dough 2 minutes more.",
           "how": "Stop when it's smooth. Feel how much it relaxed?",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Knead again",
             "then": "Smooth? Cut it up.",
             "wait": true
@@ -322,7 +322,7 @@
           "do": "Coat the logs in vegetable oil and cover them.",
           "how": "All over. Leave them at room temperature. Rush this rest and the dough fights back.",
           "timer": {
-            "min": 120,
+            "min": 120, "grow": "same",
             "label": "Dough rest",
             "then": "Dough's ready to pull when you are.",
             "wait": true,
@@ -359,7 +359,7 @@
           "do": "Cover the chicken and refrigerate it.",
           "how": "At least an hour. Chop the fresh stuff while it soaks up the good life.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Marinade",
             "then": "Go light the charcoal outside.",
             "wait": true,
@@ -454,7 +454,7 @@
           "do": "Light the charcoal outside.",
           "how": "Outdoors only. Bank it on one side of the kettle for a medium fire and a cool side.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Charcoal",
             "then": "Set the grate on and let it heat.",
             "wait": true
@@ -479,7 +479,7 @@
           "do": "Put the thighs on the cool side.",
           "how": "Skin up, lid on, vent over the chicken. Turn the pieces around once, halfway through.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Chicken",
             "then": "Check the thighs. Nearly done?",
             "wait": true,
@@ -640,7 +640,7 @@
           "do": "Boil the noodles and stir.",
           "how": "Done when they float and are chewy with no raw center. Crowded pot? Two batches.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Noodles",
             "then": "Floating and chewy? Drain them.",
             "wait": true

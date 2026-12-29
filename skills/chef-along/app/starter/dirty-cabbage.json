@@ -181,7 +181,7 @@
           "do": "Brown the beef.",
           "how": "Break it up small.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "lots",
             "label": "Beef",
             "then": "No pink left? Scoop it onto a plate.",
             "wait": true
@@ -207,7 +207,7 @@
           "do": "Sausage into the same pot.",
           "how": "Stir now and then until the edges go dark.",
           "timer": {
-            "min": 7,
+            "min": 7, "grow": "some",
             "label": "Sausage",
             "then": "Dark edges? Put it with the beef.",
             "wait": true
@@ -240,7 +240,7 @@
           "do": "Onion, peppers and celery in.",
           "how": "Turn it down to medium. Scrape up the brown bits as they soften.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "some",
             "label": "Vegetables",
             "then": "Soft and shiny? Garlic goes in.",
             "wait": true
@@ -311,7 +311,7 @@
           "do": "Lid on. Heat to medium-low.",
           "how": "Give it a stir every 5 minutes or so.",
           "timer": {
-            "min": 27,
+            "min": 27, "grow": "some",
             "label": "Dirty cabbage",
             "then": "Soft cabbage, no squeak? Turn it off.",
             "wait": true

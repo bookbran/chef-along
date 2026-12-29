@@ -151,7 +151,7 @@
           "do": "Lid on. Heat way down low.",
           "how": "Leave the lid alone. The steam is cooking the rice.",
           "timer": {
-            "min": 14,
+            "min": 14, "grow": "some",
             "label": "Rice",
             "then": "Turn it off and leave the lid on."
           }
@@ -239,7 +239,7 @@
           "how": "2 tablespoons of each in a small bowl. Stir until it looks like syrup."
         },
         {
-          "id": "beef",
+          "pans": true, "id": "beef",
           "e": [
             "🥩",
             "🍳"
@@ -248,7 +248,7 @@
           "do": "Beef into a hot pan with sesame oil.",
           "how": "Press it flat and leave it alone, so the bottom goes brown.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Beef",
             "then": "Brown underneath? Break it up.",
             "wait": true
@@ -341,7 +341,7 @@
           "do": "Simmer it gently.",
           "how": "Small lazy bubbles. A hard boil can split the coconut milk.",
           "timer": {
-            "min": 3,
+            "min": 3, "grow": "some",
             "label": "Broth",
             "then": "Taste it. Turn off the heat.",
             "wait": true

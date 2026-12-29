@@ -155,7 +155,7 @@
           "do": "Add a pinch of salt and stir.",
           "how": "Stir now and then until properly floppy. No crunch left.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "some",
             "label": "Onion and pepper",
             "then": "Properly floppy? On to the garlic.",
             "wait": true,
@@ -261,7 +261,7 @@
           "do": "Stir for 1 minute.",
           "how": "Keep it moving until it smells wonderful and the paste darkens a shade.",
           "timer": {
-            "min": 1,
+            "min": 1, "grow": "same",
             "label": "Spices",
             "then": "Smells great? Tomatoes in.",
             "wait": true
@@ -307,7 +307,7 @@
           "do": "Simmer the sauce with the lid off.",
           "how": "Make or break! It's ready when a dragged spoon leaves a trail. Runny sauce means swimming eggs.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "lots",
             "label": "Sauce",
             "then": "Drag a spoon. Trail stays? Ready.",
             "wait": true,
@@ -391,7 +391,7 @@
           "do": "Put the lid on and cook the eggs.",
           "how": "Whites set, yolks still wobbly. Firm yolks for anyone pregnant, elderly, very young or unwell.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Eggs",
             "then": "Whites set? If not, lid on 1 to 3 more min.",
             "wait": true,

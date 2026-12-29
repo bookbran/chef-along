@@ -125,7 +125,7 @@
           "do": "Lid on. Heat way down low.",
           "how": "Set it and turn your back on it.",
           "timer": {
-            "min": 14,
+            "min": 14, "grow": "some",
             "label": "Rice",
             "then": "Turn it off and leave the lid on."
           }
@@ -240,7 +240,7 @@
           "how": "Your biggest pan. Wait for it to shimmer."
         },
         {
-          "id": "beans",
+          "pans": true, "id": "beans",
           "e": [
             "🟢",
             ":green-onion:"
@@ -249,7 +249,7 @@
           "do": "Beans and white onion parts in.",
           "how": "Medium-high. Don't touch them.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Green beans",
             "then": "Dark spots? Toss them.",
             "wait": true
@@ -303,7 +303,7 @@
           "how": "Same pan, medium-high."
         },
         {
-          "id": "chicken",
+          "pans": true, "id": "chicken",
           "e": [
             "🍗",
             "🍳"
@@ -312,7 +312,7 @@
           "do": "Chicken in, one layer.",
           "how": "Spread it out and leave it.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Chicken",
             "then": "Brown underneath? Stir it.",
             "wait": true

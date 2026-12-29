@@ -115,7 +115,7 @@
           "do": "Lid on. Heat way down low.",
           "how": "No peeking.",
           "timer": {
-            "min": 14,
+            "min": 14, "grow": "some",
             "label": "Rice",
             "then": "Turn it off and leave the lid on."
           }
@@ -219,7 +219,7 @@
           "how": "Medium-high."
         },
         {
-          "id": "skin",
+          "pans": true, "id": "skin",
           "e": [
             "🍗",
             "🍳"
@@ -228,7 +228,7 @@
           "do": "Chicken in, skin side down.",
           "how": "Leave it alone until it lets go of the pan.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Skin side",
             "then": "Golden? Flip it.",
             "wait": true
@@ -244,7 +244,7 @@
           "do": "Flip it.",
           "how": "Color is all we want right now. It finishes cooking in the sauce.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Side two",
             "then": "Lift it out onto a plate.",
             "wait": true
@@ -316,7 +316,7 @@
           "do": "Lid on. Heat to medium-low.",
           "how": "A gentle bubble.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "some",
             "label": "Chicken",
             "then": "Check for 165°F next to the bone.",
             "wait": true

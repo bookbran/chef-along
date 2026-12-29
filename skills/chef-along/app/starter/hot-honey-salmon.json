@@ -110,7 +110,7 @@
           "do": "Lid on. Heat way down low.",
           "how": "It looks after itself now.",
           "timer": {
-            "min": 14,
+            "min": 14, "grow": "some",
             "label": "Rice",
             "then": "Turn it off and leave the lid on."
           }
@@ -162,7 +162,7 @@
           "do": "Bubble it on medium until it's syrupy.",
           "how": "Stir often. It foams a lot.",
           "timer": {
-            "min": 9,
+            "min": 9, "grow": "lots",
             "label": "Glaze",
             "then": "Thick like honey? Heat off.",
             "wait": true
@@ -244,7 +244,7 @@
           "do": "Under the broiler.",
           "how": "Stay in the kitchen. Broilers are fast.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "same",
             "label": "Salmon",
             "then": "Brush on the rest of the glaze.",
             "wait": true
@@ -271,7 +271,7 @@
           "do": "Back under the broiler.",
           "how": "Dark spots are fine. That's the sugar.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "same",
             "label": "Salmon, part two",
             "then": "Flakes with a fork, 145°F? Take it out.",
             "wait": true

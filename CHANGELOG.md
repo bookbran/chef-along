@@ -4,9 +4,13 @@ What each version changed, newest first. The Astrolabe store shows these notes w
 
 ## 0.11.0
 
-Cook for more people, or fewer. Click plus or minus above the ingredients, and we'll change the amounts in the list, the steps and the answers you get. Dinners go one person at a time, from one to twelve. Baking goes by the batch, because nobody can crack two thirds of an egg. We'll remember the numbers you pick, and we put the buttons on the pages you share, too. Fuller pans take longer, so we'll remind you which size the timers are for. Our two big breads only come in one size.
+Cook for more people, or fewer. Click plus or minus above the ingredients, and we'll change the amounts in the list, the steps and the answers you get. Dinners go one person at a time, from one to twelve. Baking goes by the batch, because nobody can crack two thirds of an egg. We'll remember the numbers you pick, and we put the buttons on the pages you share, too. We change the timers when the food needs it. Sauces and onions take longer when you make more, and noodles don't. We hold back the rice water, too, because twice the rice with twice the water is soup. Our two big breads only come in one size.
+
+Then ask your AI to go over the steps. Click Rewrite the steps, and in about half a minute it will plan your pans and batches, fix the timers, and tell you what it changed. We gave it notes from America's Test Kitchen, KitchenAid and Food Network, so it knows to keep the first batch of chicken warm while you cook the second. You can start cooking while it works, and you can click Undo. We always keep the recipe you started with.
 
 We also made the photo credits smaller. On the first screen, you'll see a small camera and the cook's name on one line. Open the recipe for the full credit and the link to their page.
+
+When you finish cooking, click All recipes in the corner to go back to the first screen. You don't have to rate your dinner first.
 
 ## 0.10.0
 

@@ -172,7 +172,7 @@
           "do": "Let the halves sit.",
           "how": "Cut side up. Little beads of water may show up.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "same",
             "label": "Salt rest",
             "then": "Pat the cut sides dry.",
             "wait": true,
@@ -251,7 +251,7 @@
           "do": "Set the oven to 425°F (220°C).",
           "how": "Start the timer now. The slow warm-up turns starch into sweetness.",
           "timer": {
-            "min": 35,
+            "min": 35, "grow": "same",
             "label": "Sweet potatoes",
             "then": "Poke the thickest half with a knife.",
             "wait": true

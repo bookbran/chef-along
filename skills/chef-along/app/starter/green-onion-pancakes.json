@@ -172,7 +172,7 @@
           "do": "Cover it and let it rest.",
           "how": "Rested dough rolls out thin without fighting you.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Dough",
             "then": "Knead it once more until it's smooth.",
             "wait": true,
@@ -351,7 +351,7 @@
           "do": "Pancake in. Lid on. Heat to medium.",
           "how": "Give the pan a swirl so it doesn't stick.",
           "timer": {
-            "min": 1,
+            "min": 1, "grow": "same",
             "label": "Side one",
             "then": "Lid off and flip it.",
             "wait": true
@@ -367,7 +367,7 @@
           "do": "Flip it. Lid back on.",
           "how": "The lid cooks the middle while the oil works on the outside.",
           "timer": {
-            "min": 1,
+            "min": 1, "grow": "same",
             "label": "Side two",
             "then": "Lid off. Now crisp it up.",
             "wait": true

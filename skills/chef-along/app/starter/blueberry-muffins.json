@@ -74,9 +74,9 @@
       "steps": [
         { "id": "fill", "e": [":muffin-tin:", "🥄"], "move": "drop", "do": "Fill the cups.", "how": "Nearly to the top. That's how you get big domes." },
         { "id": "top", "e": ["🧁", ":sugar:"], "move": "shake", "do": "Sprinkle on coarse sugar.", "how": "A pinch on each. Crackly tops ahead.", "measure": { "tool": "spoon", "amount": "1 to 2 tbsp" } },
-        { "id": "bake", "e": ["🧁", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Middle rack. Go sit down.", "timer": { "min": 20, "label": "Muffins", "then": "Poke one with a toothpick. Wet batter on it? Give them 2 or 3 more minutes.", "wait": true } },
+        { "id": "bake", "e": ["🧁", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Middle rack. Go sit down.", "timer": { "min": 20, "grow": "same", "label": "Muffins", "then": "Poke one with a toothpick. Wet batter on it? Give them 2 or 3 more minutes.", "wait": true } },
         { "id": "test", "e": ["🧁", "🥢"], "move": "bounce", "do": "Poke one with a toothpick.", "how": "Golden top, no wet batter on the pick. Berry juice doesn't count." },
-        { "id": "cool", "e": ["🧁"], "move": "steam", "do": "Let them sit in the tin.", "how": "They firm up while they wait.", "timer": { "min": 5, "label": "Cooling", "then": "Move the muffins to a rack.", "wait": true } },
+        { "id": "cool", "e": ["🧁"], "move": "steam", "do": "Let them sit in the tin.", "how": "They firm up while they wait.", "timer": { "min": 5, "grow": "same", "label": "Cooling", "then": "Move the muffins to a rack.", "wait": true } },
         { "id": "rack", "e": ["🧁", ":rack:", "😋"], "move": "bounce", "do": "Move them to a rack. Eat one.", "how": "Split it open. Butter is allowed." }
       ]
     }

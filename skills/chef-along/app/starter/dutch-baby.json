@@ -269,7 +269,7 @@
           "do": "Let the batter rest.",
           "how": "It relaxes while the skillet finishes heating. Very lazy Sunday.",
           "timer": {
-            "min": 15,
+            "min": 15, "grow": "same",
             "label": "Batter rest",
             "then": "Time for the butter. Grab your oven mitts.",
             "wait": true,
@@ -350,7 +350,7 @@
           "do": "Get it in the oven and shut the door.",
           "how": "Mitts on, quick and careful. No peeking, even if you're dying to.",
           "timer": {
-            "min": 18,
+            "min": 18, "grow": "same",
             "label": "Dutch baby",
             "then": "Look for puffed, deep golden, set in the middle.",
             "wait": true

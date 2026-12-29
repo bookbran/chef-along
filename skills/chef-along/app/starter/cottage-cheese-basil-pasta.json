@@ -100,7 +100,7 @@
           "do": "Pasta into the boiling water.",
           "how": "Your box has the exact time. Bucatini takes a bit longer than spaghetti.",
           "timer": {
-            "min": 9,
+            "min": 9, "grow": "same",
             "label": "Pasta",
             "then": "Bite a strand. A little firm? Save a cup of water.",
             "wait": true,
@@ -187,7 +187,7 @@
           "do": "Blend for 2 whole minutes.",
           "how": "Longer than you'd think. That's how the lumps disappear.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Sauce",
             "then": "Silky, no lumps? Taste it.",
             "wait": true

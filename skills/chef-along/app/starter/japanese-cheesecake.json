@@ -120,7 +120,7 @@
           "do": "Into the fridge overnight.",
           "how": "5 hours is the least it needs. Two nights makes it softer.",
           "timer": {
-            "min": 300,
+            "min": 300, "grow": "same",
             "label": "Cheesecake",
             "then": "Spoon through a cookie. Soft? It's ready.",
             "wait": true

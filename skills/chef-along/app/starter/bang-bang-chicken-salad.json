@@ -102,7 +102,7 @@
           "how": "Medium-high. No leftover rice? Skip ahead to the dressing."
         },
         {
-          "id": "rice",
+          "pans": true, "id": "rice",
           "e": [
             "🍚",
             "🍳"
@@ -111,7 +111,7 @@
           "do": "Press the cold rice in flat.",
           "how": "Like a big rice pancake. Then leave it alone.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "same",
             "label": "Crispy rice",
             "then": "Golden underneath? Flip it in chunks.",
             "wait": true,

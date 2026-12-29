@@ -400,7 +400,7 @@
           "do": "Slide them into the oven.",
           "how": "Have your 2 flat spatulas ready. The big moment is coming.",
           "timer": {
-            "min": 8,
+            "min": 8, "grow": "same",
             "label": "Cookie sticks",
             "then": "Edges lightly golden, centers just set? Pull them.",
             "wait": true
@@ -437,7 +437,7 @@
           "do": "Let them cool on the sheet.",
           "how": "They're still tender, so hands off for a bit.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Cooling",
             "then": "Gently move the sticks off the sheet.",
             "wait": true

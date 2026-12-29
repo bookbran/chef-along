@@ -190,7 +190,7 @@
           "do": "Cover it and let it bubble up.",
           "how": "A warm spot. It gets puffy and smells a little like bread.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Pancake batter",
             "then": "Puffy and bubbly? Turn on the oven.",
             "wait": true,
@@ -426,7 +426,7 @@
           "do": "Batter in, about ⅓ inch deep.",
           "how": "Tilt the pan so it reaches the edges.",
           "timer": {
-            "min": 3,
+            "min": 3, "grow": "same",
             "label": "Side one",
             "then": "Golden underneath? Flip it.",
             "wait": true
@@ -442,7 +442,7 @@
           "do": "Flip it.",
           "how": "Go for it. Flip like nobody's watching.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Side two",
             "then": "Golden? Into the oven.",
             "wait": true
@@ -458,7 +458,7 @@
           "do": "Finish it on the rack in the oven.",
           "how": "The oven cooks the thick middle.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Pancake in the oven",
             "then": "Peek inside with a knife. No wet batter? Done.",
             "wait": true,

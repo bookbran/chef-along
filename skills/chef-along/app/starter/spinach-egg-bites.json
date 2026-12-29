@@ -304,7 +304,7 @@
           "do": "Into the oven, middle rack.",
           "how": "Watch out for the steam when you open the door.",
           "timer": {
-            "min": 22,
+            "min": 22, "grow": "same",
             "label": "Egg bites",
             "then": "Set in the middle? Take them out.",
             "wait": true
@@ -329,7 +329,7 @@
           "do": "Let them sit in the pan.",
           "how": "They puff up, then sink. That's normal.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Resting",
             "then": "Run a spoon around each one and lift.",
             "wait": true

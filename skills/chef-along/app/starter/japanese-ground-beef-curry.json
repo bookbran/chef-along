@@ -125,7 +125,7 @@
           "do": "Lid on. Heat way down low.",
           "how": "Leave it be.",
           "timer": {
-            "min": 14,
+            "min": 14, "grow": "some",
             "label": "Rice",
             "then": "Turn it off and leave the lid on."
           }
@@ -193,7 +193,7 @@
           "do": "Medium-high heat. Keep stirring.",
           "how": "The water cooks off and it turns into a thick paste.",
           "timer": {
-            "min": 8,
+            "min": 8, "grow": "lots",
             "label": "Onion paste",
             "then": "Thick, with no puddles? Add the oil.",
             "wait": true
@@ -235,7 +235,7 @@
           "do": "Beef in. Break it up small.",
           "how": "Work it into the paste until there's no pink left.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "lots",
             "label": "Beef",
             "then": "No pink? Sauces next.",
             "wait": true

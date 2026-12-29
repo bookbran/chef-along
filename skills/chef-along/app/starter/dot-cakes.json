@@ -180,7 +180,7 @@
           "do": "Into the oven.",
           "how": "Middle rack. Lick the spoon only if you're fine with raw egg.",
           "timer": {
-            "min": 26,
+            "min": 26, "grow": "same",
             "label": "Cake",
             "then": "Poke the middle with a toothpick. Clean? It's done.",
             "wait": true
@@ -205,7 +205,7 @@
           "do": "Let it cool all the way.",
           "how": "Warm cake melts frosting, and then you have cake soup.",
           "timer": {
-            "min": 40,
+            "min": 40, "grow": "same",
             "label": "Cooling",
             "then": "Feel the bottom of the pan. Cool? Start cutting.",
             "wait": true,

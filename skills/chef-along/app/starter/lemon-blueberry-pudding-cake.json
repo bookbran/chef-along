@@ -340,7 +340,7 @@
           "do": "Set the dish into the hot water.",
           "how": "Pull the rack out first. Lower it slowly, with mitts on.",
           "timer": {
-            "min": 45,
+            "min": 45, "grow": "same",
             "label": "Pudding cake",
             "then": "Top set and golden? Take it out.",
             "wait": true
@@ -365,7 +365,7 @@
           "do": "Let it cool a little.",
           "how": "The pudding thickens while it waits.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "same",
             "label": "Cooling",
             "then": "Get the big spoon.",
             "wait": true

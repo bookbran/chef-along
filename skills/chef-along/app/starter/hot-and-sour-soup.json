@@ -106,7 +106,7 @@
           "do": "Rinse the mushrooms and cover with water.",
           "how": "Mostly covered is enough, about 2 cups. We're keeping that water.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Mushrooms",
             "then": "Soft all the way through? Slice them.",
             "wait": true,
@@ -280,7 +280,7 @@
           "do": "Pork and tofu in.",
           "how": "Stir gently so the tofu stays in cubes.",
           "timer": {
-            "min": 3,
+            "min": 3, "grow": "some",
             "label": "Pork",
             "then": "Boiling again, and no pink pork? Egg time.",
             "wait": true

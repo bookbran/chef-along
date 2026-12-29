@@ -90,7 +90,7 @@
           "do": "Take out 2 tablespoons of cream cheese.",
           "how": "Put it in a cup on the counter. It needs to go soft for the foam.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Cream cheese",
             "then": "Soft? It's ready for the sugar."
           }
@@ -135,7 +135,7 @@
           "do": "Simmer it gently.",
           "how": "Medium-low, small bubbles, a stir now and then.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "some",
             "label": "Raspberry syrup",
             "then": "No whole berries left? Heat off.",
             "wait": true
@@ -171,7 +171,7 @@
           "do": "Let the syrup cool.",
           "how": "Hot syrup melts the ice. The fridge speeds it up.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "some",
             "label": "Syrup cooling",
             "then": "Cool enough? Build the drinks.",
             "wait": true,

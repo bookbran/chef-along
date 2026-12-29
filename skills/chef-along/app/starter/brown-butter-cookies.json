@@ -31,7 +31,7 @@
         { "id": "butter", "e": ["🧈"], "move": "drop", "do": "Weigh the butter.", "how": "Zero the scale first.", "measure": { "tool": "scale", "amount": "225 g", "also": "2 sticks" } },
         { "id": "brown", "e": ["🧈", "🍳", "🔥"], "move": "sizzle", "do": "Melt it in a light-colored pan.", "how": "Medium heat. The light color lets you see the butter turn." },
         { "id": "swirl", "canTime": "Brown butter", "e": ["🍳", "🔥"], "move": "stir", "do": "Swirl until it's golden brown.", "how": "Foam first, then brown specks and a nutty smell. 5 to 7 minutes. Don't wander off." },
-        { "id": "butter-bowl", "e": ["🥣", "🧈"], "move": "pour", "do": "Pour it into a big bowl.", "how": "Scrape in every brown speck. That's the flavor.", "timer": { "min": 10, "label": "Butter cooling", "then": "The butter's ready for the sugar." } }
+        { "id": "butter-bowl", "e": ["🥣", "🧈"], "move": "pour", "do": "Pour it into a big bowl.", "how": "Scrape in every brown speck. That's the flavor.", "timer": { "min": 10, "grow": "some", "label": "Butter cooling", "then": "The butter's ready for the sugar." } }
       ]
     },
     {
@@ -69,8 +69,8 @@
         { "id": "sheet", "e": [":parchment:", ":tray:"], "move": "drop", "do": "Line a baking sheet.", "how": "Parchment paper, flat as you can get it." },
         { "id": "balls", "e": ["🍪"], "move": "bounce", "do": "Roll the dough into balls.", "how": "Weigh the first one, then match it by eye. Set them two fingers apart, or a bit more.", "measure": { "tool": "scale", "amount": "60 g", "also": "a golf ball and then some" } },
         { "id": "tops", "e": ["🍫", "🧂"], "move": "shake", "do": "Press chocolate on top. Add flaky salt.", "how": "Two or three pieces each, and a tiny pinch." },
-        { "id": "bake", "e": ["🍪", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Turn the pan around about halfway through.", "timer": { "min": 9, "label": "Cookies", "then": "Edges golden, middles a bit underdone? Out they come. If not, one more minute.", "wait": true } },
-        { "id": "rest", "e": ["🍪", ":tray:"], "move": "steam", "do": "Leave them on the hot pan.", "how": "They finish cooking right there. Be strong.", "timer": { "min": 5, "label": "Cookies resting", "then": "Move the cookies to a rack.", "wait": true } },
+        { "id": "bake", "e": ["🍪", ":oven:"], "move": "steam", "do": "Into the oven.", "how": "Turn the pan around about halfway through.", "timer": { "min": 9, "grow": "same", "label": "Cookies", "then": "Edges golden, middles a bit underdone? Out they come. If not, one more minute.", "wait": true } },
+        { "id": "rest", "e": ["🍪", ":tray:"], "move": "steam", "do": "Leave them on the hot pan.", "how": "They finish cooking right there. Be strong.", "timer": { "min": 5, "grow": "same", "label": "Cookies resting", "then": "Move the cookies to a rack.", "wait": true } },
         { "id": "eat", "e": ["🍪", "🥛", "😋"], "move": "bounce", "do": "Pour some milk. Eat one warm.", "how": "Freeze leftover dough balls. Bake them from frozen, 2 minutes longer." }
       ]
     }

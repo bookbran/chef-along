@@ -111,7 +111,7 @@
           "do": "Pasta into the boiling water.",
           "how": "Your bag might say another number. Trust the bag.",
           "timer": {
-            "min": 9,
+            "min": 9, "grow": "same",
             "label": "Pasta",
             "then": "Bite one. Tender? Drain it, don't rinse.",
             "wait": true,
@@ -147,7 +147,7 @@
           "how": "You want it nice and hot, with the fan on."
         },
         {
-          "id": "corn",
+          "pans": true, "id": "corn",
           "e": [
             "🌽",
             "🍳"
@@ -156,7 +156,7 @@
           "do": "Corn in. Then hands off.",
           "how": "It pops a bit. Leave it alone so it chars.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Corn",
             "then": "Brown spots? Give it a stir.",
             "wait": true,

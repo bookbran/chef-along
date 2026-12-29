@@ -5,9 +5,11 @@
 // come in thirds. Bread that lives by its schedule, two loaves at a time, stays put.
 //
 //   Portions.sizes(r)     [{ k: 1, say: '4 people' }, …], or just one when it can't change
-//   Portions.show(r, k)   the recipe times k, amounts in the steps included
-//   Portions.note(r, k)   what to watch at that size, like a fuller pan
-//   Portions.line(t, r, k)  one line of it
+//   Portions.at(r, k)     the recipe times k, amounts and timers included, with what the
+//                         buttons need: k, sizes, at (which of them), and heads (what to watch)
+//
+// This is arithmetic, so it's instant and works on shared pages. What arithmetic can't do,
+// like putting a second pan on in time, the cook's AI does from here (tune in plan.js).
 //
 // In a step, a number counts when it sits on a measure or on food ("2 limes"), never on
 // minutes, degrees or inches. A step or ingredient marked "same": true reads the same at any size, like
@@ -95,6 +97,34 @@
     return t.replace(plus, (m, a, b) => { const n = num(a) + num(b); return `${word(n)} ${fit('cup', n)}` })
   }
 
+  // Rice soaks up its own volume of water, and about the same extra steams away at any size
+  // (America's Test Kitchen), so twice the rice never needs twice the water.
+  const WATER = new RegExp(`(${N}) cups? of water`)
+  const dry = r => { const x = r.need.find(x => /\brice\b/i.test(x.n) && /cups?, dry/.test(x.a || '')); return x ? num(x.a.match(new RegExp(N))[0]) : 0 }
+  function water(t, r, k, exact) {
+    const m = /\brice\b/i.test(t || '') && WATER.exec(t), rice = m && dry(r), w = m && num(m[1])
+    if (!rice || w < rice || w > rice * 2) return text(t, k, exact)
+    return text(t.slice(0, m.index), k, exact) + spoons(near(rice * k + w - rice, 1 / 12), 'cup', 1) + ' of water' + text(t.slice(m.index + m[0].length), k, exact)
+  }
+
+  // ── timers ──
+  // Most timers don't care how many people are coming: noodles, rests, ovens. Those are marked
+  // "grow": "same". A timer marked "some" sits in a fuller pot, so it gets a little longer and never shorter. "lots" is
+  // for food that has to cook down, like a glaze or a pile of onions. No cookbook gives exact
+  // numbers for this, so these are modest, and the step still says what to look for.
+  const time = (t, k) => { const m = t.min * (t.grow === 'lots' ? k ** .6 : t.grow === 'some' && k > 1 ? k ** .25 : 1); return m === t.min ? m : Math.max(1, Math.round(m)) }
+  // "pans": true is food that needs elbow room, so its timer stays and the pan count goes up
+  const pansFor = k => Math.ceil(k - .3)
+  const room = k => { const n = pansFor(k); return n < 2 ? '' : n === 2 ? 'Use 2 pans, or cook it in 2 batches.' : `Cook it in ${n} batches, start to finish, so the pan isn't crowded.` }
+  const moved = (r, k) => steps(r).filter(s => s.timer && time(s.timer, k) !== s.timer.min)
+  // "About 35 minutes" grows by what the timers grew
+  function total(r, k) {
+    const m = /^About (\S+) (minutes|hours?)\b/.exec(r.time || ''), more = moved(r, k).reduce((a, s) => a + time(s.timer, k) - s.timer.min, 0)
+    if (!m || !more) return r.time
+    const all = near(num(m[1]) * (m[2] === 'minutes' ? 1 : 60) + more, 5), h = near(all / 60, .25)
+    return m[0] && r.time.replace(m[0], all < 60 ? `About ${all} minutes` : `About ${word(h)} hour${h > 1 ? 's' : ''}`)
+  }
+
   // ── sizes ──
   const TOOL = /\b(pans?|pot|skillet|dish|plate|thermometer|foil|parchment|paper|blender|scale|sheets?|knife|towels?|spatulas?|mixer|strainer|sieve|frother|mitts|rack|oven|brush|zester|spoons?|cutter|processor|scraper|cups|tin|bowls?|basket|board|pin|charcoal)\b/i
   // "Butter, for the pan" is butter
@@ -113,8 +143,11 @@
   }
   function note(r, k) { const now = r.serves.replace(/hungry |^about |,.*/gi, '')
     if (k === 1) return ''
-    if (each(r).length) return `Timers are for one pan. Use ${k === 2 ? 'twice' : 'three times'} the pans.`
+    if (each(r).length) return `Use ${k === 2 ? 'twice' : 'three times'} the pans.${moved(r, k).length ? ' We changed the timers that need it.' : ' The timers stay the same.'}`
     if (r.kind === 'bake') return k > 1 ? 'Timers are for one batch at a time.' : ''
+    if (steps(r).some(s => s.timer?.grow || s.pans)) return moved(r, k).length ? 'We changed the timers too. Go by how it looks.' : ''
+    if (!steps(r).some(s => s.timer)) return ''
+    // a recipe from before timers knew how to grow
     return k >= 1.5 ? `Timers are for ${now}. Fuller pans take longer.` : k <= .6 ? `Timers are for ${now}. Less food cooks faster.` : ''
   }
   function show(r, k) {
@@ -123,16 +156,19 @@
     const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: text(x.a, k, exact, x.n) })
     const one = s => {
       if (s.same) return s
-      const out = { ...s, do: text(s.do, k, exact), ...(s.how ? { how: text(s.how, k, exact) } : {}) }
+      const how = [text(s.how, k, exact), s.pans && room(k)].filter(Boolean).join(' ')
+      const out = { ...s, do: water(s.do, r, k, exact), ...(how ? { how } : {}), ...(s.timer ? { timer: { ...s.timer, min: time(s.timer, k) } } : {}) }
       if (s.measure && !/\bballs\b/.test(s.do)) out.measure = { ...s.measure, amount: text(s.measure.amount, k, exact), ...(s.measure.also ? { also: text(s.measure.also, k, exact).replace(/^Half/, 'half') } : {}), ...(s.measure.cups ? { cups: s.measure.cups * k } : {}) }
       return out
     }
-    return { ...r, home: home(r), fixed: false, serves: say(r, k), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
+    return { ...r, home: home(r), fixed: false, serves: say(r, k), time: total(r, k), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
   }
 
-  // a line on its own, like what to do when a timer rings
-  const line = (t, r, k) => text(t, k || 1, home(r) === 'grams' || r.kind === 'bake')
+  function at(r, k = 1) {
+    const all = sizes(r), i = all.reduce((a, x, n) => Math.abs(x.k - k) < Math.abs(all[a].k - k) ? n : a, 0)
+    return { ...show(r, all[i].k), k: all[i].k, sizes: all, at: i, heads: note(r, all[i].k) }
+  }
 
-  const Portions = { sizes, show, note, line }
+  const Portions = { sizes, show, note, at }
   if (typeof module !== 'undefined') module.exports = Portions; else root.Portions = Portions
 })(typeof self !== 'undefined' ? self : this)

@@ -120,7 +120,7 @@
           "do": "Cook them until they're soft and brown.",
           "how": "Stir now and then. Getting dark too soon? Turn it down.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "lots",
             "label": "Onions",
             "then": "Soft, brown and sweet? Garlic goes in.",
             "wait": true,
@@ -230,7 +230,7 @@
           "do": "Lid on. Heat down low.",
           "how": "Stir every few minutes so it doesn't stick.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "some",
             "label": "Rigatoni",
             "then": "Lid off and stir.",
             "wait": true
@@ -246,7 +246,7 @@
           "do": "Lid off. Simmer until it's tender.",
           "how": "Bite one. It should have a little chew, with some saucy broth left.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "some",
             "label": "Lid off",
             "then": "Tender? Cream next.",
             "wait": true

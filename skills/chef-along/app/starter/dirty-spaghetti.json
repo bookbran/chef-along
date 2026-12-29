@@ -166,7 +166,7 @@
           "do": "Brown the beef.",
           "how": "Break it into small crumbles as it goes.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "lots",
             "label": "Beef",
             "then": "No pink left? Sausage and vegetables go in.",
             "wait": true
@@ -183,7 +183,7 @@
           "do": "Sausage, onion, celery and peppers in.",
           "how": "Stir until they go soft.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "some",
             "label": "Vegetables",
             "then": "Soft? Garlic goes in.",
             "wait": true
@@ -279,7 +279,7 @@
           "do": "Lid on. Heat to medium-low.",
           "how": "A gentle simmer.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "some",
             "label": "Spaghetti",
             "then": "Take the lid off and stir.",
             "wait": true
@@ -295,7 +295,7 @@
           "do": "Lid off. Simmer and stir.",
           "how": "Stir every couple of minutes. Add more broth if it looks dry.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "some",
             "label": "Lid off",
             "then": "Bite a strand. A little firm? It's ready.",
             "wait": true

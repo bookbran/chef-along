@@ -258,7 +258,7 @@
           "do": "Chill it if you have the time.",
           "how": "An hour makes it taste even better. Hungry now? Skip it.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Pickle dip",
             "then": "Give it a stir and get the chips."
           }

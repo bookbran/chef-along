@@ -16,7 +16,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 
 - **Find recipes fast.** Pick dinner, bread, cookies or recipes under an hour, or type an ingredient, and you'll see what you can make.
 - **Gather your ingredients.** Tap each ingredient as you set it on the counter, and you'll see what's missing before you turn on the stove.
-- **Cook for more people, or fewer.** Click plus or minus above the ingredients, and we'll change the amounts in the list and in the steps. Dinners go one person at a time. Baking goes by the batch, because nobody can crack two thirds of an egg.
+- **Cook for more people, or fewer.** Click plus or minus above the ingredients, and we'll change the amounts in the list and in the steps, and the timers that need it. Then click Rewrite the steps, and your AI will plan the pans and batches for you. Dinners go one person at a time. Baking goes by the batch, because nobody can crack two thirds of an egg.
 - **Switch to cups or grams.** Click Grams, and you'll see grams and milliliters, with Celsius next to the oven heat. If you don't have a scale, click Cups, and you can bake with cups and sticks of butter. We'll remember your pick for cooking and your pick for baking.
 - **Set timers and keep cooking.** Your timers count along the top while you carry on with the next step. When one rings, you can go back to that pot with one press.
 - **Ask from any step.** Type a question, and you'll read a short answer on the same page. Swap an ingredient, and your agent can rewrite the rest of the recipe to match.

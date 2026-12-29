@@ -34,7 +34,7 @@
         { "id": "rinse", "e": ["🍚", "💧", "💧"], "move": "stir", "do": "Rinse the rice.", "how": "Swish with cold water and pour it off. Three rounds, until it's less cloudy." },
         { "id": "knuckle", "e": ["☝️", "💧"], "move": "drop", "do": "Add water up to your first knuckle.", "how": "Touch a fingertip to the top of the rice. Water stops at the first bend." },
         { "id": "bubble", "e": ["🍲", "🔥"], "move": "sizzle", "do": "Turn the heat up until it bubbles.", "how": "Lid off for now. Got a rice cooker? Same water, press the button, done." },
-        { "id": "lid", "e": [":pot:", "⏲️"], "move": "steam", "do": "Lid on. Heat way down low.", "how": "No peeking. The steam does the work while you make the sauce.", "timer": { "min": 12, "label": "Rice", "then": "Turn it off. Leave the lid on." } }
+        { "id": "lid", "e": [":pot:", "⏲️"], "move": "steam", "do": "Lid on. Heat way down low.", "how": "No peeking. The steam does the work while you make the sauce.", "timer": { "min": 12, "grow": "some", "label": "Rice", "then": "Turn it off. Leave the lid on." } }
       ]
     },
     {
@@ -71,10 +71,10 @@
       "steps": [
         { "id": "heat-oil", "e": ["🍳", "🔥"], "move": "sizzle", "do": "Heat 3 tablespoons of vegetable oil.", "how": "Big pan, medium-high, until it shimmers like a hot road. Stay right there with it." },
         { "id": "scallion-oil", "e": [":green-onion:", "🫗", "🔥"], "move": "pour", "do": "Pour the hot oil over the scallions.", "how": "Slowly, tipping away from you. It hisses. That's the good part." },
-        { "id": "brown-mushrooms", "e": ["🍄", "🍳"], "move": "sizzle", "do": "Mushrooms in. Then hands off.", "how": "Same pan, enough oil to coat it. Spread them out and let them go golden.", "timer": { "min": 5, "label": "Mushrooms", "then": "Golden underneath? They're ready.", "wait": true, "meanwhile": ["crack", "beat"] } },
+        { "pans": true, "id": "brown-mushrooms", "e": ["🍄", "🍳"], "move": "sizzle", "do": "Mushrooms in. Then hands off.", "how": "Same pan, enough oil to coat it. Spread them out and let them go golden.", "timer": { "min": 5, "grow": "same", "label": "Mushrooms", "then": "Golden underneath? They're ready.", "wait": true, "meanwhile": ["crack", "beat"] } },
         { "id": "mushroom-splash", "e": ["🍄", "🐟"], "move": "shake", "do": "Splash in a little fish sauce.", "how": "A quick one, like perfume. Then tip the mushrooms onto a plate." },
-        { "id": "sear-sausage", "e": ["🌭", "🍳", "🔥"], "move": "sizzle", "do": "Lay the sausage in the hot pan.", "how": "One layer, with a drizzle of oil if it looks dry. Leave it be so it gets crispy.", "timer": { "min": 3, "label": "Sausage", "then": "Dark edges underneath? Time to flip.", "wait": true, "meanwhile": ["crack", "beat", "peanuts"] } },
-        { "id": "sausage-flip", "e": ["🌭", "🍳"], "move": "flip", "do": "Flip the sausage.", "how": "Tongs, a fork, whatever's clean.", "timer": { "min": 2, "label": "Sausage, side two", "then": "Crispy on both sides? Take it off the heat.", "wait": true, "meanwhile": ["crack", "beat", "peanuts"] } },
+        { "pans": true, "id": "sear-sausage", "e": ["🌭", "🍳", "🔥"], "move": "sizzle", "do": "Lay the sausage in the hot pan.", "how": "One layer, with a drizzle of oil if it looks dry. Leave it be so it gets crispy.", "timer": { "min": 3, "grow": "same", "label": "Sausage", "then": "Dark edges underneath? Time to flip.", "wait": true, "meanwhile": ["crack", "beat", "peanuts"] } },
+        { "id": "sausage-flip", "e": ["🌭", "🍳"], "move": "flip", "do": "Flip the sausage.", "how": "Tongs, a fork, whatever's clean.", "timer": { "min": 2, "grow": "same", "label": "Sausage, side two", "then": "Crispy on both sides? Take it off the heat.", "wait": true, "meanwhile": ["crack", "beat", "peanuts"] } },
         { "id": "sausage-off", "e": ["🌭", "🍽️"], "move": "drop", "do": "Move the sausage to the plate.", "how": "Right next to the mushrooms. Steal a slice. Cook's tax." },
         { "id": "crack", "e": ["🥚", "🥚", "🥣"], "move": "drop", "do": "Crack 4 eggs into a bowl.", "how": "Shell fell in? Scoop it with a bigger piece of shell." },
         { "id": "beat", "e": ["🥚", "🥢"], "move": "stir", "do": "Beat in the saved scallions.", "how": "Plus a tiny splash of fish sauce and some black pepper." },

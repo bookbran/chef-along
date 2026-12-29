@@ -247,7 +247,7 @@
           "do": "Cover the dough in the bowl to rise.",
           "how": "Find a warm spot, and wait until it roughly doubles. Shh, it's napping.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Dough rise",
             "then": "Doubled? If not, give it a bit longer.",
             "wait": true,
@@ -417,7 +417,7 @@
           "do": "Bake the pretzels.",
           "how": "Into the hot oven until deep brown. Grown-up hands on the sheets.",
           "timer": {
-            "min": 12,
+            "min": 12, "grow": "same",
             "label": "Pretzels",
             "then": "Deep brown? If not, give up to 3 more minutes.",
             "wait": true,
@@ -473,7 +473,7 @@
           "do": "Let them cool a little.",
           "how": "The smell is very persuasive. Hold strong.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Cooling",
             "then": "Eat them warm!"
           }

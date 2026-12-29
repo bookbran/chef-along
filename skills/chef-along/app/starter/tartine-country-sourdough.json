@@ -267,7 +267,7 @@
           "do": "Cover the leaven and let it sleep.",
           "how": "You sleep too. Look for puffy and full of air.",
           "timer": {
-            "min": 720,
+            "min": 720, "grow": "same",
             "label": "Leaven",
             "then": "Do the float test.",
             "wait": true
@@ -364,7 +364,7 @@
           "do": "Cover the dough and let it rest.",
           "how": "25 to 40 minutes. The flour is having a long drink.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Dough rest",
             "then": "Time for the salt.",
             "wait": true
@@ -417,7 +417,7 @@
           "do": "Cover it and find a warm spot.",
           "how": "75 to 80°F (24 to 27°C). A turned-off oven is a cozy spot.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "First rise",
             "then": "Give the dough its first folds.",
             "wait": true
@@ -444,7 +444,7 @@
           "do": "Keep folding every half hour.",
           "how": "5 more rounds, covered and warm in between. You want billowy and 20 to 30% bigger.",
           "timer": {
-            "min": 150,
+            "min": 150, "grow": "same",
             "label": "Bulk rise",
             "then": "Not billowy yet? Fold and rise up to 1 hour more.",
             "wait": true
@@ -498,7 +498,7 @@
           "do": "Cover the rounds and let them rest.",
           "how": "They relax so they'll stretch without a fight.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Bench rest",
             "then": "Shape the loaves.",
             "wait": true,
@@ -584,7 +584,7 @@
           "do": "Let the loaves rise.",
           "how": "3 to 4 hours in a warm spot. Or overnight in the fridge, and let them lose the chill before you bake.",
           "timer": {
-            "min": 180,
+            "min": 180, "grow": "same",
             "label": "Final rise",
             "then": "Heat the pot. Fridge loaves need their full time.",
             "wait": true
@@ -617,7 +617,7 @@
           "do": "Heat the lidded pot in a 500°F oven.",
           "how": "Pot and lid both go in. Keep the loaves covered.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Hot pot",
             "then": "Load the first loaf.",
             "wait": true
@@ -664,7 +664,7 @@
           "do": "Cover, bake, and turn down to 450°F.",
           "how": "The lid traps steam for that blistery crust.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Lid on",
             "then": "Lift off the lid.",
             "wait": true
@@ -681,7 +681,7 @@
           "how": "Mitts on, face back from the steam. Go until deep golden brown.",
           "needs": "bake-lid",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Lid off",
             "then": "Check for a deep golden brown crust.",
             "wait": true
@@ -699,7 +699,7 @@
           "how": "Tap the bottom. A hollow knock means it's done.",
           "needs": "bake-open",
           "timer": {
-            "min": 15,
+            "min": 15, "grow": "same",
             "label": "Loaf 1 cooling",
             "then": "Loaf 1 can be sliced now.",
             "meanwhile": [
@@ -720,7 +720,7 @@
           "do": "Clean out the pot and reheat it to 500°F.",
           "how": "Carefully, it's still scorching. Brush out loose flour with a dry towel, lid on, back in.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "same",
             "label": "Reheat",
             "then": "Load the second loaf.",
             "wait": true
@@ -757,7 +757,7 @@
           "do": "Cover, bake, and turn down to 450°F.",
           "how": "Lid on for the steamy part.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Loaf 2 lid on",
             "then": "Lift off the lid.",
             "wait": true
@@ -774,7 +774,7 @@
           "how": "Watch the steam. Deep golden brown is the goal.",
           "needs": "bake-lid-2",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Loaf 2 lid off",
             "then": "Check the crust is deep golden.",
             "wait": true
@@ -792,7 +792,7 @@
           "how": "Hollow knock underneath. Listen to the crust crackle.",
           "needs": "bake-open-2",
           "timer": {
-            "min": 15,
+            "min": 15, "grow": "same",
             "label": "Loaf 2 cooling",
             "then": "Slice and admire your crumb."
           }

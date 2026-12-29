@@ -297,7 +297,7 @@
           "do": "Bake it.",
           "how": "Slide the rack in slowly. That's hot water in there.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Dumpling lasagna",
             "then": "Check the middle. You want 160°F.",
             "wait": true

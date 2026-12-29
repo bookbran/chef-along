@@ -101,7 +101,7 @@
           "do": "Noodles into the boiling water.",
           "how": "Soba is fast and spaghetti is slower, so check the packet.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "same",
             "label": "Noodles",
             "then": "Bite one. Tender with a little chew? Drain.",
             "wait": true,

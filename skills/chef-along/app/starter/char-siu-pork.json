@@ -308,7 +308,7 @@
           "do": "Set the bag on a plate in the fridge.",
           "how": "At least 8 hours, ideally overnight, up to 2 days. This long soak is what makes the dish.",
           "timer": {
-            "min": 480,
+            "min": 480, "grow": "same",
             "label": "Pork soak",
             "then": "Soaked enough to roast, within 2 days.",
             "wait": true
@@ -381,7 +381,7 @@
           "do": "Roast the pork.",
           "how": "Peek now and then. Browning too fast? Turn the heat down a bit.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "First roast",
             "then": "Time to brush on the glaze.",
             "wait": true,
@@ -428,7 +428,7 @@
           "do": "Put the pan back in the oven.",
           "how": "Watch the glaze bubble and get sticky.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Glaze, side one",
             "then": "Flip the strips and brush.",
             "wait": true
@@ -464,7 +464,7 @@
           "do": "Roast the second side.",
           "how": "Glossy with a few dark edges is the dream.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Glaze, side two",
             "then": "Check the inside temperature.",
             "wait": true,
@@ -510,7 +510,7 @@
           "do": "Rest the pork on the rack.",
           "how": "Hands off. The juices are settling back in.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "same",
             "label": "Pork rest",
             "then": "Rested. Slice it up.",
             "wait": true

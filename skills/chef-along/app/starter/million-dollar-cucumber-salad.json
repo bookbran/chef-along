@@ -76,7 +76,7 @@
           "how": "Then turn it to medium. Starting cold makes it crispier."
         },
         {
-          "id": "bacon",
+          "pans": true, "id": "bacon",
           "e": [
             "🥓",
             "🍳"
@@ -85,7 +85,7 @@
           "do": "Cook it crisp, flipping now and then.",
           "how": "It keeps crisping after you take it out.",
           "timer": {
-            "min": 9,
+            "min": 9, "grow": "same",
             "label": "Bacon",
             "then": "Crisp? Onto a paper towel.",
             "wait": true,

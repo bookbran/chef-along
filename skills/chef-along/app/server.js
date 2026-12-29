@@ -7,6 +7,7 @@
 // <data>/kitchen.md         what to know about this cook: allergies, gear, how they measure
 // <data>/made.json          what they made, when, and what they thought
 // <data>/live-state         where they are right now, running timers, questions and answers
+// <data>/sizes/<id>.json    how many people they're cooking it for, and any version their AI wrote for that many
 // <data>/plan.json          the conversation about what to cook (plan.js)
 // <data>/photos/<id>.jpg   the photos they took of what they made (photos.js)
 // <data>/shared.json        the recipes they shared as web pages (share.js)
@@ -15,6 +16,7 @@ const http = require('http')
 const fs = require('fs')
 const path = require('path')
 const os = require('os')
+const crypto = require('crypto')
 const { spawn } = require('child_process')
 const Cook = require('./cook.js')
 const Measure = require('./measure.js')
@@ -102,10 +104,41 @@ if (process.argv.includes('--check')) {
 }
 
 const live = () => Cook.fresh(readJson(LIVE, {}))
-const find = id => recipes().good.find(r => r.id === id)
+// the recipe as it was written, and the recipe for the number of people they picked.
+// Sharing and saving use the first. Everything they cook from uses the second.
+const written = id => recipes().good.find(r => r.id === id)
+const find = id => { const r = written(id); return r && sized(r) }
+const sizeFile = id => path.join(DATA, 'sizes', id + '.json')
+const inkOf = r => crypto.createHash('sha1').update(JSON.stringify([r.serves, r.need, r.parts])).digest('hex').slice(0, 12)
+function sized(r) {
+  const z = readJson(sizeFile(r.id), {}), now = Portions.at(r, z.on), theirs = z.made?.[now.k]
+  // a version from before the recipe changed is out of date, so it steps aside
+  return theirs?.of === inkOf(r) ? { ...now, need: theirs.need, parts: theirs.parts, time: theirs.time, heads: theirs.say, tuned: true } : now
+}
+// Changes the size, or keeps or drops the version their AI wrote for one. If they're
+// already cooking, they stay on their step, and steps added behind them count as done.
+function resize(id, change) {
+  const r = written(id); if (!r) throw new Error('no recipe called ' + id)
+  const ids = x => x.parts.flatMap(p => p.steps.map(s => s.id)), before = ids(sized(r))
+  const z = { on: 1, made: {}, ...readJson(sizeFile(id), {}) }
+  change(z, r); writeSafe(sizeFile(id), z)
+  const now = ids(sized(r)), s = live(), at = s.places[id]
+  if (!at || now.join() === before.join()) return
+  s.done[id] = (s.done[id] || []).filter(x => now.includes(x)); s.past[id] = (s.past[id] || []).filter(x => now.includes(x))
+  if (now.includes(at)) s.done[id].push(...now.slice(0, now.indexOf(at)).filter(x => !before.includes(x)))
+  else if (at !== 'done' && at !== 'wait') { s.places[id] = now.find(x => !s.done[id].includes(x)) || 'done'; if (s.at?.recipe === id) s.at.step = s.places[id] }
+  if (s.back[id] && !now.includes(s.back[id])) delete s.back[id]
+  writeSafe(LIVE, s)
+}
+const sizing = {
+  written, find,
+  plain: r => Portions.at(r, readJson(sizeFile(r.id), {}).on),
+  save: (r, k, v) => resize(r.id, z => { z.made[k] = { of: inkOf(r), say: v.say || '', time: v.time, need: v.need, parts: v.parts } })
+}
+const size = b => resize(b.recipe, (z, r) => { if (b.undo) delete z.made[Portions.at(r, z.on).k]; else z.on = Portions.at(r, Number(b.size) || 1).k })
 const { stepOf, addTalk } = Cook
 const Cooks = require('./cooks.js')
-const photos = require('./photos.js')({ DATA, find })
+const photos = require('./photos.js')({ DATA, find: written })
 
 function act(b) {
   const s = live()
@@ -153,12 +186,12 @@ function prompt(r, step, thread, q) {
     'THE COOK ASKS: ' + q].filter(Boolean).join('\n\n')
 }
 
-const share = require('./share.js').sharing({ DATA, find, readJson, writeSafe, own: photos.own })
-const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe })
+const share = require('./share.js').sharing({ DATA, find: written, readJson, writeSafe, own: photos.own })
+const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing })
 
 let asking = 0
 function answer(res, b) {
-  const r = recipes().good.find(x => x.id === b.recipe), q = String(b.q || '').trim().slice(0, 500)
+  const r = find(b.recipe), q = String(b.q || '').trim().slice(0, 500)
   if (!r || !q || (b.step !== 'shelf' && !stepOf(r, b.step))) return send(res, 400, { ok: false, error: 'a question needs a real recipe and step' })
   const bin = claudeBin()
   if (!bin) return send(res, 503, { ok: false, error: 'no Claude Code here, ask the chat' })
@@ -198,8 +231,8 @@ function answer(res, b) {
       if (j.type === 'result') { if (j.is_error) failed = true; else if (typeof j.result === 'string') text = j.result }
     }
   })
-  const sized = Portions.sizes(r).some(x => x.k === b.size) ? Portions.show(r, b.size) : r // the amounts on their screen
-  c.stdin.end(prompt(['cups', 'grams'].includes(b.units) ? Measure.show(sized, b.units) : sized, b.step, live().talk[key] || [], q))
+  // in the units on their screen
+  c.stdin.end(prompt(['cups', 'grams'].includes(b.units) ? Measure.show(r, b.units) : r, b.step, live().talk[key] || [], q))
 }
 
 // The laptop's screen stays on while a step is up. The page says so every half
@@ -228,8 +261,8 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => ({ ...r, dish: Cooks.dish(r) })), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
-    if (url === '/measure.js' || url === '/portions.js') return send(res, 200, fs.readFileSync(path.join(HERE, url)), 'text/javascript; charset=utf-8')
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => ({ ...sized(r), dish: Cooks.dish(r) })), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/measure.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'measure.js')), 'text/javascript; charset=utf-8')
     if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
@@ -251,7 +284,7 @@ http.createServer((req, res) => {
     }
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
-  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
+  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/size': size, '/api/tune': plan.tune, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
   if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart' || url === '/api/flag')) {
     const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' || url === '/api/photo' ? 4e6 : 1e5 // photos are big
     let size = 0

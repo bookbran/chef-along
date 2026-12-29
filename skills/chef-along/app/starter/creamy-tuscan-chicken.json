@@ -152,7 +152,7 @@
           "how": "Medium. 2 tablespoons."
         },
         {
-          "id": "one",
+          "pans": true, "id": "one",
           "e": [
             "🍗",
             "🍳"
@@ -161,7 +161,7 @@
           "do": "Chicken in.",
           "how": "Leave it alone and let it go golden.",
           "timer": {
-            "min": 4,
+            "min": 4, "grow": "same",
             "label": "Chicken",
             "then": "Golden? Flip it.",
             "wait": true
@@ -177,7 +177,7 @@
           "do": "Flip it.",
           "how": "It finishes later in the sauce, so golden is enough.",
           "timer": {
-            "min": 3,
+            "min": 3, "grow": "same",
             "label": "Side two",
             "then": "Golden? Onto a plate.",
             "wait": true
@@ -265,7 +265,7 @@
           "do": "Simmer on low.",
           "how": "The sauce thickens while the chicken finishes.",
           "timer": {
-            "min": 6,
+            "min": 6, "grow": "some",
             "label": "Tuscan chicken",
             "then": "Check the thickest one for 165°F.",
             "wait": true

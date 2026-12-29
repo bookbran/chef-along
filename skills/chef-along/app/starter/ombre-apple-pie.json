@@ -245,7 +245,7 @@
           "do": "Chill the dough.",
           "how": "Into the fridge. Apple time while it naps.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Dough",
             "then": "Take the dough out and roll it.",
             "wait": true,
@@ -402,7 +402,7 @@
           "do": "Chill the lined plate.",
           "how": "It can stay in there up to 2 hours.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Pie shell",
             "then": "Take the shell out to blind bake.",
             "wait": true,
@@ -494,7 +494,7 @@
           "do": "Cook the coulis until thick.",
           "how": "Medium heat, stirring. It should bubble and turn properly thick.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "lots",
             "label": "Coulis",
             "then": "Thick and bubbling? If not, stir a few minutes more.",
             "wait": true
@@ -533,7 +533,7 @@
           "do": "Let the coulis cool completely.",
           "how": "A shallow bowl cools it faster.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "some",
             "label": "Coulis cooling",
             "then": "Touch the bowl. It should be fully cool."
           }
@@ -594,7 +594,7 @@
           "do": "Bake the crust with the beans in.",
           "how": "On the bottom rack, or right on the stone.",
           "timer": {
-            "min": 15,
+            "min": 15, "grow": "same",
             "label": "Blind bake",
             "then": "Lift out the parchment and beans.",
             "wait": true
@@ -620,7 +620,7 @@
           "do": "Bake the empty crust until set.",
           "how": "The base should look dry. Puffing up? Prick it with a fork.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Crust base",
             "then": "Dry and set? If not, give it 1 more minute.",
             "wait": true
@@ -644,7 +644,7 @@
           "do": "Cool the crust completely.",
           "how": "Leave it on the sheet. No warm spots allowed.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Crust cooling",
             "then": "Feel the base. Once fully cool, build the pie.",
             "wait": true
@@ -736,7 +736,7 @@
           "do": "Bake the pie on its sheet.",
           "how": "Bottom rack again. Peek at the colors, but keep the door mostly shut.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Pie",
             "then": "Check the color and poke an apple.",
             "wait": true
@@ -762,7 +762,7 @@
           "do": "Bake until golden and tender.",
           "how": "Golden crust, soft apples. Usually 5 to 10 more minutes.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Pie finish",
             "then": "Apples soft? If not, give it a few more minutes.",
             "wait": true
@@ -778,7 +778,7 @@
           "do": "Cool the pie on a rack.",
           "how": "At least 20 minutes. An hour or more makes slicing much easier.",
           "timer": {
-            "min": 20,
+            "min": 20, "grow": "same",
             "label": "Pie cooling",
             "then": "Slice now, or wait longer for neater pieces.",
             "wait": true

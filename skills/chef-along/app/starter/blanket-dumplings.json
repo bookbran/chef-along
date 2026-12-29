@@ -228,7 +228,7 @@
           "do": "Lid on.",
           "how": "The steam cooks the pork all the way through.",
           "timer": {
-            "min": 8,
+            "min": 8, "grow": "same",
             "label": "Dumplings",
             "then": "Cut one open. No pink, 160°F? Lid off.",
             "wait": true,
@@ -292,10 +292,10 @@
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Cook the second half the same way.",
-          "how": "More oil, more water, lid on. You're an expert now.",
+          "do": "Cook the rest the same way.",
+          "how": "More oil, more water, lid on. All cooked already? Skip ahead.",
           "timer": {
-            "min": 8,
+            "min": 8, "grow": "same",
             "label": "Second batch",
             "then": "Lid off, let them crisp up.",
             "wait": true

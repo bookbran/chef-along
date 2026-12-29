@@ -339,7 +339,7 @@
           "do": "Bake the first sheet.",
           "how": "Golden brown is the goal. Your kitchen is about to smell amazing.",
           "timer": {
-            "min": 9,
+            "min": 9, "grow": "same",
             "label": "Cookies",
             "then": "Not golden yet? Give them 1 to 2 more minutes.",
             "wait": true,
@@ -379,7 +379,7 @@
           "do": "Let them rest on the sheet.",
           "how": "They're still soft and need a moment to pull themselves together.",
           "timer": {
-            "min": 2,
+            "min": 2, "grow": "same",
             "label": "Resting",
             "then": "Move the cookies to a rack.",
             "wait": true

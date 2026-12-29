@@ -9,7 +9,7 @@ const { spawn } = require('child_process')
 const Art = require('./art.js')
 const { get } = require('./web.js')
 
-module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe }) {
+module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing }) {
   const FILE = path.join(DATA, 'plan.json')
   const CWD = path.join(os.tmpdir(), 'chef-along') // Claude keeps each conversation by the folder it ran in
   const load = () => ({ id: '', sid: null, msgs: [], ...readJson(FILE, {}) })
@@ -44,6 +44,7 @@ ${AMOUNTS}`
 - "kind" is "cook" or "bake". An exact amount goes in "measure" on its step: {"tool":"scale|spoon|pitcher","amount":"240 g","also":"2 cups"}. On the scale, "also" is the same amount in cups, sticks or tablespoons, for bakers with no scale. Leave it out only in bread that needs a scale to work. A pitcher also needs "cups" as a number.
 - "timer" only on a step that truly cooks, cools or rests: {"min":12,"label":"Rice","then":"what to do when it rings, under 60 letters"}. Add "wait":true when the later steps depend on it, and "meanwhile":["step-id"] for later steps that can be done while it runs. Without wait, "then" is the whole job. A later step that needs that timer finished carries "needs":"<the timer's step id>". "canTime":"Omelet" on a step watched by eye gives it an optional timer.
 - "same":true on a step whose amounts stay put however many people are eating, like "Lay in 2 quesadillas." because that's all the pan holds.
+- Timers change with the number of people, so give each one a "grow" inside "timer". Write "same" when the time stays put: noodles, rests, rises, chilling, ovens. Write "some" when a fuller pot takes a little longer (rice, a covered simmer), and "lots" when food has to cook down (a glaze, a pile of onions, ground beef). On a step that sears food in one layer, put "pans":true on the step and write "same".
 - "need" lists every ingredient with its total: {"e":"🥚","n":"Eggs","a":"4"}. Also: name, emoji, color, tagline (up to 90 letters), serves, time, "tags" with the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks, and "source" with the link when it came from one, with "from" as the name of the site or the cook.
 - Stay with what was agreed. Use exactly the food, the cut and the gear the cook said they have (bone-in stays bone-in, a small charcoal grill stays a small charcoal grill), and the method and amounts talked about. Times and heat fit that cut and that gear.
 - Every ingredient a step uses is in "need", and the amounts agree.
@@ -51,6 +52,23 @@ ${AMOUNTS}`
 - Write every line in your own words, and never copy a sentence from the page. People share these.
 ${AMOUNTS}
 An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 'chicken-sausage-rice-bowl.json')}`
+
+  // what experienced cooks do with a bigger batch is in crowd.md, up to its list of links
+  const CROWD = fs.readFileSync(path.join(__dirname, 'crowd.md'), 'utf8').split('## Where this comes from')[0].trim()
+  const TUNE = `You are a cook who has fed two people and fed a crowd, helping with a page that shows one small step at a time. Someone picked a new number of people. The page already multiplied the amounts and guessed at the timers. You fix what multiplying gets wrong, and leave the rest alone. Go through every step in order, with the pans, the batches and the clock in your head. Move no steps. Add one for each extra batch, and wherever the food would burn or go cold without it.
+
+WHAT GOOD COOKS KNOW:
+${CROWD}
+
+Reply with one JSON object and nothing else, holding only what changes:
+{"say":"what you changed, in one plain sentence to the cook, up to 110 letters","time":"About 55 minutes","need":[{"n":"the name exactly as it is","a":"new amount"}],"steps":[{"id":"the step's id","do":"...","how":"...","timer":{"min":12}}],"add":[{"after":"the id of the step it follows","id":"new-id","e":["🍳"],"move":"sizzle","do":"...","how":"..."}]}
+- In "steps", give only the fields that change. "do" is up to 48 letters, starts with a verb and ends with a period. "how" is up to 130 letters.
+- In "add", "move" is one of ${MOVES.join(', ')}. A new timer is {"min":4,"label":"Batch two","then":"what to do when it rings, under 60 letters"}, with "wait":true when the next steps depend on it.
+- A new thing in "need" also has "e", one emoji.
+- If the page got it all right, send {"say":"..."} and say so.
+- "say" names the biggest change, like "I split the chicken into 2 batches and gave the glaze 5 more minutes."
+- No semicolons. Never say you tested it.
+${AMOUNTS}`
 
   // ── running Claude ──
   function claude({ system, text, photos = [], tools = '', effort = 'medium', resume, fork, ms, onEvent }) {
@@ -249,7 +267,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
     work(job).then(() => jobs.delete(key), () => { job.error = true })
   }
   // what the page says beside the wheel
-  const stage = j => j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
+  const stage = (j, key) => key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Checking the pans and timers' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
   const today = () => new Date().toLocaleDateString('en-CA')
 
   function make({ m, c }) {
@@ -267,13 +285,58 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
       const at = load(); if (at.id === p.id && at.msgs[m]?.cards?.[c]) { at.msgs[m].cards[c].recipe = id; writeSafe(FILE, at) }
     })
   }
+  // Their AI goes over the page's arithmetic. It sends back only what changes, so it's
+  // quick, and a step it didn't mention can't get lost.
+  function retouch(r, c) {
+    const next = JSON.parse(JSON.stringify({ name: r.name, emoji: r.emoji, color: r.color, kind: r.kind, time: r.time, need: r.need, parts: r.parts }))
+    const list = x => (Array.isArray(x) ? x : []).filter(y => y && typeof y === 'object'), step = id => next.parts.flatMap(p => p.steps).find(s => s.id === id)
+    const exact = r.kind === 'bake', measured = /\d.*\b(g|kg|ml|tsp|tbsp|cups?|sticks?|teaspoons?|tablespoons?)\b/
+    if (c.time) next.time = String(c.time).slice(0, 60)
+    for (const x of list(c.need)) {
+      const had = next.need.find(y => y.n === x.n)
+      if (!had) { if (x.n && x.e) next.need.push({ e: x.e, n: String(x.n), a: String(x.a || '') }) } else if (x.a != null && !(exact && measured.test(had.a))) had.a = String(x.a)
+    }
+    for (const x of list(c.steps)) {
+      const s = step(x.id); if (!s) continue
+      for (const k of ['do', 'how', 'e', 'move']) if (x[k]) s[k] = x[k]
+      if (x.timer?.min > 0) s.timer = { ...s.timer, ...x.timer }
+      if (x.measure && s.measure && !exact) s.measure = { ...s.measure, ...x.measure }
+    }
+    const last = {}
+    for (const { after, ...x } of list(c.add)) {
+      const p = next.parts.find(p => p.steps.some(s => s.id === (last[after] || after))); if (!p || !x.do) continue
+      x.id = String(x.id || x.do).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'more'
+      while (step(x.id)) x.id += '-more'
+      p.steps.splice(p.steps.findIndex(s => s.id === (last[after] || after)) + 1, 0, x); last[after] = x.id
+    }
+    return { ...tidy(next), say: String(c.say || '').slice(0, 160) }
+  }
+  function tune({ recipe }) {
+    const base = sizing.written(recipe), r = base && sizing.plain(base)
+    if (!r || r.k === 1) throw new Error('pick a size first')
+    if (!claudeBin()) throw new Error('no Claude Code here')
+    start(`tune:${base.id}:${r.k}`, async job => {
+      const had = problems(r), show = { name: r.name, kind: r.kind, serves: r.serves, time: r.time, need: r.need, parts: r.parts }
+      const text = `${about()}This recipe was written for ${base.serves}, and now it has to make ${r.sizes[r.at].say}.\n\nTHE RECIPE, with the page's arithmetic already done:\n${JSON.stringify(show)}\n\nReply with the JSON object alone. Your answer starts with { and ends with }.`
+      let best = null, bad = ['that was not one JSON object'], said = ''
+      for (let go = 0; go < 2 && bad.length; go++) {
+        job.raw = ''; job.check = go > 0
+        const got = await claude({ system: TUNE, text: go ? `${text}\n\nYOUR LAST ANSWER:\n${said.slice(0, 20000)}\n\nWRONG WITH IT:\n${bad.join('\n')}\n\nSend the whole object again, fixed.` : text, ms: 240000, onEvent: j => { if (j.type === 'stream_event' && j.event?.delta?.type === 'text_delta') job.raw += j.event.delta.text } })
+        said = got.text
+        try { const next = retouch(r, jsonIn(said)), wrong = problems(next).filter(x => !had.includes(x)); if (!best || wrong.length < bad.length) { best = next; bad = wrong } } catch {}
+      }
+      if (!best) throw new Error('no answer came back')
+      sizing.save(base, r.k, best)
+    })
+  }
   function change({ recipe, text }) {
-    const r = recipes().good.find(x => x.id === recipe)
+    const own = sizing.written(recipe), now = own && sizing.find(recipe), r = now?.tuned ? now : own // the version they're cooking from
     if (!r || !String(text || '').trim()) throw new Error('a change needs a recipe and words')
     start('change:' + r.id, async job => {
       const at = live().places[r.id], on = at && r.parts.some(p => p.steps.some(s => s.id === at)) ? at : null
-      const { id, mine, ...body } = r
-      const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
+      const { id, mine, sizes, at: which, k, heads, tuned, home, fixed, ...body } = r
+      const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}${!now.tuned && now.k !== 1 ? ` The cook is making it for ${now.sizes[now.at].say}, and may give you amounts for that many. This recipe is written for ${r.serves}, so keep it at that size and convert.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
+      if (now.tuned) return sizing.save(own, k, { ...next, say: heads })
       next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; if (r.viral) next.viral = r.viral; next.tags ||= r.tags
       delete next.id; delete next.mine
       writeSafe(path.join(MINE, id + '.json'), next)
@@ -281,7 +344,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
   }
 
   return {
-    say, make, change,
+    say, make, change, tune,
     over() { if (now) throw new Error('still answering'); sent = null; try { fs.unlinkSync(FILE) } catch {} },
     photo(m, n) { const x = load().msgs[m]?.photos?.[n]; return x ? Buffer.from(x.split(',')[1], 'base64') : null },
     view() {
@@ -289,7 +352,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
       return {
         id: p.id, busy: !!now, doing: now?.doing || '', text: now ? spoken(now.text) : '',
         msgs: p.msgs.map(m => ({ ...m, photos: (m.photos || []).length, read: (m.read || []).map(u => ({ u, host: hostOf(u) })) })),
-        jobs: Object.fromEntries([...jobs].map(([k, j]) => [k, { n: j.n, doing: stage(j), error: !!j.error }]))
+        jobs: Object.fromEntries([...jobs].map(([k, j]) => [k, { n: j.n, doing: stage(j, k), error: !!j.error }]))
       }
     },
     readLink

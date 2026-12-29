@@ -137,7 +137,7 @@
           "do": "Cover it and go to bed.",
           "how": "12 to 14 hours on the counter. Look for lots of bubbles in the morning.",
           "timer": {
-            "min": 720,
+            "min": 720, "grow": "same",
             "label": "Poolish",
             "then": "Bubbly on top? Time to mix the dough.",
             "wait": true
@@ -302,7 +302,7 @@
           "do": "Cover the dough and let it rest.",
           "how": "Half an hour. It looks rough now, and that is fine.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Dough",
             "then": "Give the dough its first fold.",
             "wait": true
@@ -328,7 +328,7 @@
           "do": "Cover it for another half hour.",
           "how": "You can feel it getting stretchier.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Dough",
             "then": "Give the dough its second fold.",
             "wait": true
@@ -354,7 +354,7 @@
           "do": "Cover it and let it grow.",
           "how": "One to two hours, until it is big, soft and jiggly.",
           "timer": {
-            "min": 75,
+            "min": 75, "grow": "same",
             "label": "Rise",
             "then": "Big and jiggly? Shape it. If not, wait.",
             "wait": true
@@ -426,7 +426,7 @@
           "do": "Cover them with a towel.",
           "how": "About an hour. Next you heat the pots, because they need most of that hour.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Loaves",
             "then": "Poke one. If it springs back slowly, bake.",
             "wait": true,
@@ -471,7 +471,7 @@
           "do": "Lids on, and back in the oven.",
           "how": "The lid traps the steam, and the steam makes the crust crackle.",
           "timer": {
-            "min": 30,
+            "min": 30, "grow": "same",
             "label": "Lids on",
             "then": "Take the lids off.",
             "wait": true
@@ -487,7 +487,7 @@
           "do": "Take the lids off and keep baking.",
           "how": "Mitts on, and lean back from the steam. Check it after 15 minutes.",
           "timer": {
-            "min": 15,
+            "min": 15, "grow": "same",
             "label": "Lids off",
             "then": "Check the color and the temperature.",
             "wait": true
@@ -525,7 +525,7 @@
           "do": "Let them rest for 90 minutes.",
           "how": "The middle is still setting, so hide the bread knife.",
           "timer": {
-            "min": 90,
+            "min": 90, "grow": "same",
             "label": "Bread",
             "then": "Slice it, and stand there looking proud."
           }

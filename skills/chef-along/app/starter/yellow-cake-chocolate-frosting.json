@@ -100,7 +100,7 @@
           "do": "Take the butter out to get soft.",
           "how": "A finger should leave a dent. Take the eggs out too.",
           "timer": {
-            "min": 45,
+            "min": 45, "grow": "same",
             "label": "Soft butter",
             "then": "Press it. A dent? You're ready to start.",
             "wait": true,
@@ -175,7 +175,7 @@
           "do": "Beat until it's pale and fluffy.",
           "how": "Stop once to scrape the bowl. This is where a tall cake begins.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Butter and sugar",
             "then": "Pale and fluffy? Eggs next.",
             "wait": true
@@ -298,7 +298,7 @@
           "do": "Cake pans into the oven.",
           "how": "Side by side, with a gap between them.",
           "timer": {
-            "min": 26,
+            "min": 26, "grow": "same",
             "label": "Cake layers",
             "then": "Toothpick in the middle. Clean? They're done.",
             "wait": true
@@ -323,7 +323,7 @@
           "do": "Let them sit in the pans.",
           "how": "They're fragile right now.",
           "timer": {
-            "min": 10,
+            "min": 10, "grow": "same",
             "label": "In the pans",
             "then": "Flip them out onto a rack.",
             "wait": true
@@ -349,7 +349,7 @@
           "do": "Cool them all the way.",
           "how": "Frosting slides right off warm cake.",
           "timer": {
-            "min": 60,
+            "min": 60, "grow": "same",
             "label": "Cooling cake",
             "then": "Cool to the touch? Time to frost.",
             "wait": true,
@@ -466,7 +466,7 @@
           "do": "Beat until it's light and fluffy.",
           "how": "It goes from brown paste to chocolate cloud.",
           "timer": {
-            "min": 5,
+            "min": 5, "grow": "same",
             "label": "Frosting",
             "then": "Fluffy and light? Stop."
           }
