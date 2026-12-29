@@ -27,8 +27,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 function outgoing(r) {
   return { id: r.id, ...only(r, KEEP.recipe), need: (r.need || []).map(n => only(n, KEEP.need)),
     parts: r.parts.map(p => ({ name: p.name, color: p.color, steps: p.steps.map(s => only(s, KEEP.step)) })),
-    // where it came from goes out only beside a link to it
-    ...(linked(r) ? { source: r.source, ...(r.from ? { from: r.from } : {}) } : {}) }
+    // the cook it came from always goes along, and a link only when it opens a page
+    ...(r.from ? { from: r.from } : {}), ...(linked(r) ? { source: r.source } : {}) }
 }
 const stamp = r => crypto.createHash('sha256').update(JSON.stringify(outgoing(r))).digest('hex').slice(0, 12)
 
@@ -235,8 +235,6 @@ function sharing({ DATA, find, readJson, writeSafe }) {
       if (b.op === 'down') return down(b.recipe)
       if (!r) throw new Error('no recipe called ' + b.recipe)
       if (b.op !== 'publish') throw new Error('unknown op')
-      // someone else's recipe goes out as a link to their page
-      if (linked(r) && !book().recipes[r.id]) throw new Error('that one has a page of its own already')
       publish(r, b.card)
     }
   }

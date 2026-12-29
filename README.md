@@ -21,7 +21,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Paste links.** Find recipes on websites, Instagram, TikTok or YouTube, and your agent turns them into small steps.
 - **Take photos.** Add pictures of cookbook pages or Grandma's recipe cards.
 - **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you press a button to save it or start cooking.
-- **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook's page, we'll give you the link to that page.
+- **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook, we'll credit them on the page and link to their recipe.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
 I included fourteen recipes to start with:

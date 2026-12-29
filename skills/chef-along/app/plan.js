@@ -45,7 +45,7 @@ ${AMOUNTS}`
 - "need" lists every ingredient with its total: {"e":"🥚","n":"Eggs","a":"4"}. Also: name, emoji, color, tagline (up to 90 letters), serves, time, "tags" with the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks, and "source" with the link when it came from one, with "from" as the name of the site or the cook.
 - Stay with what was agreed. Use exactly the food, the cut and the gear the cook said they have (bone-in stays bone-in, a small charcoal grill stays a small charcoal grill), and the method and amounts talked about. Times and heat fit that cut and that gear.
 - Every ingredient a step uses is in "need", and the amounts agree.
-- Write it in your own words.
+- Write every line in your own words, and never copy a sentence from the page. People share these.
 ${AMOUNTS}
 An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 'chicken-sausage-rice-bowl.json')}`
 

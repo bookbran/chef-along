@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.6.0
+
+Share any recipe, even when you got it from another cook's page. Your friends will get small steps, timers and an ingredient list to tap, and we'll credit the cook and link to their recipe. We also gave shared pages the look of the ones in your kitchen.
+
 ## 0.5.0
 
 We gave Chef Along a new first screen. Pick dinner, bread, cookies or recipes under an hour, or type in the box to search by name or ingredient. Each recipe opens on a full page, and you can tap ingredients as you set them on the counter. We also made the buttons easier to read.
