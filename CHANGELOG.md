@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.14.0
+
+Bring that recipe you've been meaning to make. When you're new here, you'll see an empty plate and a box for your recipe at the top of the first screen. Paste a link or a TikTok, or add a photo, and we'll break it into tiny steps for you. No more "wait, where was I?"
+
+After you cook your first dish, we put the big photo back on top, and you can find the box right under it.
+
 ## 0.13.0
 
 Share the steps your AI wrote. When you cook for more people or fewer and your AI rewrites the steps, click Share these steps. The next cook who picks the same recipe for the same number of people will see your steps first, and they can use them without asking an AI. You can read all of it before we post it, and you can take it back.

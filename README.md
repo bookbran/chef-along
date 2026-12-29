@@ -1,8 +1,12 @@
 # Chef Along
 
-Follow recipes one small step at a time, in type you can read from across the kitchen.
+"Uhh... ok... what... wait... where was I?!" Follow recipes one tiny step at a time, and you'll always know.
 
-![The first screen of Chef Along, which asks How about coconut curry beef broth bowls, with a photo by The Recipe Critic](docs/chef-along.jpg)
+1. **Bring any recipe.** Paste a link or a TikTok, or take a photo of Grandma's card.
+2. **We break it into tiny steps.** You'll see one at a time, in type you can read from across the kitchen.
+3. **Cook until you're done.** Your timers stay on the screen, and you never lose your place.
+
+![The first screen of Chef Along, with a box for your recipe at the top and an idea for dinner below it, coconut curry beef broth bowls, with a photo by The Recipe Critic](docs/chef-along.jpg)
 
 **[Cook the chicken sausage rice bowl right now](https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/)**, on your phone or laptop, with nothing to install.
 

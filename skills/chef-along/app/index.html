@@ -135,6 +135,23 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .hero .by span { min-width: 0; }
 .hero:has(.photo.here) .by { display: flex; }
 
+/* bring a recipe: an empty plate, waiting for theirs */
+.yours { display: flex; align-items: center; gap: .8rem 1.3rem; padding: 1rem 1.3rem; border-radius: 28px; background: var(--up); }
+.yours .empty { flex: none; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; border: .22rem dashed var(--word); color: var(--word); }
+.yours .empty svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.yours > div { flex: 1 1 17rem; min-width: 0; }
+.yours h2 { font-size: 1.65rem; line-height: 1.08; text-wrap: balance; }
+.yours p { color: var(--dim); font-size: 1.12rem; line-height: 1.3; margin-top: .25rem; text-wrap: pretty; }
+.yours form { flex: 0 1 25rem; display: flex; gap: .5rem; min-width: 0; }
+.yours input { flex: 1; min-width: 0; background: var(--bg); color: var(--ink); border: 0; border-radius: 14px; padding: .75rem 1rem; font: 600 1.15rem/1.2 var(--read, inherit); font-family: inherit; }
+.yours input::placeholder { color: var(--dim); opacity: 1; }
+.yours input:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--go); }
+.yours form .main { flex: none; font-size: 1.15rem; padding: .6em .9em; border-radius: 14px; white-space: nowrap; }
+.yours form:not(:has(input:placeholder-shown)) .quiet { display: none; }
+.yours form:has(input:placeholder-shown) .main { display: none; } /* nothing to send yet */
+.yours form .quiet { flex: none; background: var(--up2); border-radius: 14px; font-size: 1.1rem; padding: .6rem .95rem; white-space: nowrap; }
+.yours form .quiet:hover { filter: brightness(1.12); }
+
 .cats { display: flex; justify-content: space-between; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding: .3rem; margin: -.3rem; }
 .cats::-webkit-scrollbar, .row-of::-webkit-scrollbar { display: none; }
 .cats button { flex: 1 0 auto; display: grid; justify-items: center; gap: .5rem; min-width: 4.7rem; padding: .3rem .1rem; border-radius: 18px; font-weight: 700; font-size: 1.08rem; line-height: 1.1; text-align: center; white-space: nowrap; }
@@ -469,6 +486,8 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 @container app (max-width: 1150px) {
   .top > .quiet { padding: .8rem; border-radius: 50%; }
   .top > .quiet span, .idea .line { display: none; }
+  .yours { flex-wrap: wrap; }
+  .yours form { flex: 1 1 100%; }
   .cats { gap: 0; }
   .cats button { font-size: 1rem; min-width: 4.6rem; }
   .top > .quiet svg { width: 1.5rem; height: 1.5rem; }
@@ -515,6 +534,13 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .hero .by { padding: .2rem 0 0; flex-basis: 100%; justify-content: center; }
   .app:has(.front) .corner { top: calc(var(--rails, 0px) + .6rem); }
   .idea .main { font-size: 1.45rem; }
+  .yours { padding: 1.1rem; gap: .8rem 1rem; }
+  .yours > div { flex-basis: 60%; }
+  .yours .empty { width: 3.8rem; height: 3.8rem; }
+  .yours h2 { font-size: 1.4rem; }
+  .yours p { font-size: 1.05rem; }
+  .yours form { flex-wrap: wrap; }
+  .yours input, .yours form .quiet, .yours form .main { flex: 1 1 100%; justify-content: center; }
   .cats { justify-content: flex-start; margin-inline: -1rem; padding-inline: 1rem; }
   .cats button { flex: none; min-width: 5rem; }
   .cats .plate { width: 3.9rem; }
@@ -556,6 +582,10 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .top { padding-block: .6rem .4rem; }
   .finds { padding-top: .2rem; gap: .9rem; }
   .hero { --dish: min(26rem, 44cqh, 38cqw); }
+  .yours { padding-block: .6rem; }
+  .yours .empty { width: 3.4rem; height: 3.4rem; }
+  .yours h2 { font-size: 1.45rem; }
+  .hero { --dish: min(26rem, 41cqh, 38cqw); }
   .cats .plate { width: 3.5rem; }
   .cats button { gap: .3rem; }
   .group { gap: .5rem; }
@@ -1037,7 +1067,7 @@ function sharedDone(r) {
 function shelfView() {
   if (SHARED) return sharedView(recipe(SHARED.id))
   return `<div class="front"><header class="top"><button class="brand" data-do="front" aria-label="Chef Along, back to the first page">${POT}<span>Chef Along</span></button>
-      ${sayBox(app.clientWidth < 1150 ? 'Search or paste a link' : 'What sounds good? Search or paste a link')}
+      ${sayBox('What sounds good?')}
       ${K.plan.msgs.length ? `<button class="quiet" data-do="plan" aria-label="Our chat">${I.ask}<span>Our chat</span></button>` : ''}</header>
     <main class="finds" id="finds">${findsView()}</main></div>`
 }
@@ -1088,6 +1118,12 @@ function heroView() {
         ${ideas().length > 1 ? `<button class="quiet" data-do="another">${I.again}<span>What else?</span></button>` : ''}${photoFrom(r) ? `<span class="by" title="Photo by ${esc(photoFrom(r))}" aria-label="Photo by ${esc(photoFrom(r))}">${I.photo}<span>${esc(photoFrom(r))}</span></span>` : ''}</div></div>
     <button class="big-dish" data-do="pick" data-v="${r.id}" aria-label="See the recipe for ${esc(r.name)}" tabindex="-1">${dishPlate(r).replace('"lazy"', '"eager"')}</button></section>`
 }
+// The recipe they've been meaning to make. It's the first thing somebody new sees. Once
+// they've started cooking, it sits below the big dish.
+const isNew = () => !K.made.length && !cooking().length && !K.plan.msgs.length
+const yoursView = () => `<section class="yours"><span class="empty" aria-hidden="true">${I.plus}</span>
+    <div><h2>Got a recipe you've been meaning to make?</h2><p>We'll break it into tiny steps. No more “wait, where was I?”</p></div>
+    <form data-form="bring"><input name="q" autocomplete="off" maxlength="2000" placeholder="Paste a link or a TikTok" aria-label="Paste a link to a recipe"><button class="main">Let's go ${I.next}</button>${K.answers ? `<button type="button" class="quiet" data-do="photo">${I.photo}<span>Add a photo</span></button>` : ''}</form></section>`
 const plain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '')
 const SKIP = new Set('a an and the i im id ive have some with for of to in on my me we want like something recipe recipes make making made cook bake that is it or need craving'.split(' '))
 // Every word has to start a word in the recipe. A hit in the name counts most, then the
@@ -1139,7 +1175,7 @@ function findsView() {
     row('cooks', 'From other cooks', others, cookCard), row('made', 'Make it again', on.filter(r => FROM.made.has(r) && !going(r)))].filter(x => x.n)
   // a row of one or two shares its line, below the full ones
   const few = rows.filter(x => x.n < 3), full = rows.filter(x => x.n > 2)
-  return heroView() + catsRow() + full.map(x => x.html).join('') + (few.length ? `<div class="few">${few.map(x => x.html).join('')}</div>` : '')
+  return (isNew() ? yoursView() + heroView() : heroView() + yoursView()) + catsRow() + full.map(x => x.html).join('') + (few.length ? `<div class="few">${few.map(x => x.html).join('')}</div>` : '')
     + (gone.length ? `<button class="quiet put-away" data-do="from" data-v="away">${I.away}<span>Put away</span></button>` : '')
 }
 // only the recipes change while someone types, never the box they are typing in
@@ -1976,6 +2012,7 @@ app.addEventListener('submit', e => {
   e.preventDefault()
   if (e.target.dataset.form === 'say') return tell()
   const i = e.target.elements.q, q = i.value.trim(); if (!q) return i.focus()
+  if (e.target.dataset.form === 'bring') { draft = q; return tell() }
   i.value = ''
   if (talking && !talking.failed) { i.value = q; return }
   asking = ''; if (hearing) hush()
