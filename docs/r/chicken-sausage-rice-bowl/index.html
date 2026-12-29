@@ -1036,7 +1036,7 @@ else root.Art = Art
   const HALVES = 'limes?|lemons?|onions?|peppers?|cucumbers?|carrots?|apples?|avocados?|shallots?|cans?|box(?:es)?|cartons?|tubs?|packs?|packets?|blocks?|bunch(?:es)?|bags?|heads?|handfuls?|fistfuls?|sticks?|pieces?|rounds?|quarts?|pints?|ones?'
   const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|people|person|jars?|circles?|balls?|nests?|wells?'
   const PACKED = /^(can|box|carton|tub|pack|packet|round)(s|es)?$/i
-  const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
+  const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : /^sticks?$/i.test(name) ? Math.max(.5, near(n, .5)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
 
   const an = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w
   // "2 big handfuls", and at the small end "half a medium onion"
@@ -1055,9 +1055,9 @@ else root.Art = Art
     if (cups > .24 && (even(cups) || (!exact && cups >= 1))) return say(cups, 'cup')
     if (exact && cups > .5) { const low = [2 / 3, .5, 1 / 3, .25, 0].map(f => Math.floor(cups) + f).find(c => c <= cups && Math.abs((cups - c) * 16 - Math.round((cups - c) * 16)) < .05); if (low) return `${say(low, 'cup')} plus ${say((cups - low) * 16, 'tbsp')}` }
     if (!exact && t > 18) return say([1 / 3, .5, 2 / 3, .75, 1].reduce((a, b) => Math.abs(b - cups) < Math.abs(a - cups) ? b : a), 'cup')
-    if (t >= 6 || Math.abs(t % 1.5) < .01 && t >= 3) return say(near(t / 3, .5), 'tbsp')
+    if (t >= 6 || Math.abs(t % 1.5) < .01 && t >= 3) return say(near(t / 3, exact ? .25 : .5), 'tbsp')
     if (exact && t < 1 && near(t, 1 / 8) % .25) { const low = near(t, 1 / 8) - 1 / 8; return low ? `${say(low, 'tsp')} plus ⅛ tsp` : '⅛ tsp' }
-    return say(t < 1.1 ? near(t, .25) || .25 : near(t, .5), 'tsp')
+    return say(t < 1.1 || exact ? near(t, .25) || .25 : near(t, .5), 'tsp')
   }
   const weigh = (n, unit, k, stay) => { const w = n * k, u = one(unit)
     if (u === 'pound') return w < .2 ? `${Math.round(w * 16)} oz` : w === .5 ? 'half a pound' : `${word(near(w, .25))} ${fit('pound', near(w, .25))}`
@@ -1133,7 +1133,7 @@ else root.Art = Art
     const one = s => {
       if (s.same) return s
       const out = { ...s, do: text(s.do, k, exact), ...(s.how ? { how: text(s.how, k, exact) } : {}) }
-      if (s.measure && !/\bballs\b/.test(s.do)) out.measure = { ...s.measure, amount: text(s.measure.amount, k, exact), ...(s.measure.also ? { also: text(s.measure.also, k, exact) } : {}), ...(s.measure.cups ? { cups: s.measure.cups * k } : {}) }
+      if (s.measure && !/\bballs\b/.test(s.do)) out.measure = { ...s.measure, amount: text(s.measure.amount, k, exact), ...(s.measure.also ? { also: text(s.measure.also, k, exact).replace(/^Half/, 'half') } : {}), ...(s.measure.cups ? { cups: s.measure.cups * k } : {}) }
       return out
     }
     return { ...r, home: home(r), fixed: false, serves: say(r, k), need, parts: r.parts.map(p => ({ ...p, steps: p.steps.map(one) })) }
