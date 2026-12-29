@@ -58,6 +58,32 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .plate .em { position: absolute; transform-origin: 50% 80%; }
 .plate .em span { display: block; }
 
+/* a photo of the finished dish, served on the same plate. The emoji waits underneath until it loads */
+.photo { position: absolute; inset: 4.5%; width: 91%; height: 91%; border-radius: 50%; object-fit: cover; object-position: 50% 80%; opacity: 0; } /* in a tall photo the dish sits low, and words sit up top */
+.photo.here { opacity: 1; }
+.plate:has(> .photo.here) > :not(.photo) { opacity: 0; }
+.by, .with { display: none; }
+.card:has(.photo.here) .by { display: block; }
+.look:has(.photo.here) .with { display: inline; }
+.look:has(.photo.here) .alone { display: none; }
+.serve .see { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; }
+.serve .see .plate { transition: transform .3s cubic-bezier(.2,.9,.3,1.3); }
+.serve .see:hover .plate { transform: scale(1.02); }
+.serve .see:not(:has(.photo.here)) { pointer-events: none; }
+.add-photo { position: absolute; right: 2%; bottom: 2%; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--up2); color: var(--word); box-shadow: 0 .2rem .8rem rgba(0,0,0,.3); }
+.add-photo svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.serve .holder { position: relative; width: min(92cqw, 96cqh); aspect-ratio: 1; }
+.serve .holder .plate { width: 100%; }
+.look:has(.photo.here) .add-photo { display: none; }
+#big { width: fit-content; max-width: 94vw; max-height: 94vh; margin: auto; padding: 0; border: 0; border-radius: 24px; background: var(--up); color: var(--ink); overflow: hidden; }
+#big::backdrop { background: rgba(18,8,14,.82); }
+#big[open] { display: flex; flex-direction: column; }
+#big img { display: block; align-self: center; min-width: min(94vw, 34rem); max-width: 100%; flex: 0 1 auto; min-height: 0; max-height: 78vh; object-fit: contain; background: #140a10; }
+#big footer { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .8rem 1rem .9rem 1.4rem; }
+#big footer a { color: inherit; text-underline-offset: .2em; }
+#big footer p { flex: 1 1 12rem; font-size: 1.15rem; line-height: 1.3; }
+#big .x { position: absolute; top: .7rem; right: .7rem; background: rgba(24,10,18,.72); color: #fff1e8; }
+
 /* the front: what sounds good, with the plates above the box and the recipes below it */
 .front { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem 0 2rem; }
 .front > * { width: min(100%, 76rem); margin-inline: auto; padding-inline: 1.6rem; }
@@ -92,8 +118,8 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .all-of { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.4rem, 12.4rem)); justify-content: center; gap: .8rem; }
 .card { background: var(--up); border-radius: 20px; padding: .5rem .5rem .9rem; display: flex; flex-direction: column; gap: .65rem; transition: transform .18s, background .15s; }
 .card:hover { background: var(--up2); transform: translateY(-.2rem); }
-.dish { display: grid; place-items: center; padding: .9rem; border-radius: 15px; background: color-mix(in srgb, var(--part) 30%, var(--up)); }
-.card .plate { width: 5.9rem; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+.dish { display: grid; place-items: center; padding: .7rem .5rem; border-radius: 15px; background: color-mix(in srgb, var(--part) 30%, var(--up)); }
+.card .plate { width: 8.6rem; box-shadow: inset 0 0 0 .3rem rgba(255,255,255,.42), 0 .5rem 1.1rem rgba(0,0,0,.2); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
 .card:hover .plate { transform: rotate(-6deg) scale(1.05); }
 .card .words-of { padding: 0 .5rem; display: grid; gap: .3rem; }
 .card b { font-weight: 800; font-size: 1.18rem; line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
@@ -115,6 +141,11 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .about h1:focus { outline: none; }
 .about .line { font-size: clamp(1.05rem, 1.6cqw, 1.4rem); line-height: 1.32; margin-top: .6rem; text-wrap: pretty; }
 .about .facts { margin-top: .5rem; }
+/* with a photo, the dish is what they came to see, so the plate gets the room and the words step back */
+.look:has(.photo.here) .serve { place-items: center end; margin-top: -2.9rem; }
+.look:has(.photo.here) .about { gap: .8rem; }
+.look:has(.photo.here) .about h1 { font-size: clamp(1.7rem, min(3.5cqw, 6.2cqh), 3.3rem); }
+.look:has(.photo.here) .about .line { font-size: clamp(1rem, 1.45cqw, 1.3rem); margin-top: .4rem; }
 .pantry { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--up); border-radius: 24px; overflow: hidden; align-self: center; max-height: 100%; width: 100%; }
 .pantry header { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem .8rem; }
 .pantry h2 { font-size: 1.7rem; }
@@ -371,7 +402,7 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .row-of { margin-inline: -1rem; padding-inline: 1rem; scroll-padding: 1rem; }
   .row-of .card { flex-basis: 10.6rem; }
   .all-of { grid-template-columns: 1fr 1fr; }
-  .all-of .card .plate, .row-of .card .plate { width: 5rem; }
+  .all-of .card .plate, .row-of .card .plate { width: 8.2rem; }
   .peek-in { flex-wrap: wrap; justify-content: flex-end; }
   .peek-in p { flex: 1 1 60%; }
   .bar .quiet { padding: .6rem .4rem; }
@@ -555,12 +586,23 @@ html.shared .done h1 { font-size: 3.2rem; }
   .sheet form .main { font-size: 1.25rem; padding-inline: .9em; }
   .done { gap: 1rem; padding: 1rem 1.2rem; }
 }
+/* phones: the plate goes up top in the middle, with the name under it */
+@container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) {
+  .add-photo { width: 2rem; height: 2rem; right: -8%; bottom: -8%; }
+  .add-photo svg { width: 1.1rem; height: 1.1rem; }
+  .look:has(.photo.here) .about { grid-template: auto auto auto auto / minmax(0, 1fr); gap: .35rem; }
+  .look:has(.photo.here) .serve { height: min(54cqw, 26cqh); margin-top: -2.6rem; }
+  .look:has(.photo.here) .about h1 { font-size: clamp(1.6rem, 7.4cqw, 2.3rem); margin-top: .3rem; }
+  .look:has(.photo.here) .about .line { display: none; }
+}
 /* short phones: the ingredients get the room */
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) {
   .about { grid-template-columns: 4rem minmax(0, 1fr); }
   .serve { height: 4rem; }
   .about .line { display: none; }
 }
+@container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) { .look:has(.photo.here) .serve { height: 21cqh; } }
+@container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) { .look:has(.photo.here) .serve { display: grid; height: 38cqh; margin-top: -3rem; } .add-photo { display: none; } }
 @container app (max-width: 385px) {
   .bar .main { font-size: 1.55rem; padding-inline: .7em; }
   .bar .quiet { padding-inline: .4rem; }
@@ -613,7 +655,7 @@ html.shared .done h1 { font-size: 3.2rem; }
 <body>
 <div class="app" id="app"><div id="rails" role="status"></div><div id="view"></div>
 <div class="corner" id="corner" hidden><button class="tool" data-do="look" aria-label="Light or dark colors"></button><button class="tool" data-do="full" aria-label="Full screen"></button></div>
-<input type="file" id="photos" accept="image/*" multiple hidden></div>
+<input type="file" id="photos" accept="image/*" multiple hidden><input type="file" id="mine" accept="image/*" hidden><dialog id="big" aria-label="The finished dish"></dialog></div>
 <script src="/art.js"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
@@ -714,6 +756,20 @@ function plate(e, move, color) {
     return `<div class="em" style="--i:${i};left:${l}%;top:${t}%;translate:-50% -50%;font-size:${s}cqw"><span class="${i === 0 && move ? 'm-' + esc(move) : ''}">${face(x)}</span></div>`
   }).join('')}</div>`
 }
+// The finished dish. Theirs if they took one, or else the photo on the page the recipe came from (photos.js)
+const inPhoto = new Set(), noPhoto = new Set() // which ones loaded, and which recipes have none
+const photoBy = r => SHARED ? '' : K.photos?.[r.id] ? 'you' : linked(r) && !noPhoto.has(r.id) ? 'cook' : ''
+const photoAt = r => `/photo/${r.id}${K.photos?.[r.id] ? '?' + K.photos[r.id] : ''}`
+const photo = r => photoBy(r) ? `<img class="photo" data-of="${r.id}" src="${photoAt(r)}" alt="" loading="lazy" draggable="false">` : ''
+const dishPlate = r => smallPlate(r).replace(/<\/div>$/, () => photo(r) + '</div>')
+// a photo that already loaded once shows right away when the page is drawn again
+function setOut() { for (const i of document.querySelectorAll('.photo:not(.here)')) if (inPhoto.has(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; i.classList.add('here') } }
+app.addEventListener('load', e => {
+  const i = e.target; if (!i.matches?.('.photo') || i.classList.contains('here')) return
+  inPhoto.add(i.getAttribute('src')); i.classList.add('here')
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) i.animate([{ opacity: 0 }, { opacity: 1 }], 350)
+}, true)
+app.addEventListener('error', e => { const i = e.target; if (i.matches?.('.photo')) { noPhoto.add(i.dataset.of); i.remove() } }, true)
 const smallPlate = r => `<div class="plate" style="--part:${esc(r.color)}" aria-hidden="true"><span class="em">${esc(r.emoji)}</span></div>`
 // a glass measuring cup, filled to the line
 function pitcher(cups, color) {
@@ -739,9 +795,9 @@ const cookOf = r => r.from || (linked(r) ? host(r) : '')
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
 function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
-  return `<div class="stage look"><section class="about"><div class="serve">${smallPlate(r)}</div><div>
+  return `<div class="stage look"><section class="about"><div class="serve">${SHARED ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button><button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button></div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>From ' + credit(r) : ''}</p></div></section>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}</p></div></section>
       <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span></header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
@@ -812,8 +868,8 @@ const searching = () => draft.trim().length > 1 && !isLink(draft)
 const goWord = () => isLink(draft) ? 'Add this recipe' : searching() && !shots.length && search(draft).full.length ? 'Find a new one' : 'Let\'s go'
 function card(r) {
   const all = stepsOf(r), n = going(r) ? all.findIndex(s => s.id === K.live.places[r.id]) : -1, last = madeOf(r.id).at(-1)
-  return `<button class="card" data-do="pick" data-v="${r.id}" style="--part:${esc(r.color)}"><span class="dish">${smallPlate(r)}</span><span class="words-of"><b>${esc(r.name)}</b>
-    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
+  return `<button class="card" data-do="pick" data-v="${r.id}" style="--part:${esc(r.color)}"><span class="dish">${dishPlate(r)}</span><span class="words-of"><b>${esc(r.name)}</b>
+    <small>${n >= 0 ? `Step ${n + 1} of ${all.length}` : esc(r.time)}${last && n < 0 ? `<br>${esc(last.verdict)}` : ''}</small>${photoBy(r) === 'cook' ? `<small class="by">Photo by ${esc(cookOf(r))}</small>` : ''}${n >= 0 ? `<span class="so-far"><i style="--w:${Math.round(n / all.length * 100)}%"></i></span>` : ''}</span></button>`
 }
 const grid = rs => `<div class="all-of">${rs.map(card).join('')}</div>`
 function findsView() {
@@ -838,7 +894,7 @@ function findsView() {
 // only the recipes change while someone types, never the box they are typing in
 function refind() {
   if (here().view !== 'shelf' || SHARED || !$('#finds')) return
-  $('#finds').innerHTML = findsView()
+  $('#finds').innerHTML = findsView(); setOut()
   const w = $('.front .say .main span'); if (w) w.textContent = goWord()
 }
 function recipeView(r) {
@@ -903,7 +959,7 @@ function cookView(r, id) {
   return `<div class="cook">
     ${trail(r, s)}
     <div class="stage">
-      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color) : plate(s.e, s.move, s.part.color)}
+      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color) : plate(s.e, s.move, s.part.color).replace(/<\/div>$/, () => (i === all.length - 1 ? photo(r) : '') + '</div>')}
       <div class="words" aria-live="polite">
         <h1>${esc(s.do)}</h1>
         ${m ? `<div class="measure"><b class="${m.tool === 'scale' ? 'lcd' : ''}">${esc(m.amount)}</b>${m.also ? `<span>${esc(m.also)}</span>` : ''}</div>` : ''}
@@ -1009,13 +1065,13 @@ function tick() {
 
 function doneView(r) {
   if (SHARED) return sharedDone(r)
-  return `<div class="done">${smallPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1><p>How was it?</p>
+  return `<div class="done">${dishPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1><p>How was it?</p>
     <div class="quick">
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
     </div>
-    <div class="acts"><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div>`
+    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div>`
 }
 // ── sharing a recipe ──
 // The chair is Astrolabe's background helper. It turns up here when sharing needs a hand.
@@ -1136,7 +1192,7 @@ function paint(force) {
   const telling = document.activeElement?.id === 'tell', onTile = document.activeElement?.closest?.('.tile')?.dataset.v
   const y = $('.need')?.scrollTop, rows = [...document.querySelectorAll('.row-of')].map(x => [x.dataset.row, x.scrollLeft])
   if ($('.front')) frontY = $('.front').scrollTop
-  view.innerHTML = html
+  view.innerHTML = html; setOut()
   if (spot !== shown) { view.classList.remove('go-in', 'go-back'); void view.offsetWidth; view.classList.add(way) }
   else { view.classList.remove('go-in', 'go-back'); if ($('.need')) $('.need').scrollTop = y || 0 }
   if ($('.front')) { $('.front').scrollTop = frontY; for (const [id, x] of rows) { const el = $(`[data-row="${id}"]`); if (el) el.scrollLeft = x } }
@@ -1182,6 +1238,7 @@ function cue() {
 app.addEventListener('scroll', e => { if (e.target.closest?.('#pantry')) cue() }, true)
 { const ro = new ResizeObserver(() => { fit(); cue(); cue() }); ro.observe(app); ro.observe(view) }
 document.fonts?.ready.then(() => { fit(); cue() })
+document.fonts?.addEventListener('loadingdone', () => { fit(); cue() }) // each font arrives when it's first used
 
 // ── the corner, in a tab of its own ──
 function corner(h) {
@@ -1206,18 +1263,29 @@ new ResizeObserver(() => app.style.setProperty('--rails', rails.offsetHeight + '
 // ── words and photos on their way in ──
 function grow() { const t = $('#tell'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, app.clientHeight * (planning ? .3 : .2)) + 'px'; t.style.overflowY = t.scrollHeight > t.clientHeight + 4 ? 'auto' : 'hidden' }
 app.addEventListener('input', e => { if (e.target.id === 'tell') { draft = e.target.value; grow(); refind() } else if (e.target.matches('.sheet input')) asking = e.target.value })
+async function shrink(f) {
+  const img = await createImageBitmap(f)
+  return (most, q) => {
+    const k = Math.min(1, most / Math.max(img.width, img.height)), c = document.createElement('canvas')
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height)
+    return c.toDataURL('image/jpeg', q)
+  }
+}
+const cantOpen = 'I can\'t open that kind of photo. A screenshot of it works.'
+// a photo of what they made becomes the picture on that recipe
+async function myPhoto(f, r) {
+  if (!f || !r) return
+  let full; try { full = (await shrink(f))(1600, .86) } catch { return toast(cantOpen) }
+  try { await post('/api/photo', { recipe: r.id, photo: full }); await load(); $('#big').close(); draw(true); toast('Looks good. That\'s the picture for this recipe now.') } catch { toast('I couldn\'t save that photo.') }
+}
 async function addPhotos(files) {
   for (const f of [...files].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name))) {
     if (shots.length >= 4) { toast('Four photos at a time. Send these first.'); break }
     try {
-      const img = await createImageBitmap(f), size = (most, q) => {
-        const k = Math.min(1, most / Math.max(img.width, img.height)), c = document.createElement('canvas')
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
-        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height)
-        return c.toDataURL('image/jpeg', q)
-      }
+      const size = await shrink(f)
       shots.push({ full: size(1800, .86), thumb: size(700, .72) })
-    } catch { toast('I can\'t open that kind of photo. A screenshot of it works.') }
+    } catch { toast(cantOpen) }
   }
   redrawBox()
 }
@@ -1228,11 +1296,14 @@ function redrawBox() {
   else if (here().view === 'shelf') { draw(true); $('#tell')?.focus() }
 }
 $('#photos').addEventListener('change', e => { addPhotos(e.target.files); e.target.value = '' })
+$('#mine').addEventListener('change', e => { myPhoto(e.target.files[0], here().r); e.target.value = '' })
+$('#big').addEventListener('click', e => { if (e.target.matches('#big, img')) $('#big').close() })
+const plating = () => !SHARED && ['recipe', 'done'].includes(here().view) && !sheet
 const taking = () => K?.answers && ['shelf', 'plan'].includes(here().view) && !sheet
-addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && taking()) { e.preventDefault(); addPhotos(f) } })
-addEventListener('dragover', e => { if (taking() && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); app.classList.add('dropping') } })
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length && taking()) { e.preventDefault(); addPhotos(f) } else if (f.length && plating()) { e.preventDefault(); myPhoto(f[0], here().r) } })
+addEventListener('dragover', e => { if ((taking() || plating()) && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); app.classList.add('dropping') } })
 addEventListener('dragleave', e => { if (!e.relatedTarget) app.classList.remove('dropping') })
-addEventListener('drop', e => { app.classList.remove('dropping'); if (taking() && e.dataTransfer.files.length) { e.preventDefault(); addPhotos(e.dataTransfer.files) } })
+addEventListener('drop', e => { app.classList.remove('dropping'); if (taking() && e.dataTransfer.files.length) { e.preventDefault(); addPhotos(e.dataTransfer.files) } else if (plating() && e.dataTransfer.files.length) { e.preventDefault(); myPhoto(e.dataTransfer.files[0], here().r) } })
 
 // the microphone writes into the box, and nothing goes anywhere until you send it
 let ears = null
@@ -1368,6 +1439,14 @@ const DO = {
   make: v => making(v), makecook: v => making(v, true),
   cookit: v => { picked = v; planning = false; if (hearing) hush(); act('open', { recipe: v }) },
   photo: () => $('#photos').click(),
+  'my-photo': () => $('#mine').click(),
+  'see-photo': () => {
+    const r = here().r, yours = photoBy(r) === 'you'
+    $('#big').innerHTML = `<img src="${photoAt(r)}" alt="${esc(r.name)}"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button><footer><p>${yours ? 'You made this.' : 'Photo by ' + credit(r)}</p>${yours ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${yours ? 'Change your photo' : 'Add your photo'}</span></button></footer>`
+    $('#big').showModal()
+  },
+  'close-photo': () => $('#big').close(),
+  'no-photo': async () => { const r = here().r; try { await post('/api/photo', { recipe: r.id, photo: null }); await load(); $('#big').close(); draw(true) } catch { toast('I couldn\'t take that photo out.') } },
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
   pick: v => {
@@ -1484,7 +1563,7 @@ app.addEventListener('submit', e => {
 if (window.top === window && new URLSearchParams(location.search).has('full')) {
   const fill = e => {
     if (e.type === 'keydown' && ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
-    if (e.target.closest?.('[data-do=photo], [data-do=full], a[href], input[type=file]')) return
+    if (e.target.closest?.('[data-do=photo], [data-do=my-photo], [data-do=full], a[href], input[type=file]')) return
     removeEventListener('click', fill, true); removeEventListener('keydown', fill, true)
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
   }
@@ -1492,6 +1571,7 @@ if (window.top === window && new URLSearchParams(location.search).has('full')) {
 }
 // knuckle, elbow or wooden spoon: the space bar is Next
 addEventListener('keydown', e => {
+  if ($('#big').open) return // Esc closes the photo by itself
   if (e.key === 'Enter' && e.target.id === 'tell' && !e.shiftKey && !e.isComposing) {
     e.preventDefault()
     // a word or two that found recipes was a search, so Enter goes to the first one

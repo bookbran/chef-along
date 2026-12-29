@@ -5,10 +5,9 @@
 const fs = require('fs')
 const os = require('os')
 const path = require('path')
-const dns = require('dns/promises')
-const net = require('net')
 const { spawn } = require('child_process')
 const Art = require('./art.js')
+const { get } = require('./web.js')
 
 module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe }) {
   const FILE = path.join(DATA, 'plan.json')
@@ -85,26 +84,6 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
   // ── reading a link ──
   // Recipe sites publish the exact recipe for search engines, and the big video sites
   // publish the caption for anyone embedding the post. Those are read first, as they are.
-  const isPrivate = ip => net.isIPv4(ip)
-    ? /^(0|10|127)\.|^169\.254\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|^(22[4-9]|2[3-5]\d)\./.test(ip)
-    : !/^[23]/.test(ip) // public IPv6 starts with 2 or 3
-  async function get(address) {
-    let url = new URL(address)
-    const stop = AbortSignal.timeout(12000)
-    for (let hop = 0; hop < 6; hop++) {
-      if (!/^https?:$/.test(url.protocol) || (url.port && !['80', '443'].includes(url.port))) throw new Error('not a web page')
-      const at = await dns.lookup(url.hostname.replace(/^\[|\]$/g, ''), { all: true })
-      if (at.some(a => isPrivate(a.address))) throw new Error('not a public page')
-      const r = await fetch(url, { redirect: 'manual', signal: stop, headers: { 'user-agent': 'Mozilla/5.0 (compatible; ChefAlong/0.2)', accept: 'text/html,application/json', 'accept-language': 'en' } })
-      if (r.status >= 300 && r.status < 400 && r.headers.get('location')) { url = new URL(r.headers.get('location'), url); continue }
-      if (!r.ok) throw new Error('answered ' + r.status)
-      let text = ''
-      const dec = new TextDecoder()
-      for await (const part of r.body) { text += dec.decode(part, { stream: true }); if (text.length > 4e6) break }
-      return { url, text }
-    }
-    throw new Error('too many turns')
-  }
   const plain = h => h.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|li|div|h\d)>/gi, '\n').replace(/<[^>]+>/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => { try { return String.fromCodePoint(+n) } catch { return ' ' } }).replace(/&#x([\da-f]+);/gi, (_, n) => { try { return String.fromCodePoint(parseInt(n, 16)) } catch { return ' ' } })
     .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim()
