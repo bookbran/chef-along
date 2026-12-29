@@ -104,12 +104,32 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .topline { flex: none; padding: .7rem 1.4rem 0; }
 .topline .quiet { background: var(--up); }
 .topline .quiet:hover { background: var(--up2); }
-.about { max-height: 100%; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; padding-right: .8rem; }
-.about h1 { font-size: clamp(2rem, 5.6cqw, 4.4rem); }
+/* the dish stays put on the left. Only the ingredients scroll, inside a panel of their own */
+.stage.look { grid-template-columns: minmax(0, 43%) minmax(0, 1fr); align-items: stretch; gap: 2rem; padding: .7rem 1.4rem .3rem; }
+.about { min-height: 0; display: grid; grid-template-rows: minmax(4rem, 1fr) auto; gap: 1rem; }
+.serve { container-type: size; display: grid; place-items: center start; min-height: 0; }
+.serve .plate { width: min(92cqw, 96cqh); }
+.look .plate .em { font-size: 56cqw; }
+.about h1 { font-size: clamp(1.9rem, min(4.6cqw, 8.4cqh), 4.2rem); }
 .about h1:focus { outline: none; }
-.about .line { font-size: clamp(1.2rem, 1.9cqw, 1.6rem); line-height: 1.32; max-width: 38ch; text-wrap: pretty; }
-.about h2 { font-size: 1.5rem; margin-top: .8rem; }
-.look > .plate .em { font-size: 56cqw; }
+.about .line { font-size: clamp(1.05rem, 1.6cqw, 1.4rem); line-height: 1.32; margin-top: .6rem; text-wrap: pretty; }
+.about .facts { margin-top: .5rem; }
+.pantry { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--up); border-radius: 24px; overflow: hidden; align-self: center; max-height: 100%; width: 100%; }
+.pantry header { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem .8rem; }
+.pantry h2 { font-size: 1.7rem; }
+.pantry header span { color: var(--dim); font-weight: 700; }
+.pantry .need { flex: 0 1 auto; padding: 0 1.5rem 1.2rem; scrollbar-color: var(--dim) transparent; }
+.pantry .need:focus-visible { outline: 3px solid var(--go); outline-offset: -3px; }
+.pantry .tiles { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.pantry .tile { padding: .55rem 0; }
+.pantry .need::-webkit-scrollbar-track { background: transparent; }
+.pantry .need::-webkit-scrollbar-thumb { border-color: var(--up); }
+.pantry.above header { box-shadow: 0 1px var(--rule); }
+.pantry.below .need { mask-image: linear-gradient(#000 calc(100% - 7rem), transparent calc(100% - 1rem)); }
+.more { position: absolute; left: 50%; bottom: .9rem; translate: -50% 0; display: none; align-items: center; gap: .5rem; background: var(--ink); color: var(--bg); font-weight: 750; font-size: 1.1rem; padding: .55rem 1.1rem; border-radius: 12px; box-shadow: 0 .3rem 1.2rem rgba(0,0,0,.35); white-space: nowrap; }
+.pantry.below .more { display: inline-flex; }
+.more svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.more:hover { filter: brightness(.92); }
 .bar .main { white-space: nowrap; }
 input { flex: 1; min-width: 0; font: 600 1rem Figtree, sans-serif; color: var(--ink); background: var(--bg); border: 0; border-radius: 10px; padding: .7rem .8rem; }
 input::placeholder { color: var(--dim); opacity: 1; }
@@ -314,9 +334,14 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .shelf .detail { padding-bottom: 0; border-radius: 24px 24px 0 0; }
   .plan { padding: .6rem 1rem 1rem; }
   .front > * { padding-inline: 1rem; }
-  .look { display: flex; flex-direction: column; overflow-y: auto; justify-content: flex-start; }
-  .look > .plate { width: min(42%, 22cqh); flex: none; }
-  .about { overflow: visible; max-height: none; padding: 0; width: 100%; }
+  .stage.look { display: flex; flex-direction: column; align-items: stretch; gap: .9rem; padding: .7rem 1rem 0; }
+  .about { flex: none; grid-template: auto / 5.4rem minmax(0, 1fr); align-items: center; }
+  .serve { height: 5.4rem; }
+  .about h1 { font-size: 1.7rem; }
+  .pantry { flex: 0 1 auto; align-self: stretch; }
+  .pantry header { padding: .8rem 1rem .5rem; }
+  .pantry .need { padding: 0 1rem .8rem; }
+  .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
   .trail button { font-size: .85rem; }
 }
 @container app (max-width: 480px) {
@@ -343,6 +368,15 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .cats .plate { width: 2.9rem; }
   .plan .say textarea { height: 3rem; }
   .foot .main { font-size: 1.4rem; }
+}
+@container app (max-width: 920px) {
+  .look + .bar > .quiet span { display: none; }
+  .look + .bar > .quiet svg { width: 1.7em; height: 1.7em; }
+}
+@container app (max-height: 500px) and (min-width: 761px) {
+  .about { grid-template-rows: auto; align-content: center; }
+  .serve, .about .line { display: none; }
+  .stage.look { padding-block: .3rem 0; }
 }
 @container app (max-height: 640px) {
   .lead .plate { width: 5rem; }
@@ -459,6 +493,7 @@ const app = $('#app'), view = $('#view'), rails = $('#rails')
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const I = {
   back: '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M12 5v14m6-6-6 6-6-6"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   ask: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>',
   need: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.6zM8 9l3-6m5 6-3-6"/></svg>',
@@ -597,7 +632,8 @@ const FROM = {
   start: { name: 'Good ones to start with', short: 'Starters', has: r => !r.mine && !r.loved }, made: { name: 'Made it', has: r => madeOf(r.id).length > 0 }
 }
 const put = r => K.live.off.includes(r.id)
-const going = r => { const p = K.live.places[r.id]; return !!p && p !== 'done' }
+// looking at step one and turning back isn't a start
+const going = r => { const p = K.live.places[r.id]; return !!p && p !== 'done' && (p !== r.parts[0].steps[0].id || !!K.live.done[r.id]?.length || K.live.timers.some(t => t.recipe === r.id)) }
 // ready within the hour, start to finish
 const quick = r => { const t = r.time || ''; if (/night|day|week|plus|freez|chill/i.test(t)) return false; const m = /(\d+)\s*min/i.exec(t); return /hour/i.test(t) ? /^\D*\b(1|an) hour$/i.test(t.trim()) : !!m && +m[1] <= 60 }
 const isCat = (r, id) => id === 'quick' ? quick(r) : (r.tags || []).includes(id)
@@ -656,10 +692,11 @@ function refind() {
 function recipeView(r) {
   const on = going(r), n = on ? stepsOf(r).findIndex(s => s.id === K.live.places[r.id]) : -1, last = madeOf(r.id).at(-1)
   return `<div class="cook"><div class="topline"><button class="quiet" data-do="shelf">${I.back}<span>All recipes</span></button></div>
-    <div class="stage look">${smallPlate(r)}<div class="about need">
+    <div class="stage look"><section class="about"><div class="serve">${smallPlate(r)}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length} small steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${/^https?:\/\//.test(r.source || '') ? `<br>From <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(r.from || new URL(r.source).hostname.replace(/^www\./, ''))}</a>` : r.from ? '<br>From ' + esc(r.from) : ''}</p>
-      <h2>What you need</h2>${tiles(r)}</div></div>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length} small steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${/^https?:\/\//.test(r.source || '') ? `<br>From <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(r.from || new URL(r.source).hostname.replace(/^www\./, ''))}</a>` : r.from ? '<br>From ' + esc(r.from) : ''}</p></div></section>
+      <section class="pantry" id="pantry"><header><h2>What you need</h2><span>${r.need.length} things</span></header>
+        <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>
     <div class="bar">
       <button class="quiet" data-do="ask" aria-label="Ask about this recipe">${I.ask}<span>Ask</span></button>
       <button class="quiet" data-do="share" aria-label="Share">${I.send}<span>${K.share.recipes[r.id] ? 'Shared' : 'Share'}</span></button>
@@ -916,7 +953,7 @@ function draw(force) {
   if (inBox) $('.sheet input')?.focus()
   if (telling && $('#tell')) { const t = $('#tell'); t.focus(); t.setSelectionRange(t.value.length, t.value.length) }
   grow()
-  tick(); fit(); nav()
+  tick(); fit(); cue(); cue(); nav()
 }
 // the biggest words that fit
 function fit() {
@@ -931,8 +968,19 @@ function fit() {
     px *= .94
   }
 }
-{ const ro = new ResizeObserver(() => fit()); ro.observe(app); ro.observe(view) }
-document.fonts?.ready.then(fit)
+// the ingredients say how many are still below, for as long as any are
+function cue() {
+  const box = $('#pantry'), list = box && $('.need', box); if (!list) return
+  const end = list.getBoundingClientRect().bottom, over = list.scrollHeight - list.clientHeight
+  const low = over > 4 && list.scrollTop < over - 4
+  const n = low ? [...list.querySelectorAll('.tile')].filter(t => { const b = t.getBoundingClientRect(); return b.top + b.height * .6 > end - (box.classList.contains('below') ? 56 : 0) }).length : 0
+  box.classList.toggle('below', low); box.classList.toggle('above', list.scrollTop > 4)
+  list.tabIndex = over > 4 ? 0 : -1
+  if (low) $('.more span', box).textContent = n ? n + ' more' : 'More'
+}
+app.addEventListener('scroll', e => { if (e.target.closest?.('#pantry')) cue() }, true)
+{ const ro = new ResizeObserver(() => { fit(); cue(); cue() }); ro.observe(app); ro.observe(view) }
+document.fonts?.ready.then(() => { fit(); cue() })
 
 // ── the corner, in a tab of its own ──
 function corner(h) {
@@ -1079,7 +1127,7 @@ function go(d) {
 // the plate you press grows into the recipe, and shrinks back into its card
 function glide(id, change) {
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
-  const plateOf = () => $('.look > .plate') || $(`.card[data-v="${id}"] .plate`)
+  const plateOf = () => $('.look .plate') || $(`.card[data-v="${id}"] .plate`)
   const was = plateOf(); if (was) was.style.viewTransitionName = 'dish'
   document.startViewTransition(() => { if (was) was.style.viewTransitionName = ''; change(); const now = plateOf(); if (now) now.style.viewTransitionName = 'dish' })
     .finished.finally(() => { const p = plateOf(); if (p) p.style.viewTransitionName = '' })
@@ -1149,6 +1197,7 @@ const DO = {
   jump: v => { sheet = null; act('jump', { id: v }) },
   ask: () => { sheet = 'ask'; draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
   need: () => { sheet = 'need'; draw() },
+  'more-need': () => { const l = $('#pantry .need'); l.scrollBy({ top: l.clientHeight * .7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) },
   close: () => { sheet = null; asking = ''; if (hearing) hush(); if (talking?.failed) talking = null; draw(true) },
   read: () => { reading = !reading; localStorage.cookRead = reading ? '1' : '0'; if (reading) say(here().s); else speechSynthesis.cancel(); draw() },
   quick: v => question(v),
