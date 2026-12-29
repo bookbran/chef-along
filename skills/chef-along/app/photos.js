@@ -38,16 +38,17 @@ module.exports = function photos({ DATA, find }) {
   let open = 0
   const turn = () => new Promise(go => { open < 4 ? (open++, go()) : line.push(go) }), done = () => { const n = line.shift(); n ? n() : open-- }
 
-  async function theirs(source) {
-    const f = path.join(CACHE, crypto.createHash('sha256').update(source).digest('hex').slice(0, 24)), no = f + '.no'
+  // "picture" on a recipe is a better photo from the same page, for when its main one is a portrait
+  async function theirs(source, best) {
+    const f = path.join(CACHE, crypto.createHash('sha256').update(source + (best || '')).digest('hex').slice(0, 24)), no = f + '.no'
     if (Date.now() - when(f) < KEEP) return fs.readFileSync(f)
     if (Date.now() - when(no) < AGAIN) return null
     if (!busy.has(f)) busy.set(f, (async () => {
       await turn()
       try {
         fs.mkdirSync(CACHE, { recursive: true })
-        const { url, text } = await web.get(source)
-        for (const p of pictureOn(text, url)) {
+        const page = async () => { const { url, text } = await web.get(source); return pictureOn(text, url) }
+        for (const p of best ? [best] : await page()) {
           const got = await web.open(p, 'image/webp,image/jpeg,image/png', 9e6).catch(() => null)
           if (got?.whole && got.body.length > 4000 && kindOf(got.body)) { fs.writeFileSync(f, got.body); return got.body }
         }
@@ -62,7 +63,7 @@ module.exports = function photos({ DATA, find }) {
     view: () => { try { return Object.fromEntries(fs.readdirSync(MINE).filter(f => /^[a-z0-9-]+\.jpg$/.test(f)).map(f => [f.slice(0, -4), Math.round(when(path.join(MINE, f)))])) } catch { return {} } },
     async read(id, whose) {
       const r = find(id); if (!r) return null
-      const body = whose !== 'cook' && when(mine(id)) ? fs.readFileSync(mine(id)) : /^https?:\/\//.test(r.source || '') ? await theirs(r.source) : null
+      const body = whose !== 'cook' && when(mine(id)) ? fs.readFileSync(mine(id)) : /^https?:\/\//.test(r.source || '') ? await theirs(r.source, /^https:\/\//.test(r.picture || '') ? r.picture : '') : null
       return body && { body, type: kindOf(body) || 'image/jpeg' }
     },
     // only the photo they took themselves, and nobody else's: this is the one that can be shared
