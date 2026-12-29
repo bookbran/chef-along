@@ -17,27 +17,27 @@
     {
       "e": "🐟",
       "n": "Salmon, 1 big piece with skin",
-      "a": "1½ lb"
+      "a": "1½ pounds"
     },
     {
       "e": "🍯",
       "n": "Honey",
-      "a": "not quite 2 shot glasses"
+      "a": "⅓ cup"
     },
     {
       "e": ":vinegar:",
       "n": "White wine vinegar",
-      "a": "not quite 2 shot glasses"
+      "a": "⅓ cup"
     },
     {
       "e": "🌶️",
       "n": "Sriracha or other chili sauce",
-      "a": "1 shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce, low salt",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🧄",
@@ -52,7 +52,7 @@
     {
       "e": "🍚",
       "n": "White rice, like jasmine",
-      "a": "a mug and a half, dry"
+      "a": "1½ cups, dry"
     },
     {
       "e": "🥒",
@@ -87,7 +87,7 @@
             "💧"
           ],
           "move": "shake",
-          "do": "Rinse a mug and a half of rice.",
+          "do": "Rinse 1½ cups of rice.",
           "how": "Swish and drain a few times."
         },
         {
@@ -97,7 +97,7 @@
             "🍲"
           ],
           "move": "pour",
-          "do": "Rice in a pot with 2 mugs of water.",
+          "do": "Rice in a pot with 2 cups of water.",
           "how": "Bring it to a boil, lid off."
         },
         {
@@ -139,7 +139,7 @@
           ],
           "move": "pour",
           "do": "Honey and vinegar into a nonstick pan.",
-          "how": "Not quite 2 shot glasses of each. Same glass, honey second."
+          "how": "⅓ cup of each. Measure the vinegar first, and the honey slides right out."
         },
         {
           "id": "s6",
@@ -150,7 +150,7 @@
           ],
           "move": "pour",
           "do": "Add sriracha, soy, garlic and salt.",
-          "how": "A shot glass, 2 soup spoons, and a tiny pinch."
+          "how": "3 tablespoons of sriracha, 2 of soy, and a tiny pinch of salt."
         },
         {
           "id": "glaze",
@@ -185,7 +185,7 @@
             "🥣"
           ],
           "move": "pour",
-          "do": "Save 2 soup spoons in a small bowl.",
+          "do": "Save 2 tablespoons in a small bowl.",
           "how": "That's for the end, and it never touches the raw fish."
         }
       ]

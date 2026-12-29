@@ -17,7 +17,7 @@
     {
       "e": "🐖",
       "n": "Ground pork",
-      "a": "1 lb"
+      "a": "1 pound"
     },
     {
       "e": "🥬",
@@ -47,22 +47,22 @@
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🦪",
       "n": "Oyster sauce",
-      "a": "most of a soup spoon"
+      "a": "2 teaspoons"
     },
     {
       "e": "🍶",
       "n": "Rice wine",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "most of a soup spoon"
+      "a": "2 teaspoons"
     },
     {
       "e": "🧂",
@@ -173,7 +173,7 @@
           ],
           "move": "pour",
           "do": "Add soy sauce and rice wine.",
-          "how": "2 soup spoons of soy, 1 of wine."
+          "how": "2 tablespoons of soy, 1 of wine."
         },
         {
           "id": "s8",
@@ -183,7 +183,7 @@
           ],
           "move": "pour",
           "do": "Add oyster sauce and sesame oil.",
-          "how": "Not quite a full soup spoon of each."
+          "how": "2 teaspoons of each."
         },
         {
           "id": "s9",
@@ -258,7 +258,7 @@
             "🥟"
           ],
           "move": "pour",
-          "do": "Pour half a mug of water over the top.",
+          "do": "Pour ½ cup of water over the top.",
           "how": "Press the wrappers down so they get wet. Dry ones go tough."
         }
       ]

@@ -17,12 +17,12 @@
     {
       "e": "🐟",
       "n": "Salmon fillets, about 1 inch thick",
-      "a": "4"
+      "a": "4, about 5 oz each"
     },
     {
       "e": "🍚",
       "n": "Orzo",
-      "a": "a full mug and a bit"
+      "a": "1½ cups"
     },
     {
       "e": "🧀",
@@ -32,7 +32,7 @@
     {
       "e": "🍅",
       "n": "Cherry tomatoes",
-      "a": "1 small box"
+      "a": "1 pint"
     },
     {
       "e": "🌿",
@@ -52,17 +52,17 @@
     {
       "e": "🍲",
       "n": "Chicken broth",
-      "a": "2 mugs and a bit, plus splashes"
+      "a": "2¾ cups, plus splashes"
     },
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🧂",
       "n": "Salt and pepper",
-      "a": "a few pinches"
+      "a": "1 teaspoon of salt, plus a few pinches of each"
     },
     {
       "e": "🧀",
@@ -92,7 +92,7 @@
           ],
           "move": "sizzle",
           "do": "Turn the oven to 415°F.",
-          "how": "Between 400 and 425 on a dial is close enough."
+          "how": "A little higher or lower is fine."
         },
         {
           "id": "s2",
@@ -256,7 +256,7 @@
           ],
           "move": "pour",
           "do": "Pour in the orzo and broth.",
-          "how": "2 mugs and a bit of broth, and 2 pinches of salt."
+          "how": "1½ cups of orzo, 2¾ cups of broth, and 1 teaspoon of salt."
         },
         {
           "id": "orzo",

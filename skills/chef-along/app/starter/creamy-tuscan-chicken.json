@@ -17,12 +17,12 @@
     {
       "e": "🍗",
       "n": "Small boneless, skinless chicken breasts",
-      "a": "4"
+      "a": "4, about 1¼ pounds"
     },
     {
       "e": "🍅",
       "n": "Sun-dried tomatoes in oil",
-      "a": "a big handful"
+      "a": "½ cup"
     },
     {
       "e": "🌿",
@@ -32,42 +32,42 @@
     {
       "e": "🧀",
       "n": "Parmesan, freshly grated",
-      "a": "a big handful"
+      "a": "½ cup, a big handful"
     },
     {
       "e": "🥛",
       "n": "Heavy cream",
-      "a": "not quite half a mug"
+      "a": "½ cup"
     },
     {
       "e": "🥛",
       "n": "Half and half, or whole milk",
-      "a": "not quite half a mug"
+      "a": "½ cup"
     },
     {
       "e": "🍲",
       "n": "Chicken broth",
-      "a": "half a mug, heaped"
+      "a": "¾ cup"
     },
     {
       "e": ":flour:",
       "n": "All-purpose flour",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🌿",
       "n": "Italian seasoning",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🧂",
       "n": "Salt and pepper",
-      "a": "2 pinches of each"
+      "a": "½ teaspoon of each"
     },
     {
       "e": "🍞",
@@ -123,7 +123,7 @@
           ],
           "move": "shake",
           "do": "Salt and pepper both sides.",
-          "how": "2 pinches of each in total."
+          "how": "½ teaspoon of each in total."
         },
         {
           "id": "s5",
@@ -149,7 +149,7 @@
           ],
           "move": "sizzle",
           "do": "Heat the olive oil in a big pan.",
-          "how": "Medium. 2 soup spoons."
+          "how": "Medium. 2 tablespoons."
         },
         {
           "id": "one",

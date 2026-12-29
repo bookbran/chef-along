@@ -23,22 +23,22 @@
     {
       "e": "🌽",
       "n": "Corn, frozen or cut off the cob",
-      "a": "2 heaped mugs, or 4 ears"
+      "a": "3 cups, or 4 ears"
     },
     {
       "e": "🍗",
       "n": "Cooked chicken, like a rotisserie",
-      "a": "2 big handfuls"
+      "a": "2 cups, about half a pound"
     },
     {
       "e": ":yogurt:",
       "n": "Plain Greek yogurt",
-      "a": "half a mug, heaped"
+      "a": "¾ cup"
     },
     {
       "e": "🥚",
       "n": "Mayonnaise",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🍋",
@@ -48,17 +48,17 @@
     {
       "e": "🧄",
       "n": "Garlic powder",
-      "a": "a big pinch"
+      "a": "½ teaspoon"
     },
     {
       "e": ":spice:",
       "n": "Mild chili powder",
-      "a": "a big pinch"
+      "a": "½ teaspoon"
     },
     {
       "e": "🧂",
       "n": "Salt",
-      "a": "a couple of pinches, plus some for the pasta water"
+      "a": "¾ teaspoon, plus some for the pasta water"
     },
     {
       "e": "🧅",
@@ -73,12 +73,12 @@
     {
       "e": "🧀",
       "n": "Cotija or feta",
-      "a": "a big handful, crumbled"
+      "a": "½ cup crumbled, a big handful"
     },
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":spice:",
@@ -228,7 +228,7 @@
           ],
           "move": "drop",
           "do": "Yogurt and mayo into your biggest bowl.",
-          "how": "Half a mug of yogurt, heaped, and 2 soup spoons of mayo."
+          "how": "¾ cup of yogurt and 2 tablespoons of mayo."
         },
         {
           "id": "d2",
@@ -259,7 +259,7 @@
           ],
           "move": "shake",
           "do": "Garlic powder, chili powder and salt.",
-          "how": "A big pinch, a big pinch, a couple of small pinches."
+          "how": "½ teaspoon of each powder, ¾ teaspoon of salt."
         },
         {
           "id": "d5",

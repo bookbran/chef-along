@@ -32,7 +32,7 @@
     {
       "e": "🥛",
       "n": "Ranch dressing",
-      "a": "not quite half a mug"
+      "a": "½ cup"
     },
     {
       "e": ":green-onion:",
@@ -225,7 +225,7 @@
           ],
           "move": "pour",
           "do": "Pour on the ranch and stir.",
-          "how": "Not quite half a mug."
+          "how": "½ cup, or a little more if you love ranch."
         },
         {
           "id": "s14",

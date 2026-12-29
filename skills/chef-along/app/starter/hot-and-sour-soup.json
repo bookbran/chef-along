@@ -28,12 +28,12 @@
     {
       "e": "🐖",
       "n": "Pork loin",
-      "a": "a piece the size of a deck of cards"
+      "a": "4 oz, the size of a deck of cards"
     },
     {
       "e": ":tofu:",
       "n": "Soft tofu",
-      "a": "half a block"
+      "a": "half a block, about 6 oz"
     },
     {
       "e": "🎋",
@@ -53,12 +53,12 @@
     {
       "e": ":vinegar:",
       "n": "Chinese black vinegar",
-      "a": "a shot glass and a half"
+      "a": "5 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "2 soup spoons and a splash"
+      "a": "2 tablespoons and a splash"
     },
     {
       "e": "🍶",
@@ -68,17 +68,17 @@
     {
       "e": ":cornstarch:",
       "n": "Potato starch or cornstarch",
-      "a": "2 soup spoons and a pinch"
+      "a": "2 tablespoons and a pinch"
     },
     {
       "e": "⚪",
       "n": "White pepper",
-      "a": "a big pinch"
+      "a": "½ teaspoon, plus more to taste"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "a drizzle"
+      "a": "2 teaspoons"
     },
     {
       "e": ":green-onion:",
@@ -104,7 +104,7 @@
           ],
           "move": "pour",
           "do": "Rinse the mushrooms and cover with water.",
-          "how": "Mostly covered is enough, about a mug and a half. We're keeping that water.",
+          "how": "Mostly covered is enough, about 2 cups. We're keeping that water.",
           "timer": {
             "min": 30,
             "label": "Mushrooms",
@@ -194,8 +194,8 @@
             "💧"
           ],
           "move": "stir",
-          "do": "Mix 2 soup spoons of starch with water.",
-          "how": "A shot glass and a splash of cold water. It sinks, so you'll stir it again later."
+          "do": "Mix 2 tablespoons of starch with water.",
+          "how": "¼ cup of cold water. It sinks, so you'll stir it again later."
         }
       ]
     },
@@ -222,7 +222,7 @@
           ],
           "move": "pour",
           "do": "Mushroom water and stock into a pot.",
-          "how": "Most of a mug of that water. Leave the gritty bit at the bottom behind."
+          "how": "1 cup of that water. Leave the gritty bit at the bottom behind."
         },
         {
           "id": "s11",
@@ -241,8 +241,8 @@
             "⚪"
           ],
           "move": "shake",
-          "do": "2 soup spoons of soy and white pepper.",
-          "how": "The pepper is the hot part. A big pinch now, more later."
+          "do": "2 tablespoons of soy and white pepper.",
+          "how": "The pepper is the hot part. ½ teaspoon now, more later."
         },
         {
           "id": "s13",
@@ -319,7 +319,7 @@
           ],
           "move": "pour",
           "do": "Add the black vinegar and sesame oil.",
-          "how": "A shot glass and a half, and a drizzle."
+          "how": "5 tablespoons of vinegar, 2 teaspoons of sesame oil."
         },
         {
           "id": "s19",

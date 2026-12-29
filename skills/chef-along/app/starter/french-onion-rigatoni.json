@@ -27,22 +27,22 @@
     {
       "e": "🧀",
       "n": "Gruyère, shredded",
-      "a": "2 big handfuls"
+      "a": "1 cup, about 2 big handfuls"
     },
     {
       "e": "🥣",
       "n": "Vegetable broth",
-      "a": "most of a 32 oz carton"
+      "a": "3½ cups, most of a 32 oz carton"
     },
     {
       "e": "🍷",
       "n": "Dry white wine",
-      "a": "a full shot glass and a splash"
+      "a": "¼ cup"
     },
     {
       "e": "🥛",
       "n": "Heavy cream",
-      "a": "a full shot glass and a splash"
+      "a": "¼ cup"
     },
     {
       "e": "🧄",
@@ -52,22 +52,22 @@
     {
       "e": "🌿",
       "n": "Dried thyme",
-      "a": "a big pinch"
+      "a": "1 teaspoon"
     },
     {
       "e": ":vinegar:",
       "n": "Balsamic vinegar",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":soy-sauce:",
       "n": "Tamari or soy sauce",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "3 soup spoons"
+      "a": "3 tablespoons"
     },
     {
       "e": "🧂",
@@ -107,7 +107,7 @@
             "🧅"
           ],
           "move": "sizzle",
-          "do": "2 soup spoons of olive oil and the onions in.",
+          "do": "2 tablespoons of olive oil and the onions in.",
           "how": "Medium heat, with a pinch of salt and pepper."
         },
         {
@@ -155,7 +155,7 @@
           ],
           "move": "chop",
           "do": "Shred the Gruyère.",
-          "how": "2 big handfuls. Your fingers will want some."
+          "how": "About 1 cup, or 2 big handfuls. Your fingers will want some."
         },
         {
           "id": "wine",
@@ -165,7 +165,7 @@
           ],
           "move": "pour",
           "do": "Mix the wine and balsamic in a cup.",
-          "how": "A full shot glass and a splash, and 1 soup spoon. No wine? Use broth."
+          "how": "¼ cup of wine and 1 tablespoon of balsamic. No wine? Use broth."
         }
       ]
     },

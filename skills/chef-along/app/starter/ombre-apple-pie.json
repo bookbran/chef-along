@@ -323,8 +323,8 @@
             "🥣"
           ],
           "move": "drop",
-          "do": "Set aside 2 cups of ends and extras.",
-          "how": "About 250 g, chopped, for the coulis. Short? Chop up the extra apple."
+          "do": "Set aside 2 cups of apple ends.",
+          "how": "Chopped, for the coulis. Short? Chop up the extra apple."
         },
         {
           "id": "sheet-chill",
@@ -436,7 +436,7 @@
           ],
           "move": "sizzle",
           "do": "Heat the oven to 425°F.",
-          "how": "That's 220°C. Hot start, crisp bottom."
+          "how": "Hot start, crisp bottom."
         },
         {
           "id": "egg",
@@ -633,7 +633,7 @@
           ],
           "move": "bounce",
           "do": "Turn the oven down to 375°F.",
-          "how": "That's 190°C."
+          "how": "It slows down now, so the apples can catch up."
         },
         {
           "id": "crust-cool",

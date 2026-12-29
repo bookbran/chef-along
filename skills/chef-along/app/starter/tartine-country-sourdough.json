@@ -615,7 +615,7 @@
           ],
           "move": "sizzle",
           "do": "Heat the lidded pot in a 500°F oven.",
-          "how": "260°C. Pot and lid both go in. Keep the loaves covered.",
+          "how": "Pot and lid both go in. Keep the loaves covered.",
           "timer": {
             "min": 30,
             "label": "Hot pot",
@@ -662,7 +662,7 @@
           ],
           "move": "steam",
           "do": "Cover, bake, and turn down to 450°F.",
-          "how": "230°C. The lid traps steam for that blistery crust.",
+          "how": "The lid traps steam for that blistery crust.",
           "timer": {
             "min": 20,
             "label": "Lid on",

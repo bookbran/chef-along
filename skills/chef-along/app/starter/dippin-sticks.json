@@ -306,11 +306,11 @@
           ],
           "move": "drop",
           "do": "Portion the dough into balls.",
-          "how": "About 50 g each on one lined sheet. You should get about 20.",
+          "how": "Set them on one lined sheet. You should get about 20.",
           "measure": {
             "tool": "scale",
             "amount": "50 g",
-            "also": "per ball"
+            "also": "about 3 tbsp each"
           }
         },
         {
@@ -377,7 +377,7 @@
           ],
           "move": "sizzle",
           "do": "Heat the oven to 375°F.",
-          "how": "That's 190°C. Baking another day? Wait and heat it then."
+          "how": "Baking another day? Wait and heat it then."
         },
         {
           "id": "space",

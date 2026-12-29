@@ -16,7 +16,7 @@
     {
       "e": "💧",
       "n": "Water",
-      "a": "125 g for dough, 2 soup spoons for sauce, plus a potful"
+      "a": "125 g for dough, 2 tablespoons for sauce, plus a potful"
     },
     {
       "e": "🧂",
@@ -26,7 +26,7 @@
     {
       "e": "🍗",
       "n": "Bone-in, skin-on chicken thighs",
-      "a": "4"
+      "a": "4, about 1½ pounds"
     },
     {
       "e": "🌿",
@@ -46,22 +46,22 @@
     {
       "e": "🐟",
       "n": "Fish sauce",
-      "a": "about 3 soup spoons"
+      "a": "3 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "about 1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":brown-sugar:",
       "n": "Brown sugar",
-      "a": "about 1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil",
-      "a": "a shot glass, 1 soup spoon, plus some for the dough"
+      "a": "¼ cup, plus some for the dough"
     },
     {
       "e": "⚫",
@@ -86,7 +86,7 @@
     {
       "e": ":sugar:",
       "n": "Sugar",
-      "a": "a heaped teaspoon or so"
+      "a": "1 heaping teaspoon"
     },
     {
       "e": ":vinegar:",
@@ -122,7 +122,7 @@
           ],
           "move": "pour",
           "do": "Weigh the bread flour into a big bowl.",
-          "how": "Exactly 250 g. The noodles care about this one.",
+          "how": "The noodles care about this one.",
           "measure": {
             "tool": "scale",
             "amount": "250 g",
@@ -136,7 +136,7 @@
           ],
           "move": "pour",
           "do": "Measure out the water.",
-          "how": "125 g, which is about half a cup plus a teaspoon.",
+          "how": "About ½ cup plus a teaspoon.",
           "measure": {
             "tool": "pitcher",
             "amount": "125 g",
@@ -243,7 +243,7 @@
           ],
           "move": "stir",
           "do": "Stir the marinade together in a bowl.",
-          "how": "Lemongrass, garlic, shallot, 2 soup spoons fish sauce, 1 each soy, brown sugar and vegetable oil, plus pepper."
+          "how": "Lemongrass, garlic, shallot, 2 tablespoons fish sauce, 1 each soy, brown sugar and vegetable oil, plus pepper."
         },
         {
           "id": "slash",
@@ -562,7 +562,7 @@
           ],
           "move": "stir",
           "do": "Mix the sauce seasonings in a cup.",
-          "how": "1 soup spoon fish sauce, 1 lime's juice, a heaped teaspoon sugar, splash of vinegar, 2 spoons warm water."
+          "how": "1 tablespoon fish sauce, 1 lime's juice, 1 heaping teaspoon sugar, a splash of vinegar, 2 tablespoons warm water."
         },
         {
           "id": "hot-oil",
@@ -571,8 +571,8 @@
             "🔥"
           ],
           "move": "sizzle",
-          "do": "Heat a shot glass of vegetable oil to a shimmer.",
-          "how": "Small pan, medium-high. Stay with it, smoking is too far."
+          "do": "Heat 3 tablespoons of vegetable oil.",
+          "how": "Small pan, medium-high, until it shimmers. Stay with it, smoking is too far."
         },
         {
           "id": "sizzle",

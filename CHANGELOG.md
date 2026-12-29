@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.10.0
+
+Switch recipes to cups or grams with the two buttons above the ingredients. Click Grams, and you'll see grams and milliliters, with Celsius next to the oven heat. If you don't have a scale, click Cups, and you can bake with cups and sticks of butter. We'll remember your pick for cooking and your pick for baking. We put the buttons on the pages you share, too. Our two biggest breads stay in grams, because guessing at that much flour goes badly.
+
+We also rewrote the amounts in the dinners. We used to measure in mugs and shot glasses. Now you'll see tablespoons, cups and pounds, and we kept the pinches and handfuls.
+
 ## 0.9.0
 
 You'll see photos of the finished dish on the plates. For recipes from other websites, we show the photo from the cook's page. Click the camera on the plate to add a photo of the dish you made.

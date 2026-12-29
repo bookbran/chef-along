@@ -17,12 +17,12 @@
     {
       "e": "🍝",
       "n": "Bucatini or spaghetti",
-      "a": "a bundle as thick as 2 thumbs, about 6 oz"
+      "a": "6 oz, a bundle as thick as 2 thumbs"
     },
     {
       "e": ":yogurt:",
       "n": "Cottage cheese",
-      "a": "most of a small tub, half a mug heaped"
+      "a": "¾ cup, most of a small tub"
     },
     {
       "e": "🌿",
@@ -32,7 +32,7 @@
     {
       "e": "🧀",
       "n": "Parmesan",
-      "a": "a chunk the size of a matchbox, plus some for the top"
+      "a": "1 oz, plus some for the top"
     },
     {
       "e": "🍋",
@@ -42,12 +42,12 @@
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "2 soup spoons, plus a drizzle"
+      "a": "2 tablespoons, plus a drizzle"
     },
     {
       "e": "🧄",
       "n": "Garlic powder",
-      "a": "a small pinch"
+      "a": "¼ teaspoon"
     },
     {
       "e": "🌰",
@@ -102,7 +102,7 @@
           "timer": {
             "min": 9,
             "label": "Pasta",
-            "then": "Bite a strand. A little firm? Save a mug of water.",
+            "then": "Bite a strand. A little firm? Save a cup of water.",
             "wait": true,
             "meanwhile": [
               "nuts",
@@ -166,7 +166,7 @@
           ],
           "move": "drop",
           "do": "Add the cottage cheese and olive oil.",
-          "how": "Half a mug, heaped, and 2 soup spoons."
+          "how": "¾ cup of cottage cheese and 2 tablespoons of oil."
         },
         {
           "id": "basil",
@@ -207,8 +207,8 @@
             "☕"
           ],
           "move": "pour",
-          "do": "Save a mug of pasta water. Drain the rest.",
-          "how": "Set the mug by the sink before you start pouring.",
+          "do": "Save 1 cup of pasta water. Drain the rest.",
+          "how": "Set the cup by the sink before you start pouring.",
           "needs": "pasta"
         },
         {

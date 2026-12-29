@@ -58,12 +58,12 @@
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "half a shot glass"
+      "a": "1½ tablespoons"
     },
     {
       "e": ":vinegar:",
       "n": "Black vinegar or rice vinegar",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":sugar:",
@@ -103,7 +103,7 @@
           "measure": {
             "tool": "scale",
             "amount": "280 g",
-            "also": "2 cups"
+            "also": "2¼ cups"
           }
         },
         {
@@ -239,7 +239,7 @@
           ],
           "move": "stir",
           "do": "Mix the dipping sauce.",
-          "how": "Half a shot glass of soy, 1 soup spoon of vinegar, a splash of water, a pinch of sugar."
+          "how": "1½ tablespoons of soy, 1 of vinegar, a splash of water, a pinch of sugar."
         }
       ]
     },
@@ -276,7 +276,7 @@
           ],
           "move": "shake",
           "do": "Spread on a spoonful of paste.",
-          "how": "1 soup spoon. Leave a clean strip along the top edge."
+          "how": "1 tablespoon. Leave a clean strip along the top edge."
         },
         {
           "id": "s14",

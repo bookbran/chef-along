@@ -17,42 +17,42 @@
     {
       "e": "🍓",
       "n": "Fresh raspberries",
-      "a": "1 small box and a handful, plus 2 for the top"
+      "a": "7 oz, a small box and a handful, plus 2 for the top"
     },
     {
       "e": ":sugar:",
       "n": "Sugar for the syrup",
-      "a": "two thirds of a mug"
+      "a": "¾ cup"
     },
     {
       "e": ":vanilla:",
       "n": "Vanilla",
-      "a": "a capful, plus a few drops"
+      "a": "1 teaspoon, plus a few drops"
     },
     {
       "e": "🧀",
       "n": "Cream cheese",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🥛",
       "n": "Heavy cream",
-      "a": "a full shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": ":sugar:",
       "n": "Sugar for the foam",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🥛",
       "n": "Whole milk",
-      "a": "a mug and a half"
+      "a": "1½ cups, plus a splash"
     },
     {
       "e": "☕",
       "n": "Espresso, or very strong coffee",
-      "a": "2 doubles, about a shot glass and a bit each"
+      "a": "2 doubles, about ¼ cup each"
     },
     {
       "e": "🧊",
@@ -87,7 +87,7 @@
             "☀️"
           ],
           "move": "drop",
-          "do": "Take out 2 soup spoons of cream cheese.",
+          "do": "Take out 2 tablespoons of cream cheese.",
           "how": "Put it in a cup on the counter. It needs to go soft for the foam.",
           "timer": {
             "min": 20,
@@ -103,7 +103,7 @@
           ],
           "move": "pour",
           "do": "Raspberries and sugar into a small pot.",
-          "how": "Two thirds of a mug of sugar. We're making syrup for a few drinks."
+          "how": "¾ cup of sugar. We're making syrup for a few drinks."
         },
         {
           "id": "s3",
@@ -123,7 +123,7 @@
           ],
           "move": "pour",
           "do": "Add a splash of water.",
-          "how": "About 2 soup spoons."
+          "how": "About 2 tablespoons."
         },
         {
           "id": "simmer",
@@ -196,7 +196,7 @@
           ],
           "move": "stir",
           "do": "Mash sugar into the soft cream cheese.",
-          "how": "1 soup spoon of sugar. Go until it's smooth, since lumps now are lumps later.",
+          "how": "1 tablespoon of sugar. Go until it's smooth, since lumps now are lumps later.",
           "needs": "soft"
         },
         {
@@ -207,7 +207,7 @@
           ],
           "move": "pour",
           "do": "Add the cream and a splash of milk.",
-          "how": "A full shot glass of cream, a few drops of vanilla, a tiny pinch of salt.",
+          "how": "3 tablespoons of cream, a few drops of vanilla, a tiny pinch of salt.",
           "needs": "soft"
         },
         {
@@ -255,7 +255,7 @@
           ],
           "move": "pour",
           "do": "Pour syrup over the ice.",
-          "how": "Most of a shot glass in each. The rest keeps for a week in the fridge.",
+          "how": "2 or 3 tablespoons in each. The rest keeps for a week in the fridge.",
           "needs": "cool"
         },
         {
@@ -265,7 +265,7 @@
           ],
           "move": "pour",
           "do": "Pour in the milk.",
-          "how": "About two thirds of a mug each. Pour slowly and you'll get stripes."
+          "how": "About ¾ cup each. Pour slowly and you'll get stripes."
         },
         {
           "id": "s16",

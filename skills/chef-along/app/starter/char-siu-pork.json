@@ -12,52 +12,52 @@
     {
       "e": "🐖",
       "n": "Pork shoulder or neck",
-      "a": "a bit over a pound (500 g)"
+      "a": "a little over 1 pound (500 g)"
     },
     {
       "e": "🌾",
       "n": "Red yeast rice",
-      "a": "a soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":spice:",
       "n": "Five-spice powder",
-      "a": "a small spoon"
+      "a": "1 teaspoon"
     },
     {
       "e": ":sugar:",
       "n": "Sugar",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": "🍯",
       "n": "Honey",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": "⚫",
       "n": "Pepper",
-      "a": "a small spoon"
+      "a": "1 teaspoon"
     },
     {
       "e": "🍶",
       "n": "Shaoxing wine",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": "🍷",
       "n": "Chinese red cooking wine",
-      "a": "a soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "a soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🧄",
@@ -72,7 +72,7 @@
     {
       "e": "🍯",
       "n": "Honey or maltose, for brushing",
-      "a": "a few soup spoons"
+      "a": "2 or 3 tablespoons"
     }
   ],
   "parts": [
@@ -141,7 +141,7 @@
             "🥄"
           ],
           "move": "chop",
-          "do": "Finely crush a soup spoon of red yeast rice.",
+          "do": "Finely crush 1 tablespoon of red yeast rice.",
           "how": "Use the back of a spoon or a mortar, until it's a fine red powder."
         },
         {
@@ -181,8 +181,8 @@
             "⚫"
           ],
           "move": "shake",
-          "do": "Add a small spoon each of five-spice and pepper.",
-          "how": "One of each. Sniff the bowl, it's already promising."
+          "do": "Add 1 teaspoon each of five-spice and pepper.",
+          "how": "Sniff the bowl, it's already promising."
         },
         {
           "id": "sugar",
@@ -191,8 +191,8 @@
             "🥃"
           ],
           "move": "pour",
-          "do": "Add a shot glass of sugar.",
-          "how": "Filled to the top. This is where the sticky begins."
+          "do": "Add 3 tablespoons of sugar.",
+          "how": "This is where the sticky begins."
         },
         {
           "id": "honey",
@@ -201,7 +201,7 @@
             "🥃"
           ],
           "move": "pour",
-          "do": "Add a shot glass of honey.",
+          "do": "Add 3 tablespoons of honey.",
           "how": "Let it drip out. Slow is its whole personality."
         },
         {
@@ -211,8 +211,8 @@
             "🥃"
           ],
           "move": "pour",
-          "do": "Add a shot glass of soy sauce.",
-          "how": "Bonus: it rinses the last of the honey out of the glass."
+          "do": "Add 3 tablespoons of soy sauce.",
+          "how": "Use the honey spoon. The soy rinses it clean."
         },
         {
           "id": "shaoxing",
@@ -221,8 +221,8 @@
             "🥃"
           ],
           "move": "pour",
-          "do": "Add a shot glass of Shaoxing wine.",
-          "how": "The Chinese cooking wine. A shot for the pork, not for you."
+          "do": "Add 3 tablespoons of Shaoxing wine.",
+          "how": "The Chinese cooking wine. It's for the pork, not for you."
         },
         {
           "id": "red-wine",
@@ -231,8 +231,8 @@
             "🥄"
           ],
           "move": "pour",
-          "do": "Add a soup spoon of red cooking wine.",
-          "how": "The Chinese red kind. Small spoon drama, big flavor."
+          "do": "Add 1 tablespoon of red cooking wine.",
+          "how": "The Chinese red kind. It goes a long way."
         },
         {
           "id": "sesame",
@@ -241,7 +241,7 @@
             "🥄"
           ],
           "move": "pour",
-          "do": "Add a soup spoon of sesame oil.",
+          "do": "Add 1 tablespoon of sesame oil.",
           "how": "Toasty and nutty. Your kitchen just got fancier."
         },
         {
@@ -405,7 +405,7 @@
           ],
           "move": "pour",
           "do": "Spoon honey or maltose into a small bowl.",
-          "how": "A few soup spoons. Have a clean brush standing by."
+          "how": "2 or 3 tablespoons. Have a clean brush standing by."
         },
         {
           "id": "brush-top",

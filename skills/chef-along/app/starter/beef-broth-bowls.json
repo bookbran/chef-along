@@ -18,12 +18,12 @@
     {
       "e": "🍚",
       "n": "Jasmine rice",
-      "a": "a mug and a half, dry"
+      "a": "1½ cups, dry"
     },
     {
       "e": "🥩",
       "n": "Lean ground beef",
-      "a": "1 lb"
+      "a": "1 pound"
     },
     {
       "e": "🧄",
@@ -43,37 +43,37 @@
     {
       "e": "🍗",
       "n": "Chicken broth",
-      "a": "most of a mug"
+      "a": "1 cup"
     },
     {
       "e": ":chili-paste:",
       "n": "Thai red curry paste",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": ":brown-sugar:",
       "n": "Brown sugar",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🍯",
       "n": "Honey",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": ":cornstarch:",
       "n": "Cornstarch",
-      "a": "a small pinch pile, about 1 teaspoon"
+      "a": "1 teaspoon"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "a small drizzle"
+      "a": "1 teaspoon"
     },
     {
       "e": "🥒",
@@ -118,7 +118,7 @@
             "💧"
           ],
           "move": "shake",
-          "do": "Rinse a mug and a half of rice.",
+          "do": "Rinse 1½ cups of rice.",
           "how": "Swish and drain until the water looks less like milk."
         },
         {
@@ -128,7 +128,7 @@
             "🍲"
           ],
           "move": "pour",
-          "do": "Rice in a pot with 2 mugs of water.",
+          "do": "Rice in a pot with 2 cups of water.",
           "how": "Give it one stir so none of it sticks."
         },
         {
@@ -236,7 +236,7 @@
           ],
           "move": "stir",
           "do": "Mix the soy sauce and brown sugar.",
-          "how": "2 soup spoons of each in a small bowl. Stir until it looks like syrup."
+          "how": "2 tablespoons of each in a small bowl. Stir until it looks like syrup."
         },
         {
           "id": "beef",
@@ -299,7 +299,7 @@
           ],
           "move": "sizzle",
           "do": "Curry paste into a medium pot.",
-          "how": "2 soup spoons, medium heat. Stir it for 30 seconds to wake it up."
+          "how": "2 tablespoons, medium heat. Stir it for 30 seconds to wake it up."
         },
         {
           "id": "s17",
@@ -319,7 +319,7 @@
           ],
           "move": "stir",
           "do": "Stir the cornstarch into the cold broth.",
-          "how": "Do it cold so you don't get lumps. Most of a mug of broth."
+          "how": "Do it cold so you don't get lumps. 1 teaspoon of starch, 1 cup of broth."
         },
         {
           "id": "s19",
@@ -329,7 +329,7 @@
           ],
           "move": "pour",
           "do": "Broth and honey into the pot.",
-          "how": "2 soup spoons of honey. Whisk again."
+          "how": "2 tablespoons of honey. Whisk again."
         },
         {
           "id": "broth",
@@ -361,7 +361,7 @@
           ],
           "move": "drop",
           "do": "Fluff the rice. Fill 4 bowls.",
-          "how": "About a baseball of rice each.",
+          "how": "About 1 cup of rice each.",
           "needs": "rice"
         },
         {

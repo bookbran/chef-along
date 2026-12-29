@@ -1,7 +1,7 @@
 // Sharing a recipe: it becomes a web page on the cook's own GitHub.
 //
 // build() turns one recipe into one file with no program behind it: the kitchen page
-// itself, with the recipe, the fonts and cook.js inside. Only the fields named in KEEP
+// itself, with the recipe, the fonts, cook.js and measure.js inside. Only the fields named in KEEP
 // go out, so private notes on a recipe stay home. The cook's own photo goes along as
 // photo.jpg when they leave its box ticked. Another cook's photo never does.
 //
@@ -54,9 +54,9 @@ function build(r, address, photo) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:${photo ? " 'self'" : ''}; base-uri 'none'; form-action 'none'">`)
   swap('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')
   const cook = fs.readFileSync(path.join(HERE, 'cook.js'), 'utf8')
-  swap('<script src="/art.js"></script>\n', '')
-  const art = fs.readFileSync(path.join(HERE, 'art.js'), 'utf8')
-  swap('<script>\n', `<script>\n${art}\n${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
+  swap('<script src="/art.js"></script>\n<script src="/measure.js"></script>\n', '')
+  const art = fs.readFileSync(path.join(HERE, 'art.js'), 'utf8'), measure = fs.readFileSync(path.join(HERE, 'measure.js'), 'utf8')
+  swap('<script>\n', `<script>\n${art}\n;${measure}\n;${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
   return page
 }
 

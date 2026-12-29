@@ -57,12 +57,12 @@
     {
       "e": "🍅",
       "n": "Tomato paste",
-      "a": "3 soup spoons"
+      "a": "3 tablespoons"
     },
     {
       "e": ":spice:",
       "n": "Cajun seasoning",
-      "a": "half a soup spoon"
+      "a": "1½ teaspoons"
     },
     {
       "e": "🥣",
@@ -72,7 +72,7 @@
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "a small drizzle"
+      "a": "1 teaspoon"
     },
     {
       "e": "🧂",
@@ -211,7 +211,7 @@
             "🍲"
           ],
           "move": "stir",
-          "do": "Add 3 soup spoons of tomato paste.",
+          "do": "Add 3 tablespoons of tomato paste.",
           "how": "Stir until it turns from bright red to brick red."
         },
         {
@@ -221,7 +221,7 @@
           ],
           "move": "shake",
           "do": "Shake in the Cajun seasoning.",
-          "how": "Half a soup spoon. Let it cook for a minute."
+          "how": "1½ teaspoons. Let it cook for a minute."
         },
         {
           "id": "s12",
@@ -231,7 +231,7 @@
           ],
           "move": "pour",
           "do": "Pour in most of the broth.",
-          "how": "About three quarters of the carton. Scrape the bottom of the pot."
+          "how": "About 3 cups. Scrape the bottom of the pot."
         },
         {
           "id": "s13",

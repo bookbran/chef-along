@@ -8,20 +8,20 @@
   "serves": "2 hungry people",
   "time": "About 45 minutes",
   "need": [
-    { "e": "🍚", "n": "White rice, like jasmine", "a": "a mug, not quite full" },
-    { "e": "🌭", "n": "Chicken sausages", "a": "2 or 3" },
+    { "e": "🍚", "n": "White rice, like jasmine", "a": "1 cup, dry" },
+    { "e": "🌭", "n": "Chicken sausages", "a": "2 or 3, about half a pound" },
     { "e": "🥚", "n": "Eggs", "a": "4" },
-    { "e": "🍄", "n": "Mushrooms", "a": "two big handfuls" },
+    { "e": "🍄", "n": "Mushrooms", "a": "2 big handfuls, about 6 oz" },
     { "e": "🥒", "n": "Cucumber", "a": "half" },
     { "e": ":green-onion:", "n": "Scallions", "a": "5" },
     { "e": "🍋‍🟩", "n": "Limes", "a": "2" },
-    { "e": "🐟", "n": "Fish sauce", "a": "a shot glass, plus splashes" },
-    { "e": ":vinegar:", "n": "Rice vinegar", "a": "a soup spoon" },
-    { "e": ":sugar:", "n": "Sugar", "a": "a heaped soup spoon" },
+    { "e": "🐟", "n": "Fish sauce", "a": "3 tablespoons, plus splashes" },
+    { "e": ":vinegar:", "n": "Rice vinegar", "a": "1 tablespoon" },
+    { "e": ":sugar:", "n": "Sugar", "a": "1 heaping tablespoon" },
     { "e": "🧄", "n": "Garlic", "a": "1 small clove" },
     { "e": "🌶️", "n": "Hot sauce", "a": "a few shakes" },
     { "e": "🥜", "n": "Peanuts", "a": "a small handful" },
-    { "e": ":vegetable-oil:", "n": "Vegetable oil", "a": "a shot glass, plus some for the pan" },
+    { "e": ":vegetable-oil:", "n": "Vegetable oil", "a": "3 tablespoons, plus some for the pan" },
     { "e": "🌿", "n": "Mint, cilantro or basil", "a": "a fistful, if you have it" }
   ],
   "parts": [
@@ -30,7 +30,7 @@
       "color": "#ffe39a",
       "steps": [
         { "id": "pot", "e": [":pot:"], "move": "drop", "do": "Get out a pot with a lid.", "how": "Medium size. Rice likes a roof." },
-        { "id": "rice", "e": ["🍚", "☕"], "move": "pour", "do": "Pour in a mug of rice.", "how": "A regular coffee mug, not quite full. That feeds two." },
+        { "id": "rice", "e": ["🍚", "☕"], "move": "pour", "do": "Pour in 1 cup of rice.", "how": "That feeds two hungry people." },
         { "id": "rinse", "e": ["🍚", "💧", "💧"], "move": "stir", "do": "Rinse the rice.", "how": "Swish with cold water and pour it off. Three rounds, until it's less cloudy." },
         { "id": "knuckle", "e": ["☝️", "💧"], "move": "drop", "do": "Add water up to your first knuckle.", "how": "Touch a fingertip to the top of the rice. Water stops at the first bend." },
         { "id": "bubble", "e": ["🍲", "🔥"], "move": "sizzle", "do": "Turn the heat up until it bubbles.", "how": "Lid off for now. Got a rice cooker? Same water, press the button, done." },
@@ -43,10 +43,10 @@
       "steps": [
         { "id": "bowl", "e": ["🥣"], "move": "drop", "do": "Get out a small bowl.", "how": "Cereal bowl size. This one's for the sauce." },
         { "id": "limes", "e": ["🍋‍🟩", "🍋‍🟩", "🥣"], "move": "squeeze", "do": "Squeeze in 2 limes.", "how": "Roll them hard on the counter first. You get way more juice." },
-        { "id": "fish-sauce", "e": ["🐟", "🥃"], "move": "pour", "do": "Add a shot glass of fish sauce.", "how": "It smells like a dock. It tastes like dinner. Trust it." },
-        { "id": "vinegar", "e": [":vinegar:", "🥄"], "move": "pour", "do": "Add a soup spoon of rice vinegar.", "how": "White vinegar works too." },
-        { "id": "sugar", "e": [":sugar:", "🥄"], "move": "shake", "do": "Add a heaped soup spoon of sugar.", "how": "About half the usual sweetness. Like it sweeter? Add more when you taste." },
-        { "id": "water", "e": ["🫗", "🥃"], "move": "pour", "do": "Add a shot glass of warm water.", "how": "Plus one more splash. Warm melts the sugar." },
+        { "id": "fish-sauce", "e": ["🐟", "🥃"], "move": "pour", "do": "Add 3 tablespoons of fish sauce.", "how": "It smells like a dock. It tastes like dinner. Trust it." },
+        { "id": "vinegar", "e": [":vinegar:", "🥄"], "move": "pour", "do": "Add 1 tablespoon of rice vinegar.", "how": "White vinegar works too." },
+        { "id": "sugar", "e": [":sugar:", "🥄"], "move": "shake", "do": "Add 1 heaping tablespoon of sugar.", "how": "About half the usual sweetness. Like it sweeter? Add more when you taste." },
+        { "id": "water", "e": ["🫗", "🥃"], "move": "pour", "do": "Add 3 tablespoons of warm water.", "how": "Plus one more splash. Warm melts the sugar." },
         { "id": "stir", "e": ["🥣", "🥄"], "move": "stir", "do": "Stir until the sugar's gone.", "how": "No more grit on the bottom of the bowl." },
         { "id": "garlic", "e": ["🧄", "🔪"], "move": "chop", "do": "Mince 1 garlic clove. Toss it in.", "how": "A small one. It's raw, so it talks loud." },
         { "id": "hot-sauce", "e": ["🌶️", "🥣"], "move": "shake", "do": "Shake in some hot sauce.", "how": "Three or four good shakes. You're the boss of the heat." },
@@ -62,14 +62,14 @@
         { "id": "scallions", "e": [":green-onion:", "🔪"], "move": "chop", "do": "Slice 5 scallions, nice and thin.", "how": "Greens and whites both. Skip the hairy ends." },
         { "id": "split", "e": [":green-onion:", "🥣"], "move": "drop", "do": "Put them in a heatproof bowl.", "how": "Dry, metal or ceramic. Add a pinch of salt. Hold back a small pinch of scallions for the eggs." },
         { "id": "mushrooms", "e": ["🍄", "🔪"], "move": "chop", "do": "Slice two big handfuls of mushrooms.", "how": "About as thick as a pencil." },
-        { "id": "sausage-cut", "e": ["🌭", "🔪"], "move": "chop", "do": "Slice the sausages on a slant.", "how": "Finger-thick. If they're raw, wait: cook them whole to 165° inside, then slice." }
+        { "id": "sausage-cut", "e": ["🌭", "🔪"], "move": "chop", "do": "Slice the sausages on a slant.", "how": "Finger-thick. If they're raw, wait: cook them whole to 165°F inside, then slice." }
       ]
     },
     {
       "name": "Sizzle",
       "color": "#ff8a5c",
       "steps": [
-        { "id": "heat-oil", "e": ["🍳", "🔥"], "move": "sizzle", "do": "Heat a shot glass of vegetable oil in a big pan.", "how": "Medium-high, until it shimmers like a hot road. Stay right there with it." },
+        { "id": "heat-oil", "e": ["🍳", "🔥"], "move": "sizzle", "do": "Heat 3 tablespoons of vegetable oil.", "how": "Big pan, medium-high, until it shimmers like a hot road. Stay right there with it." },
         { "id": "scallion-oil", "e": [":green-onion:", "🫗", "🔥"], "move": "pour", "do": "Pour the hot oil over the scallions.", "how": "Slowly, tipping away from you. It hisses. That's the good part." },
         { "id": "brown-mushrooms", "e": ["🍄", "🍳"], "move": "sizzle", "do": "Mushrooms in. Then hands off.", "how": "Same pan, enough oil to coat it. Spread them out and let them go golden.", "timer": { "min": 5, "label": "Mushrooms", "then": "Golden underneath? They're ready.", "wait": true, "meanwhile": ["crack", "beat"] } },
         { "id": "mushroom-splash", "e": ["🍄", "🐟"], "move": "shake", "do": "Splash in a little fish sauce.", "how": "A quick one, like perfume. Then tip the mushrooms onto a plate." },
@@ -88,7 +88,7 @@
       "name": "Build",
       "color": "#ffc93c",
       "steps": [
-        { "id": "bowls", "e": ["🍚", "🍚"], "move": "drop", "needs": "lid", "do": "Fluff the rice. Fill two bowls.", "how": "About a baseball of rice each. Hungrier? Softball." },
+        { "id": "bowls", "e": ["🍚", "🍚"], "move": "drop", "needs": "lid", "do": "Fluff the rice. Fill two bowls.", "how": "About 1½ cups each, or whatever looks like dinner." },
         { "id": "oil-over", "e": ["🍚", ":green-onion:"], "move": "pour", "do": "Spoon the scallion oil on the rice.", "how": "This is the secret. Be generous." },
         { "id": "pile", "e": ["🌭", "🍳", "🍄", "🥒"], "move": "drop", "do": "Pile everything on top.", "how": "Sausage, mushrooms, egg, cucumber. Each gets a corner of the bowl." },
         { "id": "crunch", "e": ["🥜", "🌿"], "move": "shake", "do": "Rain down the peanuts.", "how": "Herbs too, torn up, if you've got them." },

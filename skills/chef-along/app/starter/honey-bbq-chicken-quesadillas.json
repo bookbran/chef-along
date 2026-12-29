@@ -17,7 +17,7 @@
     {
       "e": "🍗",
       "n": "Boneless, skinless chicken thighs",
-      "a": "1 lb, about 5"
+      "a": "1 pound, about 5"
     },
     {
       "e": "🫓",
@@ -27,22 +27,22 @@
     {
       "e": "🧀",
       "n": "Shredded cheese, cheddar or a mix",
-      "a": "6 big handfuls"
+      "a": "3 cups, about 6 big handfuls"
     },
     {
       "e": "🥫",
       "n": "BBQ sauce",
-      "a": "a shot glass, plus more to drizzle"
+      "a": "3 tablespoons, plus more to drizzle"
     },
     {
       "e": "🍯",
       "n": "Hot honey",
-      "a": "2 soup spoons, plus more to drizzle"
+      "a": "2 tablespoons, plus more to drizzle"
     },
     {
       "e": ":spice:",
       "n": "BBQ rub",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🧂",
@@ -93,7 +93,7 @@
           ],
           "move": "shake",
           "do": "Toss it with BBQ rub, salt and pepper.",
-          "how": "1 soup spoon of rub. Then wash your hands, the knife and the board."
+          "how": "1 tablespoon of rub. Then wash your hands, the knife and the board."
         },
         {
           "id": "s3",
@@ -155,7 +155,7 @@
           ],
           "move": "pour",
           "do": "Add the BBQ sauce and hot honey.",
-          "how": "A shot glass of sauce, 2 soup spoons of honey. Plain honey works too."
+          "how": "3 tablespoons of sauce, 2 of honey. Plain honey works too."
         },
         {
           "id": "sticky",

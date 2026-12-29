@@ -22,7 +22,7 @@
     {
       "e": "🥩",
       "n": "Ground beef",
-      "a": "1 lb"
+      "a": "1 pound"
     },
     {
       "e": "🌭",
@@ -57,22 +57,22 @@
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":spice:",
       "n": "Cajun seasoning",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":spice:",
       "n": "Smoked paprika",
-      "a": "2 pinches"
+      "a": "1 teaspoon"
     },
     {
       "e": "🧂",
       "n": "Salt",
-      "a": "2 pinches"
+      "a": "1 teaspoon"
     },
     {
       "e": "⚫",
@@ -169,7 +169,7 @@
           ],
           "move": "sizzle",
           "do": "Heat the olive oil in your biggest pot.",
-          "how": "1 soup spoon, medium-high."
+          "how": "1 tablespoon, medium-high."
         },
         {
           "id": "beef",
@@ -279,7 +279,7 @@
           ],
           "move": "shake",
           "do": "Cajun seasoning and smoked paprika.",
-          "how": "1 soup spoon of Cajun, 2 pinches of paprika."
+          "how": "1 tablespoon of Cajun, 1 teaspoon of paprika."
         },
         {
           "id": "s16",

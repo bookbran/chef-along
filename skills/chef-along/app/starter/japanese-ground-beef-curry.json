@@ -17,7 +17,7 @@
     {
       "e": "🥩",
       "n": "Ground beef",
-      "a": "1 lb"
+      "a": "1 pound"
     },
     {
       "e": "🧅",
@@ -42,47 +42,47 @@
     {
       "e": ":spice:",
       "n": "Curry powder",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🍫",
       "n": "Cocoa powder",
-      "a": "a big pinch"
+      "a": "1 teaspoon"
     },
     {
       "e": ":baking-soda:",
       "n": "Baking soda",
-      "a": "a small pinch"
+      "a": "¼ teaspoon"
     },
     {
       "e": "🍅",
       "n": "Ketchup",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🟤",
       "n": "Worcestershire sauce",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil",
-      "a": "1 soup spoon, plus a drizzle for eggs"
+      "a": "1 tablespoon, plus a drizzle for eggs"
     },
     {
       "e": "🧂",
       "n": "Salt",
-      "a": "a couple of pinches"
+      "a": "½ teaspoon"
     },
     {
       "e": "🍚",
       "n": "White rice, short-grain if you have it",
-      "a": "a big mug, dry"
+      "a": "1 cup, dry"
     },
     {
       "e": "🥚",
@@ -102,7 +102,7 @@
             "💧"
           ],
           "move": "shake",
-          "do": "Rinse a big mug of rice.",
+          "do": "Rinse 1 cup of rice.",
           "how": "Swish and drain a few times."
         },
         {
@@ -112,7 +112,7 @@
             "🍲"
           ],
           "move": "pour",
-          "do": "Rice in a pot, plus a mug and a half of water.",
+          "do": "Rice in a pot, plus 1⅓ cups of water.",
           "how": "Bring it to a boil with the lid off."
         },
         {
@@ -217,7 +217,7 @@
           ],
           "move": "stir",
           "do": "Stir in the curry powder and cocoa.",
-          "how": "30 seconds. Cocoa makes it taste like it cooked all day."
+          "how": "2 tablespoons of curry, 1 teaspoon of cocoa. 30 seconds, and it tastes like it cooked all day."
         }
       ]
     },
@@ -250,7 +250,7 @@
           ],
           "move": "pour",
           "do": "Ketchup, soy and Worcestershire in.",
-          "how": "2 soup spoons of ketchup, 1 each of the others."
+          "how": "2 tablespoons of ketchup, 1 each of the others."
         },
         {
           "id": "s13",
@@ -287,7 +287,7 @@
           ],
           "move": "drop",
           "do": "Fluff the rice. Fill 3 bowls.",
-          "how": "About a baseball each.",
+          "how": "About 1 cup each.",
           "needs": "rice"
         },
         {

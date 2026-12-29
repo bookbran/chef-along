@@ -23,7 +23,7 @@
     {
       "e": ":yogurt:",
       "n": "Plain Greek yogurt",
-      "a": "a full mug and a bit"
+      "a": "1½ cups"
     },
     {
       "e": "🧀",
@@ -33,12 +33,12 @@
     {
       "e": ":yogurt:",
       "n": "Sour cream",
-      "a": "not quite half a mug"
+      "a": "½ cup"
     },
     {
       "e": "🧀",
       "n": "Shredded cheddar",
-      "a": "2 big handfuls"
+      "a": "1 cup, about 2 big handfuls"
     },
     {
       "e": "🌿",
@@ -58,7 +58,7 @@
     {
       "e": "🥓",
       "n": "Bacon bits",
-      "a": "a handful"
+      "a": "¼ cup"
     },
     {
       "e": "🔥",
@@ -155,7 +155,7 @@
           ],
           "move": "drop",
           "do": "Add the yogurt and sour cream.",
-          "how": "A full mug and a bit of yogurt, not quite half a mug of sour cream."
+          "how": "1½ cups of yogurt, ½ cup of sour cream."
         },
         {
           "id": "s8",
@@ -201,7 +201,7 @@
           ],
           "move": "drop",
           "do": "Add cheddar and bacon bits.",
-          "how": "2 big handfuls of cheese, 1 of bacon."
+          "how": "1 cup of cheese, ¼ cup of bacon."
         },
         {
           "id": "s12",
@@ -211,7 +211,7 @@
           ],
           "move": "pour",
           "do": "Add a splash of pickle juice.",
-          "how": "1 or 2 soup spoons. Stop when it still holds on to a chip."
+          "how": "1 or 2 tablespoons. Stop when it still holds on to a chip."
         },
         {
           "id": "s13",

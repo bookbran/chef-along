@@ -18,7 +18,7 @@
     {
       "e": "🐖",
       "n": "Ground pork",
-      "a": "1 lb"
+      "a": "1 pound"
     },
     {
       "e": "🥟",
@@ -43,17 +43,17 @@
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "2 soup spoons, plus more to dip"
+      "a": "2 tablespoons, plus more to dip"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":cornstarch:",
       "n": "Cornstarch",
-      "a": "a big pinch"
+      "a": "1 teaspoon"
     },
     {
       "e": "⚫",
@@ -63,12 +63,12 @@
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil",
-      "a": "a small drizzle for each batch"
+      "a": "1 teaspoon for each batch"
     },
     {
       "e": "💧",
       "n": "Water",
-      "a": "half a mug for each batch"
+      "a": "⅔ cup for each batch"
     },
     {
       "e": ":chili-paste:",
@@ -125,7 +125,7 @@
           ],
           "move": "pour",
           "do": "Add soy sauce and sesame oil.",
-          "how": "2 soup spoons of soy, 1 of sesame oil."
+          "how": "2 tablespoons of soy, 1 of sesame oil."
         },
         {
           "id": "s5",
@@ -161,7 +161,7 @@
           ],
           "move": "drop",
           "do": "Make 24 little mounds on a plate.",
-          "how": "A heaping soup spoon each, about the size of a walnut."
+          "how": "A heaping tablespoon each, about the size of a walnut."
         },
         {
           "id": "s8",
@@ -215,7 +215,7 @@
             "🍳"
           ],
           "move": "pour",
-          "do": "Pour in half a mug of water.",
+          "do": "Pour in ⅔ cup of water.",
           "how": "Stand back, it hisses. Pour around them."
         },
         {

@@ -17,12 +17,12 @@
     {
       "e": "🍗",
       "n": "Boneless, skinless chicken breasts",
-      "a": "1 lb, about 2"
+      "a": "1 pound, about 2"
     },
     {
       "e": "🟢",
       "n": "Green beans",
-      "a": "2 big handfuls, 12 oz"
+      "a": "12 oz, 2 big handfuls"
     },
     {
       "e": ":green-onion:",
@@ -42,42 +42,42 @@
     {
       "e": ":chili-paste:",
       "n": "Gochujang, Korean chili paste",
-      "a": "3 soup spoons"
+      "a": "3 tablespoons"
     },
     {
       "e": "🍶",
       "n": "Mirin",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":vinegar:",
       "n": "Seasoned rice vinegar",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":sugar:",
       "n": "Sugar",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":cornstarch:",
       "n": "Cornstarch",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "a small drizzle"
+      "a": "1 teaspoon"
     },
     {
       "e": "🧂",
@@ -87,7 +87,7 @@
     {
       "e": "🍚",
       "n": "White rice, like jasmine",
-      "a": "a mug and a half, dry"
+      "a": "1½ cups, dry"
     }
   ],
   "parts": [
@@ -102,7 +102,7 @@
             "💧"
           ],
           "move": "shake",
-          "do": "Rinse a mug and a half of rice.",
+          "do": "Rinse 1½ cups of rice.",
           "how": "Swish and drain a few times."
         },
         {
@@ -112,7 +112,7 @@
             "🍲"
           ],
           "move": "pour",
-          "do": "Rice in a pot with 2 mugs of water.",
+          "do": "Rice in a pot with 2 cups of water.",
           "how": "Bring it to a boil, lid off."
         },
         {
@@ -211,7 +211,7 @@
           ],
           "move": "stir",
           "do": "Mix gochujang, mirin and vinegar.",
-          "how": "3 soup spoons, 1 and 1."
+          "how": "3 tablespoons of gochujang, 1 each of the others."
         },
         {
           "id": "s11",
@@ -221,7 +221,7 @@
           ],
           "move": "stir",
           "do": "Add soy, sugar and a spoon of water.",
-          "how": "1 soup spoon of each. Stir until it's glossy."
+          "how": "1 tablespoon of each. Stir until it's glossy."
         }
       ]
     },
@@ -236,7 +236,7 @@
             "🍳"
           ],
           "move": "sizzle",
-          "do": "Heat a third of the vegetable oil, high.",
+          "do": "Heat 1 tablespoon of the vegetable oil, high.",
           "how": "Your biggest pan. Wait for it to shimmer."
         },
         {
@@ -346,7 +346,7 @@
           ],
           "move": "shake",
           "do": "Heat off. Sesame oil and green onion.",
-          "how": "A small drizzle goes a long way."
+          "how": "1 teaspoon of the oil goes a long way."
         },
         {
           "id": "s22",

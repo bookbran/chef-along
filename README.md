@@ -10,12 +10,13 @@ Say you're on step four of a recipe, with chicken on your hands, and step four h
 
 So we broke recipes into very small steps. Your first step might be "Get out a bowl," and most people can get out a bowl. You press Next, and then you squeeze two limes. You keep doing one small job after another, and at the end you have dinner, and you never had to find your place in a paragraph.
 
-We measure cooking and baking differently, too. When you cook, you can be pretty relaxed about amounts. We'll tell you to pour in a shot glass of fish sauce or a mug of rice, because you already know how big a mug is. If you pour a little extra, you're still having dinner.
+We measure cooking and baking differently, too. When you cook, you can be pretty relaxed about amounts. We'll tell you to add 2 tablespoons of soy sauce, a pinch of salt, and a handful of cilantro, and nobody's checking the size of your hand. If you pour a little extra, you're still having dinner.
 
 Baking is chemistry, and nobody should relax around chemistry. If you guess at the flour, you might make twelve blueberry paperweights. So when you bake, we give you grams for your scale, measuring spoons, and a picture of a measuring cup filled to the line.
 
 - **Find recipes fast.** Pick dinner, bread, cookies or recipes under an hour, or type an ingredient, and you'll see what you can make.
 - **Gather your ingredients.** Tap each ingredient as you set it on the counter, and you'll see what's missing before you turn on the stove.
+- **Switch to cups or grams.** Click Grams, and you'll see grams and milliliters, with Celsius next to the oven heat. If you don't have a scale, click Cups, and you can bake with cups and sticks of butter. We'll remember your pick for cooking and your pick for baking.
 - **Set timers and keep cooking.** Your timers count along the top while you carry on with the next step. When one rings, you can go back to that pot with one press.
 - **Ask from any step.** Type a question, and you'll read a short answer on the same page. Swap an ingredient, and your agent can rewrite the rest of the recipe to match.
 - **Paste links.** Find recipes on websites, Instagram, TikTok or YouTube, and your agent turns them into small steps.

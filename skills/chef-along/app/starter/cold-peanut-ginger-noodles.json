@@ -23,27 +23,27 @@
     {
       "e": "🥜",
       "n": "Smooth peanut butter",
-      "a": "6 soup spoons"
+      "a": "6 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce, low salt",
-      "a": "a full shot glass and a splash"
+      "a": "¼ cup"
     },
     {
       "e": ":vinegar:",
       "n": "Rice vinegar",
-      "a": "a full shot glass and a splash"
+      "a": "¼ cup"
     },
     {
       "e": ":sesame-oil:",
       "n": "Toasted sesame oil",
-      "a": "a full shot glass and a splash"
+      "a": "¼ cup"
     },
     {
       "e": ":brown-sugar:",
       "n": "Dark brown sugar",
-      "a": "1 heaping soup spoon"
+      "a": "4 teaspoons"
     },
     {
       "e": "🫚",
@@ -53,7 +53,7 @@
     {
       "e": ":chili-paste:",
       "n": "Chili garlic paste",
-      "a": "1 to 2 soup spoons"
+      "a": "1 to 2 tablespoons"
     },
     {
       "e": "🧂",
@@ -128,7 +128,7 @@
           ],
           "move": "chop",
           "do": "Grate the ginger.",
-          "how": "You want 2 soup spoons. Hold it over the bowl to catch the juice."
+          "how": "You want 2 tablespoons. Hold it over the bowl to catch the juice."
         },
         {
           "id": "pb",
@@ -137,7 +137,7 @@
             "🥣"
           ],
           "move": "drop",
-          "do": "6 soup spoons of peanut butter in a bowl.",
+          "do": "6 tablespoons of peanut butter in a bowl.",
           "how": "Wet the spoon first and it slides right off."
         },
         {
@@ -149,7 +149,7 @@
           ],
           "move": "pour",
           "do": "Add soy, vinegar and sesame oil.",
-          "how": "A full shot glass and a splash of each."
+          "how": "¼ cup of each."
         },
         {
           "id": "rest",
@@ -159,7 +159,7 @@
           ],
           "move": "drop",
           "do": "Sugar, ginger, chili paste and salt.",
-          "how": "Start with 1 soup spoon of chili paste."
+          "how": "4 teaspoons of sugar. Start with 1 tablespoon of chili paste."
         },
         {
           "id": "whisk",

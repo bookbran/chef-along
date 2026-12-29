@@ -47,27 +47,27 @@
     {
       "e": ":soy-sauce:",
       "n": "Dark soy sauce",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🦪",
       "n": "Oyster sauce",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":sugar:",
       "n": "Sugar",
-      "a": "a big pinch"
+      "a": "1 teaspoon"
     },
     {
       "e": "🍶",
       "n": "Shaoxing wine or dry sherry",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🥜",
       "n": "Peanut or vegetable oil",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     }
   ],
   "parts": [
@@ -145,7 +145,7 @@
           ],
           "move": "stir",
           "do": "Mix dark soy, oyster sauce and sugar.",
-          "how": "2 soup spoons, 1 soup spoon, a big pinch. Stir until the sugar is gone."
+          "how": "2 tablespoons of soy, 1 of oyster sauce, 1 teaspoon of sugar. Stir until the sugar is gone."
         }
       ]
     },
@@ -198,7 +198,7 @@
           ],
           "move": "chop",
           "do": "Slice the soaked shiitakes thin.",
-          "how": "Squeeze them out first. Save 2 soup spoons of the water.",
+          "how": "Squeeze them out first. Save 2 tablespoons of the water.",
           "needs": "soak"
         }
       ]

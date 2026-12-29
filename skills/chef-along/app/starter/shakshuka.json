@@ -11,7 +11,7 @@
     {
       "e": "🫒",
       "n": "Olive oil",
-      "a": "a good glug, about half a shot glass"
+      "a": "a good glug, about 2 tablespoons"
     },
     {
       "e": "🧅",
@@ -31,17 +31,17 @@
     {
       "e": "🍅",
       "n": "Tomato paste",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":spice:",
       "n": "Ground cumin",
-      "a": "half a soup spoon"
+      "a": "1½ teaspoons"
     },
     {
       "e": ":spice:",
       "n": "Paprika, smoked if you have it",
-      "a": "half a soup spoon"
+      "a": "1½ teaspoons"
     },
     {
       "e": "🌶️",
@@ -132,7 +132,7 @@
           ],
           "move": "pour",
           "do": "Pour a good glug of olive oil into the pan.",
-          "how": "About half a shot glass. Set the heat to medium and let it warm up."
+          "how": "About 2 tablespoons. Set the heat to medium and let it warm up."
         },
         {
           "id": "veg-in",
@@ -219,7 +219,7 @@
             "🥄"
           ],
           "move": "squeeze",
-          "do": "Add a soup spoon of tomato paste.",
+          "do": "Add 1 tablespoon of tomato paste.",
           "how": "Smear it onto the pan so it gets cozy with the heat."
         },
         {
@@ -229,7 +229,7 @@
             "🥄"
           ],
           "move": "shake",
-          "do": "Add half a soup spoon of cumin.",
+          "do": "Add 1½ teaspoons of cumin.",
           "how": "This is where the warm, earthy smell comes from."
         },
         {
@@ -239,7 +239,7 @@
             "🥄"
           ],
           "move": "shake",
-          "do": "Add half a soup spoon of paprika.",
+          "do": "Add 1½ teaspoons of paprika.",
           "how": "Smoked if you have it. Hello, campfire."
         },
         {

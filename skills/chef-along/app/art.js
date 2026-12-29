@@ -69,6 +69,10 @@ const DRAWN = {
     ${dots([[25, 30, 1.5], [34, 34, 2], [29, 38, 1.2], [37, 28, 1.3]], '#eaffb8')}<path d="M19 13 21.5 38" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
     <rect x="13" y="5" width="35" height="6" rx="3" fill="#4b5470"/><rect x="25" y="1.5" width="11" height="5" rx="2.5" fill="#6b7592"/><path d="M19 42H42L47 57Q48 62 43 62H18Q13 62 14 57Z" fill="url(#b)"/><circle cx="30.5" cy="52" r="4.6" fill="#fff"/><path d="M30.5 52V48.5" stroke="#b8283f" stroke-width="1.8" stroke-linecap="round"/><path d="M20 46 18 55" stroke="#ffb9ac" stroke-width="2" stroke-linecap="round"/>` },
 
+  'measuring-cup': { name: 'Measuring cups', art: `<defs>${lin('p', '#fbfdff', '#aab4c8')}${lin('b', '#8bb8ff', '#3b66d6')}</defs>
+    <rect x="36" y="21" width="27" height="8" rx="4" fill="url(#b)"/><circle cx="58" cy="25" r="1.9" fill="#fff"/><path d="M4 21H42L38.500 48Q38 52 34 52H12Q8 52 7.500 48Z" fill="url(#p)"/><ellipse cx="23" cy="21" rx="19" ry="5.500" fill="#7985a0"/><path d="M5.500 21.500C10 12 17 9.500 23 9.500S36 12 40.500 21.500C36 25.500 10 25.500 5.500 21.500Z" fill="#fff4dc"/><path d="M12 17C15 13.500 19 12.500 23 12.500" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M10 29 12 45" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>${label(24, 43, '1 cup', 10, 26, '#2c4fae')}` },
+
   scale: { name: 'Kitchen scale', art: `<defs>${lin('p', '#fbfdff', '#aab4c8')}${lin('b', '#8bb8ff', '#3b66d6')}</defs>
     <path d="M9 30H55L60 53Q61 58 56 58H8Q3 58 4 53Z" fill="url(#b)"/><path d="M9 30H55L56 34.5H8Z" fill="#2c4fae" opacity=".5"/><ellipse cx="32" cy="24.5" rx="29" ry="8.5" fill="#7985a0"/><ellipse cx="32" cy="22" rx="29" ry="8.5" fill="url(#p)"/><ellipse cx="32" cy="21.5" rx="22" ry="5.6" fill="#dfe5f0"/>
     <path d="M9 20C14 16.5 22 15.5 30 15.3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/><rect x="16" y="39" width="32" height="14" rx="3" fill="#1d2b4a"/>${label(32, 50, '240 g', 11, 24, '#a8f5b0')}` },

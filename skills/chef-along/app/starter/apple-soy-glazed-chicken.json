@@ -17,7 +17,7 @@
     {
       "e": "🍗",
       "n": "Chicken thighs, skin on",
-      "a": "6"
+      "a": "6, about 2 pounds"
     },
     {
       "e": "🍎",
@@ -37,32 +37,32 @@
     {
       "e": "🍲",
       "n": "Chicken stock",
-      "a": "most of a mug"
+      "a": "1 cup"
     },
     {
       "e": ":soy-sauce:",
       "n": "Soy sauce",
-      "a": "most of a shot glass"
+      "a": "2½ tablespoons"
     },
     {
       "e": "🦪",
       "n": "Oyster sauce",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": "🍯",
       "n": "Honey",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     },
     {
       "e": ":soy-sauce:",
       "n": "Dark soy sauce (optional)",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🧂",
@@ -72,7 +72,7 @@
     {
       "e": "🍚",
       "n": "White rice, like jasmine",
-      "a": "a mug and a half, dry"
+      "a": "1½ cups, dry"
     },
     {
       "e": "🌡️",
@@ -92,7 +92,7 @@
             "💧"
           ],
           "move": "shake",
-          "do": "Rinse a mug and a half of rice.",
+          "do": "Rinse 1½ cups of rice.",
           "how": "Swish and drain a few times."
         },
         {
@@ -102,7 +102,7 @@
             "🍲"
           ],
           "move": "pour",
-          "do": "Rice in a pot with 2 mugs of water.",
+          "do": "Rice in a pot with 2 cups of water.",
           "how": "Bring it to a boil with the lid off."
         },
         {
@@ -170,7 +170,7 @@
           ],
           "move": "pour",
           "do": "Mix the stock and soy sauce.",
-          "how": "Most of a mug of stock, most of a shot glass of soy."
+          "how": "1 cup of stock and 2½ tablespoons of soy."
         },
         {
           "id": "s8",
@@ -180,7 +180,7 @@
           ],
           "move": "stir",
           "do": "Stir in oyster sauce and honey.",
-          "how": "2 soup spoons of each. Dark soy goes in now too, for color."
+          "how": "2 tablespoons of each. Dark soy goes in now too, for color."
         }
       ]
     },

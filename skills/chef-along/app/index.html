@@ -150,7 +150,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .look:has(.photo.here) .about h1 { font-size: clamp(1.7rem, min(3.5cqw, 6.2cqh), 3.3rem); }
 .look:has(.photo.here) .about .line { font-size: clamp(1rem, 1.45cqw, 1.3rem); margin-top: .4rem; }
 .pantry { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--up); border-radius: 24px; overflow: hidden; align-self: center; max-height: 100%; width: 100%; }
-.pantry header { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.5rem .8rem; }
+.pantry header { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: 1.1rem 1.5rem .8rem; }
 .pantry h2 { font-size: 1.7rem; }
 .pantry header span { color: var(--dim); font-weight: 700; }
 .pantry .need { flex: 0 1 auto; padding: 0 1.5rem 1.2rem; scrollbar-color: var(--dim) transparent; }
@@ -295,6 +295,11 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 /* a drawer over the foot */
 .sheet { position: absolute; inset: auto 1rem 1rem; max-height: calc(100% - 2rem); background: var(--up); border-radius: 24px; padding: 1.2rem 1.4rem 1.4rem; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45), 0 1rem 3rem rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 1rem; z-index: 3; }
 .app { overflow: hidden; }
+/* cups or grams */
+.units { flex: none; display: inline-flex; background: var(--up2); border-radius: 12px; padding: .2rem; margin-left: auto; }
+.units button { color: var(--dim); background: none; border-radius: 9px; padding: .4rem .85rem; min-height: 2.4rem; font-size: 1.05rem; font-weight: 750; }
+.units button:hover { color: var(--word); }
+.units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .sheet h2 { font-size: 2rem; }
 .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
@@ -412,7 +417,9 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .serve { height: 5.4rem; }
   .about h1 { font-size: 1.7rem; }
   .pantry { flex: 0 1 auto; align-self: stretch; }
-  .pantry header { padding: .8rem 1rem .5rem; }
+  .pantry header { padding: .8rem 1rem .5rem; gap: 0 .5rem; }
+  .pantry header span { order: 1; width: 100%; }
+  .units button { padding: .3rem .55rem; font-size: 1rem; }
   .pantry .need { padding: 0 1rem .8rem; }
   .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
   .trail button { font-size: .85rem; }
@@ -596,7 +603,7 @@ html.shared .done h1 { font-size: 3.2rem; }
   .serve { height: 5rem; }
   .about h1 { font-size: clamp(1.7rem, 8.4cqw, 2.6rem); }
   .about .line { font-size: 1.15rem; }
-  .pantry h2 { font-size: 1.5rem; }
+  .pantry h2 { font-size: 1.4rem; }
   .pantry .tile b { font-size: 1.08rem; }
   .pantry .tile small { font-size: .98rem; }
   .waits { gap: .7rem 1.4rem; }
@@ -684,6 +691,7 @@ html.shared .done h1 { font-size: 3.2rem; }
 <div class="corner" id="corner" hidden><button class="tool" data-do="look" aria-label="Light or dark colors"></button><button class="tool" data-do="full" aria-label="Full screen"></button></div>
 <input type="file" id="photos" accept="image/*" multiple hidden><input type="file" id="mine" accept="image/*" hidden><dialog id="big" aria-label="The finished dish"></dialog></div>
 <script src="/art.js"></script>
+<script src="/measure.js"></script>
 <script>
 const $ = (s, el = document) => el.querySelector(s)
 const inAstrolabe = parent !== window
@@ -742,7 +750,14 @@ let pocket = null // for a browser that won't keep anything
 function keep(s) { pocket = s; try { localStorage['chef-along.' + SHARED.id] = JSON.stringify(s) } catch {} }
 function kept() { try { return JSON.parse(localStorage['chef-along.' + SHARED.id] || 'null') || pocket || {} } catch { return pocket || {} } }
 const findShared = id => id === SHARED.id ? SHARED : null
-async function load() {
+// cups or grams. Cooking starts in cups and baking on the scale, and each one remembers
+// its own answer, so somebody who weighs flour can still splash the soy sauce
+let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
+const unitsOf = r => units[Measure.home(r)] || Measure.home(r)
+const inUnits = r => Measure.show(r, unitsOf(r))
+const unitsPick = r => Measure.fixed(r) ? '' : `<div class="units" role="group" aria-label="Measure in">${[['cups', 'Cups'], ['grams', 'Grams']].map(([v, n]) => `<button data-do="units" data-v="${v}" aria-pressed="${unitsOf(r) === v}">${n}</button>`).join('')}</div>`
+async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
+async function fetched() {
   if (SHARED) { const s = Cook.fresh(kept()); K = { recipes: [SHARED], made: [], live: s, answers: false, plan: { msgs: [], jobs: {}, busy: false }, share: { recipes: {}, jobs: {}, account: {} }, ahead: Cook.ahead(s, findShared) }; picked = SHARED.id; return }
   const r = await fetch('/api/kitchen'); K = await r.json(); skew = K.now - Date.now()
 }
@@ -816,9 +831,11 @@ app.addEventListener('error', e => { const i = e.target; if (!i.matches?.('.phot
   next ? i.src = next : i.remove() }, true)
 const smallPlate = r => `<div class="plate" style="--part:${esc(r.color)}" aria-hidden="true"><span class="em">${esc(r.emoji)}</span></div>`
 // a glass measuring cup, filled to the line
-function pitcher(cups, color) {
-  const max = cups <= 1 ? 1 : cups <= 2 ? 2 : 4, top = 52, bottom = 168, y = c => bottom - (bottom - top) * c / max
-  const marks = [.25, .5, .75, 1].map(f => f * max)
+function pitcher(cups, color, ml) {
+  if (ml) cups = Math.round(cups * 24) * 10
+  const max = ml ? cups <= 250 ? 250 : cups <= 500 ? 500 : 1000 : cups <= 1 ? 1 : cups <= 2 ? 2 : 4, top = 52, bottom = 168, y = c => bottom - (bottom - top) * c / max
+  // in milliliters, the line to pour to gets its number, and marks too close to it step aside
+  const marks = ml ? [...[.2, .4, .6, .8, 1].map(f => f * max).filter(m => Math.abs(m - cups) > max * .13), cups] : [.25, .5, .75, 1].map(f => f * max)
   const word = c => ({ .25: '¼', .5: '½', .75: '¾', 1.5: '1½' }[c] || c)
   return `<div class="plate" style="--part:${esc(color)}" aria-hidden="true"><svg viewBox="0 0 200 200" width="82%">
     <path d="M148 66h20q14 0 14 16v34q0 18-18 18h-19" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="11" stroke-linecap="round"/>
@@ -826,7 +843,7 @@ function pitcher(cups, color) {
     <clipPath id="cup"><path d="M46 46 52 174H142L150 34Z"/></clipPath>
     <g clip-path="url(#cup)"><rect class="fill" x="30" y="${y(cups)}" width="130" height="${176 - y(cups)}" fill="#fffdf4"/></g>
     <path d="M30 34 46 46 52 176H142L150 34Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-    ${marks.map(m => `<path d="M58 ${y(m)}h${m === cups ? 40 : 20}" stroke="#d3221c" stroke-width="${m === cups ? 6 : 3.5}" stroke-linecap="round"/><text x="${m === cups ? 106 : 86}" y="${y(m) + 7}" font-family="Bagel Fat One" font-size="${m === cups ? 28 : 18}" fill="#d3221c">${word(m)}</text>`).join('')}
+    ${marks.map(m => `<path d="M58 ${y(m)}h${m === cups ? 40 : 20}" stroke="#d3221c" stroke-width="${m === cups ? 6 : 3.5}" stroke-linecap="round"/><text x="${m === cups ? 106 : 86}" y="${y(m) + 7}" font-family="Bagel Fat One" font-size="${m === cups ? ml ? 23 : 28 : 18}" fill="#d3221c">${word(m)}</text>`).join('')}
     ${marks.includes(cups) ? '' : `<path d="M58 ${y(cups)}h40" stroke="#d3221c" stroke-width="6" stroke-linecap="round"/>`}
   </svg></div>`
 }
@@ -842,7 +859,7 @@ function lookOf(r) {
   return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
       <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}${!SHARED && photoBy(r) === 'cooks' ? '<br>Photo by ' + esc(photoFrom(r)) : ''}</p></div></section>
-      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span></header>
+      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${unitsPick(r)}</header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
@@ -866,7 +883,7 @@ function sharedDone(r) {
       <a class="main" href="${HOME}">Check out Astrolabe ${I.next}</a><p class="facts">${esc(r.name)}${cookOf(r) ? ' from ' + credit(r) : ''}, made with Chef Along in Astrolabe.</p></section></div>`
 }
 function shelfView() {
-  if (SHARED) return sharedView(SHARED)
+  if (SHARED) return sharedView(recipe(SHARED.id))
   return `<div class="front"><section class="hello"><h1>What sounds good?</h1>
       <div class="cats" role="group" aria-label="Kinds of food">${catsHere().map(([id, c]) => `<button data-do="cat" data-v="${id}" aria-pressed="${cat === id}">${smallPlate(c)}<span>${c.name}</span></button>`).join('')}</div>
       ${sayBox('Search your recipes, paste a link, or name a craving')}</section>
@@ -992,8 +1009,8 @@ function offer(c, key) {
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const isOut = (r, n) => !!K.live.got?.[r.id]?.includes(n)
-const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.n); return `<button class="tile${lately === x.n ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.n)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
-const outCount = r => { const n = r.need.filter(x => isOut(r, x.n)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
+const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
+const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
 
 // ── one step ──
 const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="var(--body)"/><path d="M7 25H11M37 25H41" fill="none" stroke="var(--body)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="var(--lid)"/></svg>`
@@ -1009,7 +1026,7 @@ function cookView(r, id) {
   return `<div class="cook">
     ${trail(r, s)}
     <div class="stage">
-      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color) : plate(s.e, s.move, s.part.color).replace(/<\/div>$/, () => (i === all.length - 1 ? photo(r) : '') + '</div>')}
+      ${m && m.tool === 'pitcher' ? pitcher(m.cups, s.part.color, m.ml) : plate(s.e, s.move, s.part.color).replace(/<\/div>$/, () => (i === all.length - 1 ? photo(r) : '') + '</div>')}
       <div class="words" aria-live="polite">
         <h1>${esc(s.do)}</h1>
         ${m ? `<div class="measure"><b class="${m.tool === 'scale' ? 'lcd' : ''}">${esc(m.amount)}</b>${m.also ? `<span>${esc(m.also)}</span>` : ''}</div>` : ''}
@@ -1090,12 +1107,13 @@ const goTo = {
 }
 // Timers live along the top on every screen. One that rings turns into a band with
 // its next move on it, and the current step stays right there underneath.
+const thenOf = t => { const r = recipe(t.recipe); return r ? Measure.line(t.then, r, unitsOf(r)) : t.then }
 function railsView(work) {
   const all = K.live.timers, rang = all.filter(t => left(t) === 0), rest = here().view === 'wait' && K.ahead.next === 'wait' ? here().r.id : '', on = all.filter(t => left(t) > 0 && t.recipe !== rest).sort((a, b) => a.endsAt - b.endsAt)
   return rang.map(t => {
     const to = K.ahead.targets[t.id], r = recipe(t.recipe), here2 = K.live.at?.recipe === t.recipe && K.live.at.step === to
     const away = K.live.at?.recipe !== t.recipe
-    return `<div class="rang" role="alert"><span class="em">${face(t.e || '⏰')}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(t.then)}</p></div>
+    return `<div class="rang" role="alert"><span class="em">${face(t.e || '⏰')}</span><div class="what"><h2>${esc(t.label)}: time's up!</h2><p>${esc(thenOf(t))}</p></div>
       <div class="acts"><button class="quiet" data-do="more" data-v="${t.id}">+1 min</button>${away && r ? `<button class="main" data-do="visit" data-v="${t.recipe}">Take me there ${I.next}</button>`
         : to && !here2 ? `<button class="main" data-do="jump" data-v="${t.id}">Take me there ${I.next}</button>` : `<button class="main" data-do="untimer" data-v="${t.id}">Did it</button>`}</div></div>`
   }).join('') + (on.length + work.length + news.length ? `<div class="clocks">${news.map(n => `<div class="clock news"><span class="em" aria-hidden="true">${esc(n.e)}</span><span><span>${esc(n.name)}</span><small>${esc(n.say)}</small></span>${n.press ? `<button class="main" data-do="see" data-v="${esc(n.id)}">${n.press}</button>` : ''}<button class="x" data-do="seen" data-v="${esc(n.id)}" aria-label="Close">${I.x}</button></div>`).join('')}${work.map(w => `<button class="clock work" data-do="watch" data-v="${esc(w.id)}"><span class="wheel on"><span class="em" aria-hidden="true">${esc(w.e)}</span></span><span><span>${esc(w.name)}</span><span class="now" aria-live="off" data-now="${esc(w.id)}"></span></span></button>`).join('')}${on.map(t => `<button class="clock" data-do="clock" data-v="${t.id}" aria-label="${esc(t.label)} timer"><span class="em" aria-hidden="true">${face(t.e || '⏰')}</span><span><span>${esc(t.label)}</span><b data-clock="${t.id}"></b></span><i data-bar="${t.id}"></i></button>`).join('')}</div>` : '')
@@ -1243,7 +1261,7 @@ const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'share') { const [h, body] = shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="Share this recipe"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="need">${tiles(r)}</div></div>`
+  if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2>${unitsPick(r)}<button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
   if (sheet?.startsWith('clock:')) {
@@ -1496,7 +1514,7 @@ async function making(v, cook) {
   await load(); draw(); follow()
 }
 
-function say(s) { speak([s.do, s.measure && s.measure.amount.replace(/ g$/, ' grams').replace(/tsp/, 'teaspoon').replace(/tbsp/, 'tablespoon'), s.how].filter(Boolean).join(' ')) }
+function say(s) { speak([s.do, s.measure && s.measure.amount, s.how].filter(Boolean).join(' ').replace(/(\d)\s(g|ml|cm|mm)\b/g, (_, n, u) => n + ' ' + { g: 'grams', ml: 'milliliters', cm: 'centimeters', mm: 'millimeters' }[u]).replace(/\btsp\b/g, 'teaspoon').replace(/\btbsp\b/g, 'tablespoon')) }
 function speak(words) {
   if (!('speechSynthesis' in window)) return
   speechSynthesis.cancel()
@@ -1541,6 +1559,11 @@ const DO = {
     if (K.live.at) { homeward(); return act('shelf') }
     if (history.state?.recipe) return history.back()
     leave()
+  },
+  units: v => {
+    const r = here().r || recipe(picked)
+    units[Measure.home(r)] = v; try { localStorage.cookUnits = JSON.stringify(units) } catch {}
+    K.recipes = K.written.map(inUnits); draw(true); $(`.units [data-v="${v}"]`)?.focus({ preventScroll: true })
   },
   cat: v => { cat = cat === v ? '' : v; draw(true) },
   from: v => { from = v; draw(true) },
@@ -1659,7 +1682,7 @@ async function question(q) {
   sheet = 'ask'; draw(true); $('.sheet input')?.focus()
   let ok = false
   try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q }) })
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ recipe: id, step, q, units: r || recipe(id) ? unitsOf(r || recipe(id)) : '' }) })
     if (!res.ok) throw 0
     const read = res.body.pipeThrough(new TextDecoderStream()).getReader()
     let buf = ''
@@ -1750,7 +1773,7 @@ setInterval(() => {
   for (const t of K.live.timers.filter(t => left(t) === 0)) {
     const n = heard.get(t.id) ?? 0
     heard.set(t.id, n + 1)
-    if (n === 0) { load().then(() => draw()).catch(() => {}); drawRails(); if (reading) speak(t.label + ': time\'s up. ' + t.then) }
+    if (n === 0) { load().then(() => draw()).catch(() => {}); drawRails(); if (reading) speak(t.label + ': time\'s up. ' + thenOf(t)) }
     if ((n < 9 && n % 3 === 0) || (n % 20 === 0 && n < 600)) ring = true
   }
   for (const id of heard.keys()) if (!K.live.timers.some(t => t.id === id && left(t) === 0)) heard.delete(id)

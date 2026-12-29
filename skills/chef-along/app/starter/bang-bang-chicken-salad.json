@@ -18,12 +18,12 @@
     {
       "e": "🍗",
       "n": "Cooked chicken, like a rotisserie",
-      "a": "2 big handfuls, shredded"
+      "a": "2 cups shredded, about half a pound"
     },
     {
       "e": "🥬",
       "n": "Mixed greens",
-      "a": "a big bag, about 4 mugs packed"
+      "a": "a big bag, about 8 cups"
     },
     {
       "e": "🥒",
@@ -48,27 +48,27 @@
     {
       "e": ":yogurt:",
       "n": "Plain Greek yogurt",
-      "a": "2 shot glasses"
+      "a": "⅓ cup"
     },
     {
       "e": "🥚",
       "n": "Mayonnaise",
-      "a": "a shot glass"
+      "a": "3 tablespoons"
     },
     {
       "e": ":vinegar:",
       "n": "Rice vinegar",
-      "a": "1 soup spoon"
+      "a": "1 tablespoon"
     },
     {
       "e": "🌶️",
       "n": "Sriracha",
-      "a": "a small squirt, then more to taste"
+      "a": "1 teaspoon, then more to taste"
     },
     {
       "e": "🍯",
       "n": "Honey",
-      "a": "a small squeeze"
+      "a": "2 teaspoons"
     },
     {
       "e": "🧂",
@@ -78,12 +78,12 @@
     {
       "e": "🍚",
       "n": "Cold leftover rice (optional)",
-      "a": "a mug"
+      "a": "1 cup"
     },
     {
       "e": ":vegetable-oil:",
       "n": "Vegetable oil, for the rice (optional)",
-      "a": "2 soup spoons"
+      "a": "2 tablespoons"
     }
   ],
   "parts": [
@@ -141,7 +141,7 @@
           ],
           "move": "drop",
           "do": "Yogurt and mayo into a bowl.",
-          "how": "2 shot glasses of yogurt, 1 of mayo."
+          "how": "⅓ cup of yogurt and 3 tablespoons of mayo."
         },
         {
           "id": "sri",
@@ -152,7 +152,7 @@
           ],
           "move": "pour",
           "do": "Add vinegar, sriracha and honey.",
-          "how": "1 soup spoon, a small squirt, a small squeeze."
+          "how": "1 tablespoon of vinegar, 1 teaspoon of sriracha, 2 of honey."
         },
         {
           "id": "whisk",
