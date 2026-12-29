@@ -2,6 +2,16 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.13.0
+
+Share the steps your AI wrote. When you cook for more people or fewer and your AI rewrites the steps, click Share these steps. The next cook who picks the same recipe for the same number of people will see your steps first, and they can use them without asking an AI. You can read all of it before we post it, and you can take it back.
+
+When another cook already shared steps for your size, you'll see their name, what they changed and any extra pans you'll need. Click Use these steps, or ask your AI for a new version. You can heart the steps, flag them, or click Undo to go back.
+
+If you changed a recipe yourself, we won't offer you other cooks' steps for it. You might have taken out the peanuts for a reason.
+
+We also fixed the sign-in window for sharing, where you might have seen a bit of our code between the buttons.
+
 ## 0.12.0
 
 We redesigned the first screen. You'll see one big dish at the top, with an idea for breakfast in the morning and for dinner the rest of the day. Click What else? and we'll roll in another plate. If you left a recipe halfway through, you'll see that dish up there, and you can click Keep cooking to go back to your step.

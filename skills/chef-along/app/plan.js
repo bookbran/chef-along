@@ -68,6 +68,7 @@ Reply with one JSON object and nothing else, holding only what changes:
 - If the page got it all right, send {"say":"..."} and say so.
 - "say" names the biggest change, like "I split the chicken into 2 batches and gave the glaze 5 more minutes."
 - No semicolons. Never say you tested it.
+- Cook by the notes on this cook and never mention them, because they may share these steps with strangers. Leave out names and anything personal.
 ${AMOUNTS}`
 
   // ── running Claude ──
@@ -334,9 +335,9 @@ ${AMOUNTS}`
     if (!r || !String(text || '').trim()) throw new Error('a change needs a recipe and words')
     start('change:' + r.id, async job => {
       const at = live().places[r.id], on = at && r.parts.some(p => p.steps.some(s => s.id === at)) ? at : null
-      const { id, mine, sizes, at: which, k, heads, tuned, home, fixed, ...body } = r
+      const { id, mine, sizes, at: which, k, heads, tuned, stepsBy, changed, home, fixed, ...body } = r
       const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}${!now.tuned && now.k !== 1 ? ` The cook is making it for ${now.sizes[now.at].say}, and may give you amounts for that many. This recipe is written for ${r.serves}, so keep it at that size and convert.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
-      if (now.tuned) return sizing.save(own, k, { ...next, say: heads })
+      if (now.tuned) return sizing.save(own, k, { ...next, say: heads, by: stepsBy, changed: true }) // this version is about their kitchen now, so it stays here
       next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; if (r.viral) next.viral = r.viral; next.tags ||= r.tags
       delete next.id; delete next.mine
       writeSafe(path.join(MINE, id + '.json'), next)
@@ -344,7 +345,7 @@ ${AMOUNTS}`
   }
 
   return {
-    say, make, change, tune,
+    say, make, change, tune, retouch,
     over() { if (now) throw new Error('still answering'); sent = null; try { fs.unlinkSync(FILE) } catch {} },
     photo(m, n) { const x = load().msgs[m]?.photos?.[n]; return x ? Buffer.from(x.split(',')[1], 'base64') : null },
     view() {

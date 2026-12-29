@@ -2,14 +2,16 @@
 //
 // Every recipe here is a page on the GitHub of the cook who shared it. When they tick
 // "Let other cooks see it", they post its link on Chef Along's page on GitHub (share.js).
-// We look at a cook's first post and put the label "recipe" or "photo" on it. After that
+// We look at a cook's first post and put the label "recipe", "photo" or "steps" on it. After that
 // we know them, and what they post shows up right away.
-// Photos work the same way, one post for each.
+// Photos work the same way, one post for each. So do steps a cook's AI rewrote for a new
+// number of people (steps.js), which are words only, so the post holds all of it.
 // The ones with the most hearts go on the plate in everybody's kitchen.
 // A flag is a "confused" face on the post. Two of them take it out of every kitchen until we
 // look. The label "keep" brings it back.
 // Hearts and comments are GitHub's too, so there's no server of ours, and reading takes
 // no account.
+const Steps = require('./steps.js')
 const LIST = 'bookbran/chef-along', FRESH = 10 * 6e4
 const HUB = process.env.CHEF_HUB || 'https://api.github.com' // tests only: another place to ask
 
@@ -21,16 +23,25 @@ function dish(r) {
   try { const u = new URL(r.source), v = u.searchParams.get('v'); return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '').toLowerCase() + (v ? '?v=' + v : '')).slice(0, 300) } catch { return '' }
 }
 
-const words = (x, most) => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, most) : ''
+const { words } = Steps
+const hidden = x => JSON.stringify(x).replace(/[<>]/g, c => c === '<' ? '\\u003c' : '\\u003e')
 // what a cook posts. The last line is for the card, and GitHub doesn't show it
 const post = (r, url) => ({
   title: r.name,
-  body: `I shared this recipe from Chef Along.\n\n${url}\n\nPress the heart if you like it, and leave a comment if you cooked it.\n\n<!-- chef-along ${JSON.stringify({ kind: r.kind, emoji: r.emoji, color: r.color, time: r.time, serves: r.serves, tags: r.tags, from: r.from }).replace(/[<>]/g, c => c === '<' ? '\\u003c' : '\\u003e')} -->`
+  body: `I shared this recipe from Chef Along.\n\n${url}\n\nPress the heart if you like it, and leave a comment if you cooked it.\n\n<!-- chef-along ${hidden({ kind: r.kind, emoji: r.emoji, color: r.color, time: r.time, serves: r.serves, tags: r.tags, from: r.from })} -->`
 })
 const photoPost = (r, url, dish) => ({
   title: 'Photo: ' + r.name,
-  body: `I made this with Chef Along.\n\n![${r.name.replace(/[[\]]/g, '')}](${url})\n\nPress the heart if you think it looks good.\n\n<!-- chef-along-photo ${JSON.stringify({ dish }).replace(/[<>]/g, c => c === '<' ? '\\u003c' : '\\u003e')} -->`
+  body: `I made this with Chef Along.\n\n![${r.name.replace(/[[\]]/g, '')}](${url})\n\nPress the heart if you think it looks good.\n\n<!-- chef-along-photo ${hidden({ dish })} -->`
 })
+// The words are there to read, and the last line is what another kitchen uses. "of" is the
+// exact recipe they were written for, so they never land on one somebody changed.
+const stepsPost = (r, g) => {
+  const line = s => `- **${s.do || r.parts.flatMap(p => p.steps).find(x => x.id === s.id)?.do || ''}** ${s.how || ''}${s.timer ? ` Timer: ${s.timer.min} minutes.` : ''}`.trim()
+  const list = (name, all) => all.length ? `${name}\n\n${all.join('\n')}\n\n` : ''
+  return { title: `Steps: ${r.name} (${g.many})`,
+    body: `My AI rewrote the steps of this recipe for ${g.many}, in Chef Along.\n\n${g.say ? `> ${g.say}\n\n` : ''}${list('New amounts:', g.c.need.map(x => `- ${x.n}${x.a ? ': ' + x.a : ''}`))}${list('Changed steps:', g.c.steps.map(line))}${list('Extra steps:', g.c.add.map(line))}Click the heart if they worked for you, and leave a comment if you'd change them.\n\n<!-- chef-along-steps ${hidden({ recipe: r.id, of: g.of, k: g.k, say: g.say, c: g.c })} -->` }
+}
 // Strangers write these, so only what we expect gets through, and the link has to be on
 // the GitHub of the cook who posted it
 function read(issue) {
@@ -50,16 +61,24 @@ function readPhoto(issue) {
   return dish ? { n: issue.number, url: url[1], by, dish, hearts: issue.reactions?.heart || 0 } : null
 }
 
+function readSteps(issue) {
+  const by = issue.user?.login || ''; if (issue.pull_request || !by) return null
+  let x; try { x = JSON.parse(/<!-- chef-along-steps (\{.*\}) -->/.exec(issue.body)[1]) } catch { return null }
+  const c = Steps.clean(x.c), say = words(x.say, 160)
+  if (!c || Steps.LINK.test(say) || !/^[a-z0-9-]{1,80}$/.test(x.recipe) || !/^[0-9a-f]{12}$/.test(x.of) || !(typeof x.k === 'number' && x.k > 0 && x.k <= 50)) return null
+  return { n: issue.number, by, recipe: x.recipe, of: x.of, k: x.k, say, c, hearts: issue.reactions?.heart || 0, said: issue.comments || 0 }
+}
+
 const FLAGS = 2
 const has = (issue, ...names) => (issue.labels || []).some(l => names.includes(l.name || l))
 function sort(posts) {
-  const known = new Set(posts.filter(i => has(i, 'recipe', 'photo')).map(i => i.user?.login))
+  const known = new Set(posts.filter(i => has(i, 'recipe', 'photo', 'steps')).map(i => i.user?.login))
   const good = posts.filter(i => known.has(i.user?.login) && (has(i, 'keep') || (i.reactions?.confused || 0) < FLAGS))
   const best = look => good.map(look).filter(Boolean).sort((a, b) => b.hearts - a.hearts || b.n - a.n)
-  return { recipes: best(i => /<!-- chef-along-photo /.test(i.body || '') ? null : read(i)), photos: best(readPhoto) }
+  return { recipes: best(i => /<!-- chef-along-(photo|steps) /.test(i.body || '') ? null : read(i)), photos: best(readPhoto), steps: best(readSteps) }
 }
 
-let kept = { recipes: [], photos: [] }, at = 0, asking = null
+let kept = { recipes: [], photos: [], steps: [] }, at = 0, asking = null
 // the most loved first, then the newest. GitHub hands out a saved copy for a minute, so the
 // time goes on the address to get a fresh one. Without a connection, the last list stays up
 // and we ask again in a minute
@@ -80,4 +99,4 @@ function list(now) {
     at = Date.now() - next; return kept
   })().finally(() => { asking = null })
 }
-module.exports = { LIST, FLAGS, list, post, read, photoPost, readPhoto, dish }
+module.exports = { LIST, FLAGS, list, post, read, photoPost, readPhoto, stepsPost, readSteps, dish }

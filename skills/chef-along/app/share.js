@@ -66,7 +66,7 @@ I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along)
 `
 const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
 
-function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
+function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null }) {
   const FILE = path.join(DATA, 'shared.json')
   const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
   const GH = process.env.CHEF_GH || 'gh'
@@ -236,6 +236,29 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       await Cooks.list(true)
     })
   }
+  // The steps their AI rewrote for one size. It's all words, so the post holds everything,
+  // and there's no page to make.
+  const stepsMark = g => hash(JSON.stringify([g.say, g.c]))
+  async function takeStepsBack(key) {
+    const s = book().steps?.[key]; if (!s) return
+    if (account.login !== s.login) throw new Error(`You shared these steps as ${s.login}, so connect that GitHub account to take them back.`)
+    await api('PATCH', `${POSTS}/${s.post}`, { state: 'closed', body: 'I took these steps back.' })
+    const b = book(); delete b.steps[key]; writeSafe(FILE, b)
+  }
+  function showSteps(r, k, yes) {
+    const g = give(r.id), key = r.id + '/' + k
+    if (yes && String(g?.k) !== String(k)) throw new Error('no steps to share')
+    work('steps/' + key, yes ? 'Sending your steps over' : 'Taking your steps back', async () => {
+      if (account.state !== 'signed-in') await check()
+      if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
+      await takeStepsBack(key)
+      if (yes) {
+        const post = (await api('POST', POSTS, Cooks.stepsPost(r, g))).number, b = book()
+        b.steps = { ...b.steps, [key]: { post, login: account.login, mark: stepsMark(g) } }; writeSafe(FILE, b)
+      }
+      await Cooks.list(true)
+    })
+  }
   async function heart({ n, on }) {
     if (!Number.isInteger(n) || n < 1) throw new Error('which recipe?')
     const had = book().hearts?.[n]
@@ -291,6 +314,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       const b = book()
       if (account.state === 'unknown') check()
       return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), flags: Object.keys(b.flags || {}).map(Number),
+        steps: Object.fromEntries(Object.entries(b.steps || {}).map(([key, s]) => { const [id, k] = key.split('/'), g = give(id); return [key, { post: s.post, same: String(g?.k) === k && stepsMark(g) === s.mark }] })),
         photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
         photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
@@ -305,6 +329,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       if (b.op === 'down') return down(b.recipe)
       if (!r) throw new Error('no recipe called ' + b.recipe)
       if (b.op === 'photo') return showPhoto(r.id, !!b.yes, b.photo)
+      if (b.op === 'steps') return showSteps(r, b.k, !!b.yes)
       if (b.op === 'cooks') return cooks(r.id, !!b.yes)
       if (b.op !== 'publish') throw new Error('unknown op')
       publish(r, b.card, b.photo, !!b.cooks)

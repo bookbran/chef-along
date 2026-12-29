@@ -18,6 +18,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Find recipes fast.** Pick dinner, bread, cookies or recipes under an hour, or type an ingredient, and you'll see what you can make.
 - **Gather your ingredients.** Tap each ingredient as you set it on the counter, and you'll see what's missing before you turn on the stove.
 - **Cook for more people, or fewer.** Click plus or minus above the ingredients, and we'll change the amounts in the list and in the steps, and the timers that need it. Then click Rewrite the steps, and your AI will plan the pans and batches for you. Dinners go one person at a time. Baking goes by the batch, because nobody can crack two thirds of an egg.
+- **Pass your steps along.** When your AI rewrites a recipe for six people, click Share these steps. The next cook who makes it for six can use yours without asking an AI, and you can use theirs.
 - **Switch to cups or grams.** Click Grams, and you'll see grams and milliliters, with Celsius next to the oven heat. If you don't have a scale, click Cups, and you can bake with cups and sticks of butter. We'll remember your pick for cooking and your pick for baking.
 - **Set timers and keep cooking.** Your timers count along the top while you carry on with the next step. When one rings, you can go back to that pot with one press.
 - **Ask from any step.** Type a question, and you'll read a short answer on the same page. Swap an ingredient, and your agent can rewrite the rest of the recipe to match.
@@ -64,13 +65,14 @@ You'll need Node 18 or newer. Chef Along uses no other packages.
 - When you press Share and then Get a link, Chef Along puts that recipe on a public web page on your GitHub, in a repository called `recipes` (or `chef-along-recipes`, if you already have one). We use GitHub's `gh` program and your sign-in there, and the first time, we make the repository and turn on GitHub Pages. We send the recipe and leave your kitchen notes, questions and history on your computer. Nothing goes out until you click the button. When you take a page down, people can still find old copies in the repository's history.
 - To show you photos, your computer opens the pages your recipes came from and keeps copies of the photos with your temporary files for a month. Photos you add stay in `tools/chef-along/photos`. We put them on the pages you share only when you tick the box for it.
 - To show you recipes and photos from other cooks, your computer reads [our page on GitHub](https://github.com/bookbran/chef-along/issues), and loads their pictures from their GitHub pages.
-- When you let other cooks see a recipe or a photo, we post it on that page from your GitHub account, and anybody can see it. Hearts, comments and flags come from your account too. You can take back a recipe or a photo whenever you like, and people could still find old copies.
+- When you share steps your AI rewrote, we post them on that page too. We send the amounts and steps your AI changed and its one-line note, and you can read them before you click.
+- When you let other cooks see a recipe or a photo, we post it on that page from your GitHub account, and anybody can see it. Hearts, comments and flags come from your account too. You can take back recipes, photos and steps whenever you like, and people could still find old copies.
 
 ## Who looks at what you share
 
 Nobody checks what you send to people you know. When you press Get a link, you decide who gets that link.
 
-When you let other cooks see your recipes and photos, we look at them. Claude reads your post on Dan's computer and checks that it's food and fit for everybody. Your first post waits for that check, which can take a day. After that your posts show up right away, and Claude still looks at all of them, and at new comments. Dan decides about any post Claude isn't sure of. If two cooks flag a post, we hide it until Dan looks.
+When you let other cooks see your recipes, photos and steps, we look at them. Claude reads your post on Dan's computer and checks that it's food and fit for everybody. Your first post waits for that check, which can take a day. After that your posts show up right away, and Claude still looks at all of them, and at new comments. Dan decides about any post Claude isn't sure of. If two cooks flag a post, we hide it until Dan looks.
 
 ## Your screen
 
