@@ -1,0 +1,253 @@
+// Sharing a recipe: it becomes a web page on the cook's own GitHub.
+//
+// build() turns one recipe into one file with no program behind it: the kitchen page
+// itself, with the recipe, the fonts and cook.js inside. Only the fields named in KEEP
+// go out, so private notes on a recipe stay home.
+//
+// Publishing goes through `gh`, GitHub's own program, on the cook's sign-in. Nothing goes
+// out until they press the button. Pages live in one public repository called "recipes",
+// marked with chef-along.json, and <data>/shared.json remembers which recipes are up.
+//
+//   node share.js <recipe.json> <https://.../> <folder>    builds one page by hand
+const fs = require('fs')
+const path = require('path')
+const crypto = require('crypto')
+const { spawn } = require('child_process')
+
+const HERE = __dirname
+const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]))
+const KEEP = {
+  recipe: ['name', 'kind', 'emoji', 'color', 'tagline', 'serves', 'time'],
+  need: ['e', 'n', 'a'],
+  step: ['id', 'e', 'move', 'do', 'how', 'timer', 'canTime', 'measure', 'needs']
+}
+const linked = r => /^https?:\/\//.test(r.source || '')
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+function outgoing(r) {
+  return { id: r.id, ...only(r, KEEP.recipe), need: (r.need || []).map(n => only(n, KEEP.need)),
+    parts: r.parts.map(p => ({ name: p.name, color: p.color, steps: p.steps.map(s => only(s, KEEP.step)) })),
+    // where it came from goes out only beside a link to it
+    ...(linked(r) ? { source: r.source, ...(r.from ? { from: r.from } : {}) } : {}) }
+}
+const stamp = r => crypto.createHash('sha256').update(JSON.stringify(outgoing(r))).digest('hex').slice(0, 12)
+
+function build(r, address) {
+  const recipe = outgoing(r)
+  let page = fs.readFileSync(path.join(HERE, 'index.html'), 'utf8').replace(/\r\n/g, '\n')
+  const swap = (from, to) => { const n = page.split(from).length - 1; if (n !== 1) throw new Error(`expected one ${from}, found ${n}`); page = page.replace(from, () => to) }
+  for (const f of ['bagel-fat-one.woff2', 'figtree.woff2']) swap(`url(/fonts/${f})`, `url(data:font/woff2;base64,${fs.readFileSync(path.join(HERE, 'fonts', f)).toString('base64')})`)
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="${esc(recipe.color)}"/><text x="24" y="34" font-size="28" text-anchor="middle">${esc(recipe.emoji)}</text></svg>`
+  swap('<link rel="icon" href="/thumb/shelf.svg">', `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">`)
+  const about = `${recipe.tagline || ''} One small step at a time, in Chef Along.`.trim()
+  swap('<title>Chef Along</title>', `<title>${esc(recipe.name)} · Chef Along</title>
+<meta name="description" content="${esc(about)}"><meta name="chef-along" content="${stamp(r)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Chef Along">
+<meta property="og:title" content="${esc(recipe.name)}"><meta property="og:description" content="${esc(about)}">
+<meta property="og:url" content="${esc(address)}"><meta property="og:image" content="${esc(address)}card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24131d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">`)
+  swap('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')
+  const cook = fs.readFileSync(path.join(HERE, 'cook.js'), 'utf8')
+  swap('<script>\n', `<script>\n${cook}\nself.CHEF_SHARED = ${JSON.stringify(recipe).replace(/</g, '\\u003c')}\n</script>\n<script>\n`)
+  return page
+}
+
+const README = `# Recipes
+
+I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along), a cooking app in [Astrolabe](https://aportlandcareer.com/astrolabe/).
+`
+const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
+
+function sharing({ DATA, find, readJson, writeSafe }) {
+  const FILE = path.join(DATA, 'shared.json')
+  const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
+  const GH = process.env.CHEF_GH || 'gh'
+  const env = { ...process.env, GH_PROMPT_DISABLED: '1', NO_COLOR: '1' }
+  const start = (args, stdio) => /\.js$/.test(GH) ? spawn(process.execPath, [GH, ...args], { env, windowsHide: true, stdio }) : spawn(GH, args, { env, windowsHide: true, stdio })
+  let account = { state: 'unknown' }  // unknown, missing, signed-out, starting, waiting, signed-in, offline
+  let signing = null
+  const jobs = {}                     // recipe id: { doing } or { error }
+
+  const gh = (args, body) => new Promise(done => {
+    const c = start(args, ['pipe', 'pipe', 'pipe'])
+    let out = '', err = ''
+    const late = setTimeout(() => c.kill(), 60000)
+    c.on('error', e => { clearTimeout(late); done({ ok: false, missing: e.code === 'ENOENT', out: '', err: e.message }) })
+    c.stdout.on('data', d => { out += d }); c.stderr.on('data', d => { err += d })
+    c.on('close', code => { clearTimeout(late); done({ ok: code === 0, out: out.trim(), err: err.trim() }) })
+    c.stdin.on('error', () => {})
+    c.stdin.end(body ? JSON.stringify(body) : '')
+  })
+  // a GitHub answer as an object, null when the thing is not there
+  async function api(method, where, body) {
+    const r = await gh(['api', '--method', method, where, ...(body ? ['--input', '-'] : [])], body)
+    if (r.ok) return r.out ? JSON.parse(r.out) : {}
+    if (/HTTP 404/.test(r.err)) return null
+    throw new Error(/HTTP (\d+)/.test(r.err) ? 'GitHub said no: ' + r.err.split('\n')[0].slice(0, 160) : 'I couldn\'t reach GitHub.')
+  }
+
+  let checking = null
+  function check() {
+    if (signing) return Promise.resolve()
+    return checking ||= (async () => {
+      const token = await gh(['auth', 'token'])
+      if (token.missing) account = { state: 'missing', line: INSTALL }
+      else if (!token.ok) account = { state: 'signed-out' }
+      else {
+        const who = await gh(['api', 'user', '--jq', '.login'])
+        account = who.ok && who.out ? { state: 'signed-in', login: who.out } : /HTTP 401/.test(who.err) ? { state: 'signed-out' } : { state: 'offline', line: 'I can\'t reach GitHub right now.' }
+      }
+    })().finally(() => { checking = null })
+  }
+  // the sign-in: gh gives a code, they type it on github.com, and gh hears the yes
+  async function connect() {
+    if (signing) return
+    await check()
+    if (['signed-in', 'missing', 'offline'].includes(account.state)) return
+    account = { state: 'starting' }
+    const c = signing = start(['auth', 'login', '--web', '--git-protocol', 'https', '--hostname', 'github.com'], ['pipe', 'pipe', 'pipe'])
+    let out = ''
+    const end = next => { if (signing !== c) return; signing = null; clearTimeout(late); try { c.kill() } catch {} account = next }
+    const late = setTimeout(() => end({ state: 'signed-out', line: 'That code ran out. Want a fresh one?' }), 15 * 60000)
+    const hear = d => {
+      if (signing !== c || account.code) return
+      out = (out + d).slice(-4000)
+      const code = /\b([A-Z0-9]{4}-[A-Z0-9]{4})\b/.exec(out)
+      if (code) { account = { state: 'waiting', code: code[1], url: 'https://github.com/login/device' }; try { c.stdin.write('\n') } catch {} }
+    }
+    c.stdin.on('error', () => {}); c.stdout.on('data', hear); c.stderr.on('data', hear)
+    c.on('error', () => end({ state: 'missing', line: INSTALL }))
+    c.on('close', async code => {
+      if (signing !== c) return
+      if (code !== 0) return end({ state: 'signed-out', line: 'GitHub didn\'t finish signing you in. Want to try again?' })
+      end({ state: 'starting' }); await check()
+    })
+  }
+  function cancel() { const c = signing; signing = null; if (c) c.kill(); account = { state: 'signed-out' } }
+  process.on('exit', () => { if (signing) signing.kill() })
+
+  // the repository their pages live in. One of theirs that happens to be called
+  // "recipes" is never touched: only one carrying our mark is ours to write to.
+  async function home(login) {
+    const kept = book(), names = [...new Set([kept.login === login && kept.repo, 'recipes', 'chef-along-recipes'].filter(Boolean))]
+    for (const name of names) {
+      const full = `${login}/${name}`, there = await api('GET', `repos/${full}`)
+      if (!there) {
+        await api('POST', 'user/repos', { name, description: 'Recipes shared from Chef Along', homepage: 'https://github.com/bookbran/chef-along', auto_init: true, has_issues: false, has_wiki: false })
+        return { full, name, branch: (await settled(full)).default_branch, marked: {} }
+      }
+      if (there.full_name.toLowerCase() !== full.toLowerCase()) continue // renamed: not this one
+      const mark = await api('GET', `repos/${full}/contents/chef-along.json`)
+      if (!mark) continue
+      if (there.private) throw new Error(`Your ${name} repository on GitHub is private, so nobody could open the page. Make it public there, then try again.`)
+      return { full, name, branch: there.default_branch, marked: JSON.parse(Buffer.from(mark.content, 'base64').toString('utf8')).recipes || {} }
+    }
+    throw new Error('You already have repositories called recipes and chef-along-recipes on GitHub, and I don\'t want to change those.')
+  }
+  async function settled(full) {
+    for (let i = 0; i < 10; i++) {
+      const r = await api('GET', `repos/${full}`)
+      if (r && await api('GET', `repos/${full}/git/ref/heads/${r.default_branch}`).catch(() => null)) return r
+      await new Promise(ok => setTimeout(ok, 1000))
+    }
+    throw new Error('GitHub is slow setting up your page. Try again in a minute.')
+  }
+  // everything in one change, so the page never goes up half done
+  async function save(place, files, message) {
+    const top = await api('GET', `repos/${place.full}/git/ref/heads/${place.branch}`)
+    const was = await api('GET', `repos/${place.full}/git/commits/${top.object.sha}`)
+    const tree = []
+    for (const [name, body] of Object.entries(files)) {
+      const sha = body === null ? null : (await api('POST', `repos/${place.full}/git/blobs`, { content: Buffer.from(body).toString('base64'), encoding: 'base64' })).sha
+      tree.push({ path: name, mode: '100644', type: 'blob', sha })
+    }
+    const next = await api('POST', `repos/${place.full}/git/trees`, { base_tree: was.tree.sha, tree })
+    const commit = await api('POST', `repos/${place.full}/git/commits`, { message, tree: next.sha, parents: [top.object.sha] })
+    await api('PATCH', `repos/${place.full}/git/refs/heads/${place.branch}`, { sha: commit.sha })
+  }
+  const mark = recipes => JSON.stringify({ about: 'Chef Along keeps the recipes you share here.', recipes }, null, 2) + '\n'
+  const addressOf = (login, repo, id) => `https://${login.toLowerCase()}.github.io/${repo}/${id}/`
+  const REACH = process.env.CHEF_PAGES || '' // tests only: another place to look for the page
+
+  // is the page up, with these words on it?
+  async function seen(url, want) {
+    const where = (REACH ? url.replace(/^https:\/\/[^/]+/, REACH) : url) + '?' + Date.now()
+    try { const r = await fetch(where, { signal: AbortSignal.timeout(10000) }); return want ? r.ok && (await r.text()).includes(`content="${want}"`) : r.status === 404 } catch { return false }
+  }
+  async function until(url, want) {
+    for (let i = 0; i < 50; i++) { if (await seen(url, want)) return true; await new Promise(ok => setTimeout(ok, REACH ? 50 : 5000)) }
+    return false
+  }
+  function work(id, doing, task) {
+    if (jobs[id]?.doing) return
+    jobs[id] = { doing }
+    task().then(() => { delete jobs[id] }, e => { jobs[id] = { error: e.message } })
+  }
+  const note = (id, more) => { const b = book(); b.recipes[id] = { ...b.recipes[id], ...more }; writeSafe(FILE, b) }
+
+  function publish(r, card) {
+    const jpg = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(card || '')
+    work(r.id, 'Putting it online', async () => {
+      if (account.state !== 'signed-in') await check()
+      if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
+      const login = account.login, place = await home(login), url = addressOf(login, place.name, r.id), want = stamp(r)
+      const marked = { ...place.marked, [r.id]: { name: r.name, on: new Date().toLocaleDateString('en-CA') } }
+      await save(place, { [`${r.id}/index.html`]: build(r, url), ...(jpg ? { [`${r.id}/card.jpg`]: Buffer.from(jpg[1], 'base64') } : {}),
+        'chef-along.json': mark(marked), '.nojekyll': '', 'README.md': README }, 'Share ' + r.name)
+      if (!await api('GET', `repos/${place.full}/pages`)) await api('POST', `repos/${place.full}/pages`, { source: { branch: place.branch, path: '/' } })
+      const b = book(); b.login = login; b.repo = place.name; writeSafe(FILE, b)
+      note(r.id, { url, stamp: want, live: false })
+      jobs[r.id] = { doing: 'Waiting for GitHub to show the page' }
+      if (await until(url, want)) note(r.id, { live: true })
+    })
+  }
+  function down(id) {
+    const b = book(), at = b.recipes[id]; if (!at) return
+    work(id, 'Taking it down', async () => {
+      if (account.state !== 'signed-in') await check()
+      if (account.login !== b.login) throw new Error(`You shared this as ${b.login}, so connect that GitHub account to take it down.`)
+      const place = await home(b.login)
+      const tree = await api('GET', `repos/${place.full}/git/trees/${place.branch}?recursive=1`)
+      const { [id]: gone, ...rest } = place.marked
+      const files = Object.fromEntries(tree.tree.filter(f => f.type === 'blob' && f.path.startsWith(id + '/')).map(f => [f.path, null]))
+      await save(place, { ...files, 'chef-along.json': mark(rest) }, 'Take down ' + (gone?.name || id))
+      jobs[id] = { doing: 'Waiting for GitHub to take it down' }
+      await until(at.url, null)
+      const now = book(); delete now.recipes[id]; writeSafe(FILE, now)
+    })
+  }
+
+  return {
+    view() {
+      const b = book()
+      if (account.state === 'unknown') check()
+      return { account, jobs, recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp }] })) }
+    },
+    // the page exactly as it would go out, on this computer only
+    preview(id) { const r = find(id); if (!r) return null; const b = book(); return build(r, b.recipes[id]?.url || addressOf(account.login || 'you', b.repo || 'recipes', id)) },
+    act(b) {
+      if (b.op === 'connect') return void connect()
+      if (b.op === 'cancel') return cancel()
+      if (b.op === 'check') return void check()
+      const r = find(b.recipe)
+      if (b.op === 'down') return down(b.recipe)
+      if (!r) throw new Error('no recipe called ' + b.recipe)
+      if (b.op !== 'publish') throw new Error('unknown op')
+      // someone else's recipe goes out as a link to their page
+      if (linked(r) && !book().recipes[r.id]) throw new Error('that one has a page of its own already')
+      publish(r, b.card)
+    }
+  }
+}
+module.exports = { build, stamp, sharing }
+
+if (require.main === module) {
+  const [file, address, out] = process.argv.slice(2)
+  if (!file || !/^https:\/\/\S+\/$/.test(address || '') || !out) { console.error('node share.js <recipe.json> https://.../ <folder>'); process.exit(1) }
+  const r = { ...JSON.parse(fs.readFileSync(file, 'utf8')), id: path.basename(file, '.json') }, page = build(r, address)
+  fs.mkdirSync(out, { recursive: true })
+  fs.writeFileSync(path.join(out, 'index.html'), page)
+  console.log(`${path.join(out, 'index.html')}: ${Math.round(page.length / 1024)} KB, ${r.parts.reduce((n, p) => n + p.steps.length, 0)} steps, ${stamp(r)}`)
+}

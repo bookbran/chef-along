@@ -8,7 +8,7 @@ description: A follow-along kitchen page. One small step at a time in big type, 
 The page shows one thing to do, in type you can read from across the counter, and a big Next button. It is made for wet hands and wandering attention, so everything you write for it is short, clear and a little fun.
 
 - **This skill's folder** holds the page (`app/`) and the starter recipes (`app/starter/`). An update replaces it, so never save anything there.
-- **`tools/chef-along/` in the notes folder** is the cook's: `recipes/`, `kitchen.md`, `made.json`, `plan.json` and `live-state`.
+- **`tools/chef-along/` in the notes folder** is the cook's: `recipes/`, `kitchen.md`, `made.json`, `plan.json`, `shared.json` and `live-state`.
 
 ## Open it
 
@@ -40,6 +40,15 @@ Where Claude Code is on this computer, Ask answers on the page itself. The conve
 - **`Chef Along, step 8 of 38 in "..." (...). <a question>`**: answer here first, in one or two short sentences, the thing to do right now at the front. Then put the same words on the page, with a POST to `http://127.0.0.1:27710/api/do`: `{"op":"answer","recipe":"<recipe>","step":"<step>","text":"<the answer>"}`. When the message names no step, the step is `shelf`.
 
 Say food safety plainly: poultry to 165°F (74°C) inside, ground meat to 160°F (71°C), eggs set.
+
+## Sharing a recipe
+
+The Share button on a recipe makes it a public page on the cook's own GitHub, one that works on any phone or laptop with no app. The page's program does all of it with `gh`: the first sign-in (the chair shows the code to type on github.com), the public repository (`recipes`, or `chef-along-recipes` when they already have a `recipes` of their own), the page and its picture. `shared.json` holds what is up and where.
+
+- Pressing the button is theirs. When they ask you to share one, check the recipe holds nothing private (a full name, an address, someone's health), then tell them to press Share on it, or do it for that one recipe on their clear yes.
+- A recipe with a `source` link goes out as the link to that cook's page. So always keep `source` when there was one, and never take it off to get around this.
+- Only the name, the ingredients, the steps and the credit go out. `kitchen.md`, `made.json` and the questions stay home.
+- After you change a recipe they shared, tell them they can press Share, then Update the page.
 
 ## Adding a recipe
 

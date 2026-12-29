@@ -1,5 +1,5 @@
 // Where a cook is in a recipe: steps done, timers running, and what comes next.
-// server.js uses it for the kitchen page, and a shared recipe page (share/build.js) carries
+// server.js uses it for the kitchen page, and a shared recipe page (share.js) carries
 // it along, so both cook the same way. It reads and writes nothing by itself.
 ;(function (root) {
 const fresh = kept => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, off: [], ...kept })

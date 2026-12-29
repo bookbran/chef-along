@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.4.0
+
+Press Share on a recipe, and you'll get a link anyone can cook from, on phones and laptops, with nothing to install. We put the page on your GitHub, and the chair will help you connect it the first time. You can update shared recipes or take them down from the same button.
+
 ## 0.3.0
 
 New colors, with eggplant and tomato in the dark and peach in the light. You'll see more of your recipes at once. We also fixed timers longer than ten hours, so you can bake the overnight breads from start to finish.

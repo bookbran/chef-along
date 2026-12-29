@@ -8,6 +8,7 @@
 // <data>/made.json          what they made, when, and what they thought
 // <data>/live-state         where they are right now, running timers, questions and answers
 // <data>/plan.json          the conversation about what to cook (plan.js)
+// <data>/shared.json        the recipes they shared as web pages (share.js)
 // <data> is tools/chef-along in the notes folder, so an update never touches it.
 const http = require('http')
 const fs = require('fs')
@@ -133,6 +134,7 @@ function prompt(r, step, thread, q) {
     'THE COOK ASKS: ' + q].filter(Boolean).join('\n\n')
 }
 
+const share = require('./share.js').sharing({ DATA, find, readJson, writeSafe })
 const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe })
 
 let asking = 0
@@ -206,11 +208,13 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
     const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])
     if (jpg) return send(res, 200, jpg, 'image/jpeg')
+    const look = /^\/share\/([a-z0-9-]+)$/.exec(url), page = look && share.preview(look[1])
+    if (page) return send(res, 200, page, 'text/html; charset=utf-8')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
     if (thumb) {
       if (thumb[1] === 'shelf') return send(res, 200, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#3a1427"/><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="#fff1e8" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="#ff6f4a"/><path d="M7 25H11M37 25H41" fill="none" stroke="#ff6f4a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="#ffcf52"/></svg>`, 'image/svg+xml')
@@ -219,9 +223,9 @@ http.createServer((req, res) => {
     }
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
-  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over }[url]
+  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over, '/api/share': share.act }[url]
   if (req.method === 'POST' && (talk || url === '/api/ask')) {
-    const parts = [], most = url === '/api/plan' ? 2e7 : 1e5 // photos are big
+    const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' ? 2e6 : 1e5 // photos are big
     let size = 0
     req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
     req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })

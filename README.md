@@ -19,6 +19,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Paste links.** Find recipes on websites, Instagram, TikTok or YouTube, and your agent turns them into small steps.
 - **Take photos.** Add pictures of cookbook pages or Grandma's recipe cards.
 - **Talk it out.** Type or say what you're craving and what's in your fridge. Your agent looks into it and suggests a dish, and you press a button to save it or start cooking.
+- **Share recipes.** Press Share, and you'll get a link your friends can cook from, on phones and laptops, with nothing to install. If you got the recipe from another cook's page, we'll give you the link to that page.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
 I included fourteen recipes to start with:
@@ -52,6 +53,7 @@ You'll need Node 18 or newer. Chef Along uses no other packages.
 - If you have Claude Code, each question you ask on the page runs `claude` once, under your sign-in, and counts toward your plan. Claude gets the recipe, the step you're on, your running timers, your earlier questions about the recipe, and your kitchen notes (allergies included). Without Claude Code, your question goes to your Astrolabe chat.
 - When you talk about what to cook, Claude gets your words, your photos and your kitchen notes, and can search the web and read recipe pages. Claude can't open your files or run commands. Your computer opens the links you paste, and only public pages.
 - When you press the microphone, your browser turns your speech into text. Chrome and Edge send the sound to Google and Microsoft to do that. You'll see the words in the box, and you decide when to send them.
+- When you press Share and then Get a link, Chef Along puts that recipe on a public web page on your GitHub, in a repository called `recipes` (or `chef-along-recipes`, if you already have one). We use GitHub's `gh` program and your sign-in there, and the first time, we make the repository and turn on GitHub Pages. We send the recipe and leave your kitchen notes, questions and history on your computer. Nothing goes out until you press the button. When you take a page down, people can still find old copies in the repository's history.
 - While you cook, Chef Along keeps your screen awake, with a short PowerShell script on Windows and `caffeinate` on Macs. On Linux, you'll want to change your screen timeout yourself.
 
 ## Credits
