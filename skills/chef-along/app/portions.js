@@ -27,7 +27,7 @@
   const fit = (w, n) => n > 1 && word(n) !== '1' ? many(w) : one(w)
   // the things a kitchen counts. Half a lime is fine, and half an egg isn't
   const HALVES = 'limes?|lemons?|onions?|peppers?|cucumbers?|carrots?|apples?|avocados?|shallots?|cans?|box(?:es)?|cartons?|tubs?|packs?|packets?|blocks?|bunch(?:es)?|bags?|heads?|handfuls?|fistfuls?|sticks?|pieces?|rounds?|quarts?|pints?|ones?'
-  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|servings?|people|person|jars?|circles?|balls?|nests?|wells?'
+  const WHOLES = 'eggs?(?! bites)|bites|jars?|ramekins?|cloves?|stalks?|slices?|scallions?|green onions?|garlic cloves?|radish(?:es)?|thighs?|breasts?|fillets?|sausages?|tortillas?|quesadillas?|wrappers?|dumplings?|mounds?|pancakes?|cookies|muffins?|pretzels?|cakes?|lattes?|doubles|mushrooms?|potato(?:es)?|ears?|bowls?|plates?|glasses|servings?|rolls?|sheets?|people|person|jars?|circles?|balls?|nests?|wells?'
   const PACKED = /^(can|box|carton|tub|pack|packet|round)(s|es)?$/i
   const counted = (n, name) => PACKED.test(name) ? Math.max(.25, near(n, .25)) : /^sticks?$/i.test(name) ? Math.max(.5, near(n, .5)) : new RegExp(`^(?:${WHOLES})$`, 'i').test(name) || n >= 4 ? Math.max(1, Math.round(n)) : Math.max(.5, near(n, .5))
 
@@ -157,7 +157,7 @@
   function show(r, k) {
     if (!k || k === 1) return { ...r, serves: servings(r.serves), need: r.need.map(x => x.a ? { ...x, a: servings(x.a) } : x) }
     const exact = home(r) === 'grams' || r.kind === 'bake', pans = k > 1 ? pansOf(r) : []
-    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: servings(text(x.a, k, exact, x.n)) })
+    const need = r.need.map(x => x.same ? x : pans.includes(x) ? { ...x, a: String((parseFloat(x.a) || 1) * k) } : (TOOL.test(x.n) && !/, for |ramekins|charcoal|rice paper/i.test(x.n)) || /charcoal/i.test(x.n) || /each (batch|time)/.test(x.a || '') ? x : { ...x, a: servings(text(x.a, k, exact, x.n)) })
     const one = s => {
       if (s.same) return s
       const how = [text(s.how, k, exact), s.pans && room(k)].filter(Boolean).join(' ')

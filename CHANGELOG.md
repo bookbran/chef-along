@@ -2,6 +2,12 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.17.0
+
+We added two Vietnamese recipes. Bún bò Huế is a spicy beef and pork noodle soup from Hungry Huy, and you'll want an afternoon for it. Nem rán are fried rolls with pork, glass noodles and mushrooms in crackly rice paper, and you'll want more than you made.
+
+We also drew lemongrass, rice paper, fish sauce and fried rolls, and added Vietnamese letters to the big type, so Huế and phở look right. When a recipe uses a photo from another photographer, you'll see their name and a link under it.
+
 ## 0.16.0
 
 You can cook Anthony Bourdain's mortadella sandwich now. It takes about 10 minutes, and you get to eat a crispy cheese skirt.

@@ -1,0 +1,133 @@
+{
+  "tags": [
+    "soups",
+    "dinner"
+  ],
+  "name": "Bún bò Huế",
+  "kind": "cook",
+  "emoji": "🍜",
+  "color": "#ff9a76",
+  "tagline": "Spicy beef and pork noodle soup from Huế, with lemongrass and a red chile paste",
+  "serves": "8 servings",
+  "time": "About 3½ hours",
+  "added": "2026-12-29",
+  "source": "https://www.hungryhuy.com/bun-bo-hue-recipe/",
+  "from": "Hungry Huy",
+  "need": [
+    { "e": "🥩", "n": "Beef shank", "a": "2 pounds" },
+    { "e": "🐂", "n": "Oxtail", "a": "2 pounds" },
+    { "e": "🐖", "n": "Pork hocks", "a": "2 pounds" },
+    { "e": "🌭", "n": "Huế style pork sausage (chả Huế)", "a": "1 pound" },
+    { "e": "🍜", "n": "Dried round rice noodles, medium or large", "a": "14 oz" },
+    { "e": ":lemongrass:", "n": "Lemongrass", "a": "15 stalks" },
+    { "e": "🧅", "n": "Yellow onions, large", "a": "2" },
+    { "e": "🥣", "n": "Chicken broth", "a": "3 cups" },
+    { "e": "🦐", "n": "Shrimp paste", "a": "2 tablespoons" },
+    { "e": ":fish-sauce:", "n": "Fish sauce", "a": "5 tablespoons" },
+    { "e": "🧂", "n": "Salt", "a": "3 tablespoons, plus a little more" },
+    { "e": ":sugar:", "n": "Sugar", "a": "3 tablespoons" },
+    { "e": "🧂", "n": "MSG", "a": "2½ teaspoons" },
+    { "e": "🔴", "n": "Annatto seeds", "a": "3 tablespoons" },
+    { "e": ":vegetable-oil:", "n": "Vegetable oil", "a": "½ cup plus 3 tablespoons" },
+    { "e": "🧅", "n": "Shallots", "a": "3" },
+    { "e": "🧄", "n": "Garlic", "a": "2 heads" },
+    { "e": "🌶️", "n": "Dried Thai chiles", "a": "½ cup, loosely filled" },
+    { "e": ":spice:", "n": "Gochugaru (Korean chile powder)", "a": "2 tablespoons" },
+    { "e": "🌿", "n": "Mint and Thai basil", "a": "a big bunch of each" },
+    { "e": "🌱", "n": "Bean sprouts", "a": "4 big handfuls" },
+    { "e": "🍋‍🟩", "n": "Limes", "a": "2" },
+    { "e": "🌶️", "n": "Bird's eye chiles or a jalapeño", "a": "a few" },
+    { "e": "🟥", "n": "Cooked pork blood (optional)", "a": "1 pound" },
+    { "e": "🌺", "n": "Banana flower (optional), or red cabbage", "a": "1" },
+    { "e": "🍋", "n": "Lemon, for the banana flower", "a": "1" },
+    { "e": ":pot:", "n": "A very big pot, about 8 quarts", "a": "" }
+  ],
+  "parts": [
+    {
+      "name": "Clean",
+      "color": "#ffd9a0",
+      "steps": [
+        { "id": "meat-in", "e": [ ":pot:", "🥩" ], "move": "drop", "do": "Put the beef, oxtail and hocks in a big pot.", "how": "All of the shank, the oxtail and the pork hocks. The sausage comes later." },
+        { "id": "cover", "e": [ "💧", ":pot:" ], "move": "pour", "do": "Cover the meat with cold water.", "how": "We throw this water out, so nothing fancy." },
+        { "id": "first-boil", "e": [ ":pot:", "🔥" ], "move": "steam", "do": "Bring it to a boil.", "how": "High heat. You'll see gray foam float up. That's what we're getting rid of." },
+        { "id": "drain", "e": [ ":colander:", "🥩" ], "move": "shake", "do": "Drain the meat.", "how": "Slowly, into a colander in the sink. The pot is heavy and the steam is hot." },
+        { "id": "rinse", "e": [ "🥩", "🚰" ], "move": "pour", "do": "Rinse the meat under cold water.", "how": "Rub off the gray bits. Clean meat gives you a clean broth." },
+        { "id": "wash-pot", "e": [ ":pot:", "🧽" ], "move": "stir", "do": "Wash the pot.", "how": "You need it again right away." }
+      ]
+    },
+    {
+      "name": "Broth",
+      "color": "#ffb7a1",
+      "steps": [
+        { "id": "grass-top", "e": [ ":lemongrass:", "🔪" ], "move": "chop", "do": "Cut the leafy tops off 15 lemongrass stalks.", "how": "Keep the thick, pale ends. They have the flavor." },
+        { "id": "grass-smash", "e": [ ":lemongrass:", "🔨" ], "move": "bounce", "do": "Smash 12 of the stalks.", "how": "Hit the thick ends with the back of a heavy knife. Save the rest for the chile paste." },
+        { "id": "onions", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Peel 2 yellow onions.", "how": "Then cut them in half. Big pieces are easy to fish out later." },
+        { "id": "meat-back", "e": [ "🥩", ":pot:" ], "move": "drop", "do": "Put the meat back in the pot.", "how": "Beef, oxtail and hocks." },
+        { "id": "pile-in", "e": [ ":lemongrass:", "🧅", "🥣" ], "move": "pour", "do": "Add the lemongrass, onions and broth.", "how": "3 cups of chicken broth." },
+        { "id": "fill", "e": [ "💧", ":pot:" ], "move": "pour", "do": "Add 4 quarts of water.", "how": "Enough to cover the meat by an inch or two. Leave some room at the top for the bubbles." },
+        { "id": "second-boil", "e": [ ":pot:", "🔥" ], "move": "steam", "do": "Bring it to a boil, then turn it down.", "how": "Medium or a little higher. You want small, steady bubbles." },
+        { "id": "season", "e": [ "🧂", ":sugar:" ], "move": "shake", "do": "Add the salt, sugar and MSG.", "how": "3 tablespoons of salt, 2 tablespoons of sugar and 2 teaspoons of MSG." },
+        { "id": "funk", "e": [ "🦐", ":fish-sauce:" ], "move": "stir", "do": "Stir in the shrimp paste and fish sauce.", "how": "2 tablespoons of shrimp paste, 4 tablespoons of fish sauce. It smells wild now and wonderful later." },
+        { "id": "simmer", "e": [ "🐖", ":pot:" ], "move": "steam", "do": "Let it simmer until the pork is tender.", "how": "Lid off. Skim any foam you see. You can make the chile paste while it goes.", "timer": { "min": 60, "grow": "same", "label": "Pork", "then": "Fork slides into a hock? Take the hocks out.", "wait": true, "meanwhile": [ "soak-chile", "mince-shallot", "mince-garlic", "mince-grass", "chop-chile", "paste-pan", "paste-season", "paste-cook", "paste-jar" ] } }
+      ]
+    },
+    {
+      "name": "Chile paste",
+      "color": "#ff8a65",
+      "steps": [
+        { "id": "soak-chile", "e": [ "🌶️", "💧" ], "move": "pour", "do": "Cover the dried chiles with warm water.", "how": "Enough to cover them. A small bowl on top keeps them under.", "timer": { "min": 20, "grow": "same", "label": "Chiles", "then": "Soft? Drain them and chop them.", "wait": true, "meanwhile": [ "mince-shallot", "mince-garlic", "mince-grass" ] } },
+        { "id": "mince-shallot", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Mince 2 shallots.", "how": "About ½ cup. Crying is allowed." },
+        { "id": "mince-garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Mince 12 cloves of garlic.", "how": "About ¼ cup. Smack them with the knife first, and the skins fall off." },
+        { "id": "mince-grass", "e": [ ":lemongrass:", "🔪" ], "move": "chop", "do": "Mince 3 stalks of lemongrass.", "how": "The pale, tender inside only, about ⅓ cup. Get it fine, because big bits stay chewy." },
+        { "id": "chop-chile", "e": [ "🌶️", "🔪" ], "move": "chop", "do": "Drain the chiles and chop them fine.", "how": "Wear gloves if you have them. Then wash your hands, and don't touch your eyes.", "needs": "soak-chile" },
+        { "id": "paste-pan", "e": [ "🌶️", ":lemongrass:", ":vegetable-oil:" ], "move": "drop", "do": "Chiles, shallot, garlic, lemongrass in a pan.", "how": "Pour in ½ cup of vegetable oil. Medium heat." },
+        { "id": "paste-season", "e": [ ":spice:", ":fish-sauce:", ":sugar:" ], "move": "shake", "do": "Add the gochugaru and seasonings.", "how": "2 tablespoons of gochugaru, 1 tablespoon each of fish sauce and sugar, and ½ teaspoon each of salt and MSG." },
+        { "id": "paste-cook", "e": [ "🌶️", "🍳" ], "move": "stir", "do": "Stir the paste as it cooks.", "how": "Stay with it, and open a window. If it looks dry, add a splash of oil.", "timer": { "min": 30, "grow": "some", "label": "Chile paste", "then": "Dark, thick and shiny? Take it off the heat.", "wait": true } },
+        { "id": "paste-jar", "e": [ "🫙", "🌶️" ], "move": "drop", "do": "Scoop the paste into a jar.", "how": "You'll have extra. Put the lid on once it cools, and keep it in the fridge." }
+      ]
+    },
+    {
+      "name": "Red oil",
+      "color": "#ffc46b",
+      "steps": [
+        { "id": "hocks-out", "e": [ "🐖", "🍽️" ], "move": "drop", "do": "Take out the pork hocks.", "how": "A fork should slide right in. Not yet? Give them 15 more minutes.", "needs": "simmer" },
+        { "id": "beef", "e": [ "🥩", ":pot:" ], "move": "steam", "do": "Keep the beef and oxtail simmering.", "how": "Small bubbles. Add water if the meat pokes out. Beef takes 2 to 3 hours in all.", "timer": { "min": 90, "grow": "same", "label": "Beef", "then": "Fork tender? Take out the beef and oxtail.", "wait": true, "meanwhile": [ "slice-shallot", "more-garlic", "annatto", "seeds-out", "brown", "red-in", "lemon-bowl", "flower", "flower-soak", "herbs", "limes" ] } },
+        { "id": "slice-shallot", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Slice 1 shallot thin.", "how": "This one is for the red oil." },
+        { "id": "more-garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Mince 6 cloves of garlic for the red oil.", "how": "About 2 tablespoons." },
+        { "id": "annatto", "e": [ "🔴", ":vegetable-oil:" ], "move": "sizzle", "do": "Warm the annatto seeds in vegetable oil.", "how": "3 tablespoons of each, on medium. Stop when the oil is bright red. Burnt seeds taste bitter." },
+        { "id": "seeds-out", "e": [ ":sieve:", "🔴" ], "move": "shake", "do": "Scoop out the seeds.", "how": "Keep the red oil in the pan. Throw the seeds away." },
+        { "id": "brown", "e": [ "🧅", "🧄", "🍳" ], "move": "sizzle", "do": "Brown the shallot and garlic in the red oil.", "how": "Medium heat, and keep them moving. Golden brown, then stop." },
+        { "id": "red-in", "e": [ "🍳", ":pot:" ], "move": "pour", "do": "Pour it all into the broth.", "how": "Slowly, since hot oil can spit. And now it looks like bún bò Huế." }
+      ]
+    },
+    {
+      "name": "Toppings",
+      "color": "#a9e0a0",
+      "steps": [
+        { "id": "lemon-bowl", "e": [ "🍋", "🥣" ], "move": "squeeze", "do": "Squeeze 1 lemon into a bowl of water.", "how": "About 2 cups of water. It keeps the banana flower from turning brown. Using cabbage? Skip to the herbs.", "same": true },
+        { "id": "flower", "e": [ "🌺", "🔪" ], "move": "chop", "do": "Slice the banana flower thin.", "how": "Throw out the little pieces that look like tiny bananas. Cute, but bitter." },
+        { "id": "flower-soak", "e": [ "🌺", "🍋" ], "move": "drop", "do": "Drop the slices in the lemon water.", "how": "Push them under.", "timer": { "min": 30, "grow": "same", "label": "Banana flower", "then": "Drain the banana flower." } },
+        { "id": "herbs", "e": [ "🌿", "🌱" ], "move": "shake", "do": "Wash the mint, basil and bean sprouts.", "how": "Pile them on a plate in the middle of the table." },
+        { "id": "limes", "e": [ "🍋‍🟩", "🌶️" ], "move": "chop", "do": "Cut 2 limes into wedges.", "how": "Slice the fresh chiles too, and put them all by the herbs." }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "color": "#f7c873",
+      "steps": [
+        { "id": "beef-out", "e": [ "🥩", "🍽️" ], "move": "drop", "do": "Take out the beef and oxtail.", "how": "Tender, but still in one piece. If the beef is tough, give it 20 more minutes.", "needs": "beef" },
+        { "id": "cool", "e": [ "🥩", "😴" ], "move": "steam", "do": "Let the meat cool.", "how": "Hot meat falls apart when you slice it.", "timer": { "min": 10, "grow": "same", "label": "Cooling", "then": "Cool enough to touch? Slice it.", "wait": true, "meanwhile": [ "fish-out", "taste", "sausage", "blood", "noodles", "noodles-drain" ] } },
+        { "id": "fish-out", "e": [ ":lemongrass:", "🧅" ], "move": "drop", "do": "Fish out the onions and lemongrass.", "how": "They gave it all they had." },
+        { "id": "taste", "e": [ "🥄", ":pot:" ], "move": "bounce", "do": "Taste the broth.", "how": "Too strong? Add water. Too shy? Add fish sauce. Keep it hot." },
+        { "id": "sausage", "e": [ "🌭", "🔪" ], "move": "chop", "do": "Slice the pork sausage into thin rounds.", "how": "Then cut the rounds in half, if you like." },
+        { "id": "blood", "e": [ "🟥", "💧" ], "move": "steam", "do": "Warm the cooked pork blood in boiling water.", "how": "Cut it into 1-inch cubes first. A few minutes is plenty. Not for you? Skip it. Huy says he would, too." },
+        { "id": "noodles", "e": [ "🍜", "🍲" ], "move": "steam", "do": "Boil the noodles in another pot.", "how": "Go by the time on the package, and stir so they don't stick.", "canTime": "Noodles" },
+        { "id": "noodles-drain", "e": [ ":colander:", "🍜" ], "move": "shake", "do": "Drain the noodles and rinse them.", "how": "A quick rinse with warm water keeps them from clumping." },
+        { "id": "slice-meat", "e": [ "🥩", "🔪" ], "move": "chop", "do": "Slice the beef and pork.", "how": "Thin, against the grain. Leave the oxtail on the bone.", "needs": "cool" },
+        { "id": "bowls", "e": [ "🍜", "🥩" ], "move": "drop", "do": "Noodles into bowls, meat on top.", "how": "Some beef, some pork, some sausage in each bowl." },
+        { "id": "ladle", "e": [ "🍲", "🔥" ], "move": "pour", "do": "Ladle on the hot broth.", "how": "Bring it back to a boil first, so it heats up the meat." },
+        { "id": "eat", "e": [ "🌿", "🌶️", "😋" ], "move": "bounce", "do": "Add herbs, lime and chile paste.", "how": "Go easy on the paste. You can add more, but you can't add less." }
+      ]
+    }
+  ]
+}

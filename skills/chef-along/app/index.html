@@ -1025,12 +1025,12 @@ function photosOf(r) {
   if (SHARED) return r.photo && !noPhoto.has(r.photo) ? [{ by: 'you', src: r.photo }] : []
   const mine = K.photos?.[r.id], sent = K.share.photos?.[r.id], what = r.dish
   const them = what ? cooksPhotos.filter(p => p.dish === what && !(mine && sent?.post === p.n)).map(p => ({ by: 'cooks', src: p.url, p })) : []
-  return [...(mine ? [{ by: 'you', src: `/photo/${r.id}?${mine}` }] : []), ...them.filter(x => x.p.hearts >= LOVED), ...(linked(r) ? [{ by: 'cook', src: `/photo/${r.id}?cook` }] : []), ...them.filter(x => x.p.hearts < LOVED)].filter(x => !noPhoto.has(x.src))
+  return [...(mine ? [{ by: 'you', src: `/photo/${r.id}?${mine}` }] : []), ...them.filter(x => x.p.hearts >= LOVED), ...(linked(r) || r.picture ? [{ by: 'cook', src: `/photo/${r.id}?cook` }] : []), ...them.filter(x => x.p.hearts < LOVED)].filter(x => !noPhoto.has(x.src))
 }
 const photoBy = r => photosOf(r)[0]?.by || ''
 const photoAt = r => photosOf(r)[0]?.src || ''
 const photo = r => photoBy(r) ? `<img class="photo" data-of="${r.id}" src="${esc(photoAt(r))}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">` : ''
-const photoFrom = r => { const x = photosOf(r)[0]; return x?.by === 'cook' ? cookOf(r) : x?.by === 'cooks' ? theirs(x.p) ? 'you' : x.p.by : '' }
+const photoFrom = r => { const x = photosOf(r)[0]; return x?.by === 'cook' ? r.pictureBy || cookOf(r) : x?.by === 'cooks' ? theirs(x.p) ? 'you' : x.p.by : '' }
 const dishPlate = r => smallPlate(r).replace(/<\/div>$/, () => photo(r) + '</div>')
 // a photo that already loaded once shows right away when the page is drawn again
 function setOut() { for (const i of document.querySelectorAll('.photo:not(.here)')) if (inPhoto.has(i.getAttribute('src'))) { i.loading = 'eager'; i.decoding = 'sync'; i.classList.add('here') } }
@@ -1068,9 +1068,11 @@ const linked = r => /^https?:\/\//.test(r.source || '')
 const cookOf = r => r.from || (linked(r) ? host(r) : '')
 // the cook a recipe came from, with a link to their page when there is one
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
+// a photo that isn't the cook's names its photographer, with a link and how we may use it
+const photoCredit = r => !r.pictureBy ? credit(r) : (r.pictureAt ? `<a href="${esc(r.pictureAt)}" target="_blank" rel="noopener noreferrer">${esc(r.pictureBy)}</a>` : esc(r.pictureBy)) + (r.pictureUse ? ` (${esc(r.pictureUse)})` : '')
 function creditLine(r) {
-  const by = !SHARED && photoBy(r) === 'cooks' ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${esc(photoFrom(r))}</span>` : ''
-  const from = cookOf(r) ? (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
+  const by = !SHARED && photoBy(r) === 'cooks' ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${esc(photoFrom(r))}</span>` : !SHARED && photoBy(r) === 'cook' && r.pictureBy ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${photoCredit(r)}</span>` : ''
+  const from = cookOf(r) ? (photoBy(r) === 'cook' && !r.pictureBy ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
   return from || by ? `<p class="credit">${from}${by}</p>` : ''
 }
 function lookOf(r) {
@@ -1445,9 +1447,9 @@ function seeAlbum() {
   if (!x) return $('#big').close()
   const on = x.p && K.share.hearts?.includes(x.p.n), yours = x.by === 'you'
   const heart = !x.p ? '' : K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${x.p.n}" aria-pressed="${!!on}" aria-label="Heart">${heartFace(x.p.hearts, on)}</button>` : `<a class="quiet" href="${postOf(x.p.n)}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${heartFace(x.p.hearts)}</a>`
-  const strip = all.length > 1 ? `<div class="strip" role="group" aria-label="Photos of this dish">${all.map(y => `<button data-do="see-one" data-v="${esc(y.src)}" aria-pressed="${y === x}" aria-label="${y.by === 'you' ? 'Your photo' : 'Photo by ' + esc(y.p ? y.p.by : cookOf(r))}"><img src="${esc(y.src)}" alt="" referrerpolicy="no-referrer">${y.p?.hearts ? `<small>${y.p.hearts}</small>` : ''}</button>`).join('')}</div>` : ''
+  const strip = all.length > 1 ? `<div class="strip" role="group" aria-label="Photos of this dish">${all.map(y => `<button data-do="see-one" data-v="${esc(y.src)}" aria-pressed="${y === x}" aria-label="${y.by === 'you' ? 'Your photo' : 'Photo by ' + esc(y.p ? y.p.by : r.pictureBy || cookOf(r))}"><img src="${esc(y.src)}" alt="" referrerpolicy="no-referrer">${y.p?.hearts ? `<small>${y.p.hearts}</small>` : ''}</button>`).join('')}</div>` : ''
   const flag = x.p ? flagOf(x.p.n, x.p.by) : ''
-  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p${!SHARED && !yours ? ' class="credit"' : ''}>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + credit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
+  const html = `<img src="${esc(x.src)}" alt="${esc(r.name)}" referrerpolicy="no-referrer"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button>${strip}${yours && !SHARED ? photoYes(r) : ''}<footer><p${!SHARED && !yours ? ' class="credit"' : ''}>${SHARED ? esc(r.name) : yours ? 'You made this.' : x.p ? theirs(x.p) ? 'You shared this photo.' : 'Photo by ' + esc(x.p.by) : 'Photo by ' + photoCredit(r)}</p>${heart}${flag}${SHARED ? '' : `${yours && !K.share.jobs['photo/' + r.id]?.doing ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
   if (html !== albumDrawn || !$('#big').innerHTML) $('#big').innerHTML = albumDrawn = html
 }
 // a photo that won't load steps aside for the next one

@@ -1,0 +1,107 @@
+{
+  "tags": [
+    "snacks",
+    "dinner"
+  ],
+  "name": "Nem rán",
+  "kind": "cook",
+  "emoji": "🥢",
+  "color": "#ffcf6e",
+  "tagline": "Vietnamese fried rolls with pork, glass noodles and mushrooms in crackly rice paper",
+  "serves": "5 servings, 25 rolls",
+  "time": "About 1½ hours",
+  "added": "2026-12-29",
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/M%C3%B3n_%C4%83n_T%E1%BA%BFt_2023_%28%C4%91a_nem_r%C3%A1n_d%E1%BB%8Dn_l%C3%AAn%29_%282%29.jpg/960px-M%C3%B3n_%C4%83n_T%E1%BA%BFt_2023_%28%C4%91a_nem_r%C3%A1n_d%E1%BB%8Dn_l%C3%AAn%29_%282%29.jpg",
+  "pictureBy": "Phương Huy",
+  "pictureAt": "https://commons.wikimedia.org/wiki/File:M%C3%B3n_%C4%83n_T%E1%BA%BFt_2023_(%C4%91a_nem_r%C3%A1n_d%E1%BB%8Dn_l%C3%AAn)_(2).jpg",
+  "pictureUse": "CC BY-SA 4.0",
+  "need": [
+    { "e": "🐖", "n": "Ground pork", "a": "a little over 1 pound" },
+    { "e": ":rice-paper:", "n": "Rice paper", "a": "25 sheets" },
+    { "e": "🍜", "n": "Glass noodles (mung bean threads)", "a": "3½ oz" },
+    { "e": "🍄", "n": "Mushrooms", "a": "7 oz fresh, or 1 cup dried" },
+    { "e": "🥕", "n": "Carrot, large", "a": "1" },
+    { "e": "🧅", "n": "Shallots", "a": "2" },
+    { "e": "🥚", "n": "Eggs", "a": "2" },
+    { "e": "🧄", "n": "Garlic", "a": "5 cloves" },
+    { "e": "🌿", "n": "Coriander (cilantro)", "a": "a handful, or as much as you like" },
+    { "e": ":fish-sauce:", "n": "Fish sauce", "a": "6 tablespoons" },
+    { "e": ":sugar:", "n": "Sugar", "a": "4 tablespoons, plus 1 teaspoon" },
+    { "e": "🍋‍🟩", "n": "Lime juice", "a": "2 tablespoons, about 1 lime" },
+    { "e": "🌶️", "n": "Red chile", "a": "1" },
+    { "e": "⚫", "n": "Black pepper", "a": "a few good grinds" },
+    { "e": "🥜", "n": "Peanut oil, for frying", "a": "about 6 cups", "same": true },
+    { "e": "🌡️", "n": "Cooking thermometer", "a": "" }
+  ],
+  "parts": [
+    {
+      "name": "Soak",
+      "color": "#cfe3ff",
+      "steps": [
+        { "id": "shrooms", "e": [ "🍄", "💧" ], "move": "pour", "do": "Soak the mushrooms, if yours are dried.", "how": "Hot water, enough to cover them. Fresh mushrooms get to skip the bath.", "canTime": "Mushrooms" },
+        { "id": "glass", "e": [ "🍜", "💧" ], "move": "pour", "do": "Pour boiling water over the glass noodles.", "how": "Use a big bowl and cover them. Make the sauce while they soak.", "timer": { "min": 10, "grow": "same", "label": "Glass noodles", "then": "Soft and clear? Drain them.", "wait": true, "meanwhile": [ "sauce-water", "sauce-sour", "sauce-garlic", "sauce-chile", "carrot", "shallots", "garlic", "coriander" ] } }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "color": "#ffd98a",
+      "steps": [
+        { "id": "sauce-water", "e": [ ":sugar:", "💧" ], "move": "stir", "do": "Stir 4 tablespoons of sugar into hot water.", "how": "A little over ¾ cup of water. Stir until the sugar is gone." },
+        { "id": "sauce-sour", "e": [ "🍋‍🟩", ":fish-sauce:" ], "move": "pour", "do": "Add the lime juice and fish sauce.", "how": "2 tablespoons of lime juice, 4 tablespoons of fish sauce." },
+        { "id": "sauce-garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Chop 1 clove of garlic into the sauce.", "how": "Nice and fine, so it floats." },
+        { "id": "sauce-chile", "e": [ "🌶️", "🔪" ], "move": "chop", "do": "Chop the red chile into the sauce.", "how": "Use half if you're careful. Then wash your hands." }
+      ]
+    },
+    {
+      "name": "Filling",
+      "color": "#ffb7a1",
+      "steps": [
+        { "id": "carrot", "e": [ "🥕", "🔪" ], "move": "chop", "do": "Cut 1 large carrot into thin matchsticks.", "how": "Short ones, about as long as your thumbnail. Long ones poke holes in the rice paper." },
+        { "id": "shallots", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Mince 2 shallots.", "how": "Small bits." },
+        { "id": "garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Mince 4 cloves of garlic.", "how": "These go in the filling." },
+        { "id": "coriander", "e": [ "🌿", "🔪" ], "move": "chop", "do": "Chop a handful of coriander.", "how": "Some for the filling, some for the sauce." },
+        { "id": "glass-cut", "e": [ ":colander:", "🍜" ], "move": "chop", "do": "Drain the noodles and cut them short.", "how": "Scissors in the bowl work great. Shake off the water, because wet filling splits rolls.", "needs": "glass" },
+        { "id": "shroom-chop", "e": [ "🍄", "🔪" ], "move": "chop", "do": "Chop the mushrooms fine.", "how": "If you soaked them, rinse them and squeeze them dry first." },
+        { "id": "pork", "e": [ "🐖", "🥣" ], "move": "drop", "do": "Put the pork in your biggest bowl.", "how": "A little over 1 pound." },
+        { "id": "veg", "e": [ "🥕", "🍜", "🍄" ], "move": "drop", "do": "Add the noodles and all the vegetables.", "how": "Carrot, shallots, garlic, mushrooms and coriander." },
+        { "id": "eggs", "e": [ "🥚", "🥣" ], "move": "drop", "do": "Crack in 2 eggs.", "how": "Eggs hold it all together." },
+        { "id": "filling-season", "e": [ ":fish-sauce:", "⚫" ], "move": "shake", "do": "Season the filling.", "how": "2 tablespoons of fish sauce, 1 teaspoon of sugar and a few grinds of black pepper." },
+        { "id": "mix", "e": [ "👐", "🥣" ], "move": "stir", "do": "Mix it well with your hands.", "how": "Stop when it holds together. Then wash your hands." }
+      ]
+    },
+    {
+      "name": "Roll",
+      "color": "#f3e2bf",
+      "steps": [
+        { "id": "station", "e": [ "🥣", "💧" ], "move": "pour", "do": "Fill a wide bowl with warm water.", "how": "Wide enough for the rice paper. Set a damp cutting board beside it." },
+        { "id": "dip", "e": [ ":rice-paper:", "💧" ], "move": "pour", "do": "Dip 1 sheet of rice paper.", "how": "In and out, about 2 seconds. It should still feel a bit stiff, and it softens on the board.", "same": true },
+        { "id": "fill", "e": [ "🥄", ":rice-paper:" ], "move": "drop", "do": "Spoon filling near the edge closest to you.", "how": "About 2 tablespoons, in a short log. Too much, and it pops in the oil.", "same": true },
+        { "id": "roll", "e": [ ":spring-roll:", "👐" ], "move": "flip", "do": "Fold in the sides and roll it up.", "how": "Snug, with no air inside. Like a tiny burrito that has to behave.", "same": true },
+        { "id": "roll-rest", "e": [ ":spring-roll:", ":tray:" ], "move": "flip", "do": "Roll the rest.", "how": "About 25 rolls in all. Leave space between them, because they'll stick to each other." }
+      ]
+    },
+    {
+      "name": "Fry",
+      "color": "#ff9f6e",
+      "steps": [
+        { "id": "oil", "e": [ "🥜", ":pot:" ], "move": "pour", "do": "Pour the peanut oil into a deep pot.", "how": "About 2 inches deep, and never more than half full. Keep kids and water away from it.", "same": true },
+        { "id": "heat", "e": [ "🌡️", "🔥" ], "move": "sizzle", "do": "Heat the oil to 340°F.", "how": "Medium heat, thermometer in. Stay with it the whole time." },
+        { "id": "rack", "e": [ ":rack:", "🧻" ], "move": "drop", "do": "Set out a rack or paper towels.", "how": "To drain the hot rolls." },
+        { "id": "fry", "e": [ ":spring-roll:", "🔥" ], "move": "sizzle", "do": "Lower in 5 rolls, one at a time.", "how": "Use tongs. Keep them apart until the outside sets, and turn them now and then.", "same": true, "timer": { "min": 8, "grow": "same", "label": "Rolls", "then": "Golden and crackly? Check one.", "wait": true } },
+        { "id": "check", "e": [ "🌡️", ":spring-roll:" ], "move": "bounce", "do": "Check the middle of a roll for 160°F.", "how": "Not there? 2 more minutes. It's raw pork in there, so be picky." },
+        { "id": "land", "e": [ ":spring-roll:", ":rack:" ], "move": "drop", "do": "Lift them onto the rack.", "how": "Let the oil drip off first." },
+        { "id": "fry-rest", "e": [ ":spring-roll:", "🔥" ], "move": "sizzle", "do": "Fry the rest the same way.", "how": "Wait for the oil to get back to 340°F before the next batch goes in.", "canTime": "Next batch" },
+        { "id": "off", "e": [ "🔥", "👋" ], "move": "bounce", "do": "Turn off the heat.", "how": "Leave the pot right there until the oil is cold." }
+      ]
+    },
+    {
+      "name": "Eat",
+      "color": "#c9e08a",
+      "steps": [
+        { "id": "cool", "e": [ ":spring-roll:", "😴" ], "move": "steam", "do": "Let the last rolls cool a bit.", "how": "The middle is hotter than it looks.", "timer": { "min": 5, "grow": "same", "label": "Cooling", "then": "Safe to bite? Go.", "wait": true, "meanwhile": [ "sauce-green" ] } },
+        { "id": "sauce-green", "e": [ "🌿", "🥣" ], "move": "shake", "do": "Stir coriander into the sauce.", "how": "As much as you like." },
+        { "id": "dunk", "e": [ ":spring-roll:", "😋" ], "move": "bounce", "do": "Dip and eat.", "how": "Good wrapped in lettuce, too. Listen for the crunch." }
+      ]
+    }
+  ]
+}
