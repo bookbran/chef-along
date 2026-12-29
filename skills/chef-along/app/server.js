@@ -150,7 +150,7 @@ function prompt(r, step, thread, q) {
     'THE COOK ASKS: ' + q].filter(Boolean).join('\n\n')
 }
 
-const share = require('./share.js').sharing({ DATA, find, readJson, writeSafe })
+const share = require('./share.js').sharing({ DATA, find, readJson, writeSafe, own: photos.own })
 const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe })
 
 let asking = 0
@@ -235,7 +235,7 @@ http.createServer((req, res) => {
       if (!p) return send(res, 404, { ok: false })
       res.writeHead(200, { 'content-type': p.type, 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' }); res.end(p.body)
     })
-    const look = /^\/share\/([a-z0-9-]+)$/.exec(url), page = look && share.preview(look[1])
+    const look = /^\/share\/([a-z0-9-]+)$/.exec(url), page = look && share.preview(look[1], /\?photo$/.test(req.url))
     if (page) return send(res, 200, page, 'text/html; charset=utf-8')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
     if (thumb) {

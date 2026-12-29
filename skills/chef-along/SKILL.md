@@ -43,11 +43,11 @@ Say food safety plainly: poultry to 165°F (74°C) inside, ground meat to 160°F
 
 ## Sharing a recipe
 
-The Share button on a recipe makes it a public page on the cook's own GitHub, one that works on any phone or laptop with no app. The page's program does all of it with `gh`: the first sign-in (the chair shows the code to type on github.com), the public repository (`recipes`, or `chef-along-recipes` when they already have a `recipes` of their own), the page and its picture. `shared.json` holds what is up and where.
+The Share button on a recipe makes it a public page on the cook's own GitHub, one that works on any phone or laptop with no app. The page's program does all of it with `gh`: the first sign-in (the chair shows the code to type on github.com), the public repository (`recipes`, or `chef-along-recipes` when they already have a `recipes` of their own), the page, its picture, and the cook's own photo of the dish when they leave its box ticked. `shared.json` holds what is up and where.
 
 - Pressing the button is theirs. When they ask you to share one, check the recipe holds nothing private (a full name, an address, someone's health), then tell them to press Share on it, or do it for that one recipe on their clear yes.
 - Recipes that came from another cook go out too, with that cook credited and linked on the page. So always keep `source` and `from`, and write every step in your own words. Never carry over the cook's sentences, their story or their photos.
-- Only the name, the ingredients, the steps and the credit go out. `kitchen.md`, `made.json` and the questions stay home.
+- Only the name, the ingredients, the steps and the credit go out, plus the photo they took if they ticked its box. A photo from another cook's page never does. `kitchen.md`, `made.json` and the questions stay home.
 - After you change a recipe they shared, tell them they can press Share, then Update the page.
 
 ## Adding a recipe

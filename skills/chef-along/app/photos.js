@@ -65,6 +65,8 @@ module.exports = function photos({ DATA, find }) {
       const body = whose !== 'cook' && when(mine(id)) ? fs.readFileSync(mine(id)) : /^https?:\/\//.test(r.source || '') ? await theirs(r.source) : null
       return body && { body, type: kindOf(body) || 'image/jpeg' }
     },
+    // only the photo they took themselves, and nobody else's: this is the one that can be shared
+    own: id => { try { return fs.readFileSync(mine(id)) } catch { return null } },
     act({ recipe, photo }) {
       if (!find(recipe)) throw new Error('no recipe called ' + recipe)
       if (photo === null) return fs.rmSync(mine(recipe), { force: true })

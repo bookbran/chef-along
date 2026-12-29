@@ -185,6 +185,14 @@ input::placeholder { color: var(--dim); opacity: 1; }
 .foot .main, .say .main { white-space: nowrap; }
 .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6rem; }
 
+.pick { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .7rem .8rem; margin: .8rem 0; border-radius: 16px; background: var(--up2); text-align: left; }
+.pick img { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 50%; object-fit: cover; object-position: 50% 80%; }
+.pick > span:nth-child(2) { flex: 1; min-width: 0; }
+.pick b { display: block; font-size: 1.1rem; line-height: 1.2; }
+.pick small { display: block; font-size: .95rem; line-height: 1.3; color: var(--dim); margin-top: .15rem; }
+.pick[aria-checked="true"] .tick { background: var(--hot); box-shadow: none; }
+.pick[aria-checked="true"] .tick svg { opacity: 1; }
+
 /* cooking */
 .cook { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .trail { display: flex; gap: .5rem; padding: .5rem 1.4rem 0; flex: none; }
@@ -592,6 +600,7 @@ html.shared .done h1 { font-size: 3.2rem; }
   .add-photo svg { width: 1.1rem; height: 1.1rem; }
   .look:has(.photo.here) .about { grid-template: auto auto auto auto / minmax(0, 1fr); gap: .35rem; }
   .look:has(.photo.here) .serve { height: min(54cqw, 26cqh); margin-top: -2.6rem; }
+  .shared .look:has(.photo.here) .serve { place-items: center; margin-top: 0; } /* the corner buttons are always out on a shared page */
   .look:has(.photo.here) .about h1 { font-size: clamp(1.6rem, 7.4cqw, 2.3rem); margin-top: .3rem; }
   .look:has(.photo.here) .about .line { display: none; }
 }
@@ -758,8 +767,8 @@ function plate(e, move, color) {
 }
 // The finished dish. Theirs if they took one, or else the photo on the page the recipe came from (photos.js)
 const inPhoto = new Set(), noPhoto = new Set() // which ones loaded, and which recipes have none
-const photoBy = r => SHARED ? '' : K.photos?.[r.id] ? 'you' : linked(r) && !noPhoto.has(r.id) ? 'cook' : ''
-const photoAt = r => `/photo/${r.id}${K.photos?.[r.id] ? '?' + K.photos[r.id] : ''}`
+const photoBy = r => SHARED ? (r.photo && !noPhoto.has(r.id) ? 'you' : '') : K.photos?.[r.id] ? 'you' : linked(r) && !noPhoto.has(r.id) ? 'cook' : ''
+const photoAt = r => SHARED ? r.photo : `/photo/${r.id}${K.photos?.[r.id] ? '?' + K.photos[r.id] : ''}`
 const photo = r => photoBy(r) ? `<img class="photo" data-of="${r.id}" src="${photoAt(r)}" alt="" loading="lazy" draggable="false">` : ''
 const dishPlate = r => smallPlate(r).replace(/<\/div>$/, () => photo(r) + '</div>')
 // a photo that already loaded once shows right away when the page is drawn again
@@ -795,7 +804,7 @@ const cookOf = r => r.from || (linked(r) ? host(r) : '')
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
 function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
-  return `<div class="stage look"><section class="about"><div class="serve">${SHARED ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button><button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button></div>`}</div><div>
+  return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
       <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
       <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}${cookOf(r) ? '<br>' + (photoBy(r) === 'cook' ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''}</p></div></section>
       <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span></header>
@@ -816,7 +825,7 @@ function sharedView(r) {
 // ── the front ──
 // the end of a shared recipe is where Astrolabe comes up
 function sharedDone(r) {
-  return `<div class="done">${smallPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1>
+  return `<div class="done">${dishPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1>
     <div class="acts"><button class="quiet" data-do="send">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="over">${I.back}<span>Start over</span></button></div>
     <section class="invite"><h2>Cook with your AI</h2><p>In Astrolabe, you can ask your AI questions while you cook, and add recipes from links, photos or a few words about what you're craving.</p>
       <a class="main" href="${HOME}">Check out Astrolabe ${I.next}</a><p class="facts">${esc(r.name)}${cookOf(r) ? ' from ' + credit(r) : ''}, made with Chef Along in Astrolabe.</p></section></div>`
@@ -1076,17 +1085,23 @@ function doneView(r) {
 // ── sharing a recipe ──
 // The chair is Astrolabe's background helper. It turns up here when sharing needs a hand.
 const CHAIR = '<svg class="chair" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="var(--steam)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10v29M33 10v29M15 10Q24 6 33 10M21 9.500v15M27 9.500v15M12.500 24.500h23M15 32.500h18"/></g></svg>'
+// whether their photo goes on the page. The box starts ticked on a new page. On a page
+// that's already up, it starts the way the page is, so a photo never goes out by surprise
+const picks = {}
+const picOn = r => !!K.photos?.[r.id] && (picks[r.id] ?? (K.share.recipes[r.id] ? !!K.share.recipes[r.id].photo : true))
+const picBox = r => K.photos?.[r.id] ? `<button class="pick" role="checkbox" aria-checked="${picOn(r)}" data-do="pick"><img src="${photoAt(r)}" alt=""><span><b>Put your photo on the page</b><small>You can take it off later, but people could still find the old copy on your GitHub.</small></span><span class="tick">${I.tick}</span></button>` : ''
 function shareSheet(r) {
   const up = K.share.recipes[r.id], job = K.share.jobs[r.id], me = K.share.account
   const chair = (words, foot) => ['', `<div class="me from-chair">${CHAIR}<div>${words}<div class="foot">${foot}</div></div></div>`]
   const page = linked(r) ? `<button class="quiet" data-do="copy" data-v="${esc(r.source)}">Copy the original link</button>` : ''
   if (job?.doing) return ['Share this recipe', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking. The link will be here when you come back.</p></div></div>`]
   const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
-  if (up) return ['Share this recipe', `${oops}<p class="link">${esc(up.url)}</p>${up.live ? '' : '<p class="line">GitHub is taking a while, so give the link a few minutes to work.</p>'}${up.changed ? '<p class="line">You changed this recipe after you shared it.</p>' : ''}
-    <div class="foot"><button class="quiet" data-do="unshare">Take it down</button><a class="quiet" href="${esc(up.url)}" target="_blank" rel="noopener noreferrer">Open the page</a>${up.changed ? '<button class="quiet" data-do="publish">Update the page</button>' : ''}<button class="main" data-do="copy" data-v="${esc(up.url)}">Copy the link</button></div>`]
-  if (me.state === 'signed-in') return ['Share this recipe', `${oops}<p class="line">You'll get a link to a page anyone can cook from, on a phone or laptop. People will see the ingredients and the steps. Your kitchen notes and questions stay on your computer.${cookOf(r) ? ` We'll credit ${esc(cookOf(r))}${linked(r) ? ' and link to the original recipe' : ''}.` : ''}</p>
+  const pic = picOn(r), stale = up && (up.changed ? 'You changed this recipe after you shared it.' : pic && !up.photo ? 'Your photo isn\'t on the page yet.' : pic && up.photo === 'old' ? 'You changed your photo after you shared it.' : !pic && up.photo ? 'Your photo is still on the page.' : '')
+  if (up) return ['Share this recipe', `${oops}<p class="link">${esc(up.url)}</p>${up.live ? '' : '<p class="line">GitHub is taking a while, so give the link a few minutes to work.</p>'}${picBox(r)}${stale ? `<p class="line">${stale}</p>` : ''}
+    <div class="foot"><button class="quiet" data-do="unshare">Take it down</button><a class="quiet" href="${esc(up.url)}" target="_blank" rel="noopener noreferrer">Open the page</a>${stale ? '<button class="quiet" data-do="publish">Update the page</button>' : ''}<button class="main" data-do="copy" data-v="${esc(up.url)}">Copy the link</button></div>`]
+  if (me.state === 'signed-in') return ['Share this recipe', `${oops}<p class="line">You'll get a link to a page anyone can cook from, on a phone or laptop. People will see the ingredients and the steps. Your kitchen notes and questions stay on your computer.${cookOf(r) ? ` We'll credit ${esc(cookOf(r))}${linked(r) ? ' and link to the original recipe' : ''}.` : ''}</p>${picBox(r)}
     <p class="facts">The page goes on your GitHub (${esc(me.login)}), where anyone can find it.</p>
-    <div class="foot"><a class="quiet" href="/share/${r.id}" target="_blank" rel="noopener">See the page first</a>${page}<button class="main" data-do="publish">Get a link ${I.next}</button></div>`]
+    <div class="foot"><a class="quiet" href="/share/${r.id}${pic ? '?photo' : ''}" target="_blank" rel="noopener">See the page first</a>${page}<button class="main" data-do="publish">Get a link ${I.next}</button></div>`]
   if (me.state === 'waiting') return chair(`<p>Your code is <b class="code">${esc(me.code)}</b></p><p class="facts">GitHub will ask you for it, and then ask if you want to connect this computer. I'll wait here.</p>`,
     `<button class="quiet" data-do="unconnect">Never mind</button><a class="main" href="${esc(me.url)}" target="_blank" rel="noopener noreferrer" data-do="copycode" data-v="${esc(me.code)}">Copy it and open GitHub</a>`)
   if (me.state === 'starting' || me.state === 'unknown') return ['', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>One second. I'm talking to GitHub.</p></div></div>`]
@@ -1099,7 +1114,7 @@ function shareSheet(r) {
 const chairWaits = () => !SHARED && picked && !sheet && localStorage.chefChair !== 'met' && ['signed-out', 'missing'].includes(K.share.account.state) && recipe(picked)
 const peekView = () => chairWaits() ? `<aside class="peek-in">${CHAIR}<p>Psst, it's the chair. Want to send people your recipes? I know a guy.</p><button class="main" data-do="chair">Go on</button><button class="x" data-do="nochair" aria-label="Close">${I.x}</button></aside>` : ''
 // the picture people see beside the link in a message
-async function cardOf(r) {
+async function cardOf(r, pic) {
   try {
     await Promise.all(['84px "Bagel Fat One"', '600 34px Figtree'].map(f => document.fonts.load(f)))
     const c = document.createElement('canvas'); c.width = 1200; c.height = 630
@@ -1107,6 +1122,10 @@ async function cardOf(r) {
     x.fillStyle = '#24131d'; x.fillRect(0, 0, 1200, 630)
     circle(215, r.color); circle(215, 'rgba(255,255,255,.42)'); circle(203, r.color)
     x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000'; x.font = '230px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji"'; x.fillText(r.emoji, 295, 330)
+    if (pic) { // their photo on the plate, cut the way the page cuts it
+      const img = await createImageBitmap(await (await fetch(pic)).blob()), k = 406 / Math.min(img.width, img.height), w = img.width * k, h = img.height * k
+      x.save(); x.beginPath(); x.arc(295, 315, 203, 0, 7); x.clip(); x.drawImage(img, 295 - w / 2, 112 - (h - 406) * .8, w, h); x.restore()
+    }
     x.textAlign = 'left'; x.textBaseline = 'alphabetic'
     const lines = (words, font, most) => { x.font = font; const out = ['']; for (const w of String(words || '').split(' ')) { const t = (out.at(-1) + ' ' + w).trim(); if (x.measureText(t).width > 540 && out.at(-1)) out.push(w); else out[out.length - 1] = t } return out.length > most ? null : out }
     let size = 84, name; while (!(name = lines(r.name, size + 'px "Bagel Fat One"', 3)) && size > 40) size -= 6
@@ -1441,8 +1460,8 @@ const DO = {
   photo: () => $('#photos').click(),
   'my-photo': () => $('#mine').click(),
   'see-photo': () => {
-    const r = here().r, yours = photoBy(r) === 'you'
-    $('#big').innerHTML = `<img src="${photoAt(r)}" alt="${esc(r.name)}"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button><footer><p>${yours ? 'You made this.' : 'Photo by ' + credit(r)}</p>${yours ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${yours ? 'Change your photo' : 'Add your photo'}</span></button></footer>`
+    const r = here().r || SHARED, yours = photoBy(r) === 'you'
+    $('#big').innerHTML = `<img src="${photoAt(r)}" alt="${esc(r.name)}"><button class="x" data-do="close-photo" aria-label="Close">${I.x}</button><footer><p>${SHARED ? esc(r.name) : yours ? 'You made this.' : 'Photo by ' + credit(r)}</p>${SHARED ? '' : `${yours ? '<button class="quiet" data-do="no-photo">Take it out</button>' : ''}<button class="quiet" data-do="my-photo">${I.photo}<span>${yours ? 'Change your photo' : 'Add your photo'}</span></button>`}</footer>`
     $('#big').showModal()
   },
   'close-photo': () => $('#big').close(),
@@ -1464,7 +1483,12 @@ const DO = {
   share: () => { sheet = 'share'; localStorage.chefChair = 'met'; draw(true); if (['signed-out', 'offline', 'missing'].includes(K.share.account.state)) sharingNow('check'); else hurry() },
   chair: () => DO.share(), nochair: () => { localStorage.chefChair = 'met'; draw(true) },
   connect: () => sharingNow('connect'), unconnect: () => sharingNow('cancel'), recheck: () => sharingNow('check'),
-  publish: async () => { const id = sharedOne(); await sharingNow('publish', { recipe: id, card: await cardOf(recipe(id)) }) },
+  pick: () => { const r = recipe(sharedOne()); picks[r.id] = !picOn(r); draw(true); $('.pick')?.focus() },
+  publish: async () => {
+    const id = sharedOne(), r = recipe(id); let photo = ''
+    if (picOn(r)) try { photo = (await shrink(await (await fetch(photoAt(r))).blob()))(1600, .86) } catch { return toast('I couldn\'t open your photo. Try it once more.') }
+    await sharingNow('publish', { recipe: id, card: await cardOf(r, photo), photo })
+  },
   unshare: () => sharingNow('down', { recipe: sharedOne() }),
   copy: async v => { try { await navigator.clipboard.writeText(v); toast('Link copied.') } catch { toast(v) } },
   copycode: v => { navigator.clipboard?.writeText(v).catch(() => {}) },

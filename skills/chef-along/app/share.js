@@ -2,7 +2,8 @@
 //
 // build() turns one recipe into one file with no program behind it: the kitchen page
 // itself, with the recipe, the fonts and cook.js inside. Only the fields named in KEEP
-// go out, so private notes on a recipe stay home.
+// go out, so private notes on a recipe stay home. The cook's own photo goes along as
+// photo.jpg when they leave its box ticked. Another cook's photo never does.
 //
 // Publishing goes through `gh`, GitHub's own program, on the cook's sign-in. Nothing goes
 // out until they press the button. Pages live in one public repository called "recipes",
@@ -32,8 +33,10 @@ function outgoing(r) {
 }
 const stamp = r => crypto.createHash('sha256').update(JSON.stringify(outgoing(r))).digest('hex').slice(0, 12)
 
-function build(r, address) {
-  const recipe = outgoing(r)
+const hash = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 12)
+// photo is where the page finds the picture: { at, mark }, or nothing
+function build(r, address, photo) {
+  const recipe = { ...outgoing(r), ...(photo ? { photo: photo.at } : {}) }
   let page = fs.readFileSync(path.join(HERE, 'index.html'), 'utf8').replace(/\r\n/g, '\n')
   const swap = (from, to) => { const n = page.split(from).length - 1; if (n !== 1) throw new Error(`expected one ${from}, found ${n}`); page = page.replace(from, () => to) }
   for (const f of ['bagel-fat-one.woff2', 'figtree.woff2']) swap(`url(/fonts/${f})`, `url(data:font/woff2;base64,${fs.readFileSync(path.join(HERE, 'fonts', f)).toString('base64')})`)
@@ -41,13 +44,13 @@ function build(r, address) {
   swap('<link rel="icon" href="/thumb/shelf.svg">', `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">`)
   const about = `${recipe.tagline || ''} One small step at a time, in Chef Along.`.trim()
   swap('<title>Chef Along</title>', `<title>${esc(recipe.name)} · Chef Along</title>
-<meta name="description" content="${esc(about)}"><meta name="chef-along" content="${stamp(r)}">
+<meta name="description" content="${esc(about)}"><meta name="chef-along" content="${stamp(r)}${photo ? '-' + photo.mark : ''}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Chef Along">
 <meta property="og:title" content="${esc(recipe.name)}"><meta property="og:description" content="${esc(about)}">
 <meta property="og:url" content="${esc(address)}"><meta property="og:image" content="${esc(address)}card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24131d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">`)
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:${photo ? " 'self'" : ''}; base-uri 'none'; form-action 'none'">`)
   swap('content="width=device-width,initial-scale=1"', 'content="width=device-width,initial-scale=1,viewport-fit=cover"')
   const cook = fs.readFileSync(path.join(HERE, 'cook.js'), 'utf8')
   swap('<script src="/art.js"></script>\n', '')
@@ -62,7 +65,7 @@ I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along)
 `
 const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
 
-function sharing({ DATA, find, readJson, writeSafe }) {
+function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
   const FILE = path.join(DATA, 'shared.json')
   const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
   const GH = process.env.CHEF_GH || 'gh'
@@ -189,18 +192,21 @@ function sharing({ DATA, find, readJson, writeSafe }) {
   }
   const note = (id, more) => { const b = book(); b.recipes[id] = { ...b.recipes[id], ...more }; writeSafe(FILE, b) }
 
-  function publish(r, card) {
-    const jpg = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(card || '')
+  const jpeg = x => { const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(x || ''); return m && Buffer.from(m[1], 'base64') }
+  function publish(r, card, picture) {
+    const jpg = jpeg(card), mine = own(r.id), pic = mine && jpeg(picture), photo = pic && { at: 'photo.jpg?' + hash(mine), mark: hash(mine) }
     work(r.id, 'Putting it online', async () => {
       if (account.state !== 'signed-in') await check()
       if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
-      const login = account.login, place = await home(login), url = addressOf(login, place.name, r.id), want = stamp(r)
-      const marked = { ...place.marked, [r.id]: { name: r.name, on: new Date().toLocaleDateString('en-CA') } }
-      await save(place, { [`${r.id}/index.html`]: build(r, url), ...(jpg ? { [`${r.id}/card.jpg`]: Buffer.from(jpg[1], 'base64') } : {}),
+      const login = account.login, place = await home(login), url = addressOf(login, place.name, r.id), want = stamp(r) + (photo ? '-' + photo.mark : '')
+      const old = !photo && await api('GET', `repos/${place.full}/contents/${r.id}/photo.jpg`)
+      const marked = { ...place.marked, [r.id]: { name: r.name, on: new Date().toLocaleDateString('en-CA'), kind: r.kind, emoji: r.emoji, color: r.color, time: r.time, ...(r.from ? { from: r.from } : {}), photo: !!photo } }
+      await save(place, { [`${r.id}/index.html`]: build(r, url, photo), ...(jpg ? { [`${r.id}/card.jpg`]: jpg } : {}),
+        ...(photo ? { [`${r.id}/photo.jpg`]: pic } : old ? { [`${r.id}/photo.jpg`]: null } : {}),
         'chef-along.json': mark(marked), '.nojekyll': '', 'README.md': README }, 'Share ' + r.name)
       if (!await api('GET', `repos/${place.full}/pages`)) await api('POST', `repos/${place.full}/pages`, { source: { branch: place.branch, path: '/' } })
       const b = book(); b.login = login; b.repo = place.name; writeSafe(FILE, b)
-      note(r.id, { url, stamp: want, live: false })
+      note(r.id, { url, stamp: stamp(r), photo: photo ? photo.mark : '', live: false })
       jobs[r.id] = { doing: 'Waiting for GitHub to show the page' }
       if (await until(url, want)) note(r.id, { live: true })
     })
@@ -225,10 +231,11 @@ function sharing({ DATA, find, readJson, writeSafe }) {
     view() {
       const b = book()
       if (account.state === 'unknown') check()
-      return { account, jobs, recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp }] })) }
+      return { account, jobs, recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
+        photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old' }] })) }
     },
     // the page exactly as it would go out, on this computer only
-    preview(id) { const r = find(id); if (!r) return null; const b = book(); return build(r, b.recipes[id]?.url || addressOf(account.login || 'you', b.repo || 'recipes', id)) },
+    preview(id, withPhoto) { const r = find(id); if (!r) return null; const b = book(), mine = withPhoto && own(id); return build(r, b.recipes[id]?.url || addressOf(account.login || 'you', b.repo || 'recipes', id), mine && { at: `/photo/${id}?${hash(mine)}`, mark: hash(mine) }) },
     act(b) {
       if (b.op === 'connect') return void connect()
       if (b.op === 'cancel') return cancel()
@@ -237,7 +244,7 @@ function sharing({ DATA, find, readJson, writeSafe }) {
       if (b.op === 'down') return down(b.recipe)
       if (!r) throw new Error('no recipe called ' + b.recipe)
       if (b.op !== 'publish') throw new Error('unknown op')
-      publish(r, b.card)
+      publish(r, b.card, b.photo)
     }
   }
 }
