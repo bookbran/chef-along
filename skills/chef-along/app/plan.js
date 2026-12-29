@@ -37,7 +37,7 @@ ${AMOUNTS}`
   const WRITE = kind => `You write recipes for a page that shows one small step at a time, in huge type, on a laptop on the kitchen counter. Reply with one JSON object and nothing else.
 - One move per step: get out a bowl, squeeze 2 limes. If "do" holds two jobs, make it two steps. Most recipes come to 20 to 45 steps.
 - "do": up to 48 letters, starts with a verb, ends with a period. "how": up to 130 letters, what to look for, with a little fun in it, and never a joke in place of the instruction. No semicolons.
-- "id": short, lowercase, different on every step. "e": 1 to 4 emoji, the main one first. "move": one of ${MOVES.join(', ')}, whichever the hands are doing.
+- "id": short, lowercase, different on every step. "e": 1 to 4 emoji, the main one first, never ✨. "move": one of ${MOVES.join(', ')}, whichever the hands are doing.
 - "parts": 3 to 6, each with a one or two word "name", a light bright hex "color" of its own, and "steps".
 - Order it the way a good cook would: the slow thing starts first, and chopping happens while it goes. Never use a thing before it was cut, melted or got out.
 - "kind" is "cook" or "bake". An exact amount goes in "measure" on its step: {"tool":"scale|spoon|pitcher","amount":"240 g","also":"2 cups"}. A pitcher also needs "cups" as a number.
@@ -223,7 +223,7 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
         if (['done', 'wait', 'shelf'].includes(id)) id += '-it'
         while (ids.has(id)) id += '-2'
         s.id = id; ids.add(id)
-        s.e = [].concat(s.e || '🍽️').map(String).slice(0, 4)
+        s.e = [].concat(s.e || '🍽️').map(String).filter(e => e !== '✨').slice(0, 4); if (!s.e.length) s.e = ['🍽️']
         if (!MOVES.includes(s.move)) delete s.move
         if (s.timer && !(s.timer.min > 0)) delete s.timer
         if (s.timer) { s.timer.label ||= p.name; s.timer.then ||= 'Go check on it.' }

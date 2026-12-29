@@ -20,7 +20,7 @@
       "a": "a soup spoon"
     },
     {
-      "e": "✨",
+      "e": "🟤",
       "n": "Five-spice powder",
       "a": "a small spoon"
     },
@@ -177,7 +177,7 @@
         {
           "id": "spices",
           "e": [
-            "✨",
+            "🟤",
             "⚫"
           ],
           "move": "shake",
