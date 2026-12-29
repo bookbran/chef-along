@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.14.2
+
+We moved the button that changes your recipe to the right, under the answer.
+
 ## 0.14.1
 
 We tightened up the card you see when you ask a question. The answer fills the card now, and on laptops the card is only as wide as the words need. You can read long answers from the first line, and we made more room for the words on phones.

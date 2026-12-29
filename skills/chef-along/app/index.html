@@ -333,7 +333,8 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .me > div { flex: 1; min-width: 0; }
 .me .pot { width: 3.2rem; height: 3.2rem; }
 .me p { font-size: 1.75rem; line-height: 1.34; font-weight: 650; text-wrap: pretty; padding-top: .3rem; white-space: pre-line; }
-.me .main { font-size: 1.15rem; border-radius: 12px; margin-top: .8rem; white-space: nowrap; }
+.me .main { display: flex; width: fit-content; font-size: 1.15rem; border-radius: 12px; margin: .8rem 0 0 auto; white-space: nowrap; }
+.me .foot .main { margin-left: 0; }
 .me.thinking .pot { animation: shake .6s infinite; }
 .me.thinking p { color: var(--dim); }
 /* the wheel: it turns around whatever is being worked on */
