@@ -920,7 +920,9 @@ let reading = localStorage.cookRead === '1'
 const recipe = id => K.recipes.find(r => r.id === id)
 const stepsOf = r => r.parts.flatMap((p, pi) => p.steps.map(s => ({ ...s, part: p, pi })))
 const madeOf = id => K.made.filter(m => m.recipe === id)
-const verb = r => r.kind === 'bake' ? 'bake' : 'cook'
+const isDrink = r => (r.tags || []).includes('drinks')
+const verb = r => r.kind === 'bake' ? 'bake' : isDrink(r) ? 'mix' : 'cook'
+const doneSay = r => r.kind === 'bake' ? 'You baked that.' : isDrink(r) ? 'Drinks are up.' : 'Dinner\'s up.'
 
 let pocket = null // for a browser that won't keep anything
 function keep(s) { pocket = s; try { localStorage['chef-along.' + SHARED.id] = JSON.stringify(s) } catch {} }
@@ -1025,7 +1027,7 @@ function photosOf(r) {
   if (SHARED) return r.photo && !noPhoto.has(r.photo) ? [{ by: 'you', src: r.photo }] : []
   const mine = K.photos?.[r.id], sent = K.share.photos?.[r.id], what = r.dish
   const them = what ? cooksPhotos.filter(p => p.dish === what && !(mine && sent?.post === p.n)).map(p => ({ by: 'cooks', src: p.url, p })) : []
-  return [...(mine ? [{ by: 'you', src: `/photo/${r.id}?${mine}` }] : []), ...them.filter(x => x.p.hearts >= LOVED), ...(linked(r) || r.picture ? [{ by: 'cook', src: `/photo/${r.id}?cook` }] : []), ...them.filter(x => x.p.hearts < LOVED)].filter(x => !noPhoto.has(x.src))
+  return [...(mine ? [{ by: 'you', src: `/photo/${r.id}?${mine}` }] : []), ...them.filter(x => x.p.hearts >= LOVED), ...(linked(r) || r.picture ? [{ by: 'cook', src: `/photo/${r.id}?cook` }, ...(r.pictures || []).slice(0, 4).map((_, i) => ({ by: 'cook', src: `/photo/${r.id}?cook${i + 1}` }))] : []), ...them.filter(x => x.p.hearts < LOVED)].filter(x => !noPhoto.has(x.src))
 }
 const photoBy = r => photosOf(r)[0]?.by || ''
 const photoAt = r => photosOf(r)[0]?.src || ''
@@ -1098,7 +1100,7 @@ function sharedView(r) {
 // ── the front ──
 // the end of a shared recipe is where Astrolabe comes up
 function sharedDone(r) {
-  return `<div class="done">${dishPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1>
+  return `<div class="done">${dishPlate(r)}<h1>${doneSay(r)}</h1>
     <div class="acts"><button class="quiet" data-do="send">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="over">${I.back}<span>Start over</span></button></div>
     <section class="invite"><h2>Cook with your AI</h2><p>In Astrolabe, you can ask your AI questions while you cook, and add recipes from links, photos or a few words about what you're craving.</p>
       <a class="main" href="${HOME}">Check out Astrolabe ${I.next}</a><p class="facts">${esc(r.name)}${cookOf(r) ? ' from ' + credit(r) : ''}, made with Chef Along in Astrolabe.</p></section></div>`
@@ -1398,7 +1400,7 @@ function tick() {
 const homeLine = `<div class="topline"><button class="quiet" data-do="shelf">${I.back}<span>All recipes</span></button></div>`
 function doneView(r) {
   if (SHARED) return sharedDone(r)
-  return `<div class="cook">${homeLine}<div class="done">${dishPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1><p>How was it?</p>
+  return `<div class="cook">${homeLine}<div class="done">${dishPlate(r)}<h1>${doneSay(r)}</h1><p>How was it?</p>
     <div class="quick">
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>

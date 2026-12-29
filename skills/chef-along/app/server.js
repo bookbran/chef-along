@@ -299,7 +299,7 @@ http.createServer((req, res) => {
     const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])
     if (jpg) return send(res, 200, jpg, 'image/jpeg')
     const dish = /^\/photo\/([a-z0-9-]+)$/.exec(url)
-    if (dish) return void photos.read(dish[1], /\?cook$/.test(req.url) ? 'cook' : '').catch(() => null).then(p => {
+    if (dish) return void photos.read(dish[1], /\?cook[1-4]?$/.test(req.url) ? 'cook' : '', +/\?cook([1-4])$/.exec(req.url)?.[1] || 0).catch(() => null).then(p => {
       if (!p) return send(res, 404, { ok: false })
       res.writeHead(200, { 'content-type': p.type, 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' }); res.end(p.body)
     })

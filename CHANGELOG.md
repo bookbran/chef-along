@@ -2,6 +2,14 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.18.0
+
+We added the caipirinha, Brazil's lime and sugarcane cocktail, from Patricia Granek at AtMyTable. You'll need limes, sugar, cachaça and about 5 minutes.
+
+You can now look through a few photos of a dish. Click the photo on a recipe, and pick from the small ones below it. We started with the caipirinha, because Patricia's photos are so good.
+
+We also drew a cachaça bottle, a muddler and the drink. When you finish making drinks, Chef Along won't tell you dinner's up anymore.
+
 ## 0.17.0
 
 We added two Vietnamese recipes. Bún bò Huế is a spicy beef and pork noodle soup from Hungry Huy, and you'll want an afternoon for it. Nem rán are fried rolls with pork, glass noodles and mushrooms in crackly rice paper, and you'll want more than you made.

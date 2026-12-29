@@ -40,6 +40,7 @@ module.exports = function photos({ DATA, find }) {
 
   // "picture" on a recipe is a better photo than the main one on its page, or one from
   // somewhere else that anybody may use. Then "pictureBy", "pictureAt" and "pictureUse" say whose it is.
+  // "pictures" are up to 4 more from the same place, to look through when the photo is open.
   async function theirs(source, best) {
     const f = path.join(CACHE, crypto.createHash('sha256').update(source + (best || '')).digest('hex').slice(0, 24)), no = f + '.no'
     if (Date.now() - when(f) < KEEP) return fs.readFileSync(f)
@@ -62,9 +63,11 @@ module.exports = function photos({ DATA, find }) {
   return {
     // which dishes have the cook's own photo, and when it was added
     view: () => { try { return Object.fromEntries(fs.readdirSync(MINE).filter(f => /^[a-z0-9-]+\.jpg$/.test(f)).map(f => [f.slice(0, -4), Math.round(when(path.join(MINE, f)))])) } catch { return {} } },
-    async read(id, whose) {
+    async read(id, whose, n = 0) {
       const r = find(id); if (!r) return null
-      const body = whose !== 'cook' && when(mine(id)) ? fs.readFileSync(mine(id)) : /^https?:\/\//.test(r.source || r.picture || '') ? await theirs(r.source || '', /^https:\/\//.test(r.picture || '') ? r.picture : '') : null
+      if (n && !/^https:\/\//.test(r.pictures?.[n - 1] || '')) return null
+      const best = n ? r.pictures[n - 1] : r.picture
+      const body = whose !== 'cook' && when(mine(id)) ? fs.readFileSync(mine(id)) : /^https?:\/\//.test(r.source || r.picture || '') ? await theirs(r.source || '', /^https:\/\//.test(best || '') ? best : '') : null
       return body && { body, type: kindOf(body) || 'image/jpeg' }
     },
     // only the photo they took themselves, and nobody else's: this is the one that can be shared

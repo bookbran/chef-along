@@ -34,7 +34,7 @@ Baking is chemistry, and nobody should relax around chemistry. If you guess at t
 - **Cook what other people share.** Tick "Let other cooks see it in Chef Along" when you share a recipe, and it shows up under From other cooks in everybody's kitchen. You can heart recipes and photos, comment on them, and flag posts that don't belong. The photos with the most hearts go on everybody's plates.
 - **Fill the screen.** Move your mouse, and you'll see the full screen button in the upper right corner.
 
-I included 47 recipes to start with:
+I included 48 recipes to start with:
 
 - **Viral in 2026:** 30 dishes from the year's viral and favorites lists, including Golden Diner pancakes, dumpling lasagna, gochujang chicken stir-fry, hot honey salmon, million dollar cucumber salad, and a Japanese cheesecake with two ingredients.
 - **From Reddit's most upvoted posts of 2026:** an ombré apple pie, chocolate chip dippin' sticks, chocolate chip cookies with MSG, char siu pork, and sweet potatoes you start in a cold oven.

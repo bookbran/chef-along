@@ -1,0 +1,66 @@
+{
+  "tags": [
+    "drinks"
+  ],
+  "name": "Caipirinha",
+  "kind": "cook",
+  "emoji": "🍋‍🟩",
+  "color": "#c9e08a",
+  "tagline": "Brazil's lime and sugarcane cocktail, the way Patricia Granek's dad taught her",
+  "serves": "2 servings",
+  "time": "About 5 minutes",
+  "added": "2026-12-29",
+  "source": "https://at-my-table.com/brazilian-caipirinha-de-limao/",
+  "from": "AtMyTable",
+  "picture": "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-20-of-25.jpg",
+  "pictures": [
+    "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-22-of-25.jpg",
+    "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-cover-1-of-2.jpg",
+    "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-18-of-25.jpg",
+    "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-15-of-25.jpg"
+  ],
+  "need": [
+    { "e": "🍋‍🟩", "n": "Limes", "a": "6" },
+    { "e": ":sugar:", "n": "Coarse cane sugar", "a": "2 tablespoons" },
+    { "e": ":cachaca:", "n": "Cachaça (or white rum)", "a": "¼ cup" },
+    { "e": "🧊", "n": "Ice, cubes and crushed", "a": "2 glasses full" },
+    { "e": ":muddler:", "n": "Muddler, or a wooden spoon", "a": "" }
+  ],
+  "parts": [
+    {
+      "name": "Limes",
+      "color": "#c9e08a",
+      "steps": [
+        { "id": "slice", "e": [ "🍋‍🟩", "🔪" ], "move": "chop", "do": "Slice 2 limes into thin rounds.", "how": "Cut off the tops first. Save a pretty round for each glass." },
+        { "id": "juice", "e": [ "🍋‍🟩", "💧" ], "move": "squeeze", "do": "Juice the other limes.", "how": "You want ¼ cup. Some limes are stingy, so keep squeezing." }
+      ]
+    },
+    {
+      "name": "Muddle",
+      "color": "#ffe39a",
+      "steps": [
+        { "id": "jar", "e": [ "🫙", "🍋‍🟩" ], "move": "drop", "do": "Drop the rounds in a sturdy glass or jar.", "how": "Thick glass, because you're about to lean on it. For a crowd, use a pitcher." },
+        { "id": "sugar", "e": [ ":sugar:", "🍋‍🟩" ], "move": "shake", "do": "Pour the sugar over the limes.", "how": "2 tablespoons. The coarse grains help pull the oil out of the peel." },
+        { "id": "muddle", "e": [ ":muddler:", "🍋‍🟩" ], "move": "squeeze", "do": "Press and twist the limes.", "how": "Use a muddler or a wooden spoon, and stop when the sugar melts into the juice. Go easy, since crushed peel turns bitter." }
+      ]
+    },
+    {
+      "name": "Mix",
+      "color": "#a8e0c0",
+      "steps": [
+        { "id": "cachaca", "e": [ ":cachaca:", "🍋‍🟩" ], "move": "pour", "do": "Pour in the cachaça and the lime juice.", "how": "¼ cup of each. You say it ka‑SHAH‑sah. Not drinking? Use coconut water." },
+        { "id": "stir", "e": [ "🥄", "🫙" ], "move": "stir", "do": "Stir it well, and taste it.", "how": "Scrape up the sugar on the bottom. For a stronger drink, add a splash more cachaça." }
+      ]
+    },
+    {
+      "name": "Pour",
+      "color": "#a9c6ff",
+      "steps": [
+        { "id": "ice", "e": [ "🧊", "🥃" ], "move": "drop", "do": "Fill 2 glasses with ice.", "how": "Mostly cubes, with a little crushed ice on top if you have it." },
+        { "id": "pour", "e": [ ":caipirinha:", "🫙" ], "move": "pour", "do": "Pour the drink over the ice.", "how": "Limes and all, with the same amount in each glass. That's how they do it in Brazil." },
+        { "id": "top", "e": [ "🍋‍🟩", ":caipirinha:" ], "move": "drop", "do": "Top each glass with a lime round.", "how": "The pretty ones you saved." },
+        { "id": "sip", "e": [ ":caipirinha:", "😎" ], "move": "bounce", "do": "Say saúde, and sip.", "how": "It means cheers, and you say it sah‑OO‑jee. Beach optional." }
+      ]
+    }
+  ]
+}
