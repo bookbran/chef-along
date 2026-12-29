@@ -14,6 +14,7 @@ const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
 const { spawn } = require('child_process')
+const Cooks = require('./cooks.js')
 
 const HERE = __dirname
 const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]))
@@ -89,7 +90,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
   async function api(method, where, body) {
     const r = await gh(['api', '--method', method, where, ...(body ? ['--input', '-'] : [])], body)
     if (r.ok) return r.out ? JSON.parse(r.out) : {}
-    if (/HTTP 404/.test(r.err)) return null
+    if (/HTTP 4(04|10)/.test(r.err)) return null
     throw new Error(/HTTP (\d+)/.test(r.err) ? 'GitHub said no: ' + r.err.split('\n')[0].slice(0, 160) : 'I couldn\'t reach GitHub.')
   }
 
@@ -193,7 +194,27 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
   const note = (id, more) => { const b = book(); b.recipes[id] = { ...b.recipes[id], ...more }; writeSafe(FILE, b) }
 
   const jpeg = x => { const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(x || ''); return m && Buffer.from(m[1], 'base64') }
-  function publish(r, card, picture) {
+  // Other cooks see a recipe when its link is posted on Chef Along's page (cooks.js).
+  // Taking it back closes the post, and changing their mind again keeps its hearts.
+  const POSTS = `repos/${Cooks.LIST}/issues`
+  async function tell(r, yes) {
+    const at = book().recipes[r.id]
+    if (at.post && await api('PATCH', `${POSTS}/${at.post}`, { state: yes ? 'open' : 'closed', ...(yes ? Cooks.post(r, at.url) : {}) })) return note(r.id, { cooks: yes })
+    if (!yes) return note(r.id, { cooks: false })
+    note(r.id, { cooks: true, post: (await api('POST', POSTS, Cooks.post(r, at.url))).number })
+  }
+  function cooks(id, yes) {
+    if (!book().recipes[id]) throw new Error('share it first')
+    work(id, yes ? 'Sending it over' : 'Taking it back', async () => { await tell(find(id), yes); await Cooks.list(true) })
+  }
+  async function heart({ n, on }) {
+    if (!Number.isInteger(n) || n < 1) throw new Error('which recipe?')
+    const had = book().hearts?.[n]
+    if (on) { const h = await api('POST', `${POSTS}/${n}/reactions`, { content: 'heart' }), b = book(); b.hearts = { ...b.hearts, [n]: h.id }; writeSafe(FILE, b) }
+    else if (had) { await api('DELETE', `${POSTS}/${n}/reactions/${had}`); const b = book(); delete b.hearts[n]; writeSafe(FILE, b) }
+    return Cooks.list(true)
+  }
+  function publish(r, card, picture, forCooks) {
     const jpg = jpeg(card), mine = own(r.id), pic = mine && jpeg(picture), photo = pic && { at: 'photo.jpg?' + hash(mine), mark: hash(mine) }
     work(r.id, 'Putting it online', async () => {
       if (account.state !== 'signed-in') await check()
@@ -209,6 +230,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       note(r.id, { url, stamp: stamp(r), photo: photo ? photo.mark : '', live: false })
       jobs[r.id] = { doing: 'Waiting for GitHub to show the page' }
       if (await until(url, want)) note(r.id, { live: true })
+      if (forCooks || book().recipes[r.id].cooks) { await tell(r, true); await Cooks.list(true) }
     })
   }
   function down(id) {
@@ -216,13 +238,14 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
     work(id, 'Taking it down', async () => {
       if (account.state !== 'signed-in') await check()
       if (account.login !== b.login) throw new Error(`You shared this as ${b.login}, so connect that GitHub account to take it down.`)
+      if (at.cooks) await tell({ id }, false)
       const place = await home(b.login)
       const tree = await api('GET', `repos/${place.full}/git/trees/${place.branch}?recursive=1`)
       const { [id]: gone, ...rest } = place.marked
       const files = Object.fromEntries(tree.tree.filter(f => f.type === 'blob' && f.path.startsWith(id + '/')).map(f => [f.path, null]))
       await save(place, { ...files, 'chef-along.json': mark(rest) }, 'Take down ' + (gone?.name || id))
       jobs[id] = { doing: 'Waiting for GitHub to take it down' }
-      await until(at.url, null)
+      await until(at.url, null); if (at.cooks) await Cooks.list(true)
       const now = book(); delete now.recipes[id]; writeSafe(FILE, now)
     })
   }
@@ -231,11 +254,12 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
     view() {
       const b = book()
       if (account.state === 'unknown') check()
-      return { account, jobs, recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
-        photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old' }] })) }
+      return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
+        photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
     // the page exactly as it would go out, on this computer only
     preview(id, withPhoto) { const r = find(id); if (!r) return null; const b = book(), mine = withPhoto && own(id); return build(r, b.recipes[id]?.url || addressOf(account.login || 'you', b.repo || 'recipes', id), mine && { at: `/photo/${id}?${hash(mine)}`, mark: hash(mine) }) },
+    heart,
     act(b) {
       if (b.op === 'connect') return void connect()
       if (b.op === 'cancel') return cancel()
@@ -243,8 +267,9 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null }) {
       const r = find(b.recipe)
       if (b.op === 'down') return down(b.recipe)
       if (!r) throw new Error('no recipe called ' + b.recipe)
+      if (b.op === 'cooks') return cooks(r.id, !!b.yes)
       if (b.op !== 'publish') throw new Error('unknown op')
-      publish(r, b.card, b.photo)
+      publish(r, b.card, b.photo, !!b.cooks)
     }
   }
 }

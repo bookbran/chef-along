@@ -235,6 +235,7 @@ http.createServer((req, res) => {
       if (!p) return send(res, 404, { ok: false })
       res.writeHead(200, { 'content-type': p.type, 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' }); res.end(p.body)
     })
+    if (url === '/api/cooks') return void require('./cooks.js').list().then(all => send(res, 200, all))
     const look = /^\/share\/([a-z0-9-]+)$/.exec(url), page = look && share.preview(look[1], /\?photo$/.test(req.url))
     if (page) return send(res, 200, page, 'text/html; charset=utf-8')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
@@ -246,11 +247,11 @@ http.createServer((req, res) => {
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
   const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
-  if (req.method === 'POST' && (talk || url === '/api/ask')) {
+  if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart')) {
     const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' || url === '/api/photo' ? 4e6 : 1e5 // photos are big
     let size = 0
     req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
-    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/heart') return void share.heart(b).then(all => send(res, 200, all), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
     return
   }
   send(res, 404, { ok: false })
