@@ -30,7 +30,7 @@ Write the answers to `tools/chef-along/kitchen.md` in their own words, a line ea
 
 ## What sounds good?
 
-Where Claude Code is on this computer, the page talks a dish over by itself. The cook types, speaks, pastes a recipe link or adds photos, and buttons under the answer keep the recipe for later or start it now. The conversation is in `tools/chef-along/plan.json`. Read it when they mention a dish they talked over there. Without Claude Code, what they typed comes to this chat, and you write the recipe as below.
+The first screen has one box. As the cook types, it searches their recipes by name, kind of food and ingredient, and the button beside it looks for a new one. Where Claude Code is on this computer, the page talks a dish over by itself. The cook types, speaks, pastes a recipe link or adds photos, and buttons under the answer keep the recipe for later or start it now. The conversation is in `tools/chef-along/plan.json`. Read it when they mention a dish they talked over there. Without Claude Code, what they typed comes to this chat, and you write the recipe as below.
 
 ## Questions from the kitchen
 
@@ -65,6 +65,7 @@ The Share button on a recipe makes it a public page on the cook's own GitHub, on
   - Without `wait`, its `then` is the whole job ("Turn it off. Leave the lid on."). If one later step needs it finished, put `"needs": "<the timer's step id>"` on that step.
   - `"canTime": "Omelet"` on a step watched by eye gives it a Timer button with that label. Nothing else shows one.
 - `need` lists everything, with the total of each. `added` is today's date.
+- **`tags`**: the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks. They put the recipe behind the right plate on the first screen. "Under an hour" comes from `time`, so write it plainly ("About 45 minutes").
 
 Then run `node .agents/skills/chef-along/app/server.js --check` from the notes folder, fix what it says, and read the steps once as if cooking them: is anything used before it was cut, melted or pulled out? Does anything break what `kitchen.md` rules out? Tell them in one line that it is on the shelf.
 

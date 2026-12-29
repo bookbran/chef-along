@@ -42,7 +42,7 @@ ${AMOUNTS}`
 - Order it the way a good cook would: the slow thing starts first, and chopping happens while it goes. Never use a thing before it was cut, melted or got out.
 - "kind" is "cook" or "bake". An exact amount goes in "measure" on its step: {"tool":"scale|spoon|pitcher","amount":"240 g","also":"2 cups"}. A pitcher also needs "cups" as a number.
 - "timer" only on a step that truly cooks, cools or rests: {"min":12,"label":"Rice","then":"what to do when it rings, under 60 letters"}. Add "wait":true when the later steps depend on it, and "meanwhile":["step-id"] for later steps that can be done while it runs. Without wait, "then" is the whole job. A later step that needs that timer finished carries "needs":"<the timer's step id>". "canTime":"Omelet" on a step watched by eye gives it an optional timer.
-- "need" lists every ingredient with its total: {"e":"🥚","n":"Eggs","a":"4"}. Also: name, emoji, color, tagline (up to 90 letters), serves, time, and "source" with the link when it came from one, with "from" as the name of the site or the cook.
+- "need" lists every ingredient with its total: {"e":"🥚","n":"Eggs","a":"4"}. Also: name, emoji, color, tagline (up to 90 letters), serves, time, "tags" with the one or two that fit from dinner, breakfast, soups, sides, bread, cookies, dessert, snacks and drinks, and "source" with the link when it came from one, with "from" as the name of the site or the cook.
 - Stay with what was agreed. Use exactly the food, the cut and the gear the cook said they have (bone-in stays bone-in, a small charcoal grill stays a small charcoal grill), and the method and amounts talked about. Times and heat fit that cut and that gear.
 - Every ingredient a step uses is in "need", and the amounts agree.
 - Write it in your own words.
@@ -282,10 +282,10 @@ An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 
     if (!r || !String(text || '').trim()) throw new Error('a change needs a recipe and words')
     start('change:' + r.id, async job => {
       const at = live().places[r.id], on = at && r.parts.some(p => p.steps.some(s => s.id === at)) ? at : null
-      const { id, ...body } = r
+      const { id, mine, ...body } = r
       const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
-      next.added = r.added; if (r.source) next.source = r.source
-      delete next.id
+      next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; next.tags ||= r.tags
+      delete next.id; delete next.mine
       writeSafe(path.join(MINE, id + '.json'), next)
     })
   }

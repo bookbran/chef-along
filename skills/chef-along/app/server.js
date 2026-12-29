@@ -59,6 +59,17 @@ function problems(r) {
   return p
 }
 
+// what kind of food it is, for the plates on the front page. A recipe says so in "tags".
+// One that doesn't gets a guess from its name.
+const TAGS = { cookies: /cookie|biscotti|shortbread|brownie|snickerdoodle/, bread: /bread(?!ed|crumb)|loaf|loaves|sourdough|focaccia|bagel|baguette|brioche|pretzel|\b(rolls?|buns?|naan|pita)\b/,
+  breakfast: /muffin|pancake|waffle|dutch baby|omelet|\beggs?\b|granola|oatmeal|shakshuka|scone|frittata|breakfast|french toast/, dessert: /cake(?!s? of)|\bpies?\b|\btarts?\b|pudding|ice cream|crumble|cobbler|custard|mousse|cookie|brownie|dessert|fudge/,
+  soups: /soup|stew|chili\b|ramen|chowder|broth|\bpho\b/, sides: /salad|slaw|\bsides?\b|mashed|roasted (veg|carrot|potato|broccoli)|fries/, drinks: /smoothie|lemonade|cocktail|latte|\btea\b|spritz|margarita|cocoa/, snacks: /\bdips?\b|hummus|popcorn|crackers?\b|pretzel|guacamole|salsa/ }
+function tagsOf(r) {
+  if (Array.isArray(r.tags) && r.tags.length) return r.tags
+  const name = String(r.name).toLowerCase().replace(/pancake/, 'pancakes'), found = Object.keys(TAGS).filter(t => TAGS[t].test(name) && !(t === 'dessert' && /pancake/.test(name)))
+  return found.length ? (found.includes('soups') ? [...found, 'dinner'] : found) : r.kind === 'cook' ? ['dinner'] : []
+}
+
 function recipes() {
   const good = [], bad = []
   const files = new Map()
@@ -66,7 +77,10 @@ function recipes() {
   for (const [f, dir] of [...files].sort()) {
     try {
       const r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))
-      r.id = f.slice(0, -5)
+      r.id = f.slice(0, -5); r.mine = dir === MINE
+      // a starter they changed still says what kind of food it is, and who loved it
+      if (r.mine && !(r.tags && r.loved)) { const was = readJson(path.join(STARTER, f), {}); r.tags ||= was.tags; r.loved ||= was.loved }
+      r.tags = tagsOf(r)
       const p = problems(r)
       if (p.length) bad.push({ file: f, problems: p })
       // a recipe with small faults still cooks. One with no steps cannot.
