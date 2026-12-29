@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.14.4
+
+We stretched the row of quick questions across the whole answer card.
+
 ## 0.14.3
 
 We put more space between the button that changes your recipe and the buttons below it.
