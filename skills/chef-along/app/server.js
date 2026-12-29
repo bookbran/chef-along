@@ -14,6 +14,7 @@ const fs = require('fs')
 const path = require('path')
 const os = require('os')
 const { spawn } = require('child_process')
+const Cook = require('./cook.js')
 
 const PORT = Number(process.env.COOK_PORT || 27710)
 const HERE = __dirname
@@ -82,127 +83,15 @@ if (process.argv.includes('--check')) {
   process.exit(bad.length ? 1 : 0)
 }
 
-const live = () => ({ at: null, places: {}, timers: [], talk: {}, done: {}, past: {}, back: {}, off: [], ...readJson(LIVE, {}) })
-const allSteps = r => r.parts.flatMap(p => p.steps)
-const stepOf = (r, id) => allSteps(r).find(s => s.id === id)
-const idsBefore = (r, id) => { const ids = allSteps(r).map(s => s.id), i = ids.indexOf(id); return i < 0 ? [] : ids.slice(0, i) }
-
-// What comes next: the first step not done yet that no running timer is holding.
-// A "wait" timer holds the steps after its own, except the ones in "meanwhile".
-// "needs" on a step holds that one step until the timer it names is finished.
-function pickNext(s, r) {
-  const all = allSteps(r), done = new Set(s.done[r.id])
-  const back = s.back[r.id]
-  if (back && !done.has(back)) return back
-  const running = s.timers.filter(t => t.recipe === r.id && !t.own && t.endsAt > Date.now())
-    .map(t => ({ i: all.findIndex(x => x.id === t.step), id: t.step, timer: all.find(x => x.id === t.step)?.timer })).filter(t => t.timer)
-  const held = (x, i) => running.some(t => x.needs === t.id || (t.timer.wait && i > t.i && !(t.timer.meanwhile || []).includes(x.id)))
-  const todo = all.filter(x => !done.has(x.id))
-  return todo.length ? (all.find((x, i) => !done.has(x.id) && !held(x, i))?.id || 'wait') : 'done'
-}
-// where a timer sends the cook when it rings. Nothing means its words are the whole job.
-function target(s, r, t) {
-  if (t.own) return t.step
-  const timer = stepOf(r, t.step)?.timer
-  if (!timer?.wait) return null
-  const all = allSteps(r), i = all.findIndex(x => x.id === t.step)
-  return all.find((x, n) => n > i && !(timer.meanwhile || []).includes(x.id) && !(s.done[r.id] || []).includes(x.id))?.id || null
-}
-function ready(s, r) { s.done[r.id] ||= idsBefore(r, s.places[r.id]); s.past[r.id] ||= []; return s }
-const minutes = m => { if (!(Number(m) > 0 && Number(m) <= 600)) throw new Error('minutes'); return Number(m) }
-function newTimer(r, step, min, own) {
-  const t = own ? { label: typeof step.canTime === 'string' ? step.canTime : step.do.replace(/\.$/, ''), then: 'Go check on it.' } : step.timer
-  return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), recipe: r.id, step: step.id, e: step.e[0], label: t.label, then: t.then, ms: min * 60000, endsAt: Date.now() + min * 60000, ...(own ? { own: true } : {}) }
-}
-// what the page shows about the road ahead
-function ahead(s) {
-  const r = s.at && recipes().good.find(x => x.id === s.at.recipe)
-  if (!r || s.at.step === 'done') return { next: null, targets: {} }
-  ready(s, r)
-  const targets = Object.fromEntries(s.timers.filter(t => t.recipe === r.id).map(t => [t.id, target(s, r, t)]))
-  const c = structuredClone(s), step = stepOf(r, s.at.step)
-  if (step) {
-    if (c.back[r.id] === step.id) delete c.back[r.id]
-    c.done[r.id].push(step.id)
-    if (step.timer && !c.timers.some(t => t.recipe === r.id && t.step === step.id && !t.own)) c.timers.push(newTimer(r, step, step.timer.min))
-  }
-  return { next: pickNext(c, r), returning: !!c.back[r.id] && pickNext(c, r) === c.back[r.id], targets }
-}
+const live = () => Cook.fresh(readJson(LIVE, {}))
+const find = id => recipes().good.find(r => r.id === id)
+const { stepOf, addTalk } = Cook
 
 function act(b) {
   const s = live()
-  const timed = b.id ? s.timers.find(t => t.id === b.id) : null
-  if (b.id && !timed) return
-  const rid = b.recipe || timed?.recipe
-  const r = rid ? recipes().good.find(x => x.id === rid) : null
-  if (rid && !r) throw new Error('no recipe called ' + rid)
-  if (r) ready(s, r)
-  const place = step => {
-    s.at = { recipe: r.id, step }; s.places[r.id] = step
-    // walking onto the step a ringing timer was asking for answers that timer
-    s.timers = s.timers.filter(t => !(t.recipe === r.id && t.endsAt <= Date.now() && target(s, r, t) === step))
-  }
-  const finish = () => {
-    if (s.places[r.id] !== b.step) return false // a second press of the same button
-    if (stepOf(r, b.step)) { s.done[r.id].push(b.step); s.past[r.id].push(b.step) }
-    if (s.back[r.id] === b.step) delete s.back[r.id]
-    return true
-  }
-  const forget = () => {
-    for (const k of ['places', 'done', 'past', 'back']) delete s[k][r.id]
-    if (s.at && s.at.recipe === r.id) s.at = null
-    s.timers = s.timers.filter(t => t.recipe !== r.id)
-    for (const k of Object.keys(s.talk)) if (k.startsWith(r.id + '/')) delete s.talk[k]
-  }
-  const onStep = () => { const x = stepOf(r, b.step); if (!x) throw new Error('no step called ' + b.step); return x }
-  if (b.op === 'open') place(s.places[r.id] || allSteps(r)[0].id)
-  else if (b.op === 'go') { // straight to a step: the ones before it count as done
-    if (b.step !== 'done') onStep()
-    s.done[r.id] = b.step === 'done' ? allSteps(r).map(x => x.id) : idsBefore(r, b.step)
-    s.past[r.id] = [...s.done[r.id]]
-    delete s.back[r.id]
-    place(b.step)
-  } else if (b.op === 'next') { if (finish()) place(pickNext(s, r)) }
-  else if (b.op === 'start') {
-    const x = onStep()
-    if (!x.timer) throw new Error('that step has no timer')
-    if (finish()) { s.timers = s.timers.filter(t => t.own || t.recipe !== r.id || t.step !== x.id); s.timers.push(newTimer(r, x, minutes(b.min ?? x.timer.min))); place(pickNext(s, r)) }
-  } else if (b.op === 'prev') {
-    const p = s.past[r.id].pop()
-    if (!p) s.at = null
-    else { s.done[r.id] = s.done[r.id].filter(x => x !== p); delete s.back[r.id]; place(p) }
-  } else if (b.op === 'time') { // a timer of their own, on a step marked canTime
-    s.timers.push(newTimer(r, onStep(), minutes(b.min), true))
-  } else if (b.op === 'more') { timed.endsAt = Math.max(Date.now(), timed.endsAt) + 60000; timed.ms += 60000 }
-  else if (b.op === 'ready') timed.endsAt = Date.now()
-  else if (b.op === 'untimer') s.timers = s.timers.filter(t => t !== timed)
-  else if (b.op === 'jump') { // off to what just rang, and then back to where they were
-    const to = target(s, r, timed), was = s.places[r.id]
-    s.timers = s.timers.filter(t => t !== timed)
-    if (to) {
-      s.done[r.id] = s.done[r.id].filter(x => x !== to)
-      if (stepOf(r, was) && was !== to && !s.back[r.id]) s.back[r.id] = was
-      place(to)
-    }
-  } else if (b.op === 'shelf') s.at = null
-  else if (b.op === 'over') forget()
-  else if (b.op === 'away') { forget(); s.off = [...new Set([...s.off, r.id])] } // not for them, and never deleted
-  else if (b.op === 'keep') s.off = s.off.filter(x => x !== r.id)
-  else if (b.op === 'answer') {
-    if (!b.text) throw new Error('an answer needs text')
-    if (b.step !== 'shelf') onStep()
-    addTalk(s, r.id + '/' + b.step, { q: '', a: String(b.text).slice(0, 600) })
-  } else if (b.op === 'tuck') { const t = (s.talk[r.id + '/' + b.step] || []).at(-1); if (t) t.tucked = true }
-  else if (b.op === 'made') {
-    const m = readJson(MADE, [])
-    m.push({ recipe: r.id, on: new Date().toLocaleDateString('en-CA'), verdict: String(b.verdict || '').slice(0, 40) })
-    writeSafe(MADE, m)
-    forget()
-  } else throw new Error('unknown op')
-  writeSafe(LIVE, s)
+  const made = entry => { const m = readJson(MADE, []); m.push(entry); writeSafe(MADE, m) }
+  if (Cook.move(s, b, { find, made })) writeSafe(LIVE, s)
 }
-
-function addTalk(s, key, entry) { (s.talk[key] ||= []).push({ ...entry, at: Date.now() }); s.talk[key] = s.talk[key].slice(-12) }
 
 // ── a question from the page, answered on the page ──
 // Where Claude Code is on this computer, it runs once per question on the cook's own
@@ -317,13 +206,14 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), ahead: ahead(live()), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good, bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
     if (font && fs.existsSync(path.join(HERE, 'fonts', font[1]))) return send(res, 200, fs.readFileSync(path.join(HERE, 'fonts', font[1])), 'font/woff2')
     const photo = /^\/plan-photo\/(\d+)-(\d+)\.jpg$/.exec(url), jpg = photo && plan.photo(+photo[1], +photo[2])
     if (jpg) return send(res, 200, jpg, 'image/jpeg')
     const thumb = /^\/thumb\/([a-z0-9-]+)\.svg$/.exec(url)
     if (thumb) {
+      if (thumb[1] === 'shelf') return send(res, 200, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#3a1427"/><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="#fff1e8" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="#ff6f4a"/><path d="M7 25H11M37 25H41" fill="none" stroke="#ff6f4a" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="#ffcf52"/></svg>`, 'image/svg+xml')
       const r = recipes().good.find(r => r.id === thumb[1])
       return send(res, 200, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="${esc(r ? r.color || '#ffc93c' : '#ffc93c')}"/><text x="24" y="34" font-size="28" text-anchor="middle">${esc(r ? r.emoji : '🍽️')}</text></svg>`, 'image/svg+xml')
     }

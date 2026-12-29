@@ -4,6 +4,8 @@ Follow recipes one small step at a time, in type you can read from across the ki
 
 ![A Chef Along step in big type, with a big Next button](docs/chef-along.jpg)
 
+**[Cook the chicken sausage rice bowl right now](https://bookbran.github.io/chef-along/r/chicken-sausage-rice-bowl/)**, on your phone or laptop, with nothing to install.
+
 Say you're on step four of a recipe, with chicken on your hands, and step four has six jobs in it. One of them starts with "meanwhile." You've been cooking for three minutes and you're already behind.
 
 So we broke recipes into very small steps. Your first step might be "Get out a bowl," and most people can get out a bowl. You press Next, and then you squeeze two limes. You keep doing one small job after another, and at the end you have dinner, and you never had to find your place in a paragraph.

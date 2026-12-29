@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.3.0
+
+New colors, with eggplant and tomato in the dark and peach in the light. You'll see more of your recipes at once. We also fixed timers longer than ten hours, so you can bake the overnight breads from start to finish.
+
 ## 0.2.0
 
 Paste recipe links, add photos of recipes, or say what you're craving, and talk it over right on the page. Press one button to keep a recipe for later or start cooking it. You'll also find eleven new recipes, with five from Reddit's most upvoted posts of 2026. You can speak into the microphone, use the full screen, and open Chef Along in a separate browser tab.

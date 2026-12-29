@@ -8,15 +8,17 @@
 <style>
 @font-face { font-family: 'Bagel Fat One'; src: url(/fonts/bagel-fat-one.woff2) format('woff2'); font-display: block; }
 @font-face { font-family: 'Figtree'; src: url(/fonts/figtree.woff2) format('woff2'); font-weight: 500 800; font-display: block; }
-:root {
-  --bg: #10251f; --up: #193830; --up2: #234a3f; --ink: #fff6dd; --dim: #b9cdbf; --rule: #31574b;
-  --go: #ffc93c; --go-ink: #2a1c00; --hot: #ff8a5c; --part: #c5e063;
+:root { /* eggplant, tomato and butter. Light is peach, with the same tomato riper */
+  --bg: #24131d; --up: #36202c; --up2: #50303f; --ink: #fff1e8; --dim: #dcbdc4; --rule: #67404f;
+  --go: #ff6f4a; --go-ink: #2b0a14; --hot: #ffcf52; --hot-ink: #3a1427; --part: #ffc58f;
+  --pot: #553243; --body: #ff6f4a; --steam: #fff2e6; --lid: #ffcf52;
   --emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji';
   --fun: 'Bagel Fat One', 'Segoe UI Emoji', system-ui, sans-serif;
 }
 html[data-theme="light"] {
-  --bg: #fff4d6; --up: #ffffff; --up2: #ffe8ae; --ink: #17352b; --dim: #4f665b; --rule: #e6d3a0;
-  --go: #c8371a; --go-ink: #ffffff; --hot: #c8371a;
+  --bg: #ffe3d6; --up: #fffaf6; --up2: #ffcdb8; --ink: #3a1427; --dim: #7a4654; --rule: #eeb5a0;
+  --go: #c62f1b; --go-ink: #ffffff; --hot: #ffc23d; --hot-ink: #3a1427;
+  --pot: #3a1427;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -100,6 +102,7 @@ input::placeholder { color: var(--dim); opacity: 1; }
 .trail i { display: block; height: .55rem; border-radius: .3rem; background: var(--up2); overflow: hidden; margin-bottom: .25rem; }
 .trail i::after { content: ''; display: block; height: 100%; width: var(--w); background: var(--c); border-radius: .3rem; transition: width .4s; }
 .trail [aria-current="true"] { color: var(--ink); }
+html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82); }
 .trail button:hover { color: var(--ink); }
 .app > #view { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
 #rails { flex: none; position: relative; z-index: 4; }
@@ -110,15 +113,15 @@ input::placeholder { color: var(--dim); opacity: 1; }
 .clock span span { display: block; font-size: 1rem; font-weight: 700; line-height: 1.15; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .clock b { font: 400 1.9rem/1 var(--fun); font-variant-numeric: tabular-nums; }
 .clock i { position: absolute; left: 0; bottom: 0; height: .35rem; width: 100%; transform-origin: 0 50%; background: var(--go); transition: transform 1s linear; }
-.rang { background: var(--hot); color: #2b0d02; display: flex; align-items: center; gap: .9rem; padding: .55rem 1.4rem; }
-html[data-theme="light"] .rang { color: #fff; }
+.rang { background: var(--hot); color: var(--hot-ink); display: flex; align-items: center; gap: .9rem; padding: .55rem 1.4rem; }
+
 .rang + .rang { box-shadow: 0 2px rgba(0,0,0,.25) inset; }
 .rang > .em { font-size: 2.7rem; }
 .rang .what { flex: 1; min-width: 0; }
 .rang h2 { font-size: 1.5rem; margin-bottom: .1rem; }
 .rang p { font-size: 1.25rem; line-height: 1.18; font-weight: 700; }
 .rang .acts { display: flex; align-items: center; gap: .4rem; flex: none; }
-.rang .main { background: #2b0d02; color: #fff6dd; font-size: 1.4rem; white-space: nowrap; }
+.rang .main { background: var(--hot-ink); color: #fff2e6; font-size: 1.4rem; white-space: nowrap; }
 .rang .quiet { color: inherit; }
 .rang .quiet:hover { background: rgba(0,0,0,.14); }
 .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 39%) minmax(0, 1fr); align-items: center; gap: 2.2rem; padding: .8rem 2rem; }
@@ -133,7 +136,7 @@ html[data-theme="light"] .rang { color: #fff; }
 .answer { background: var(--up2); border-radius: 18px; padding: .8rem .7rem .8rem 1rem; display: flex; gap: .8rem; align-items: center; max-width: 36rem; }
 .answer .open { flex: 1; min-width: 0; display: flex; gap: .8rem; align-items: center; font-size: 1.3rem; line-height: 1.3; font-weight: 650; }
 .answer .open span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.pot { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #0c211b; flex: none; }
+.pot { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pot); flex: none; }
 
 /* the back and forth */
 .sheet.talk { top: 1rem; }
@@ -180,6 +183,14 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 .add .top { justify-content: space-between; align-items: center; }
 .add .top .quiet { padding: .3rem .5rem; }
 .ways { list-style: none; margin: 0 0 .2rem; padding: 0; display: grid; gap: .3rem; font-size: 1rem; line-height: 1.25; }
+/* once there are recipes to pick from, the list gets the room and the tips wait for a press in the box */
+.add.brief:not(:has(textarea:focus)) .ways { display: none; }
+.add.brief textarea:placeholder-shown:not(:focus) { height: 2.9rem; white-space: nowrap; overflow: hidden; }
+.list:has(+ .brief) { gap: .2rem; }
+.list:has(+ .brief) .item { padding: .5rem .6rem; }
+.item > span { min-width: 0; }
+.item small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabs small { color: var(--dim); font-size: .9rem; margin-left: .3rem; }
 .ways li { display: flex; gap: .55rem; }
 .ways .em { font-size: 1.1rem; width: 1.5rem; flex: none; text-align: center; }
 .say { display: grid; gap: .55rem; }
@@ -188,8 +199,8 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 .tool { width: 3rem; height: 3rem; border-radius: 50%; background: var(--up2); display: grid; place-items: center; flex: none; }
 .tool:hover { filter: brightness(1.15); }
 .tool svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.tool[aria-pressed="true"] { background: var(--hot); color: #2b0d02; }
-html[data-theme="light"] .tool[aria-pressed="true"] { color: #fff; }
+.tool[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
+
 .hearing { font-weight: 700; color: var(--dim); }
 .shots { display: flex; gap: .5rem; flex-wrap: wrap; }
 .shots button { position: relative; border-radius: 10px; overflow: hidden; display: block; }
@@ -300,6 +311,41 @@ html[data-theme="light"] .tool[aria-pressed="true"] { color: #fff; }
   .bar { padding-block: .4rem .8rem; }
 }
 
+/* one recipe, shared: no list and no box, and it has to feel right on a phone */
+html.shared, html.shared body { height: 100dvh; }
+html.shared body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.shelf.shared { display: flex; flex-direction: column; width: min(100%, 62rem); margin: 0 auto; gap: .8rem; overflow: hidden; }
+.shared > header { display: flex; align-items: center; gap: .6rem; font: 400 1.3rem/1 var(--fun); flex: none; min-height: 3rem; }
+.shared > footer { color: var(--dim); text-align: center; flex: none; }
+.shared > footer a { color: var(--ink); text-underline-offset: .2em; }
+.shelf.shared > .detail { flex: 1; }
+.shared .lead { padding-right: 0; }
+.shared .lead h1 { font-size: clamp(1.8rem, 5cqw, 3.4rem); }
+.shared .foot .hold { margin-right: auto; font-size: .95rem !important; flex: 1 1 12rem; }
+html.shared .corner { opacity: 1; }
+html.shared .corner:not(.low) { top: calc(var(--rails, 0px) + 1rem); }
+.done .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.invite { background: var(--up); border-radius: 24px; padding: 1.6rem 1.8rem; display: grid; gap: .8rem; justify-items: center; width: min(100%, 36rem); }
+.invite h2 { font-size: 1.9rem; }
+.invite p { font-size: 1.2rem; text-wrap: pretty; }
+.invite .main { text-decoration: none; font-size: 1.5rem; white-space: nowrap; }
+html.shared .done { gap: .9rem; }
+html.shared .done .plate { width: min(11rem, 20cqh); }
+html.shared .done h1 { font-size: 3.2rem; }
+@container app (max-width: 760px) {
+  .shelf.shared { overflow-y: auto; padding: .4rem .9rem .7rem; }
+  .shelf.shared > .detail { flex: 1 0 auto; border-radius: 24px; padding: 1.1rem; }
+  .shared .lead { align-items: flex-start; }
+  .shelf.shared .lead .plate { width: 4.8rem; }
+  .shared .tiles { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  .shared .foot .main { flex: 1 0 100%; justify-content: center; }
+  .shared .foot .hold { flex-basis: 100%; }
+  html.shared .corner.low { display: none; }
+  html.shared .done h1 { font-size: 2.6rem; }
+  .invite { padding: 1.3rem 1.1rem; }
+  .invite .main { font-size: 1.3rem; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .go-in .words > * { animation: up .42s cubic-bezier(.2,.9,.3,1.2) both; }
   .go-in .words > :nth-child(2) { animation-delay: .07s; }
@@ -355,6 +401,7 @@ const I = {
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M6 12v8h12v-8"/></svg>',
   photo: '<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>',
   full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   small: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
@@ -362,6 +409,9 @@ const I = {
   moon: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'
 }
+// A shared recipe page (share/build.js in the repository) carries one recipe and cook.js inside.
+// No program stands behind it: where they are in the recipe stays in their browser.
+const SHARED = self.CHEF_SHARED || null, HOME = 'https://aportlandcareer.com/astrolabe/'
 let K = null            // everything the server knows
 let picked = null       // the recipe open on the shelf
 let tab = 'try'
@@ -383,11 +433,17 @@ const stepsOf = r => r.parts.flatMap((p, pi) => p.steps.map(s => ({ ...s, part: 
 const madeOf = id => K.made.filter(m => m.recipe === id)
 const verb = r => r.kind === 'bake' ? 'bake' : 'cook'
 
+let pocket = null // for a browser that won't keep anything
+function keep(s) { pocket = s; try { localStorage['chef-along.' + SHARED.id] = JSON.stringify(s) } catch {} }
+function kept() { try { return JSON.parse(localStorage['chef-along.' + SHARED.id] || 'null') || pocket || {} } catch { return pocket || {} } }
+const findShared = id => id === SHARED.id ? SHARED : null
 async function load() {
+  if (SHARED) { const s = Cook.fresh(kept()); K = { recipes: [SHARED], made: [], live: s, answers: false, plan: { msgs: [], jobs: {}, busy: false }, ahead: Cook.ahead(s, findShared) }; picked = SHARED.id; return }
   const r = await fetch('/api/kitchen'); K = await r.json(); skew = K.now - Date.now()
 }
 async function act(op, more = {}) {
   try {
+    if (SHARED) { const s = Cook.fresh(kept()); if (Cook.move(s, { op, ...more }, { find: findShared, made() {} })) keep(s); await load(); return draw() }
     const r = await fetch('/api/do', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, ...more }) })
     if (!r.ok) throw new Error((await r.json()).error)
     await load()
@@ -437,10 +493,29 @@ function pitcher(cups, color) {
 }
 
 // ── the shelf ──
+function sharedView(r) {
+  const place = K.live.places[r.id], going = !!place && place !== 'done', n = going ? stepsOf(r).findIndex(s => s.id === place) : -1
+  return `<div class="shelf shared"><header>${POT}<b>Chef Along</b></header>
+    <section class="col detail"><div class="lead">${smallPlate(r)}<div><h1>${esc(r.name)}</h1><p>${esc(r.tagline)}</p>
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length} small steps${r.source && /^https?:/.test(r.source) ? `<br>From <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(r.from || new URL(r.source).hostname)}</a>` : ''}</p></div></div>
+      <div class="need">${tiles(r)}</div>
+      <div class="foot"><p class="facts hold">Keep this page open while you cook, so your timers can ring.</p>${going ? '<button class="quiet" data-do="start">Start over</button>' : ''}
+        <button class="main" data-do="${going ? 'resume' : 'start'}">${going ? n >= 0 ? 'Back to step ' + (n + 1) : 'Back to it' : 'Let\'s ' + verb(r)} ${I.next}</button></div></section>
+    <footer>Made with Chef Along in <a href="${HOME}">Astrolabe</a></footer></div>`
+}
+// the end of a shared recipe is where Astrolabe comes up
+function sharedDone(r) {
+  return `<div class="done">${smallPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1>
+    <div class="acts"><button class="quiet" data-do="send">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="over">${I.back}<span>Start over</span></button></div>
+    <section class="invite"><h2>Cook with your AI</h2><p>In Astrolabe, you can ask your AI questions while you cook, and add recipes from links, photos or a few words about what you're craving.</p>
+      <a class="main" href="${HOME}">Check out Astrolabe ${I.next}</a><p class="facts">${esc(r.name)}, made with Chef Along in Astrolabe.</p></section></div>`
+}
 function shelfView() {
+  if (SHARED) return sharedView(SHARED)
   const spot = r => K.live.off.includes(r.id) ? 'away' : madeOf(r.id).length ? 'made' : 'try'
   if (tab === 'away' && !K.live.off.length) tab = 'try'
-  const show = K.recipes.filter(r => spot(r) === tab)
+  const show = K.recipes.filter(r => spot(r) === tab), many = v => { const n = K.recipes.filter(r => spot(r) === v).length; return n ? `<small>${n}</small>` : '' }
+  const brief = K.recipes.length > 3
   if (!show.some(r => r.id === picked)) picked = show[0]?.id || null
   const r = picked && recipe(picked)
   const place = r && K.live.places[r.id]
@@ -449,17 +524,17 @@ function shelfView() {
   return `<div class="shelf">
     <section class="col">
       <div class="tabs" role="tablist">
-        <button role="tab" data-do="tab" data-v="try" aria-selected="${tab === 'try'}">Want to try</button>
-        <button role="tab" data-do="tab" data-v="made" aria-selected="${tab === 'made'}">Made it</button>
-        ${K.live.off.length ? `<button role="tab" data-do="tab" data-v="away" aria-selected="${tab === 'away'}">Put away</button>` : ''}
+        <button role="tab" data-do="tab" data-v="try" aria-selected="${tab === 'try'}">Want to try${many('try')}</button>
+        <button role="tab" data-do="tab" data-v="made" aria-selected="${tab === 'made'}">Made it${many('made')}</button>
+        ${K.live.off.length ? `<button role="tab" data-do="tab" data-v="away" aria-selected="${tab === 'away'}">Put away${many('away')}</button>` : ''}
       </div>
       <div class="list">${show.map(r => `<button class="item" data-do="pick" data-v="${r.id}" aria-current="${r.id === picked}">${smallPlate(r)}<span><b>${esc(r.name)}</b><small>${r.kind === 'bake' ? 'Bake' : 'Cook'} · ${esc(r.time)}</small></span></button>`).join('')
         || `<p class="empty">${tab === 'made' ? 'Nothing yet. Your first one shows up here.' : 'You\'ve made everything. Show-off.'}</p>`}</div>
-      <div class="add"><div class="top"><label for="tell">What sounds good?</label>${K.plan.msgs.length ? `<button class="quiet" data-do="plan">${I.ask}<span>Our chat</span></button>` : ''}</div>
+      <div class="add${brief ? ' brief' : ''}"><div class="top"><label for="tell">What sounds good?</label>${K.plan.msgs.length ? `<button class="quiet" data-do="plan">${I.ask}<span>Our chat</span></button>` : ''}</div>
         <ul class="ways"><li><span class="em">🔗</span>Paste a recipe link from a website, Instagram, TikTok or YouTube.</li>
           ${K.answers ? '<li><span class="em">📷</span>Add photos of a recipe, like a cookbook page or Grandma\'s card.</li>' : ''}
           <li><span class="em">💬</span>Or talk it out. Say what you\'re craving and what you have.</li></ul>
-        ${sayBox('I have chicken thighs, a little grill and big noodle dreams.')}</div>
+        ${sayBox(brief ? 'Paste a link or name a craving.' : 'I have chicken thighs, a little grill and big noodle dreams.')}</div>
     </section>
     ${r ? `<section class="col detail">
       <div class="lead">${smallPlate(r)}<div><h2>${esc(r.name)}</h2><p>${esc(r.tagline)}</p>
@@ -509,7 +584,7 @@ const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'lo
 const tiles = r => `<div class="tiles">${r.need.map(x => `<div class="tile"><span class="em" aria-hidden="true">${esc(x.e)}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span></div>`).join('')}</div>`
 
 // ── one step ──
-const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="#fff6dd" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="#ffc93c"/><path d="M7 25H11M37 25H41" fill="none" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="#d8401f"/></svg>`
+const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="var(--body)"/><path d="M7 25H11M37 25H41" fill="none" stroke="var(--body)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="var(--lid)"/></svg>`
 const lastTalk = key => { const t = (K.live.talk[key] || []).at(-1); return t && !t.tucked ? t : null }
 const clockFor = (r, s) => K.live.timers.find(t => t.recipe === r.id && t.step === s.id && !t.own)
 function cookView(r, id) {
@@ -532,18 +607,18 @@ function cookView(r, id) {
     </div>
     <div class="bar ${unset ? 'busy' : ''}">
       <button class="quiet" data-do="back">${I.back}<span>Back</span></button>
-      <button class="quiet" data-do="ask" aria-label="Ask about this step">${I.ask}<span>Ask</span></button>
+      ${SHARED ? '' : `<button class="quiet" data-do="ask" aria-label="Ask about this step">${I.ask}<span>Ask</span></button>`}
       ${(s.timer && unset) || s.canTime ? `<button class="quiet" data-do="settimer" aria-label="Set a timer">${I.clock}<span>${unset ? 'Other time' : 'Timer'}</span></button>` : ''}
       <button class="quiet" data-do="need" aria-label="What I need">${I.need}<span>Need</span></button>
       <button class="quiet" data-do="read" aria-label="Read the steps aloud" aria-pressed="${reading}">${I.say}<span>Read</span></button>
-      <div class="next">${unset ? `<button class="quiet" data-do="next">Skip the timer</button><button class="main" data-do="timer">${I.clock} Start ${s.timer.min} min</button>`
+      <div class="next">${unset ? `<button class="quiet" data-do="next">Skip the timer</button><button class="main" data-do="timer">${I.clock} Start ${span(s.timer.min)}</button>`
         : `<span class="peek">${esc(then)}</span><button class="main" data-do="next">${next === 'done' ? 'Done' : 'Next'} ${I.next}</button>`}</div>
     </div>
   </div>`
 }
 function trail(r, s) {
   const done = new Set(K.live.done[r.id] || [])
-  return `<nav class="trail" aria-label="Parts of the recipe">${inAstrolabe ? '' : `<button class="home" data-do="shelf" aria-label="All my recipes" title="All my recipes">${POT}</button>`}${r.parts.map((p, pi) => {
+  return `<nav class="trail" aria-label="Parts of the recipe">${inAstrolabe ? '' : `<button class="home" data-do="shelf" aria-label="${SHARED ? 'The recipe' : 'All my recipes'}" title="${SHARED ? 'The recipe' : 'All my recipes'}">${POT}</button>`}${r.parts.map((p, pi) => {
     const w = Math.round(p.steps.filter(x => done.has(x.id)).length / p.steps.length * 100)
     return `<button data-do="part" data-v="${p.steps[0].id}" style="--n:${p.steps.length};--c:${esc(p.color)};--w:${w}%" aria-current="${!!s && pi === s.pi}"><i></i>${esc(p.name)}</button>`
   }).join('')}</nav>`
@@ -553,9 +628,10 @@ function waitView(r) {
   const on = K.live.timers.filter(t => t.recipe === r.id && left(t) > 0), go = K.ahead.next !== 'wait'
   return `<div class="cook">${trail(r, null)}<div class="done"><h1>${go ? 'Break\'s over, chef.' : 'Take a breather.'}</h1>
     ${on.length && !go ? `<div class="waits">${on.map(t => `<div><b data-clock="${t.id}">${mmss(left(t))}</b><span>${esc(t.label)}</span></div>`).join('')}</div><p>Nothing to do until it rings.</p>` : ''}</div>
-    <div class="bar"><button class="quiet" data-do="back">${I.back}<span>Back</span></button><button class="quiet" data-do="ask" aria-label="Ask a question">${I.ask}<span>Ask</span></button><button class="quiet" data-do="need" aria-label="What I need">${I.need}<span>Need</span></button>
+    <div class="bar"><button class="quiet" data-do="back">${I.back}<span>Back</span></button>${SHARED ? '' : `<button class="quiet" data-do="ask" aria-label="Ask a question">${I.ask}<span>Ask</span></button>`}<button class="quiet" data-do="need" aria-label="What I need">${I.need}<span>Need</span></button>
       <div class="next">${go ? `<button class="main" data-do="next">Next ${I.next}</button>` : on.length === 1 ? `<button class="quiet" data-do="ready" data-v="${on[0].id}">It's ready early</button>` : ''}</div></div></div>`
 }
+const span = m => m < 90 ? m + ' min' : m < 2880 ? String(Math.round(m / 6) / 10) + ' hours' : Math.round(m / 1440) + ' days'
 const left = t => Math.max(0, Math.ceil((t.endsAt - Date.now() - skew) / 1000))
 const mmss = s => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0')
 // Timers live along the top on every screen. One that rings turns into a band with
@@ -583,6 +659,7 @@ function tick() {
 }
 
 function doneView(r) {
+  if (SHARED) return sharedDone(r)
   return `<div class="done">${smallPlate(r)}<h1>${r.kind === 'bake' ? 'You baked that.' : 'Dinner\'s up.'}</h1><p>How was it?</p>
     <div class="quick">
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
@@ -680,6 +757,7 @@ function corner(h) {
   const now = light + '|' + full; if (c.dataset.now === now) return
   c.dataset.now = now
   c.children[0].innerHTML = light ? I.moon : I.sun; c.children[0].title = light ? 'Dark colors' : 'Light colors'
+  c.children[1].hidden = !document.fullscreenEnabled // iPhones have no full screen for pages
   c.children[1].innerHTML = full ? I.small : I.full; c.children[1].title = full ? 'Leave full screen' : 'Full screen'
   c.children[1].setAttribute('aria-label', c.children[1].title)
 }
@@ -832,6 +910,12 @@ const DO = {
   resume: () => act('open', { recipe: picked }),
   visit: v => act('open', { recipe: v }),
   part: v => act('go', { recipe: here().r.id, step: v }),
+  over: () => { way = 'go-back'; act('over', { recipe: SHARED.id }) },
+  send: async () => {
+    const url = location.href.split(/[?#]/)[0]
+    if (navigator.share && matchMedia('(hover: none)').matches) return navigator.share({ title: SHARED.name, text: SHARED.name + ', one small step at a time', url }).catch(() => {})
+    try { await navigator.clipboard.writeText(url); toast('Link copied.') } catch { toast(url) }
+  },
   back: () => go(-1), next: () => go(1),
   timer: () => { const { r, s } = here(); sheet = null; act('start', { recipe: r.id, step: s.id }) },
   settimer: () => { sheet = 'timer'; draw(true) },
@@ -914,6 +998,18 @@ app.addEventListener('submit', e => {
   asking = ''; if (hearing) hush()
   question(q)
 })
+// opened with ?full on the address: browsers only go full screen on a press, so the
+// first one in this tab does it. Adding photos needs its press for itself. Esc leaves,
+// and it stays out
+if (window.top === window && new URLSearchParams(location.search).has('full')) {
+  const fill = e => {
+    if (e.type === 'keydown' && ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
+    if (e.target.closest?.('[data-do=photo], [data-do=full], a[href], input[type=file]')) return
+    removeEventListener('click', fill, true); removeEventListener('keydown', fill, true)
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
+  }
+  addEventListener('click', fill, true); addEventListener('keydown', fill, true)
+}
 // knuckle, elbow or wooden spoon: the space bar is Next
 addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'tell' && !e.shiftKey && !e.isComposing) { e.preventDefault(); return tell() }
@@ -927,7 +1023,8 @@ addEventListener('keydown', e => {
 
 // ── timers ──
 let sound = null
-addEventListener('pointerdown', () => { try { sound ||= new AudioContext(); sound.resume() } catch {} })
+// phones let sound start on the way up from a tap, laptops on the way down
+for (const k of ['pointerdown', 'click']) addEventListener(k, () => { try { sound ||= new AudioContext(); sound.resume() } catch {} })
 function ding() {
   if (!sound || sound.state !== 'running') return
   ;[659, 784, 1047].forEach((f, i) => {
@@ -950,7 +1047,7 @@ setInterval(() => {
     if ((n < 9 && n % 3 === 0) || (n % 20 === 0 && n < 600)) ring = true
   }
   for (const id of heard.keys()) if (!K.live.timers.some(t => t.id === id && left(t) === 0)) heard.delete(id)
-  if (ring) ding()
+  if (ring) { ding(); if (SHARED) navigator.vibrate?.([200, 100, 200]) }
 }, 1000)
 
 // ── Astrolabe around the page ──
@@ -969,7 +1066,8 @@ function theme(t, keep) {
   if (inAstrolabe) parent.postMessage({ type: 'astrolabe:tool-theme', theme: t }, '*')
   nav()
 }
-theme(localStorage.cookTheme || 'dark')
+theme(localStorage.cookTheme || (SHARED && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+if (SHARED) document.documentElement.classList.add('shared')
 addEventListener('message', e => {
   const d = e.data; if (e.source !== parent || !inAstrolabe || !d) return
   const st = document.documentElement.style
@@ -1006,11 +1104,18 @@ addEventListener('wheel', (e) => {
 
 // what the chat changes (an answer, a new recipe, a swap) shows up by itself
 setInterval(async () => {
-  if (document.hidden || following) return
+  if (document.hidden || following || SHARED) return
   try { await load(); draw() } catch {}
 }, 2500)
 // the screen stays on while a step is up
-const beat = () => { if (K && !document.hidden && (['cook', 'wait'].includes(here().view) || K.live.timers.length)) fetch('/api/awake', { method: 'POST' }).catch(() => {}) }
+let lamp = null
+const beat = () => {
+  const cooking = K && !document.hidden && (['cook', 'wait'].includes(here().view) || K.live.timers.length)
+  if (!SHARED) { if (cooking) fetch('/api/awake', { method: 'POST' }).catch(() => {}); return }
+  if (cooking && (!lamp || lamp.released)) navigator.wakeLock?.request('screen').then(l => { lamp = l }).catch(() => {})
+  if (!cooking && lamp && !lamp.released) lamp.release().catch(() => {})
+}
+if (SHARED) { addEventListener('click', () => setTimeout(beat, 300)); document.addEventListener('visibilitychange', () => { if (document.hidden) return; beat(); load().then(() => draw()) }) }
 setInterval(beat, 30000)
 
 load().then(() => { planning = K.plan.busy; draw(); beat(); follow() })
