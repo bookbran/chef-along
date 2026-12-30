@@ -122,13 +122,26 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 @media (max-width: 34rem) { .loved { flex-wrap: wrap; gap: .5rem .7rem; padding: .8rem; } .loved p { flex: 1 1 calc(100% - 7rem); font-size: 1.1rem; } .loved .quiet { order: 1; margin-left: 2.7rem; } }
 .thanks { display: flex; align-items: center; gap: 1.2rem; }
 .thanks .pot { flex: none; width: 4.4rem; height: 4.4rem; }
-.pantry .versions { margin-left: auto; }
-.traded, .trip { color: var(--dim); font-size: 1rem; line-height: 1.35; text-wrap: pretty; }
-.traded { padding: .2rem 0 .5rem; }
-.trip { padding: .8rem 0 1rem; }
-.trip b { color: var(--word); }
-.trip.keeps { display: none; }
-.tile .where { opacity: .85; font-style: italic; }
+.about .versions { display: grid; grid-template-columns: 1fr 1fr; margin-top: .7rem; border-radius: 14px; }
+.versions button { display: flex; align-items: center; justify-content: center; text-align: center; gap: .5rem; min-height: 2.8rem; border-radius: 11px; }
+.versions .em { font-size: 1.7rem; line-height: 1; }
+.both { display: grid; }
+.both > * { grid-area: 1 / 1; }
+.both .other { visibility: hidden; }
+.about .both .line { font-size: clamp(1rem, 1.35cqw, 1.2rem); }
+.about .both .lure { margin-top: .25rem; font-weight: 750; color: var(--word); }
+.cooked-yet { margin-top: .35rem; color: var(--dim); font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.named { position: relative; flex: none; }
+.named span { position: absolute; left: 0; top: calc(100% + .2rem); font-size: .85rem; line-height: 1; white-space: nowrap; }
+.tiles.noted { align-items: start; }
+.sheet .tiles.noted { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.noted .tile { position: relative; align-items: start; }
+.noted .tile .tick { position: absolute; right: 0; top: .55rem; }
+.noted .tile b, .noted .tile b + small { padding-right: 2.6rem; }
+.tile .swap { display: flex; gap: .35rem; align-items: start; margin-top: .2rem; }
+.tile .swap svg { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: var(--word); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.tile .where { font-style: italic; margin-top: .1rem; }
+.tile .worth { color: var(--word); font-weight: 750; margin-top: .1rem; }
 .finds { padding-top: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 
 .hero { --dish: min(26rem, 49cqh, 38cqw); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 0 2.2rem 0 2.8rem; margin-block: calc(var(--dish) * .04); border-radius: 34px; min-height: calc(var(--dish) * .92); background: var(--part); color: #2c1020; }
@@ -230,7 +243,7 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .look:has(.photo.here) .about .line { font-size: clamp(1rem, 1.45cqw, 1.3rem); margin-top: .4rem; }
 .pantry { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--up); border-radius: 24px; overflow: hidden; align-self: center; max-height: 100%; width: 100%; }
 .pantry header { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: 1.1rem 1.5rem .8rem; }
-.pantry h2 { font-size: 1.7rem; }
+.pantry h2 { font-size: 1.5rem; }
 .pantry header span { color: var(--dim); font-weight: 700; }
 .pantry .need { flex: 0 1 auto; padding: 0 1.5rem 1.2rem; scrollbar-color: var(--dim) transparent; }
 .pantry .need:focus-visible { outline: 3px solid var(--go); outline-offset: -3px; }
@@ -239,8 +252,9 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .pantry .need::-webkit-scrollbar-track { background: transparent; }
 .pantry .need::-webkit-scrollbar-thumb { border-color: var(--up); }
 .pantry.above header { box-shadow: 0 1px var(--rule); }
-.pantry.below .need { mask-image: linear-gradient(#000 calc(100% - 7rem), transparent calc(100% - 1rem)); }
-.more { position: absolute; left: 50%; bottom: .9rem; translate: -50% 0; display: none; align-items: center; gap: .5rem; background: var(--up2); color: var(--word); font-weight: 750; font-size: 1.1rem; padding: .55rem 1.1rem; border-radius: 12px; box-shadow: 0 .3rem 1.2rem rgba(0,0,0,.35); white-space: nowrap; }
+.pantry.below .need { mask-image: linear-gradient(#000 calc(100% - 3.6rem), transparent calc(100% - 1.4rem)); }
+.pantry header .dials { flex: 1 1 auto; }
+.more { position: absolute; left: 50%; bottom: .5rem; translate: -50% 0; display: none; align-items: center; gap: .5rem; background: var(--up2); color: var(--word); font-weight: 750; font-size: 1rem; padding: .35rem .9rem; border-radius: 11px; box-shadow: 0 .3rem 1.2rem rgba(0,0,0,.35); white-space: nowrap; }
 .pantry.below .more { display: inline-flex; }
 .more svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .more:hover { filter: brightness(.92); }
@@ -432,6 +446,9 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .units button { color: var(--dim); background: none; border-radius: 9px; padding: .4rem .85rem; min-height: 2.4rem; font-size: 1.05rem; font-weight: 750; }
 .units button:hover { color: var(--word); }
 .units button[aria-pressed="true"] { background: var(--hot); color: var(--hot-ink); }
+.units:not(.versions) { background: none; padding: 0; gap: .1rem; }
+.units:not(.versions) button { font-size: 1rem; padding-inline: .7rem; }
+.units:not(.versions) button[aria-pressed="true"] { background: var(--up2); color: var(--word); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .sheet.talk header { align-items: flex-start; }
 .sheet h2 { font-size: 2rem; }
@@ -592,10 +609,9 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .sizes b { min-width: 4.4rem; font-size: 1rem; }
   .sizes button { width: 2.4rem; }
   .heads { font-size: .85rem; }
-  .trip.keeps { display: block; padding-bottom: 0; }
-  .pantry .versions { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; }
-  .versions button { justify-content: center; text-align: center; }
+  .pantry header .dials { flex: 1 0 100%; }
   .units button { padding: .3rem .55rem; font-size: 1rem; }
+  .units:not(.versions) button { padding-inline: .5rem; }
   .pantry .need { padding: 0 1rem .8rem; }
   .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
   .trail button { font-size: .85rem; }
@@ -820,6 +836,11 @@ html.shared .done h1 { font-size: 3.2rem; }
   .shared .look:has(.photo.here) .serve { place-items: center; margin-top: 0; } /* the corner buttons are always out on a shared page */
   .look:has(.photo.here) .about h1 { font-size: clamp(1.6rem, 7.4cqw, 2.3rem); margin-top: .3rem; }
   .look:has(.photo.here) .about .line { display: none; }
+  .look.two .about { gap: .5rem; }
+  .look.two:has(.photo.here) .serve { height: min(40cqw, 17cqh); }
+  .both .other, .cooked-yet span { display: none; }
+  .both .credit { font-size: .78rem !important; }
+  .look.two:has(.photo.here) .about .lure, .look.two:has(.photo.here) .about .now:has(.cooked-yet) .line { display: block; margin: 0; }
 }
 /* short phones: the ingredients get the room */
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) {
@@ -828,12 +849,13 @@ html.shared .done h1 { font-size: 3.2rem; }
   .about .line { display: none; }
 }
 @container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 700px) { .look:has(.photo.here) .serve { height: 21cqh; } }
-@container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) { .look:has(.photo.here) .serve { display: grid; height: 38cqh; margin-top: -3rem; } .add-photo { display: none; } }
+@container app (max-width: 760px) and ((max-width: 540px) or (max-aspect-ratio: 3/2)) and (max-height: 640px) { .look:has(.photo.here) .serve { margin-top: 0; } } /* this page scrolls, so a raised photo would lose its top */
+@container app (max-height: 500px) and (min-width: 541px) and (min-aspect-ratio: 3/2) { .look:has(.photo.here) .serve { display: grid; height: 38cqh; margin-top: -3rem; } .look.two:has(.photo.here) .serve { display: none; } .add-photo { display: none; } }
 @container app (max-width: 385px) {
   .dials { gap: .4rem; }
   .sizes b { min-width: 3.4rem; font-size: .92rem; }
   .sizes button { width: 2.1rem; }
-  .units button { padding-inline: .4rem; font-size: .92rem; }
+  .units button, .units:not(.versions) button { padding-inline: .4rem; font-size: .92rem; }
   .bar .main { font-size: 1.55rem; padding-inline: .7em; }
   .bar .quiet { padding-inline: .4rem; }
 }
@@ -906,6 +928,7 @@ const I = {
   tick: '<svg viewBox="0 0 24 24"><path d="M5 13l4.500 4.500L19 7"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
   ask: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>',
+  swap: '<svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>',
   need: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.6 11H5.6zM8 9l3-6m5 6-3-6"/></svg>',
   say: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -1113,17 +1136,22 @@ function creditLine(r) {
   const from = cookOf(r) ? (photoBy(r) === 'cook' && !r.pictureBy ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
   return from || by ? `<p class="credit">${from}${by}</p>` : ''
 }
-const versionPick = r => { const v = versions(r); return v ? `<div class="units versions" role="group" aria-label="Which version">${v.map((x, i) => `<button data-do="version" data-v="${x.id}" aria-pressed="${x.id === r.id}">${i ? 'Supermarket' : 'Original'}</button>`).join('')}</div>` : '' }
+const versionPick = r => { const v = versions(r); return v ? `<div class="units versions" role="group" aria-label="Which version">${v.map((x, i) => `<button data-do="version" data-v="${x.id}" aria-pressed="${x.id === r.id}">${i ? `<span class="em" aria-hidden="true">${face(':basket:')}</span>Supermarket` : 'Original'}</button>`).join('')}</div>` : '' }
 // what changes in the supermarket version, and whether a person has cooked it yet
 const traded = r => r.versionOf && r.keeps ? `You'll keep ${esc(r.keeps)}. You'll miss ${esc(r.loses)}.` : ''
-const versionNote = r => !traded(r) ? '' : `<div class="traded"><p>${!SHARED && madeOf(r.id).length ? 'You\'ve cooked this version. Change anything that bugged you.' : r.cookedBy ? `${esc(r.cookedBy)} cooked this version first.` : 'Nobody has cooked this version yet, so taste as you go.'}</p></div>`
+const cookedYet = r => !traded(r) ? '' : `<p class="cooked-yet">${!SHARED && madeOf(r.id).length ? 'You\'ve cooked this version. Change anything that bugged you.' : r.cookedBy ? `${esc(r.cookedBy)} cooked this version first.` : 'Nobody has cooked this version yet<span>, so taste as you go</span>.'}</p>`
+// The words under the name. With two versions, both take up the same space, so the photo and the name hold still.
+const wordsOf = r => {
+  const v = versions(r), n = v && Object.keys(v[1].swaps || {}).length, last = SHARED ? null : madeOf(r.id).at(-1)
+  return `<p class="line">${traded(r) || esc(r.tagline)}</p>${n && r === v[0] ? `<p class="line lure">Skip the specialty store with ${n} swaps.</p>` : ''}${cookedYet(r)}
+      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}`
+}
+const underName = r => { const v = versions(r); return v ? versionPick(r) + `<div class="both">${v.map(x => `<div class="${x === r ? 'now' : 'other'}">${wordsOf(x)}</div>`).join('')}</div>` : wordsOf(r) }
 function lookOf(r) {
-  const last = SHARED ? null : madeOf(r.id).at(-1)
-  return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
-      <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${traded(r) || esc(r.tagline)}</p>
-      <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}</div></section>
-      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${versionPick(r)}${dials(r)}${sizeNote(r)}</header>
-        <div class="need" role="region" aria-label="What you need">${versionNote(r)}${tiles(r)}${traded(r) ? `<p class="trip keeps">${traded(r)}</p>` : ''}${r.trip ? `<p class="trip"><b>Worth a special trip:</b> ${esc(r.trip)}</p>` : ''}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
+  return `<div class="stage look${versions(r) ? ' two' : ''}"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
+      <h1 tabindex="-1">${esc((versions(r)?.[0] || r).name)}</h1>${underName(r)}</div></section>
+      <section class="pantry" id="pantry"><header><div class="named"><h2>What you need</h2><span role="status">${outCount(r)}</span></div>${dials(r)}${sizeNote(r)}</header>
+        <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
   const on = going(r), n = on ? stepsOf(r).findIndex(s => s.id === K.live.places[r.id]) : -1
@@ -1312,8 +1340,8 @@ function offer(c, key) {
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const isOut = (r, n) => !!K.live.got?.[r.id]?.includes(n)
-const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(Art.cheese(x.e, [x.n]))}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}${r.swaps?.[x.n] ? `<small>${esc(r.swaps[x.n])}</small>` : ''}${r.where?.[x.n] ? `<small class="where">${esc(r.where[x.n])}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
-const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
+const tiles = r => `<div class="tiles${r.where || r.swaps ? ' noted' : ''}">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(Art.cheese(x.e, [x.n]))}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}${r.swaps?.[x.n] ? `<small class="swap">${I.swap}${esc(r.swaps[x.n])}</small>` : ''}${r.where?.[x.n] ? `<small class="where">${esc(r.where[x.n])}</small>` : ''}${r.trip?.[x.n] ? `<small class="worth">${esc(r.trip[x.n])}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
+const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; return !n ? '' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
 
 // ── one step ──
 const POT = `<svg class="pot" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 11Q17 14 20 17M28 9Q25 12.5 28 16" fill="none" stroke="var(--steam)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 22H37V30Q37 37 30 37H18Q11 37 11 30Z" fill="var(--body)"/><path d="M7 25H11M37 25H41" fill="none" stroke="var(--body)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="29.5" r="3.4" fill="var(--lid)"/></svg>`
@@ -1712,7 +1740,7 @@ function cue() {
   const box = $('#pantry'), list = box && $('.need', box); if (!list) return
   const end = list.getBoundingClientRect().bottom, over = list.scrollHeight - list.clientHeight
   const low = over > 4 && list.scrollTop < over - 4
-  const n = low ? [...list.querySelectorAll('.tile')].filter(t => { const b = t.getBoundingClientRect(); return b.top + b.height * .6 > end - (box.classList.contains('below') ? 56 : 0) }).length : 0
+  const n = low ? [...list.querySelectorAll('.tile')].filter(t => { const b = t.getBoundingClientRect(); return b.top + b.height * .6 > end - (box.classList.contains('below') ? 40 : 0) }).length : 0
   box.classList.toggle('below', low); box.classList.toggle('above', list.scrollTop > 4)
   list.tabIndex = over > 4 ? 0 : -1
   if (low) $('.more span', box).textContent = n ? n + ' more' : 'More'
@@ -1993,7 +2021,10 @@ const DO = {
   version: v => {
     const [a] = versions(recipe(v)); localStorage.chefVersions = JSON.stringify({ ...lastVersion(), [a.id]: v })
     if (!inAstrolabe) history.replaceState({ recipe: v }, '')
-    picked = v; draw(true); $(`.versions [data-v="${v}"]`)?.focus({ preventScroll: true })
+    const had = here().r?.need.map(x => x.n) || [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    picked = v; draw(true)
+    if (!calm) for (const t of document.querySelectorAll('.look .tile')) if (!had.includes($('b', t).textContent)) t.animate([{ opacity: 0, transform: 'translateX(1.4rem)' }, {}], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' }) // only the swaps move
+    $(`.versions [data-v="${v}"]`)?.focus({ preventScroll: true })
   },
   pick: (v, on) => {
     { const last = lastVersion()[v]; if (last && recipe(last) && !going(recipe(v))) v = last } // the version they looked at last time
