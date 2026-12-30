@@ -448,6 +448,9 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
   .tally { display: grid !important; grid-auto-flow: column; justify-content: space-between; }
   .tally li { flex-direction: column; align-items: start !important; gap: .1rem !important; font-size: 1rem !important; }
   .made-it > p { font-size: 1.05rem; }
+  .sheet header:has(.art) { gap: .6rem; }
+  .sheet header .art { font-size: 2.7rem; }
+  .sheet header .art + h2 { font-size: min(1.5rem, 6.2cqw); }
   .sheet.share:has(.made-it) { overflow-y: auto; }
   .sheet.share:has(.made-it) { padding-bottom: 0; }
   .sheet.share:has(.made-it) > .goes { order: 1; flex: none; overflow: visible; } /* the note about posting comes before the list */
@@ -455,6 +458,9 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
   .sheet.share:has(.made-it) > .foot .main { font-size: min(1.15rem, 4.6cqw); padding: .8em .75em; }
   .sheet.share:has(.made-it) > .foot .quiet { padding-inline: .5rem; white-space: nowrap; }
 }
+.sheet header .art { flex: none; font-size: 3.2rem; margin-block: -.4rem; translate: 0 .25rem; }
+.sheet header .art + h2 { flex: 1; min-width: 0; }
+.sheet.share:has(.made-it) .line { text-wrap: balance; }
 .tally { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 0; padding: 0; list-style: none; }
 .tally li { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.1rem; }
 .tally b { font: 400 2.6rem/1 "Bagel Fat One", sans-serif; color: var(--word); }
@@ -1731,7 +1737,7 @@ const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (['share', 'give', 'pass-on'].includes(sheet)) { const [h, body] = sheet === 'give' ? giveSheet(r) : sheet === 'pass-on' ? passSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : sheet === 'pass-on' ? PASS : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
+  if (['share', 'give', 'pass-on'].includes(sheet)) { const [h, body] = sheet === 'give' ? giveSheet(r) : sheet === 'pass-on' ? passSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : sheet === 'pass-on' ? PASS : 'Share this recipe'}"><header>${body.includes('class="made-it"') ? `<span class="em art" aria-hidden="true">${face(sheet === 'give' ? ':recipe-card:' : ':basket:')}</span>` : ''}<h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
