@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.21.2
+
+We used to say nobody had cooked a new supermarket version yet. A cook could have made it without telling us, so now we say "This version is new, so taste as you go."
+
 ## 0.21.1
 
 When you share your steps or your supermarket version, you'll see what you made right away. We count it up at the top, we group the steps you changed, and we mark the new words in yellow. We also drew a recipe card and a grocery basket to go beside the titles.
