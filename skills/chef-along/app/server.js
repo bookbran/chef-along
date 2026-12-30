@@ -201,7 +201,12 @@ function give(r) {
   if (fs.existsSync(STARTER) ? !ours || inkOf(ours) !== inkOf(r) : !Cooks.dish(r)) return null
   const plain = Portions.at(r, now.k), c = Steps.clean(Steps.changes(plain, now)); if (!c) return null
   const back = plan.retouch(plain, c), is = x => [x.need, x.parts, x.time]
-  return Steps.same(is(back), is(now)) && cooksToo(back, plain) ? { of: inkOf(r), k: now.k, many: now.sizes[now.at].say, say: now.heads, c } : null
+  return Steps.same(is(back), is(now)) && cooksToo(back, plain) ? { of: inkOf(r), k: now.k, many: now.sizes[now.at].say, say: now.heads, c, was: before(plain, c) } : null
+}
+// the words those changes replaced, so the cook can see at a glance what's different
+function before(plain, c) {
+  const steps = plain.parts.flatMap(p => p.steps).filter(s => c.steps.some(x => x.id === s.id))
+  return { steps: Object.fromEntries(steps.map(s => [s.id, { do: s.do, how: s.how, min: s.timer?.min }])), need: Object.fromEntries(plain.need.filter(x => c.need.some(y => y.n === x.n)).map(x => [x.n, x.a])) }
 }
 // another cook's version on this kitchen's copy of the recipe, or nothing when it doesn't fit
 function fitted(s, r) {
@@ -312,7 +317,7 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => { const g = give(r); return { ...sized(r), dish: Cooks.dish(r), ...(offer(r) ? { offer: true } : {}), ...(g ? { give: { steps: g.c.steps.map(s => s.id), add: g.c.add.map(s => s.id), need: g.c.need.map(x => x.n) } } : {}) } }), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => { const g = give(r); return { ...sized(r), dish: Cooks.dish(r), ...(offer(r) ? { offer: true } : {}), ...(g ? { give: { steps: g.c.steps.map(s => s.id), add: g.c.add.map(s => s.id), need: g.c.need.map(x => x.n), was: g.was } } : {}) } }), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
     if (url === '/measure.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'measure.js')), 'text/javascript; charset=utf-8')
     if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)

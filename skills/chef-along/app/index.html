@@ -435,7 +435,28 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
 .goes ul { margin: 0; padding: 0; }
 .goes li { list-style: none; margin-top: .6rem; }
 .goes small { display: block; color: var(--dim); font-size: .95rem; }
-.goes .new { color: var(--steam); font-size: .9rem; font-weight: 750; }
+.goes h3 { margin: 0; font-size: 1.25rem; color: var(--word); }
+.goes section + section { margin-top: 1.3rem; }
+.goes mark, .made-it mark { background: none; color: var(--word); font-weight: 750; }
+.made-it .same { margin-top: .3rem; font-size: 1.05rem; color: var(--dim); font-weight: 600; }
+.made-it { margin: 1rem 0; }
+.made-it > p { margin-top: .7rem; font-size: 1.15rem; line-height: 1.35; text-wrap: pretty; }
+.sheet.share:has(.made-it) { display: flex; flex-direction: column; gap: .7rem; max-height: calc(100% - 1.5rem); }
+.sheet.share:has(.made-it) > * { flex: none; margin-block: 0; }
+.sheet.share:has(.made-it) > .goes { flex: 0 1 auto; min-height: 11rem; max-height: none; }
+@container app (max-width: 540px) {
+  .tally { display: grid !important; grid-auto-flow: column; justify-content: space-between; }
+  .tally li { flex-direction: column; align-items: start !important; gap: .1rem !important; font-size: 1rem !important; }
+  .made-it > p { font-size: 1.05rem; }
+  .sheet.share:has(.made-it) { overflow-y: auto; }
+  .sheet.share:has(.made-it) { padding-bottom: 0; }
+  .sheet.share:has(.made-it) > .goes { max-height: none; overflow: visible; }
+  .sheet.share:has(.made-it) > .foot { position: sticky; bottom: 0; flex-wrap: nowrap; margin-inline: -1.4rem; padding: .8rem 1.4rem 1rem; background: var(--up); box-shadow: 0 -.6rem .8rem -.4rem rgba(0,0,0,.35); }
+  .sheet.share:has(.made-it) > .foot .main { font-size: 1.25rem; padding: .8em 1em; }
+}
+.tally { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 0; padding: 0; list-style: none; }
+.tally li { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.1rem; }
+.tally b { font: 400 2.6rem/1 "Bagel Fat One", sans-serif; color: var(--word); }
 .heads a { color: inherit; font-weight: 750; text-underline-offset: .2em; }
 .heads .pot { width: 1.7rem; height: 1.7rem; flex: none; }
 /* leaving your steps for other cooks: what it does for them is on the button */
@@ -1616,6 +1637,20 @@ function signIn(page = '', what = 'share this') {
     `<a class="quiet" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">I need an account</a>${page}<button class="main" data-do="connect">Connect GitHub</button>`)
 }
 // ── passing along the steps their AI wrote ──
+// How many, in big numbers, so they can see what they made before they read any of it.
+const tally = all => `<ul class="tally">${all.filter(([n]) => n).map(([n, one, many]) => `<li><b>${n}</b><span>${n === 1 ? one : many}</span></li>`).join('')}</ul>`
+const group = (name, rows) => rows.length ? `<section><h3>${name}</h3><ul>${rows.join('')}</ul></section>` : ''
+// the new words marked, in a line that's mostly the same as it was
+function marked(now, was) {
+  if (!now || !was || now === was) return esc(now || '')
+  const a = was.split(' '), b = now.split(' '), t = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0))
+  for (let i = a.length; i--;) for (let j = b.length; j--;) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1])
+  if (t[0][0] < b.length * .4) return esc(now) // nearly all of it is new, so marking wouldn't help
+  const out = []; let i = 0, j = 0
+  while (j < b.length) { if (i < a.length && a[i] === b[j]) { out.push([0, b[j]]); i++; j++ } else if (i < a.length && t[i + 1][j] >= t[i][j + 1]) i++; else out.push([1, b[j++]]) }
+  let html = '', on = 0; out.forEach(([is, w], n) => { if (on && !is) html += '</mark>'; if (n) html += ' '; if (is && !on) html += '<mark>'; html += esc(w); on = is })
+  return html + (on ? '</mark>' : '')
+}
 function giveSheet(r) {
   const title = 'Leave these for the next cook', many = esc(r.sizes[r.at].say), up = sentSteps(r), job = K.share.jobs[`steps/${r.id}/${r.k}`], me = K.share.account
   if (job?.doing) return [title, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking.</p></div></div>`]
@@ -1625,11 +1660,13 @@ function giveSheet(r) {
     <div class="foot"><button class="quiet" data-do="take-steps">Take them back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
   if (!r.give) return [title, '<p class="line">You can only share steps your AI wrote for this size.</p>']
   if (me.state !== 'signed-in') return signIn('', 'leave these for the next cook')
-  const g = r.give, all = stepsOf(r), line = id => { const s = all.find(s => s.id === id); return `<li>${g.add.includes(id) ? '<span class="new">New step</span> ' : ''}<b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>` }
-  const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), ids = all.map(s => s.id).filter(id => g.steps.includes(id) || g.add.includes(id))
-  return [title, `${oops}<p class="line">You already did the work for ${many}. Leave these here, and the next cook can use less AI. That's a win.</p>
-    <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${r.heads ? `<p>“${esc(r.heads)}”</p>` : ''}<ul>${need.map(x => `<li><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</li>`).join('')}${ids.map(line).join('')}</ul></div>
-    <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
+  const g = r.give, all = stepsOf(r), old = x => x && Measure.line(x, r, unitsOf(r)), mins = n => n + (n === 1 ? ' minute' : ' minutes')
+  const line = s => { const was = g.was.steps[s.id], min = s.timer?.min; return `<li><b>${was ? marked(s.do, old(was.do)) : esc(s.do)}</b>${s.how ? `<small>${was ? marked(s.how, old(was.how)) : esc(s.how)}</small>` : ''}${min && min !== was?.min ? `<small>${was?.min ? `Timer: <mark>${mins(min)}</mark>, up from ${was.min}`.replace('up from', min > was.min ? 'up from' : 'down from') : `Timer: ${mins(min)}`}</small>` : ''}</li>` }
+  const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), fresh = all.filter(s => g.add.includes(s.id)), changed = all.filter(s => g.steps.includes(s.id)), rest = all.length - fresh.length - changed.length
+  return [title, `${oops}<p class="line">You worked out ${many}, so they'll use less AI.</p>
+    <div class="made-it">${tally([[fresh.length, 'new step', 'new steps'], [changed.length, 'changed step', 'changed steps'], [need.length, 'new amount', 'new amounts']])}${r.heads ? `<p>“${esc(r.heads)}”</p>` : ''}${rest > 0 ? `<p class="same">The other ${rest === 1 ? 'step is' : rest + ' steps are'} the same as before.</p>` : ''}</div>
+    <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${group('New steps', fresh.map(line))}${group('Changed steps', changed.map(line))}${group('New amounts', need.map(x => { const was = old(g.was.need[x.n]); return `<li><b>${esc(x.n)}</b><small>${marked(x.a, was)}${was && was !== x.a ? `, was ${esc(was)}` : ''}</small></li>` }))}</div>
+    <p class="facts">We'll post this on GitHub as ${esc(me.login)}, where anyone can read it. Check it for family names and allergies first.</p>
     <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Leave my steps ${I.next}</button></div>`]
 }
 // ── passing along a supermarket version they cooked ──
@@ -1643,9 +1680,11 @@ function passSheet(r) {
     <div class="foot"><button class="quiet" data-do="take-version">Take it back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
   if (!r.offer) return [PASS, '<p class="line">Cook it first. If you like it, you can share it.</p>']
   if (me.state !== 'signed-in') return signIn('', 'share your supermarket version')
-  return [PASS, `${oops}<p class="line">You worked out the swaps and cooked it. Share it, and the next cook makes one trip and uses less AI.</p>
-    <div class="goes" tabindex="0" role="group" aria-label="What you'll share"><p>${traded(r)}</p><ul>${r.need.map(x => `<li><b>${esc(x.n)}</b>${x.a || r.swaps?.[x.n] ? `<small>${esc([x.a, r.swaps?.[x.n]].filter(Boolean).join('. '))}</small>` : ''}</li>`).join('')}${stepsOf(r).map(s => `<li><b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>`).join('')}</ul></div>
-    <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
+  const swaps = r.need.filter(x => r.swaps?.[x.n])
+  return [PASS, `${oops}<p class="line">You worked out the swaps, so the next cook makes one trip and uses less AI.</p>
+    <div class="made-it">${tally([[swaps.length, 'swap', 'swaps'], [r.need.length, 'ingredient', 'ingredients'], [stepsOf(r).length, 'step', 'steps']])}<p>${traded(r)}</p></div>
+    <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${group('Your swaps', swaps.map(x => `<li><b>${esc(x.n)}</b><small>${x.a ? esc(x.a) + '. ' : ''}<mark>${esc(r.swaps[x.n])}</mark></small></li>`))}${group('Everything else in it', r.need.filter(x => !swaps.includes(x)).map(x => `<li><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</li>`))}${group('The steps', stepsOf(r).map(s => `<li><b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>`))}</div>
+    <p class="facts">We'll post this on GitHub as ${esc(me.login)}, where anyone can read it. Check it for family names and allergies first.</p>
     <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="send-version">Share my version ${I.next}</button></div>`]
 }
 // once, when GitHub isn't connected yet, the chair looks in to say sharing is possible
