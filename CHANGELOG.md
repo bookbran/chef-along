@@ -2,6 +2,10 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.21.1
+
+When you share your steps or your supermarket version, you'll see what you made right away. We count it up at the top, we group the steps you changed, and we mark the new words in yellow. We also drew a recipe card and a grocery basket to go beside the titles.
+
 ## 0.21.0
 
 Some recipes send you to a second store for one jar. Now, when your AI writes a new recipe, it works out whether you can skip that trip. If swaps would still make a delicious dinner, click Make a supermarket version. Your AI writes it once, and after that you can switch between the original and the supermarket version. If swaps would ruin the dish, we'll tell you which ingredient to make the trip for.
