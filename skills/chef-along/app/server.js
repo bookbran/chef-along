@@ -187,7 +187,7 @@ function prompt(r, step, thread, q) {
     'THE COOK ASKS: ' + q].filter(Boolean).join('\n\n')
 }
 
-const share = require('./share.js').sharing({ DATA, find: written, readJson, writeSafe, own: photos.own, give: id => give(written(id)) })
+const share = require('./share.js').sharing({ DATA, find: written, readJson, writeSafe, own: photos.own, give: id => give(written(id)), offer: id => offer(written(id)) })
 const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing })
 
 // ── steps for a new size, passed from cook to cook ──
@@ -209,9 +209,29 @@ function fitted(s, r) {
   const plain = Portions.at(r, s.k); if (plain.k !== s.k || s.k === 1) return null
   const next = plan.retouch(plain, s.c); return cooksToo(next, plain) ? { ...next, extra: next.need.filter(x => !plain.need.some(y => y.n === x.n)).map(x => x.n) } : null
 }
+// ── supermarket versions, passed from cook to cook (market.js) ──
+// One goes out only from the kitchen that made it, after they cooked it.
+function offer(r) {
+  if (!r?.madeHere || r.cookedBy || !Cooks.dish(r) || !written(r.versionOf)) return null
+  if (live().places[r.id] !== 'done' && !readJson(MADE, []).some(m => m.recipe === r.id)) return null
+  const v = Steps.whole(r); return v && !problems(v).length && JSON.stringify(v).length < 45000 ? v : null
+}
+// another cook's version, beside this kitchen's copy of the original
+async function useVersion({ recipe, n }) {
+  const r = written(recipe), x = (await Cooks.list()).versions.find(x => x.n === n)
+  if (!r || r.versionOf || !x || x.of !== Cooks.dish(r) || problems(x.v).length) throw new Error('that version is for another recipe')
+  if (recipes().good.some(y => y.versionOf === r.id)) throw new Error('there is one here already')
+  writeSafe(path.join(MINE, r.id + '-supermarket.json'), { ...x.v, versionOf: r.id, tags: r.tags, ...(r.source ? { source: r.source } : {}), ...(r.from ? { from: r.from } : {}), added: new Date().toLocaleDateString('en-CA'), cookedBy: x.by, post: n })
+}
+// a version they flagged goes out of the kitchen, unless they changed it and made it theirs
+async function flagged(b) {
+  const all = await share.flag(b)
+  for (const r of recipes().good) if (r.mine && r.versionOf && r.cookedBy && r.post === b.n) { act({ op: 'over', recipe: r.id }); fs.unlinkSync(path.join(MINE, r.id + '.json')) }
+  return all
+}
 function fromCooks(all) {
-  const mine = new Map(recipes().good.map(r => [r.id, r]))
-  return { ...all, steps: all.steps.flatMap(({ c, of, ...s }) => { const f = fitted({ c, of, ...s }, mine.get(s.recipe)); return f ? [{ ...s, extra: f.extra }] : [] }) }
+  const mine = new Map(recipes().good.map(r => [r.id, r])), dishes = [...mine.values()].filter(r => !r.versionOf).map(r => [r.id, Cooks.dish(r)]).filter(([, d]) => d)
+  return { ...all, versions: all.versions.flatMap(({ v, of, ...x }) => { const at = dishes.find(([, d]) => d === of); return at && !problems(v).length ? [{ ...x, recipe: at[0], swaps: Object.keys(v.swaps).length }] : [] }), steps: all.steps.flatMap(({ c, of, ...s }) => { const f = fitted({ c, of, ...s }, mine.get(s.recipe)); return f ? [{ ...s, extra: f.extra }] : [] }) }
 }
 async function useSteps({ recipe, n }) {
   const s = (await Cooks.list()).steps.find(s => s.n === n && s.recipe === recipe), r = written(recipe), f = s && fitted(s, r)
@@ -291,7 +311,7 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://' + host).pathname
   if (req.method === 'GET') {
     if (url === '/') return send(res, 200, fs.readFileSync(path.join(HERE, 'index.html')), 'text/html; charset=utf-8')
-    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => { const g = give(r); return { ...sized(r), dish: Cooks.dish(r), ...(g ? { give: { steps: g.c.steps.map(s => s.id), add: g.c.add.map(s => s.id), need: g.c.need.map(x => x.n) } } : {}) } }), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
+    if (url === '/api/kitchen') { const { good, bad } = recipes(); return send(res, 200, { recipes: good.map(r => { const g = give(r); return { ...sized(r), dish: Cooks.dish(r), ...(offer(r) ? { offer: true } : {}), ...(g ? { give: { steps: g.c.steps.map(s => s.id), add: g.c.add.map(s => s.id), need: g.c.need.map(x => x.n) } } : {}) } }), bad, made: readJson(MADE, []), live: live(), answers: !!claudeBin(), plan: plan.view(), share: share.view(), photos: photos.view(), ahead: Cook.ahead(live(), find), now: Date.now() }) }
     if (url === '/measure.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'measure.js')), 'text/javascript; charset=utf-8')
     if (url === '/art.js') return send(res, 200, fs.readFileSync(path.join(HERE, 'art.js')), 'text/javascript; charset=utf-8')
     const font = /^\/fonts\/([a-z-]+\.woff2)$/.exec(url)
@@ -314,12 +334,12 @@ http.createServer((req, res) => {
     }
   }
   if (req.method === 'POST' && url === '/api/awake') { beat(); return send(res, 200, { ok: true }) }
-  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/size': size, '/api/tune': plan.tune, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
-  if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart' || url === '/api/flag' || url === '/api/steps')) {
+  const talk = { '/api/do': act, '/api/plan': plan.say, '/api/make': plan.make, '/api/change': plan.change, '/api/size': size, '/api/tune': plan.tune, '/api/super': plan.supermarket, '/api/plan-over': plan.over, '/api/share': share.act, '/api/photo': photos.act }[url]
+  if (req.method === 'POST' && (talk || url === '/api/ask' || url === '/api/heart' || url === '/api/flag' || url === '/api/steps' || url === '/api/version')) {
     const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' || url === '/api/photo' ? 4e6 : 1e5 // photos are big
     let size = 0
     req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
-    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/steps') return void useSteps(b).then(() => send(res, 200, { ok: true }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/heart' || url === '/api/flag') return void share[url.slice(5)](b).then(all => send(res, 200, fromCooks(all)), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/steps' || url === '/api/version') return void (url === '/api/steps' ? useSteps : useVersion)(b).then(() => send(res, 200, { ok: true }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/heart' || url === '/api/flag') return void (url === '/api/flag' ? flagged(b) : share.heart(b)).then(all => send(res, 200, fromCooks(all)), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
     return
   }
   send(res, 404, { ok: false })

@@ -9,6 +9,7 @@ const { spawn } = require('child_process')
 const Art = require('./art.js')
 const { get } = require('./web.js')
 const { servings } = require('./portions.js')
+const Market = require('./market.js')
 
 module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing }) {
   const FILE = path.join(DATA, 'plan.json')
@@ -35,7 +36,7 @@ RECIPE: {"name":"up to 40 letters","emoji":"one emoji","color":"#a light bright 
 - The page turns those lines into cards the cook can save or start. Never mention the lines, and never say a recipe is written or saved. Food that is eaten together is one recipe.
 ${AMOUNTS}`
 
-  const example = id => { try { const r = JSON.parse(fs.readFileSync(path.join(fs.existsSync(path.join(STARTER, id)) ? STARTER : MINE, id), 'utf8')); delete r.added; return JSON.stringify(r) } catch { return '' } }
+  const example = id => { try { const r = JSON.parse(fs.readFileSync(path.join(fs.existsSync(path.join(STARTER, id)) ? STARTER : MINE, id), 'utf8')); delete r.added; r.shop = { is: 'easy' }; return JSON.stringify(r) } catch { return '' } }
   const WRITE = kind => `You write recipes for a page that shows one small step at a time, in huge type, on a laptop on the kitchen counter. Reply with one JSON object and nothing else.
 - One move per step: get out a bowl, squeeze 2 limes. If "do" holds two jobs, make it two steps. Most recipes come to 20 to 45 steps.
 - "do": up to 48 letters, starts with a verb, ends with a period. "how": up to 130 letters, what to look for, with a little fun in it, and never a joke in place of the instruction. No semicolons.
@@ -50,6 +51,7 @@ ${AMOUNTS}`
 - Stay with what was agreed. Use exactly the food, the cut and the gear the cook said they have (bone-in stays bone-in, a small charcoal grill stays a small charcoal grill), and the method and amounts talked about. Times and heat fit that cut and that gear.
 - Every ingredient a step uses is in "need", and the amounts agree.
 - Say which kind it is whenever that changes the food or the cooking, in "need" and in the step that first uses it: "Vegetable oil", "Olive oil" or "Toasted sesame oil", never plain "Oil", "Cooking oil" or "Neutral oil". The same goes for rice (white or brown, since the times differ), vinegar, flour, and salted or unsalted butter. If the page only says oil, pick vegetable oil for frying, hot searing and Asian dishes, and olive oil for Italian and other Mediterranean ones.
+${Market.ASK}
 - Write every line in your own words, and never copy a sentence from the page. People share these.
 ${AMOUNTS}
 An example of the shape: ${example(kind === 'bake' ? 'blueberry-muffins.json' : 'chicken-sausage-rice-bowl.json')}`
@@ -71,6 +73,8 @@ Reply with one JSON object and nothing else, holding only what changes:
 - No semicolons. Never say you tested it.
 - Cook by the notes on this cook and never mention them, because they may share these steps with strangers. Leave out names and anything personal.
 ${AMOUNTS}`
+
+  const SUPER = Market.PROMPT({ MOVES, AMOUNTS, DRAWN: Object.keys(Art.DRAWN).map(n => `:${n}:`).join(' ') })
 
   // ── running Claude ──
   function claude({ system, text, photos = [], tools = '', effort = 'medium', resume, fork, ms, onEvent }) {
@@ -242,7 +246,7 @@ ${AMOUNTS}`
       if (s.timer?.meanwhile) s.timer.meanwhile = [].concat(s.timer.meanwhile).filter(x => ids.has(x))
       if (s.needs && !timed.has(s.needs)) delete s.needs
     }
-    return r
+    return Market.tidyShop(r)
   }
   async function write(job, first, kind, keep) {
     const onEvent = j => { if (j.type === 'stream_event' && j.event?.delta?.type === 'text_delta') { job.raw += j.event.delta.text; job.n = (job.raw.match(/"do"\s*:/g) || []).length } }
@@ -269,7 +273,7 @@ ${AMOUNTS}`
     work(job).then(() => jobs.delete(key), () => { job.error = true })
   }
   // what the page says beside the wheel
-  const stage = (j, key) => key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Reading through the steps' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
+  const stage = (j, key) => key.startsWith('super:') ? j.check ? 'Checking every step' : /"(steps|add|cut)"\s*:/.test(j.raw) ? 'Fixing the steps to match' : /"in"\s*:/.test(j.raw) ? 'Picking the swaps' : 'Walking the aisles' : key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Reading through the steps' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
   const today = () => new Date().toLocaleDateString('en-CA')
 
   function make({ m, c }) {
@@ -289,10 +293,10 @@ ${AMOUNTS}`
   }
   // Their AI goes over the page's arithmetic. It sends back only what changes, so it's
   // quick, and a step it didn't mention can't get lost.
-  function retouch(r, c) {
+  function retouch(r, c, loose) { // loose: new ingredients, so even a baker's amounts may change
     const next = JSON.parse(JSON.stringify({ name: r.name, emoji: r.emoji, color: r.color, kind: r.kind, time: r.time, need: r.need, parts: r.parts }))
     const list = x => (Array.isArray(x) ? x : []).filter(y => y && typeof y === 'object'), step = id => next.parts.flatMap(p => p.steps).find(s => s.id === id)
-    const exact = r.kind === 'bake', measured = /\d.*\b(g|kg|ml|tsp|tbsp|cups?|sticks?|teaspoons?|tablespoons?)\b/
+    const exact = r.kind === 'bake' && !loose, measured = /\d.*\b(g|kg|ml|tsp|tbsp|cups?|sticks?|teaspoons?|tablespoons?)\b/
     if (c.time) next.time = String(c.time).slice(0, 60)
     for (const x of list(c.need)) {
       const had = next.need.find(y => y.n === x.n)
@@ -301,6 +305,7 @@ ${AMOUNTS}`
     for (const x of list(c.steps)) {
       const s = step(x.id); if (!s) continue
       for (const k of ['do', 'how', 'e', 'move']) if (x[k]) s[k] = x[k]
+      if (loose) for (const k of ['timer', 'measure']) if (x[k] === null) delete s[k]
       if (x.timer?.min > 0) s.timer = { ...s.timer, ...x.timer }
       if (x.measure && s.measure && !exact) s.measure = { ...s.measure, ...x.measure }
     }
@@ -331,22 +336,53 @@ ${AMOUNTS}`
       sizing.save(base, r.k, best)
     })
   }
+  // The supermarket version, or the news that this dish is worth the trip (market.js).
+  function supermarket({ recipe }) {
+    const r = sizing.written(recipe)
+    if (r?.shop?.is !== 'swap' || r.versionOf || recipes().good.some(x => x.versionOf === r.id)) throw new Error('nothing to make here')
+    if (!claudeBin()) throw new Error('no Claude Code here')
+    start('super:' + r.id, async job => {
+      const { id, mine, added, tags, color, shop, source, loved, viral, ...show } = r
+      const text = `${about()}Write the supermarket version of this recipe. Someone already looked at it and said: ${shop.say}\n\nTHE RECIPE:\n${JSON.stringify(show)}\n\nReply with the JSON object alone. Your answer starts with { and ends with }.`
+      let best = null, bad = ['that was not one JSON object'], said = ''
+      for (let go = 0; go < 2 && bad.length; go++) {
+        job.raw = ''; job.check = go > 0
+        const got = await claude({ system: SUPER, text: go ? `${text}\n\nYOUR LAST ANSWER:\n${said.slice(0, 30000)}\n\nWRONG WITH IT:\n${bad.join('\n')}\n\nSend the whole object again, fixed.` : text, ms: 300000, onEvent: j => { if (j.type === 'stream_event' && j.event?.delta?.type === 'text_delta') job.raw += j.event.delta.text } })
+        said = got.text
+        try {
+          const c = jsonIn(said)
+          if (typeof c.no === 'string' && c.no.trim()) { best = c; break }
+          const next = Market.adapt(r, c, retouch), wrong = problems(next).concat(Market.wrong(r, c, next))
+          if (!best || wrong.length < bad.length) { best = next; bad = wrong }
+        } catch {}
+      }
+      if (!best || (!best.no && !best.parts.length)) throw new Error('no answer came back')
+      const { id: _, mine: __, ...own } = sizing.written(r.id) || r
+      if (best.no) return writeSafe(path.join(MINE, r.id + '.json'), Market.tidyShop({ ...own, shop: { is: 'trip', say: best.no } }))
+      writeSafe(path.join(MINE, r.id + '-supermarket.json'), { ...best, added: today(), madeHere: true })
+    })
+  }
   function change({ recipe, text }) {
     const own = sizing.written(recipe), now = own && sizing.find(recipe), r = now?.tuned ? now : own // the version they're cooking from
     if (!r || !String(text || '').trim()) throw new Error('a change needs a recipe and words')
     start('change:' + r.id, async job => {
       const at = live().places[r.id], on = at && r.parts.some(p => p.steps.some(s => s.id === at)) ? at : null
-      const { id, mine, sizes, at: which, k, heads, tuned, stepsBy, changed, home, fixed, ...body } = r
+      const { id, mine, sizes, at: which, k, heads, tuned, stepsBy, changed, home, fixed, madeHere, post, ...body } = r
       const next = await write(job, { text: `${about()}Make this change to the recipe, in every step it touches and in the need list: ${String(text).slice(0, 600)}\nKeep every other step as it is, with the same id.${on ? ` The cook is on the step "${on}", so keep it and everything before it.` : ''}${!now.tuned && now.k !== 1 ? ` The cook is making it for ${now.sizes[now.at].say}, and may give you amounts for that many. This recipe is written for ${r.serves}, so keep it at that size and convert.` : ''}\n\nTHE RECIPE:\n${JSON.stringify(body)}` }, r.kind, on)
       if (now.tuned) return sizing.save(own, k, { ...next, say: heads, by: stepsBy, changed: true }) // this version is about their kitchen now, so it stays here
       next.added = r.added; if (r.source) next.source = r.source; if (r.loved) next.loved = r.loved; if (r.viral) next.viral = r.viral; next.tags ||= r.tags
-      delete next.id; delete next.mine
+      // what the page knows about shopping stays with it, and a version stays a version
+      for (const k of ['from', 'versionOf', 'cookedBy', 'madeHere']) if (r[k]) next[k] = r[k]
+      if (r.versionOf) { next.name = r.name; delete next.shop; next.keeps ||= r.keeps; next.loses ||= r.loses } else if (!next.shop && r.shop) next.shop = r.shop
+      for (const k of ['where', 'swaps', 'trip']) if (r[k]) next[k] = { ...r[k], ...next[k] }
+      Market.tidyShop(next)
+      delete next.id; delete next.mine; delete next.post
       writeSafe(path.join(MINE, id + '.json'), next)
     })
   }
 
   return {
-    say, make, change, tune, retouch,
+    say, make, change, tune, supermarket, retouch,
     over() { if (now) throw new Error('still answering'); sent = null; try { fs.unlinkSync(FILE) } catch {} },
     photo(m, n) { const x = load().msgs[m]?.photos?.[n]; return x ? Buffer.from(x.split(',')[1], 'base64') : null },
     view() {

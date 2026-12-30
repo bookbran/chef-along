@@ -66,7 +66,7 @@ I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along)
 `
 const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
 
-function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null }) {
+function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null, offer = () => null }) {
   const FILE = path.join(DATA, 'shared.json')
   const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
   const GH = process.env.CHEF_GH || 'gh'
@@ -259,6 +259,28 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       await Cooks.list(true)
     })
   }
+  // A supermarket version they cooked, whole, so the next cook makes one trip and asks no AI.
+  const versionMark = v => hash(JSON.stringify(v))
+  async function takeVersionBack(id) {
+    const s = book().versions?.[id]; if (!s) return
+    if (account.login !== s.login) throw new Error(`You shared this version as ${s.login}, so connect that GitHub account to take it back.`)
+    await api('PATCH', `${POSTS}/${s.post}`, { state: 'closed', body: 'I took this version back.' })
+    const b = book(); delete b.versions[id]; writeSafe(FILE, b)
+  }
+  function showVersion(r, yes) {
+    const v = offer(r.id), of = r.versionOf && find(r.versionOf)
+    if (yes && !(v && of)) throw new Error('no version to share')
+    work('version/' + r.id, yes ? 'Sending your version over' : 'Taking your version back', async () => {
+      if (account.state !== 'signed-in') await check()
+      if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
+      await takeVersionBack(r.id)
+      if (yes) {
+        const post = (await api('POST', POSTS, Cooks.versionPost(of, v))).number, b = book()
+        b.versions = { ...b.versions, [r.id]: { post, login: account.login, mark: versionMark(v) } }; writeSafe(FILE, b)
+      }
+      await Cooks.list(true)
+    })
+  }
   async function heart({ n, on }) {
     if (!Number.isInteger(n) || n < 1) throw new Error('which recipe?')
     const had = book().hearts?.[n]
@@ -315,6 +337,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       if (account.state === 'unknown') check()
       return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), flags: Object.keys(b.flags || {}).map(Number),
         steps: Object.fromEntries(Object.entries(b.steps || {}).map(([key, s]) => { const [id, k] = key.split('/'), g = give(id); return [key, { post: s.post, same: String(g?.k) === k && stepsMark(g) === s.mark }] })),
+        versions: Object.fromEntries(Object.entries(b.versions || {}).map(([id, s]) => { const v = offer(id); return [id, { post: s.post, same: !!v && versionMark(v) === s.mark }] })),
         photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
         photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
@@ -330,6 +353,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       if (!r) throw new Error('no recipe called ' + b.recipe)
       if (b.op === 'photo') return showPhoto(r.id, !!b.yes, b.photo)
       if (b.op === 'steps') return showSteps(r, b.k, !!b.yes)
+      if (b.op === 'version') return showVersion(r, !!b.yes)
       if (b.op === 'cooks') return cooks(r.id, !!b.yes)
       if (b.op !== 'publish') throw new Error('unknown op')
       publish(r, b.card, b.photo, !!b.cooks)

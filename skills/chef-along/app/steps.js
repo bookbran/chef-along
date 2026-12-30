@@ -31,16 +31,28 @@ const LINK = /https?:|www\.|\b[a-z0-9-]+\.(com|net|org|io|me|co|shop|xyz)\b/i
 const rows = (x, most) => (Array.isArray(x) ? x : []).filter(y => y && typeof y === 'object').slice(0, most)
 const pictures = x => (Array.isArray(x) ? x : [x]).filter(e => /^(:[a-z-]{1,30}:|[^\x00-\x7f]{1,12})$/.test(e)).slice(0, 4)
 const filled = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== undefined && !(Array.isArray(v) && !v.length)))
+const id = x => /^[a-z0-9-]{1,60}$/.test(x) ? x : ''
+const needs = (x, most) => rows(x, most).map(x => ({ ...(pictures(x.e)[0] ? { e: pictures(x.e)[0] } : {}), n: words(x.n, 80), a: words(x.a, 80), ...(x.same === true ? { same: true } : {}) })).filter(x => x.n)
+const timer = t => t?.min > 0 && t.min <= 2880 ? filled({ min: +t.min, label: words(t.label, 40), then: words(t.then, 90), wait: typeof t.wait === 'boolean' ? t.wait : undefined, // false counts: the steps after it go ahead
+    grow: ['same', 'some', 'lots'].includes(t.grow) ? t.grow : undefined, meanwhile: Array.isArray(t.meanwhile) ? t.meanwhile.map(id).filter(Boolean).slice(0, 12) : undefined }) : undefined
+const measure = m => ['scale', 'spoon', 'pitcher'].includes(m?.tool) && words(m.amount, 60) ? filled({ tool: m.tool, amount: words(m.amount, 60), also: words(m.also, 60), cups: m.cups > 0 ? +m.cups : undefined }) : undefined
+const step = s => filled({ id: id(s.id), do: words(s.do, 60), how: words(s.how, 200), e: pictures(s.e), move: id(s.move), timer: timer(s.timer), measure: measure(s.measure) })
 function clean(c) {
   if (!c || typeof c !== 'object' || LINK.test(JSON.stringify(c))) return null
-  const id = x => /^[a-z0-9-]{1,60}$/.test(x) ? x : ''
-  const timer = t => t?.min > 0 && t.min <= 2880 ? filled({ min: +t.min, label: words(t.label, 40), then: words(t.then, 90), wait: typeof t.wait === 'boolean' ? t.wait : undefined, // false counts: the steps after it go ahead
-    grow: ['same', 'some', 'lots'].includes(t.grow) ? t.grow : undefined, meanwhile: Array.isArray(t.meanwhile) ? t.meanwhile.map(id).filter(Boolean).slice(0, 12) : undefined }) : undefined
-  const measure = m => ['scale', 'spoon', 'pitcher'].includes(m?.tool) && words(m.amount, 60) ? filled({ tool: m.tool, amount: words(m.amount, 60), also: words(m.also, 60), cups: m.cups > 0 ? +m.cups : undefined }) : undefined
-  const step = s => filled({ id: id(s.id), do: words(s.do, 60), how: words(s.how, 200), e: pictures(s.e), move: id(s.move), timer: timer(s.timer), measure: measure(s.measure) })
   return { ...(words(c.time, 60) ? { time: words(c.time, 60) } : {}),
-    need: rows(c.need, 40).map(x => ({ ...(pictures(x.e)[0] ? { e: pictures(x.e)[0] } : {}), n: words(x.n, 80), a: words(x.a, 80) })).filter(x => x.n),
+    need: needs(c.need, 40),
     steps: rows(c.steps, 80).map(step).filter(s => s.id),
     add: rows(c.add, 30).map(s => ({ after: id(s.after), ...step(s) })).filter(s => s.after && s.id && s.do) }
 }
-module.exports = { changes, clean, same, words, LINK }
+// A whole recipe, for the supermarket versions cooks pass along (market.js). A new recipe is
+// worded differently in every kitchen, so a list of changes wouldn't fit the next one.
+function whole(r) {
+  if (!r || typeof r !== 'object') return null
+  const hex = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#ffd98a', yes = v => v === true || undefined
+  const notes = x => { const all = Object.entries(x && typeof x === 'object' ? x : {}).slice(0, 40).map(([n, say]) => [words(n, 80), words(say, 60)]).filter(([n, say]) => n && say && n !== '__proto__'); return all.length ? Object.fromEntries(all) : undefined }
+  const parts = rows(r.parts, 12).map(p => ({ name: words(p.name, 40), color: hex(p.color), steps: rows(p.steps, 80).map(s => ({ ...step(s), ...filled({ needs: id(s.needs), canTime: words(s.canTime, 40), same: yes(s.same), pans: yes(s.pans) }) })).filter(s => s.id && s.do) })).filter(p => p.name && p.steps.length)
+  const got = filled({ name: words(r.name, 80), kind: r.kind === 'bake' ? 'bake' : 'cook', emoji: pictures(r.emoji)[0] || '🍽️', color: hex(r.color), tagline: words(r.tagline, 120), serves: words(r.serves, 40), time: words(r.time, 60),
+    keeps: words(r.keeps, 100), loses: words(r.loses, 100), swaps: notes(r.swaps), where: notes(r.where), trip: notes(r.trip), need: needs(r.need, 60), parts })
+  return got.name && got.keeps && got.loses && got.swaps && got.need && got.parts && !LINK.test(JSON.stringify(got)) ? got : null
+}
+module.exports = { whole,  changes, clean, same, words, LINK }

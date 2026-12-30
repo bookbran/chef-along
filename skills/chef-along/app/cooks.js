@@ -2,10 +2,11 @@
 //
 // Every recipe here is a page on the GitHub of the cook who shared it. When they tick
 // "Let other cooks see it", they post its link on Chef Along's page on GitHub (share.js).
-// We look at a cook's first post and put the label "recipe", "photo" or "steps" on it. After that
+// We look at a cook's first post and put the label "recipe", "photo", "steps" or "version" on it. After that
 // we know them, and what they post shows up right away.
 // Photos work the same way, one post for each. So do steps a cook's AI rewrote for a new
-// number of servings (steps.js), which are words only, so the post holds all of it.
+// number of servings (steps.js), which are words only, so the post holds all of it, and
+// supermarket versions (market.js), which go in the post whole.
 // The ones with the most hearts go on the plate in everybody's kitchen.
 // A flag is a "confused" face on the post. Two of them take it out of every kitchen until we
 // look. The label "keep" brings it back.
@@ -20,7 +21,7 @@ const HUB = process.env.CHEF_HUB || 'https://api.github.com' // tests only: anot
 // Photos from other cooks are matched by it. A recipe somebody wrote at home has none.
 const OURS = ['biang-biang-chicken', 'blueberry-muffins', 'brown-butter-cookies', 'chicken-sausage-rice-bowl', 'dutch-baby', 'shakshuka', 'soft-pretzels']
 function dish(r) {
-  if (r.versionOf) return 'chef-along/' + r.id
+  if (r.versionOf) { const of = dish({ id: r.versionOf, source: r.source }); return of && of + '#supermarket' }
   if (!/^https?:\/\//.test(r.source || '')) return OURS.includes(r.id) ? 'chef-along/' + r.id : ''
   try { const u = new URL(r.source), v = u.searchParams.get('v'); return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '').toLowerCase() + (v ? '?v=' + v : '')).slice(0, 300) } catch { return '' }
 }
@@ -44,6 +45,12 @@ const stepsPost = (r, g) => {
   return { title: `Steps: ${r.name} (${g.many})`,
     body: `My AI rewrote the steps of this recipe for ${g.many}, in Chef Along.\n\n${g.say ? `> ${g.say}\n\n` : ''}${list('New amounts:', g.c.need.map(x => `- ${x.n}${x.a ? ': ' + x.a : ''}`))}${list('Changed steps:', g.c.steps.map(line))}${list('Extra steps:', g.c.add.map(line))}Click the heart if they worked for you, and leave a comment if you'd change them.\n\n<!-- chef-along-steps ${hidden({ recipe: r.id, of: g.of, k: g.k, say: g.say, c: g.c })} -->` }
 }
+// A supermarket version, to read and to cook from. "of" is the dish it's a version of, because
+// the same page comes out in different words in every kitchen.
+const versionPost = (r, v) => ({
+  title: v.name,
+  body: `My AI wrote this supermarket version of ${r.name} in Chef Along, and I cooked it.\n\nYou'll keep ${v.keeps}. You'll miss ${v.loses}.\n\n${v.need.map(x => `- ${x.n}${x.a ? ': ' + x.a : ''}${v.swaps[x.n] ? ` (${v.swaps[x.n]})` : ''}`).join('\n')}\n\n${v.parts.flatMap(p => p.steps).map(s => `1. ${s.do}`).join('\n')}\n\nClick the heart if it worked for you, and leave a comment if you'd change a swap.\n\n<!-- chef-along-version ${hidden({ of: dish(r), v })} -->`
+})
 // Strangers write these, so only what we expect gets through, and the link has to be on
 // the GitHub of the cook who posted it
 function read(issue) {
@@ -71,16 +78,23 @@ function readSteps(issue) {
   return { n: issue.number, by, recipe: x.recipe, of: x.of, k: x.k, say, c, hearts: issue.reactions?.heart || 0, said: issue.comments || 0 }
 }
 
+function readVersion(issue) {
+  const by = issue.user?.login || ''; if (issue.pull_request || !by) return null
+  let x; try { x = JSON.parse(/<!-- chef-along-version (\{.*\}) -->/.exec(issue.body)[1]) } catch { return null }
+  const v = Steps.whole(x.v), of = words(x.of, 300)
+  return v && of ? { n: issue.number, by, of, v, hearts: issue.reactions?.heart || 0, said: issue.comments || 0 } : null
+}
+
 const FLAGS = 2
 const has = (issue, ...names) => (issue.labels || []).some(l => names.includes(l.name || l))
 function sort(posts) {
-  const known = new Set(posts.filter(i => has(i, 'recipe', 'photo', 'steps')).map(i => i.user?.login))
+  const known = new Set(posts.filter(i => has(i, 'recipe', 'photo', 'steps', 'version')).map(i => i.user?.login))
   const good = posts.filter(i => known.has(i.user?.login) && (has(i, 'keep') || (i.reactions?.confused || 0) < FLAGS))
   const best = look => good.map(look).filter(Boolean).sort((a, b) => b.hearts - a.hearts || b.n - a.n)
-  return { recipes: best(i => /<!-- chef-along-(photo|steps) /.test(i.body || '') ? null : read(i)), photos: best(readPhoto), steps: best(readSteps) }
+  return { recipes: best(i => /<!-- chef-along-(photo|steps|version) /.test(i.body || '') ? null : read(i)), photos: best(readPhoto), steps: best(readSteps), versions: best(readVersion) }
 }
 
-let kept = { recipes: [], photos: [], steps: [] }, at = 0, asking = null
+let kept = { recipes: [], photos: [], steps: [], versions: [] }, at = 0, asking = null
 // the most loved first, then the newest. GitHub hands out a saved copy for a minute, so the
 // time goes on the address to get a fresh one. Without a connection, the last list stays up
 // and we ask again in a minute
@@ -101,4 +115,4 @@ function list(now) {
     at = Date.now() - next; return kept
   })().finally(() => { asking = null })
 }
-module.exports = { LIST, FLAGS, list, post, read, photoPost, readPhoto, stepsPost, readSteps, dish }
+module.exports = { LIST, FLAGS, list, post, read, photoPost, readPhoto, stepsPost, readSteps, versionPost, readVersion, dish }

@@ -130,6 +130,14 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 .both .other { visibility: hidden; }
 .about .both .line { font-size: clamp(1rem, 1.35cqw, 1.2rem); }
 .about .both .lure { margin-top: .25rem; font-weight: 750; color: var(--word); }
+.basket { justify-self: start; margin-top: .6rem; padding: .7rem 1.1rem .7rem .9rem; border-radius: 14px; background: var(--up2); font-size: 1.1rem; }
+.basket:hover { background: var(--up2); filter: brightness(1.12); }
+.basket .em, .done .gift .em { flex: none; font-size: 2rem; line-height: 1; }
+.about .line.second { margin-top: .5rem; font-size: clamp(1rem, 1.35cqw, 1.2rem); color: var(--ink); }
+.about .heads.at-it { margin-top: .7rem; }
+.cooked-yet .acts-of { display: inline-flex; gap: .2rem; margin-left: .4rem; vertical-align: middle; }
+.cooked-yet .quiet { display: inline-flex; font-size: 1rem; padding: .3rem .6rem; }
+.cooked-yet svg { width: 1.15rem; height: 1.15rem; }
 .cooked-yet { margin-top: .35rem; color: var(--dim); font-weight: 600; font-size: 1rem; line-height: 1.3; }
 .named { position: relative; flex: none; }
 .named span { position: absolute; left: 0; top: calc(100% + .2rem); font-size: .85rem; line-height: 1; white-space: nowrap; }
@@ -1140,11 +1148,23 @@ function creditLine(r) {
 const versionPick = r => { const v = versions(r); return v ? `<div class="units versions" role="group" aria-label="Which version">${v.map((x, i) => `<button data-do="version" data-v="${x.id}" aria-pressed="${x.id === r.id}">${i ? `<span class="em" aria-hidden="true">${face(':basket:')}</span>Supermarket` : 'Original'}</button>`).join('')}</div>` : '' }
 // what changes in the supermarket version, and whether a person has cooked it yet
 const traded = r => r.versionOf && r.keeps ? `You'll keep ${esc(r.keeps)}. You'll miss ${esc(r.loses)}.` : ''
-const cookedYet = r => !traded(r) ? '' : `<p class="cooked-yet">${!SHARED && madeOf(r.id).length ? 'You\'ve cooked this version. Change anything that bugged you.' : r.cookedBy ? `${esc(r.cookedBy)} cooked this version first.` : 'Nobody has cooked this version yet<span>, so taste as you go</span>.'}</p>`
+const cookedYet = r => !traded(r) ? '' : `<p class="cooked-yet">${!SHARED && madeOf(r.id).length ? `You've cooked this version. ${K.share.versions?.[r.id] ? '<button class="quiet" data-do="pass-on">You shared it</button>' : 'Change anything that bugged you.'}` : r.cookedBy ? `${esc(r.cookedBy)} cooked this version first.${r.post ? `<span class="acts-of">${heartOf(r.post, cooksVersions.find(x => x.n === r.post)?.hearts)}${flagOf(r.post, r.cookedBy)}</span>` : ''}` : SHARED ? 'This version is new<span>, so taste as you go</span>.' : 'Nobody has cooked this version yet<span>, so taste as you go</span>.'}</p>`
+// A second store, saved or worth it. A version another cook made and cooked comes before asking an AI.
+const main = r => versions(r)?.[0] || r
+const versionFor = r => cooksVersions.find(v => v.recipe === r.id)
+const basketButton = (act, v, big, small) => `<button class="gift basket" data-do="${act}"${v ? ` data-v="${v}"` : ''}><span class="em" aria-hidden="true">${face(':basket:')}</span><span><b>${big}</b><small>${small}</small></span></button>`
+function oneTrip(r) {
+  if (SHARED || r.versionOf || versions(r)) return ''
+  const job = K.plan.jobs['super:' + r.id], found = versionFor(r), say = r.shop?.say ? `<p class="line second">${esc(r.shop.say)}</p>` : ''
+  if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm writing the supermarket version.</b> ${esc(job.doing)}.</span></div>`
+  if (found) return (r.shop?.is === 'trip' ? '' : say) + basketButton('get-version', found.n, 'Get the supermarket version', `Made and cooked by ${theirs(found) ? 'you' : esc(found.by)}${found.hearts ? `, ${found.hearts}\u00a0${found.hearts === 1 ? 'heart' : 'hearts'}` : ''}`)
+  if (r.shop?.is === 'swap' && K.answers) return say + basketButton('super', '', 'Make a supermarket version', job ? 'That one got away from me. Try again?' : 'Uses your AI once')
+  return say
+}
 // The words under the name. With two versions, both take up the same space, so the photo and the name hold still.
 const wordsOf = r => {
   const v = versions(r), n = v && Object.keys(v[1].swaps || {}).length, last = SHARED ? null : madeOf(r.id).at(-1)
-  return `<p class="line">${traded(r) || esc(r.tagline)}</p>${n && r === v[0] ? `<p class="line lure">Skip the specialty store with ${n} swaps.</p>` : ''}${cookedYet(r)}
+  return `<p class="line">${traded(r) || esc(r.tagline)}</p>${oneTrip(r)}${n && r === v[0] ? `<p class="line lure">Skip the specialty store with ${n === 1 ? 'one swap' : n + ' swaps'}.</p>` : ''}${cookedYet(r)}
       <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}`
 }
 const underName = r => { const v = versions(r); return v ? versionPick(r) + `<div class="both">${v.map(x => `<div class="${x === r ? 'now' : 'other'}">${wordsOf(x)}</div>`).join('')}</div>` : wordsOf(r) }
@@ -1303,7 +1323,7 @@ function recipeView(r) {
       <button class="quiet" data-do="ask" aria-label="Ask about this recipe">${I.ask}<span>Ask</span></button>
       <button class="quiet" data-do="share" aria-label="Share">${I.send}<span>${K.share.recipes[r.id] ? 'Shared' : 'Share'}</span></button>
       <button class="quiet" data-do="tweak" aria-label="Change it">${I.edit}<span>Change it</span></button>
-      ${put(r) ? `<button class="quiet" data-do="keep" aria-label="Put it back">${I.away}<span>Put it back</span></button>` : `<button class="quiet" data-do="away" aria-label="Not for me">${I.away}<span>Not for me</span></button>`}
+      ${put(main(r)) ? `<button class="quiet" data-do="keep" aria-label="Put it back">${I.away}<span>Put it back</span></button>` : `<button class="quiet" data-do="away" aria-label="Not for me">${I.away}<span>Not for me</span></button>`}
       ${goOf(r)}
     </div></div>`
 }
@@ -1409,13 +1429,13 @@ function working() {
   if (p.busy) { const from = linkIn(p.msgs.at(-1)); out.push({ id: 'chat', e: from ? '🔗' : '💬', name: from || 'What sounds good', now: p.doing || 'Thinking it over', go: 'plan' }) }
   for (const [k, j] of Object.entries(p.jobs)) {
     if (j.error) continue
-    const [a, m, c] = k.split(':'), r = a === 'change' || a === 'tune' ? recipe(m) : null, card = a === p.id ? p.msgs[m]?.cards?.[c] : null
-    out.push({ id: k, e: (r || card)?.emoji || '🍽️', name: (r || card)?.name || 'Your recipe', now: j.doing, go: r ? 'recipe' : 'plan', v: r?.id, change: a === 'change', tune: a === 'tune' && r.sizes.find(x => x.k === +c)?.say })
+    const [a, m, c] = k.split(':'), r = a === 'change' || a === 'tune' || a === 'super' ? recipe(m) : null, card = a === p.id ? p.msgs[m]?.cards?.[c] : null
+    out.push({ id: k, e: (r || card)?.emoji || '🍽️', name: (r || card)?.name || 'Your recipe', now: j.doing, go: r ? 'recipe' : 'plan', v: r?.id, change: a === 'change', market: a === 'super', tune: a === 'tune' && r.sizes.find(x => x.k === +c)?.say })
   }
   for (const [id, j] of Object.entries(K.share.jobs)) { const r = recipe(id); if (j.doing && r) out.push({ id: 'share:' + id, e: r.emoji, name: r.name, now: j.doing, go: 'share', v: id }) }
   return out
 }
-const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : !!w.tune && here().view === 'recipe' && here().r.id === w.v
+const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : (!!w.tune || w.market) && here().view === 'recipe' && here().r.id === w.v
 function watch() {
   const now = working(), ids = new Set(K.recipes.map(r => r.id))
   for (const w of before?.now || []) {
@@ -1425,6 +1445,7 @@ function watch() {
     else if (w.go === 'share') { const up = K.share.recipes[w.v]; if (K.share.jobs[w.v]?.error) n.say = 'That didn\'t go through'; else if (up) { n.say = 'Your link is ready'; n.press = 'Get the link' } else { n.say = 'The page is down'; n.press = '' } }
     else if (p.jobs[w.id]?.error) n.say = 'That one got away from me'
     else if (w.tune) n.say = 'Your steps are ready for ' + w.tune
+    else if (w.market) { const v = versions(recipe(w.v)); n.say = v ? 'Your supermarket version is ready' : 'This one is worth the trip'; if (v) n.v = v[1].id }
     else { const r = K.recipes.find(r => !before.ids.has(r.id)); if (!r) continue; n.name = r.name; n.e = r.emoji; n.say = 'Your recipe is ready'; n.go = 'recipe'; n.v = r.id }
     news = news.filter(x => x.id !== n.id)
     if (!inView(w) || document.hidden) news.push(n)
@@ -1476,13 +1497,14 @@ function doneView(r) {
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
-    </div>${r.give && !sentSteps(r)?.same ? `
+    </div>${r.offer && !K.share.versions?.[r.id]?.same ? `
+    <button class="gift" data-do="pass-on"><span class="em" aria-hidden="true">${face(':basket:')}</span><span><b>Share your supermarket version</b><small>You worked out the swaps, so the next cook makes one trip and uses less AI.</small></span></button>` : r.give && !sentSteps(r)?.same ? `
     <button class="gift" data-do="give">${POT}<span><b>Leave your steps for the next cook</b><small>You already worked out ${esc(r.sizes[r.at].say)}, so they'll use less AI. That's a win.</small></span></button>` : ''}
     <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
 }
 // ── from other cooks ── (cooks.js)
-let others = [], cooksSteps = [], askedAt = 0
-const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok); cooksSteps = (x.steps || []).filter(ok) }
+let others = [], cooksSteps = [], cooksVersions = [], askedAt = 0
+const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok); cooksSteps = (x.steps || []).filter(ok); cooksVersions = (x.versions || []).filter(ok) }
 // the most loved steps for this recipe at this size, and what the cook shared from here
 const stepsFor = r => cooksSteps.find(s => s.recipe === r.id && s.k === r.k)
 const sentSteps = r => K.share.steps?.[r.id + '/' + r.k]
@@ -1495,6 +1517,7 @@ function newHearts() {
   const seen = heartsSeen(), s = K.share, out = []
   const add = (id, n, posts, what) => { const x = n && posts.find(p => p.n === n), r = recipe(id), all = x ? x.hearts - (s.hearts?.includes(n) ? 1 : 0) : 0; if (r && all > (seen[n] || 0)) out.push({ id, n, all, more: all - (seen[n] || 0), what: what + ' ' + r.name }) }
   for (const [key, x] of Object.entries(s.steps || {})) add(key.split('/')[0], x.post, cooksSteps, 'your steps for')
+  for (const [id, x] of Object.entries(s.versions || {})) add(id, x.post, cooksVersions, 'your')
   for (const [id, x] of Object.entries(s.photos || {})) add(id, x.post, cooksPhotos, 'your photo of')
   for (const [id, x] of Object.entries(s.recipes || {})) add(id, x.cooks, others, 'your recipe for')
   return out.sort((a, b) => b.more - a.more)
@@ -1599,6 +1622,22 @@ function giveSheet(r) {
     <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
     <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Leave my steps ${I.next}</button></div>`]
 }
+// ── passing along a supermarket version they cooked ──
+const PASS = 'Share your supermarket version'
+function passSheet(r) {
+  const up = K.share.versions?.[r.id], job = K.share.jobs['version/' + r.id], me = K.share.account
+  if (job?.doing) return [PASS, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep going.</p></div></div>`]
+  const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : '', name = esc(main(r).name)
+  if (up && (up.same || !r.offer)) { const shown = cooksVersions.find(v => v.n === up.post)
+    return [shown ? 'Your version is in the cookbook' : 'You added to our cookbook', `${oops}<div class="thanks">${POT}<p class="line">${shown ? `Everybody who opens ${name} can get it and use less AI.${shown.hearts ? ` ${shown.hearts === 1 ? 'One cook' : shown.hearts + ' cooks'} sent you a heart.` : ''}` : `We'll look at your version first. After that, everybody who opens ${name} can get it and use less AI.`} Thanks, chef.</p></div>
+    <div class="foot"><button class="quiet" data-do="take-version">Take it back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
+  if (!r.offer) return [PASS, '<p class="line">Cook it first. Then you can share it.</p>']
+  if (me.state !== 'signed-in') return signIn('', 'share your supermarket version')
+  return [PASS, `${oops}<p class="line">You worked out the swaps and cooked it. Share it, and the next cook makes one trip and uses less AI.</p>
+    <div class="goes" tabindex="0" role="group" aria-label="What you'll share"><p>${traded(r)}</p><ul>${r.need.map(x => `<li><b>${esc(x.n)}</b>${x.a || r.swaps?.[x.n] ? `<small>${esc([x.a, r.swaps?.[x.n]].filter(Boolean).join('. '))}</small>` : ''}</li>`).join('')}${stepsOf(r).map(s => `<li><b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>`).join('')}</ul></div>
+    <p class="facts">We'll post this on Chef Along's GitHub page from your account (${esc(me.login)}), where anyone can read it. Read it over first, in case your AI mentioned your family, like a name or an allergy.</p>
+    <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="send-version">Share my version ${I.next}</button></div>`]
+}
 // once, when GitHub isn't connected yet, the chair looks in to say sharing is possible
 const chairWaits = () => !SHARED && picked && !sheet && localStorage.chefChair !== 'met' && ['signed-out', 'missing'].includes(K.share.account.state) && recipe(picked)
 const peekView = () => chairWaits() ? `<aside class="peek-in">${CHAIR}<p>Psst, it's the chair. Want to send people your recipes? I know a guy.</p><button class="main" data-do="chair">Go on</button><button class="x" data-do="nochair" aria-label="Close">${I.x}</button></aside>` : ''
@@ -1636,13 +1675,13 @@ let hurrying = false, told = ''
 async function hurry() {
   if (hurrying) return
   hurrying = true
-  try { while (Object.values(K.share.jobs).some(j => j.doing) || (['share', 'give'].includes(sheet) && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround(); const bad = Object.entries(K.share.jobs).find(([k, j]) => (k.startsWith('photo/') || (k.startsWith('steps/') && sheet !== 'give')) && j.error); if (bad && bad[1].error !== told) toast(told = bad[1].error) }
+  try { while (Object.values(K.share.jobs).some(j => j.doing) || (['share', 'give', 'pass-on'].includes(sheet) && ['starting', 'waiting', 'unknown'].includes(K.share.account.state))) { await new Promise(ok => setTimeout(ok, 1000)); try { await load(); draw() } catch {} } } finally { hurrying = false; askedAt = 0; lookAround(); const bad = Object.entries(K.share.jobs).find(([k, j]) => (k.startsWith('photo/') || (k.startsWith('steps/') && sheet !== 'give') || (k.startsWith('version/') && sheet !== 'pass-on')) && j.error); if (bad && bad[1].error !== told) toast(told = bad[1].error) }
 }
 const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
   if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
-  if (sheet === 'share' || sheet === 'give') { const [h, body] = sheet === 'give' ? giveSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
+  if (['share', 'give', 'pass-on'].includes(sheet)) { const [h, body] = sheet === 'give' ? giveSheet(r) : sheet === 'pass-on' ? passSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : sheet === 'pass-on' ? PASS : 'Share this recipe'}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
   const top = (h, body) => `<div class="sheet ${opened ? '' : 'opening'}" role="dialog" aria-label="${esc(h)}"><header><h2>${esc(h)}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>`
   if (sheet === 'timer' && s) return top('How long?', `<div class="quick mins">${[1, 2, 3, 5, 8, 10, 15, 20, 30, 45].map(m => `<button data-do="time" data-v="${m}"><b>${m}</b>min</button>`).join('')}</div>`)
@@ -1678,7 +1717,7 @@ function here() {
 let way = 'go-in'
 // a wheel keeps its place when the page under it is drawn again
 const roll = () => { for (const el of document.querySelectorAll('.wheel')) for (const a of el.getAnimations({ subtree: true })) if (a.animationName === 'spin') a.startTime = 0 }
-function draw(force) { paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || (h.r && h.r.k !== 1)) lookAround() }
+function draw(force) { paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || sheet === 'pass-on' || (h.r && (h.r.k !== 1 || h.r.post || !versions(h.r)))) lookAround() }
 function paint(force) {
   drawRails()
   const h = here()
@@ -1871,7 +1910,7 @@ async function tell() {
   await load(); draw(true); $('#plan').scrollTop = 1e6; $('#tell')?.focus(); follow()
 }
 // while an answer or a recipe is being written, look again often
-let following = false
+let following = false, making1 = '' // the recipe whose supermarket version they asked for
 async function follow() {
   if (following) return
   following = true
@@ -1885,6 +1924,7 @@ async function follow() {
         if (made && recipe(made)) { cookNext = null; if (here().view === 'plan') { DO.cookit(made); continue } }
       }
       if (sheet === 'fit' && here().r?.tuned) { const said = here().r.heads; await DO.start(); if (said) toast(said); continue } // they said rewrite, then cook
+      if (making1 && !K.plan.jobs['super:' + making1]) { const v = versions(recipe(making1)), h = here(); making1 = ''; if (v && !sheet && h.view === 'recipe' && h.r.id === v[0].id) { watch(); DO.version(v[1].id); toast('Your supermarket version is ready.'); continue } }
       draw()
       if (busy && !K.plan.busy && here().view === 'plan') newest()
       if (busy && !K.plan.busy && reading && here().view === 'plan') speak(K.plan.msgs.at(-1)?.who === 'me' ? K.plan.msgs.at(-1).text : '')
@@ -2019,7 +2059,22 @@ const DO = {
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
   loved: (v, on) => { localStorage.chefHearts = JSON.stringify({ ...heartsSeen(), ...Object.fromEntries(newHearts().map(x => [x.n, x.all])) }); if (v) return DO.pick(v, on); refind() },
-  version: v => {
+  super: async () => {
+    const r = here().r || recipe(picked); making1 = r.id
+    try { await post('/api/super', { recipe: r.id }) } catch (e) { making1 = ''; return toast(/two recipes/.test(e.message) ? 'I\'m writing two already. This one is next.' : 'That didn\'t start. Try it once more.') }
+    await load(); draw(true); follow()
+  },
+  'get-version': async v => {
+    const r = here().r || recipe(picked)
+    try { await post('/api/version', { recipe: r.id, n: +v }); await load() } catch { return toast('I couldn\'t get that version. Try it once more.') }
+    DO.version(versions(recipe(r.id))[1].id)
+  },
+  'pass-on': () => { sheet = 'pass-on'; localStorage.chefChair = 'met'; draw(true); if (['signed-out', 'offline', 'missing'].includes(K.share.account.state)) sharingNow('check'); else hurry() },
+  'send-version': () => sharingNow('version', { recipe: (here().r || recipe(picked)).id, yes: true }),
+  'take-version': () => sharingNow('version', { recipe: (here().r || recipe(picked)).id, yes: false }),
+  version: async v => {
+    await sizing
+    { const was = here().r, to = recipe(v); if (was && to.k !== was.k && !going(to)) try { await post('/api/size', { recipe: v, size: was.k }); await load() } catch {} } // the servings they picked come along
     const [a] = versions(recipe(v)); localStorage.chefVersions = JSON.stringify({ ...lastVersion(), [a.id]: v })
     if (!inAstrolabe) history.replaceState({ recipe: v }, '')
     const had = here().r?.need.map(x => x.n) || [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -2033,8 +2088,8 @@ const DO = {
     if (hearing) hush()
     glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) }, on?.closest('.hero, .card'))
   },
-  away: async () => { const id = picked; await act('away', { recipe: id }); DO.shelf(); toast('Gone from your recipes. Look in Put away if you miss it.') },
-  keep: () => act('keep', { recipe: picked }),
+  away: async () => { const id = main(recipe(picked)).id; await act('away', { recipe: id }); DO.shelf(); toast('Gone from your recipes. Look in Put away if you miss it.') },
+  keep: () => act('keep', { recipe: main(recipe(picked)).id }),
   start: async v => {
     await sizing
     const id = picked, r = recipe(id); if (v === 'as-is') asIs.add(r.id + r.k); else if (unfit(r)) { sheet = 'fit'; draw(true); $('.sheet h2').tabIndex = -1; return $('.sheet h2').focus() }
@@ -2060,6 +2115,7 @@ const DO = {
     flagging = 0
     try { const all = await post('/api/flag', { n }); await load(); fromKitchens(all) } catch { again(); return toast('That flag didn\'t go through. Try it once more.') }
     if (here().r?.stepsBy?.n === n) await DO.untune()
+    if (picked && !recipe(picked)) picked = picked.replace(/-supermarket$/, '')
     if (o) $('#big').close(); draw(true); refind()
     toast(K.share.account.state === 'signed-in' ? 'Thanks. You won\'t see it again, and we\'ll take a look.' : 'You won\'t see it again. Connect GitHub to flag it for other cooks too.')
   },
