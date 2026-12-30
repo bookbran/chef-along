@@ -450,9 +450,10 @@ html[data-theme="light"] .trail i::after { filter: saturate(1.5) brightness(.82)
   .made-it > p { font-size: 1.05rem; }
   .sheet.share:has(.made-it) { overflow-y: auto; }
   .sheet.share:has(.made-it) { padding-bottom: 0; }
-  .sheet.share:has(.made-it) > .goes { max-height: none; overflow: visible; }
-  .sheet.share:has(.made-it) > .foot { position: sticky; bottom: 0; flex-wrap: nowrap; margin-inline: -1.4rem; padding: .8rem 1.4rem 1rem; background: var(--up); box-shadow: 0 -.6rem .8rem -.4rem rgba(0,0,0,.35); }
-  .sheet.share:has(.made-it) > .foot .main { font-size: 1.25rem; padding: .8em 1em; }
+  .sheet.share:has(.made-it) > .goes { order: 1; flex: none; overflow: visible; } /* the note about posting comes before the list */
+  .sheet.share:has(.made-it) > .foot { order: 2; position: sticky; bottom: 0; flex-wrap: nowrap; margin-inline: -1.4rem; padding: .8rem 1.4rem 1rem; background: var(--up); box-shadow: 0 -.6rem .8rem -.4rem rgba(0,0,0,.35); }
+  .sheet.share:has(.made-it) > .foot .main { font-size: min(1.15rem, 4.6cqw); padding: .8em .75em; }
+  .sheet.share:has(.made-it) > .foot .quiet { padding-inline: .5rem; white-space: nowrap; }
 }
 .tally { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 0; padding: 0; list-style: none; }
 .tally li { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.1rem; }
