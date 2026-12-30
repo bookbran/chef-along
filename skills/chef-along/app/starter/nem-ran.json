@@ -15,6 +15,7 @@
   "pictureBy": "Phương Huy",
   "pictureAt": "https://commons.wikimedia.org/wiki/File:M%C3%B3n_%C4%83n_T%E1%BA%BFt_2023_(%C4%91a_nem_r%C3%A1n_d%E1%BB%8Dn_l%C3%AAn)_(2).jpg",
   "pictureUse": "CC BY-SA 4.0",
+ "where": {"Rice paper":"With the Asian foods","Glass noodles (mung bean threads)":"With the Asian foods, by the rice noodles","Fish sauce":"Near the soy sauce"},
   "need": [
     { "e": "🐖", "n": "Ground pork", "a": "a little over 1 pound" },
     { "e": ":rice-paper:", "n": "Rice paper", "a": "25 sheets" },

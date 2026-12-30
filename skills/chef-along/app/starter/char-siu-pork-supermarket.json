@@ -1,0 +1,536 @@
+{
+ "tags": [
+  "dinner"
+ ],
+ "versionOf": "char-siu-pork",
+ "name": "Supermarket char siu pork",
+ "kind": "cook",
+ "emoji": "🍖",
+ "color": "#ff8a75",
+ "tagline": "Sticky, sweet Chinese BBQ pork, with ingredients you can buy in one trip",
+ "serves": "4 people",
+ "time": "About 50 minutes, plus overnight",
+ "added": "2026-12-29",
+ "source": "https://butterjoykitchen.com/char-siu-pork/",
+ "from": "Butter Joy Kitchen",
+ "keeps": "the five-spice and the sticky honey glaze",
+ "loses": "the deep red color and the winey flavor",
+ "swaps": {
+  "Sweet paprika": "Replaces red yeast rice",
+  "Dry sherry": "Replaces Shaoxing wine",
+  "Hoisin sauce": "Replaces red cooking wine"
+ },
+ "where": {
+  "Five-spice powder": "With the spices",
+  "Dry sherry": "With the wine",
+  "Hoisin sauce": "Near the soy sauce",
+  "Red food coloring (optional)": "With the baking supplies"
+ },
+ "need": [
+  {
+   "e": "🐖",
+   "n": "Pork shoulder or neck",
+   "a": "a little over 1 pound (500 g)"
+  },
+  {
+   "e": ":spice:",
+   "n": "Sweet paprika",
+   "a": "2 teaspoons"
+  },
+  {
+   "e": ":spice:",
+   "n": "Five-spice powder",
+   "a": "1 teaspoon"
+  },
+  {
+   "e": ":sugar:",
+   "n": "Sugar",
+   "a": "2 tablespoons"
+  },
+  {
+   "e": "🍯",
+   "n": "Honey",
+   "a": "3 tablespoons"
+  },
+  {
+   "e": ":soy-sauce:",
+   "n": "Soy sauce",
+   "a": "2 tablespoons"
+  },
+  {
+   "e": "⚫",
+   "n": "Pepper",
+   "a": "1 teaspoon"
+  },
+  {
+   "e": "🍷",
+   "n": "Dry sherry",
+   "a": "3 tablespoons"
+  },
+  {
+   "e": "🥫",
+   "n": "Hoisin sauce",
+   "a": "2 tablespoons"
+  },
+  {
+   "e": ":sesame-oil:",
+   "n": "Toasted sesame oil",
+   "a": "1 tablespoon"
+  },
+  {
+   "e": "🧄",
+   "n": "Garlic",
+   "a": "4 cloves"
+  },
+  {
+   "e": "🔴",
+   "n": "Red food coloring (optional)",
+   "a": "a few drops"
+  },
+  {
+   "e": "🍯",
+   "n": "Honey, for brushing",
+   "a": "2 or 3 tablespoons"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Pork",
+   "color": "#ffb3a7",
+   "steps": [
+    {
+     "id": "board",
+     "e": [
+      "🔪"
+     ],
+     "move": "drop",
+     "do": "Get out a cutting board and a sharp knife.",
+     "how": "Give the board some elbow room. The pork likes to stretch out."
+    },
+    {
+     "id": "strips",
+     "e": [
+      "🐖",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Cut the pork into long strips.",
+     "how": "Keep them about the same thickness so they finish together. Matching outfits, basically."
+    },
+    {
+     "id": "bag",
+     "e": [
+      "🛍️",
+      "🐖"
+     ],
+     "move": "drop",
+     "do": "Put the strips in a zip-top bag.",
+     "how": "A big one, so there's room to squish. Pop it in the fridge while you mix."
+    },
+    {
+     "id": "clean",
+     "e": [
+      "🧼",
+      "👐"
+     ],
+     "move": "stir",
+     "do": "Wash your hands, knife and board.",
+     "how": "Hot soapy water. Raw pork doesn't get to leave souvenirs."
+    }
+   ]
+  },
+  {
+   "name": "Marinade",
+   "color": "#ff9ecb",
+   "steps": [
+    {
+     "id": "bowl",
+     "e": [
+      "🥣"
+     ],
+     "move": "drop",
+     "do": "Get out a mixing bowl.",
+     "how": "Medium is plenty. This is the flavor headquarters."
+    },
+    {
+     "id": "garlic",
+     "e": [
+      "🧄",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Crush 4 garlic cloves.",
+     "how": "Flat of the knife, firm press. Peel, smash, feel powerful."
+    },
+    {
+     "id": "garlic-in",
+     "e": [
+      "🧄",
+      "🥣"
+     ],
+     "move": "drop",
+     "do": "Add the garlic to the bowl.",
+     "how": "Skins stay behind. They weren't invited."
+    },
+    {
+     "id": "spices",
+     "e": [
+      ":spice:",
+      "⚫"
+     ],
+     "move": "shake",
+     "do": "Add the five-spice, pepper and paprika.",
+     "how": "1 teaspoon each of five-spice and pepper, 2 teaspoons of paprika."
+    },
+    {
+     "id": "sugar",
+     "e": [
+      ":sugar:",
+      "🥃"
+     ],
+     "move": "pour",
+     "do": "Add 2 tablespoons of sugar.",
+     "how": "The hoisin is sweet too, so this is enough."
+    },
+    {
+     "id": "honey",
+     "e": [
+      "🍯",
+      "🥃"
+     ],
+     "move": "pour",
+     "do": "Add 3 tablespoons of honey.",
+     "how": "Let it drip out. Slow is its whole personality."
+    },
+    {
+     "id": "soy",
+     "e": [
+      ":soy-sauce:",
+      "🥃"
+     ],
+     "move": "pour",
+     "do": "Add 2 tablespoons of soy sauce.",
+     "how": "Use the honey spoon. The soy rinses it clean."
+    },
+    {
+     "id": "shaoxing",
+     "e": [
+      "🍷",
+      "🥃"
+     ],
+     "move": "pour",
+     "do": "Add 3 tablespoons of dry sherry.",
+     "how": "It's for the pork, not for you."
+    },
+    {
+     "id": "red-wine",
+     "e": [
+      "🥫",
+      "🥄"
+     ],
+     "move": "pour",
+     "do": "Add 2 tablespoons of hoisin sauce.",
+     "how": "It clings to the spoon. Scrape it off and move on."
+    },
+    {
+     "id": "sesame",
+     "e": [
+      ":sesame-oil:",
+      "🥄"
+     ],
+     "move": "pour",
+     "do": "Add 1 tablespoon of sesame oil.",
+     "how": "Toasty and nutty. Your kitchen just got fancier."
+    },
+    {
+     "id": "coloring",
+     "e": [
+      "🔴"
+     ],
+     "move": "drop",
+     "do": "Add a few drops of red coloring, if you like.",
+     "how": "Skip it, and the pork comes out more brown than red. It tastes the same."
+    },
+    {
+     "id": "mix",
+     "e": [
+      "🥣",
+      "🥄"
+     ],
+     "move": "stir",
+     "do": "Stir the marinade well.",
+     "how": "Keep going until the honey blends in and it looks like one glossy sauce."
+    }
+   ]
+  },
+  {
+   "name": "Soak",
+   "color": "#d6b3ff",
+   "steps": [
+    {
+     "id": "pour",
+     "e": [
+      "🥣",
+      "🛍️"
+     ],
+     "move": "pour",
+     "do": "Pour the marinade over the pork.",
+     "how": "Hold the bag open wide and scrape the bowl clean."
+    },
+    {
+     "id": "seal",
+     "e": [
+      "🛍️"
+     ],
+     "move": "squeeze",
+     "do": "Press out the air and seal the bag.",
+     "how": "Zip it all the way. A leaky bag is a sad fridge."
+    },
+    {
+     "id": "massage",
+     "e": [
+      "👐",
+      "🐖"
+     ],
+     "move": "squeeze",
+     "do": "Massage the bag.",
+     "how": "Squish until every piece is coated. A spa day for pork."
+    },
+    {
+     "id": "soak",
+     "e": [
+      "❄️",
+      "🛍️"
+     ],
+     "move": "drop",
+     "do": "Set the bag on a plate in the fridge.",
+     "how": "At least 8 hours, ideally overnight, up to 2 days. This long soak is what makes the dish.",
+     "timer": {
+      "min": 480,
+      "grow": "same",
+      "label": "Pork soak",
+      "then": "Soaked enough to roast, within 2 days.",
+      "wait": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "Roast",
+   "color": "#ffc15e",
+   "steps": [
+    {
+     "id": "oven",
+     "e": [
+      ":oven:"
+     ],
+     "move": "sizzle",
+     "needs": "soak",
+     "do": "Heat the oven to 356°F (180°C).",
+     "how": "Let it get fully hot while you set up the pan."
+    },
+    {
+     "id": "out",
+     "e": [
+      "🛍️",
+      "🐖"
+     ],
+     "move": "drop",
+     "needs": "soak",
+     "do": "Take the pork out of the fridge.",
+     "how": "It should smell good already."
+    },
+    {
+     "id": "foil",
+     "e": [
+      ":foil:",
+      ":tray:"
+     ],
+     "move": "drop",
+     "do": "Line a baking pan with foil.",
+     "how": "Shiny armor against burnt sugar. Future you says thanks."
+    },
+    {
+     "id": "lay",
+     "e": [
+      "🐖",
+      ":tray:"
+     ],
+     "move": "drop",
+     "do": "Lay the strips on the foil.",
+     "how": "Leave gaps so the heat gets around. Throw out the bag and leftover raw marinade."
+    },
+    {
+     "id": "wash-hands",
+     "e": [
+      "🧼",
+      "👐"
+     ],
+     "move": "stir",
+     "do": "Wash your hands.",
+     "how": "Soap and warm water, after all that raw pork business."
+    },
+    {
+     "id": "roast",
+     "e": [
+      "🐖",
+      ":oven:"
+     ],
+     "move": "sizzle",
+     "do": "Roast the pork.",
+     "how": "Peek now and then. Browning too fast? Turn the heat down a bit.",
+     "timer": {
+      "min": 20,
+      "grow": "same",
+      "label": "First roast",
+      "then": "Time to brush on the glaze.",
+      "wait": true,
+      "meanwhile": [
+       "glaze-bowl",
+       "rack"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Glaze",
+   "color": "#ffe066",
+   "steps": [
+    {
+     "id": "glaze-bowl",
+     "e": [
+      "🍯",
+      "🥣"
+     ],
+     "move": "pour",
+     "do": "Spoon honey into a small bowl.",
+     "how": "2 or 3 tablespoons. Have a clean brush standing by."
+    },
+    {
+     "id": "brush-top",
+     "e": [
+      ":brush:",
+      "🍯"
+     ],
+     "move": "stir",
+     "needs": "roast",
+     "do": "Brush the tops generously.",
+     "how": "Don't be shy. Shiny is the goal."
+    },
+    {
+     "id": "glaze-one",
+     "e": [
+      ":oven:",
+      "🍯"
+     ],
+     "move": "sizzle",
+     "do": "Put the pan back in the oven.",
+     "how": "Watch the glaze bubble and get sticky.",
+     "timer": {
+      "min": 5,
+      "grow": "same",
+      "label": "Glaze, side one",
+      "then": "Flip the strips and brush.",
+      "wait": true
+     }
+    },
+    {
+     "id": "flip",
+     "e": [
+      "🐖",
+      "🔄"
+     ],
+     "move": "flip",
+     "do": "Flip the strips.",
+     "how": "Tongs help. The pan is hot and the sugar is hotter."
+    },
+    {
+     "id": "brush-two",
+     "e": [
+      ":brush:",
+      "🍯"
+     ],
+     "move": "stir",
+     "do": "Brush the other side.",
+     "how": "Same generous coat. No side left behind."
+    },
+    {
+     "id": "glaze-two",
+     "e": [
+      ":oven:",
+      "🍖"
+     ],
+     "move": "sizzle",
+     "do": "Roast the second side.",
+     "how": "Glossy with a few dark edges is the dream.",
+     "timer": {
+      "min": 5,
+      "grow": "same",
+      "label": "Glaze, side two",
+      "then": "Check the inside temperature.",
+      "wait": true,
+      "meanwhile": [
+       "rack"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Slice",
+   "color": "#8ee6b0",
+   "steps": [
+    {
+     "id": "rack",
+     "e": [
+      ":rack:"
+     ],
+     "move": "drop",
+     "do": "Set out a rack for resting.",
+     "how": "Put a plate or tray under it to catch sticky drips."
+    },
+    {
+     "id": "temp",
+     "e": [
+      "🌡️",
+      "🍖"
+     ],
+     "move": "drop",
+     "needs": "glaze-two",
+     "do": "Check the thickest strip for 155°F (68°C).",
+     "how": "Aim for 155 to 160°F inside. Not there? Roast a few more minutes and check again."
+    },
+    {
+     "id": "rest",
+     "e": [
+      "🍖",
+      "⏲️",
+      ":rack:"
+     ],
+     "move": "steam",
+     "do": "Rest the pork on the rack.",
+     "how": "Hands off. The juices are settling back in.",
+     "timer": {
+      "min": 10,
+      "grow": "same",
+      "label": "Pork rest",
+      "then": "Rested. Slice it up.",
+      "wait": true
+     }
+    },
+    {
+     "id": "slice",
+     "e": [
+      "🔪",
+      "🍖",
+      "😋"
+     ],
+     "move": "chop",
+     "do": "Slice the pork and serve.",
+     "how": "Use a clean board and knife. Thick or thin, your call. The end piece is the cook's prize."
+    }
+   ]
+  }
+ ]
+}

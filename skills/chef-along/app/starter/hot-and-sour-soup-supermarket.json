@@ -1,0 +1,379 @@
+{
+ "tags": [
+  "soups",
+  "dinner"
+ ],
+ "versionOf": "hot-and-sour-soup",
+ "name": "Supermarket hot and sour soup",
+ "kind": "cook",
+ "emoji": "🍲",
+ "color": "#ff8a65",
+ "tagline": "Peppery, tangy and full of egg ribbons, with ingredients you can buy in one trip",
+ "serves": "4 people",
+ "time": "About 50 minutes, mostly soaking",
+ "added": "2026-12-29",
+ "source": "https://norecipes.com/hot-and-sour-soup/",
+ "from": "No Recipes",
+ "keeps": "the pepper, the tang and the egg ribbons",
+ "loses": "the crunchy wood ear mushrooms and the malty black vinegar",
+ "swaps": {
+  "Fresh cremini mushrooms": "Replaces wood ear mushrooms",
+  "Rice vinegar, unseasoned": "Replaces most black vinegar",
+  "Balsamic vinegar": "Replaces the rest of it"
+ },
+ "where": {
+  "Dried shiitake mushrooms": "Small bags, by the fresh mushrooms",
+  "Soft tofu": "In the fridge, by the vegetables",
+  "Canned bamboo shoots": "With the Asian foods",
+  "Rice vinegar, unseasoned": "Near the soy sauce",
+  "Dry sherry": "With the wine",
+  "White pepper": "With the spices"
+ },
+ "need": [
+  {
+   "e": "🍄",
+   "n": "Dried shiitake mushrooms",
+   "a": "8"
+  },
+  {
+   "e": "🍄",
+   "n": "Fresh cremini mushrooms",
+   "a": "4 oz, about 6"
+  },
+  {
+   "e": "🐖",
+   "n": "Pork loin",
+   "a": "4 oz, the size of a deck of cards"
+  },
+  {
+   "e": ":tofu:",
+   "n": "Soft tofu",
+   "a": "half a block, about 6 oz"
+  },
+  {
+   "e": "🎋",
+   "n": "Canned bamboo shoots",
+   "a": "a handful"
+  },
+  {
+   "e": "🥚",
+   "n": "Eggs",
+   "a": "2"
+  },
+  {
+   "e": "🍗",
+   "n": "Chicken stock, low salt",
+   "a": "1 carton, 32 oz"
+  },
+  {
+   "e": ":vinegar:",
+   "n": "Rice vinegar, unseasoned",
+   "a": "4 tablespoons"
+  },
+  {
+   "e": ":vinegar:",
+   "n": "Balsamic vinegar",
+   "a": "1 tablespoon"
+  },
+  {
+   "e": ":soy-sauce:",
+   "n": "Soy sauce",
+   "a": "2 tablespoons and a splash"
+  },
+  {
+   "e": "🍷",
+   "n": "Dry sherry",
+   "a": "a splash"
+  },
+  {
+   "e": ":cornstarch:",
+   "n": "Cornstarch",
+   "a": "2 tablespoons and a pinch"
+  },
+  {
+   "e": "⚪",
+   "n": "White pepper",
+   "a": "½ teaspoon, plus more to taste"
+  },
+  {
+   "e": ":sesame-oil:",
+   "n": "Toasted sesame oil",
+   "a": "2 teaspoons"
+  },
+  {
+   "e": ":green-onion:",
+   "n": "Green onions",
+   "a": "2"
+  },
+  {
+   "e": "🧂",
+   "n": "Salt",
+   "a": "to taste"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Soak",
+   "color": "#d9c2a0",
+   "steps": [
+    {
+     "id": "soak",
+     "e": [
+      "🍄",
+      "💧"
+     ],
+     "move": "pour",
+     "do": "Rinse the dried mushrooms and cover with water.",
+     "how": "Mostly covered is enough, about 2 cups. We're keeping that water.",
+     "timer": {
+      "min": 30,
+      "grow": "same",
+      "label": "Mushrooms",
+      "then": "Soft all the way through? Slice them.",
+      "wait": true,
+      "meanwhile": [
+       "pork",
+       "porkmix",
+       "fresh",
+       "tofu",
+       "bamboo",
+       "green",
+       "egg",
+       "slurry"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Get ready",
+   "color": "#a9e0a0",
+   "steps": [
+    {
+     "id": "pork",
+     "e": [
+      "🐖",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Cut the pork into matchsticks.",
+     "how": "Thin slices first, then stack them and slice again."
+    },
+    {
+     "id": "porkmix",
+     "e": [
+      "🐖",
+      ":soy-sauce:"
+     ],
+     "move": "stir",
+     "do": "Toss it with soy, sherry and cornstarch.",
+     "how": "A splash, a splash and a pinch. Then wash your hands and the board."
+    },
+    {
+     "id": "fresh",
+     "e": [
+      "🍄",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Slice the fresh mushrooms thin.",
+     "how": "Wipe off any dirt first, and use a clean knife."
+    },
+    {
+     "id": "tofu",
+     "e": [
+      ":tofu:",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Cut the tofu into small cubes.",
+     "how": "Gently. It's wobbly."
+    },
+    {
+     "id": "bamboo",
+     "e": [
+      "🎋",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Slice the bamboo shoots into thin strips.",
+     "how": "Rinse them first."
+    },
+    {
+     "id": "green",
+     "e": [
+      ":green-onion:",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Chop 2 green onions fine.",
+     "how": "These go on at the end."
+    },
+    {
+     "id": "egg",
+     "e": [
+      "🥚",
+      ":whisk:"
+     ],
+     "move": "stir",
+     "do": "Beat 2 eggs in a cup with a spout.",
+     "how": "Until it's all one yellow."
+    },
+    {
+     "id": "slurry",
+     "e": [
+      ":cornstarch:",
+      "💧"
+     ],
+     "move": "stir",
+     "do": "Mix 2 tablespoons of cornstarch with water.",
+     "how": "¼ cup of cold water. It sinks, so you'll stir it again later."
+    }
+   ]
+  },
+  {
+   "name": "Broth",
+   "color": "#ffc98a",
+   "steps": [
+    {
+     "id": "s9",
+     "e": [
+      "🍄",
+      "🔪"
+     ],
+     "move": "chop",
+     "do": "Slice the soaked mushrooms thin.",
+     "how": "Cut off the hard stems. Save the water.",
+     "needs": "soak"
+    },
+    {
+     "id": "s10",
+     "e": [
+      "🍄",
+      "🍲"
+     ],
+     "move": "pour",
+     "do": "Mushroom water and stock into a pot.",
+     "how": "1 cup of that water. Leave the gritty bit at the bottom behind."
+    },
+    {
+     "id": "s11",
+     "e": [
+      "🍄",
+      "🎋"
+     ],
+     "move": "drop",
+     "do": "All the mushrooms and bamboo shoots in.",
+     "how": "Medium-high heat."
+    },
+    {
+     "id": "s12",
+     "e": [
+      ":soy-sauce:",
+      "⚪"
+     ],
+     "move": "shake",
+     "do": "2 tablespoons of soy and white pepper.",
+     "how": "The pepper is the hot part. ½ teaspoon now, more later."
+    },
+    {
+     "id": "s13",
+     "e": [
+      "🍲",
+      "🔥"
+     ],
+     "move": "steam",
+     "do": "Bring it to a boil.",
+     "how": "Then taste it for salt."
+    }
+   ]
+  },
+  {
+   "name": "Thicken",
+   "color": "#ffb7a1",
+   "steps": [
+    {
+     "id": "s14",
+     "e": [
+      ":cornstarch:",
+      "🍲"
+     ],
+     "move": "pour",
+     "do": "Stir the cornstarch again and pour it in.",
+     "how": "Stir the soup the whole time, and it turns silky."
+    },
+    {
+     "id": "porkin",
+     "e": [
+      "🐖",
+      ":tofu:"
+     ],
+     "move": "drop",
+     "do": "Pork and tofu in.",
+     "how": "Stir gently so the tofu stays in cubes.",
+     "timer": {
+      "min": 3,
+      "grow": "some",
+      "label": "Pork",
+      "then": "Boiling again, and no pink pork? Egg time.",
+      "wait": true
+     }
+    },
+    {
+     "id": "s16",
+     "e": [
+      "🥚",
+      "🍲"
+     ],
+     "move": "pour",
+     "do": "Pour in the egg in a thin string.",
+     "how": "From up high, moving around the pot. Don't stir for a few seconds. Ribbons."
+    }
+   ]
+  },
+  {
+   "name": "Sour",
+   "color": "#ff8a65",
+   "steps": [
+    {
+     "id": "s17",
+     "e": [
+      "🔥"
+     ],
+     "move": "sizzle",
+     "do": "Turn off the heat.",
+     "how": "Vinegar goes in last so it stays bright."
+    },
+    {
+     "id": "s18",
+     "e": [
+      ":vinegar:",
+      ":sesame-oil:"
+     ],
+     "move": "pour",
+     "do": "Add both vinegars and the sesame oil.",
+     "how": "4 tablespoons of rice vinegar, 1 tablespoon of balsamic, 2 teaspoons of sesame oil."
+    },
+    {
+     "id": "s19",
+     "e": [
+      "🥄"
+     ],
+     "move": "bounce",
+     "do": "Taste it.",
+     "how": "Hotter? White pepper. More sour? Rice vinegar."
+    },
+    {
+     "id": "s20",
+     "e": [
+      "🍲",
+      ":green-onion:"
+     ],
+     "move": "bounce",
+     "do": "Into bowls, green onions on top.",
+     "how": "It clears your head right out."
+    }
+   ]
+  }
+ ]
+}

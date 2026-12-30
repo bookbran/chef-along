@@ -19,6 +19,7 @@
     "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-18-of-25.jpg",
     "https://at-my-table.com/wp-content/uploads/2024/05/caipirinha-de-limao-15-of-25.jpg"
   ],
+ "where": {"Cachaça (or white rum)":"Liquor stores, by the rum"},
   "need": [
     { "e": "🍋‍🟩", "n": "Limes", "a": "6" },
     { "e": ":sugar:", "n": "Coarse cane sugar", "a": "2 tablespoons" },

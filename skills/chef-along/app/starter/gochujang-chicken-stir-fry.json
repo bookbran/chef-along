@@ -13,6 +13,7 @@
   "viral": "2026",
   "source": "https://www.bonappetit.com/recipe/gochujang-chicken-stir-fry",
   "from": "Bon Appétit",
+ "where": {"Gochujang, Korean chili paste":"With the Asian foods, in a red tub","Mirin":"Near the soy sauce"},
   "need": [
     {
       "e": "🍗",

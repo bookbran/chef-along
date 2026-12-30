@@ -14,6 +14,7 @@
   "viral": "2026",
   "source": "https://www.spendwithpennies.com/blanket-dumplings/",
   "from": "Spend With Pennies",
+ "where": {"Round dumpling wrappers":"In the fridge, by the tofu","Chili crisp":"Near the soy sauce"},
   "need": [
     {
       "e": "🐖",
