@@ -20,6 +20,7 @@ const HUB = process.env.CHEF_HUB || 'https://api.github.com' // tests only: anot
 // Photos from other cooks are matched by it. A recipe somebody wrote at home has none.
 const OURS = ['biang-biang-chicken', 'blueberry-muffins', 'brown-butter-cookies', 'chicken-sausage-rice-bowl', 'dutch-baby', 'shakshuka', 'soft-pretzels']
 function dish(r) {
+  if (r.versionOf) return 'chef-along/' + r.id
   if (!/^https?:\/\//.test(r.source || '')) return OURS.includes(r.id) ? 'chef-along/' + r.id : ''
   try { const u = new URL(r.source), v = u.searchParams.get('v'); return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '').toLowerCase() + (v ? '?v=' + v : '')).slice(0, 300) } catch { return '' }
 }

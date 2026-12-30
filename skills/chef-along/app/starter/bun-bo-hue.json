@@ -129,5 +129,18 @@
         { "id": "eat", "e": [ "🌿", "🌶️", "😋" ], "move": "bounce", "do": "Add herbs, lime and chile paste.", "how": "Go easy on the paste. You can add more, but you can't add less." }
       ]
     }
-  ]
+  ],
+  "where": {
+    "Huế style pork sausage (chả Huế)": "Asian grocery stores, in the fridge or freezer",
+    "Dried round rice noodles, medium or large": "Asian grocery stores. Look for “bún bò Huế” on the bag",
+    "Lemongrass": "With the fresh herbs",
+    "Shrimp paste": "Asian grocery stores, in a jar",
+    "Fish sauce": "Near the soy sauce",
+    "MSG": "With the spices, often sold as Accent",
+    "Annatto seeds": "Asian or Latin grocery stores. Also called achiote",
+    "Dried Thai chiles": "Asian grocery stores, with the dried spices",
+    "Gochugaru (Korean chile powder)": "Asian grocery stores, in a red bag",
+    "Cooked pork blood (optional)": "Asian grocery stores, in the fridge",
+    "Banana flower (optional), or red cabbage": "Asian grocery stores, with the vegetables"
+  }
 }

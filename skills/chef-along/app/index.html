@@ -122,6 +122,13 @@ h1, h2, h3 { font-family: var(--fun); font-weight: 400; line-height: 1.04; text-
 @media (max-width: 34rem) { .loved { flex-wrap: wrap; gap: .5rem .7rem; padding: .8rem; } .loved p { flex: 1 1 calc(100% - 7rem); font-size: 1.1rem; } .loved .quiet { order: 1; margin-left: 2.7rem; } }
 .thanks { display: flex; align-items: center; gap: 1.2rem; }
 .thanks .pot { flex: none; width: 4.4rem; height: 4.4rem; }
+.pantry .versions { margin-left: auto; }
+.traded, .trip { color: var(--dim); font-size: 1rem; line-height: 1.35; text-wrap: pretty; }
+.traded { padding: .2rem 0 .5rem; }
+.trip { padding: .8rem 0 1rem; }
+.trip b { color: var(--word); }
+.trip.keeps { display: none; }
+.tile .where { opacity: .85; font-style: italic; }
 .finds { padding-top: .5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
 
 .hero { --dish: min(26rem, 49cqh, 38cqw); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 0 2.2rem 0 2.8rem; margin-block: calc(var(--dish) * .04); border-radius: 34px; min-height: calc(var(--dish) * .92); background: var(--part); color: #2c1020; }
@@ -585,6 +592,9 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   .sizes b { min-width: 4.4rem; font-size: 1rem; }
   .sizes button { width: 2.4rem; }
   .heads { font-size: .85rem; }
+  .trip.keeps { display: block; padding-bottom: 0; }
+  .pantry .versions { flex: 1 0 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .versions button { justify-content: center; text-align: center; }
   .units button { padding: .3rem .55rem; font-size: 1rem; }
   .pantry .need { padding: 0 1rem .8rem; }
   .pantry .tiles { grid-template-columns: minmax(0, 1fr); }
@@ -940,6 +950,10 @@ let reading = localStorage.cookRead === '1'
 
 const recipe = id => K.recipes.find(r => r.id === id)
 const stepsOf = r => r.parts.flatMap((p, pi) => p.steps.map(s => ({ ...s, part: p, pi })))
+// Some recipes have a supermarket version: a whole recipe of its own, tucked behind the first
+// one, for when the shopping list is the hard part. A switch over the ingredients goes between them.
+const versions = r => { const a = r.versionOf ? recipe(r.versionOf) : r, b = a && !SHARED && K.recipes.find(x => x.versionOf === a.id); return a && b ? [a, b] : null }
+const lastVersion = () => { try { return JSON.parse(localStorage.chefVersions) || {} } catch { return {} } }
 const madeOf = id => K.made.filter(m => m.recipe === id)
 const isDrink = r => (r.tags || []).includes('drinks')
 const verb = r => r.kind === 'bake' ? 'bake' : isDrink(r) ? 'mix' : 'cook'
@@ -1095,16 +1109,21 @@ const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel=
 const photoCredit = r => !r.pictureBy ? credit(r) : (r.pictureAt ? `<a href="${esc(r.pictureAt)}" target="_blank" rel="noopener noreferrer">${esc(r.pictureBy)}</a>` : esc(r.pictureBy)) + (r.pictureUse ? ` (${esc(r.pictureUse)})` : '')
 function creditLine(r) {
   const by = !SHARED && photoBy(r) === 'cooks' ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${esc(photoFrom(r))}</span>` : !SHARED && photoBy(r) === 'cook' && r.pictureBy ? `<span class="with">${cookOf(r) ? ' · ' : ''}Photo by ${photoCredit(r)}</span>` : ''
+  if (r.versionOf && cookOf(r)) return `<p class="credit">Adapted from ${credit(r)}${photoBy(r) === 'cook' ? '<span class="with"> · The photo shows the original</span>' : by}</p>`
   const from = cookOf(r) ? (photoBy(r) === 'cook' && !r.pictureBy ? '<span class="alone">From</span><span class="with">Recipe and photo from</span> ' : 'From ') + credit(r) : ''
   return from || by ? `<p class="credit">${from}${by}</p>` : ''
 }
+const versionPick = r => { const v = versions(r); return v ? `<div class="units versions" role="group" aria-label="Which version">${v.map((x, i) => `<button data-do="version" data-v="${x.id}" aria-pressed="${x.id === r.id}">${i ? 'Supermarket' : 'Original'}</button>`).join('')}</div>` : '' }
+// what changes in the supermarket version, and whether a person has cooked it yet
+const traded = r => r.versionOf && r.keeps ? `You'll keep ${esc(r.keeps)}. You'll miss ${esc(r.loses)}.` : ''
+const versionNote = r => !traded(r) ? '' : `<div class="traded"><p>${!SHARED && madeOf(r.id).length ? 'You\'ve cooked this version. Change anything that bugged you.' : r.cookedBy ? `${esc(r.cookedBy)} cooked this version first.` : 'Nobody has cooked this version yet, so taste as you go.'}</p></div>`
 function lookOf(r) {
   const last = SHARED ? null : madeOf(r.id).at(-1)
   return `<div class="stage look"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
-      <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${esc(r.tagline)}</p>
+      <h1 tabindex="-1">${esc(r.name)}</h1><p class="line">${traded(r) || esc(r.tagline)}</p>
       <p class="facts">${esc(r.serves)} · ${esc(r.time)} · ${stepsOf(r).length}\u00a0small\u00a0steps${last ? `<br>Last made ${esc(day(last.on))}: ${esc(last.verdict)}` : ''}</p>${creditLine(r)}</div></section>
-      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${dials(r)}${sizeNote(r)}</header>
-        <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
+      <section class="pantry" id="pantry"><header><h2>What you need</h2><span role="status">${outCount(r)}</span>${versionPick(r)}${dials(r)}${sizeNote(r)}</header>
+        <div class="need" role="region" aria-label="What you need">${versionNote(r)}${tiles(r)}${traded(r) ? `<p class="trip keeps">${traded(r)}</p>` : ''}${r.trip ? `<p class="trip"><b>Worth a special trip:</b> ${esc(r.trip)}</p>` : ''}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
   const on = going(r), n = on ? stepsOf(r).findIndex(s => s.id === K.live.places[r.id]) : -1
@@ -1158,11 +1177,13 @@ const catsRow = () => `<div class="cats" role="group" aria-label="Kinds of food"
 // one they said once was enough.
 let idea = { day: '', id: '', seen: [] }
 const mealNow = () => { const h = new Date().getHours(); return h >= 4 && h < 11 ? 'breakfast' : 'dinner' }
+// the lists show a dish once, and its other version only while they're cooking it
+const listed = r => !put(r) && !(r.versionOf && recipe(r.versionOf) && !going(r))
 const cooking = () => K.recipes.filter(r => !put(r) && going(r)).sort((a, b) => (K.live.when?.[b.id] || 0) - (K.live.when?.[a.id] || 0))
 function ideas() {
   const day = new Date().toDateString(), meal = mealNow(), luck = r => { let h = 7; for (const c of day + r.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
   const rank = r => (isCat(r, meal) ? 0 : 2) + (photoBy(r) ? 0 : 1)
-  return K.recipes.filter(r => !put(r) && !going(r) && madeOf(r.id).at(-1)?.verdict !== 'Once was enough').sort((a, b) => rank(a) - rank(b) || luck(a) - luck(b))
+  return K.recipes.filter(r => listed(r) && !going(r) && madeOf(r.id).at(-1)?.verdict !== 'Once was enough').sort((a, b) => rank(a) - rank(b) || luck(a) - luck(b))
 }
 function heroOf() {
   const day = new Date().toDateString() + mealNow(), all = ideas(), on = cooking()[0]
@@ -1193,9 +1214,9 @@ const SKIP = new Set('a an and the i im id ive have some with for of to in on my
 function search(q) {
   const words = plain(q).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !SKIP.has(w)).map(w => w.length < 4 ? [w] : w.endsWith('ies') ? [w.slice(0, -3) + 'y', w.slice(0, -1)] : /[^s]s$/.test(w) ? [w, w.slice(0, -1), ...(/(oe|she|che)s$/.test(w) ? [w.slice(0, -2)] : [])] : [w])
   if (!words.length) return { full: [], near: [] }
-  const hits = K.recipes.filter(r => !put(r) && (!cat || isCat(r, cat))).map(r => {
+  const hits = K.recipes.filter(r => listed(r) && (!cat || isCat(r, cat))).map(r => {
     const kinds = Object.entries(CATS).filter(([id]) => isCat(r, id)).map(([, c]) => c.name + ' ' + (c.also || '')).join(' ')
-    const fields = [[r.name, 8], [kinds + (r.kind === 'bake' ? ' baking' : ' cooking') + (r.loved ? ' reddit loved' : '') + (r.viral ? ' viral trending popular ' + r.viral : ''), 5], [r.need.map(n => n.n).join(' '), 3], [r.tagline + ' ' + (r.from || ''), 2]].map(([t, n]) => [plain(t).split(/[^a-z0-9]+/), n])
+    const fields = [[r.name, 8], [kinds + (r.kind === 'bake' ? ' baking' : ' cooking') + (r.loved ? ' reddit loved' : '') + (r.viral ? ' viral trending popular ' + r.viral : ''), 5], [(versions(r) || [r]).flatMap(x => x.need.map(n => n.n)).join(' ') + (versions(r) ? ' supermarket' : ''), 3], [r.tagline + ' ' + (r.from || ''), 2]].map(([t, n]) => [plain(t).split(/[^a-z0-9]+/), n])
     const got = words.map(w => Math.max(0, ...fields.map(([ws, n]) => ws.some(x => w.some(v => x.startsWith(v))) ? n : 0)))
     return { r, n: got.filter(Boolean).length, score: got.reduce((a, b) => a + b, 0) }
   }).filter(h => h.n).sort((a, b) => b.n - a.n || b.score - a.score)
@@ -1221,7 +1242,7 @@ function findsView() {
     if (full.length) return `${cat ? catsRow() : ''}<div role="status"><h2 class="found">${full.length === 1 ? 'One recipe' : full.length + ' recipes'} for ${said}${kind ? ' in ' + kind : ''}</h2></div>${grid(full)}${more}`
     return `<div role="status"><h2 class="found">${near.length ? 'These come close.' : `You don't have a recipe for ${said} yet.`}</h2><p>Click Let's go, and we'll find you one.</p></div>${near.length ? grid(near) : ''}${more}`
   }
-  const on = K.recipes.filter(r => !put(r)), gone = K.recipes.filter(put)
+  const on = K.recipes.filter(listed), gone = K.recipes.filter(put)
   if (from === 'cooks' ? !others.length : from === 'away' ? !gone.length : from && !on.some(FROM[from].has)) from = ''
   // everything of one kind, or everything in one row, on a page of its own
   const page = (name, n) => `<header class="page"><button class="quiet" data-do="front" aria-label="All recipes">${I.back}<span>All recipes</span></button><h1>${name}</h1><span>${n} ${n === 1 ? 'recipe' : 'recipes'}</span></header>`
@@ -1291,7 +1312,7 @@ function offer(c, key) {
 }
 const day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 const isOut = (r, n) => !!K.live.got?.[r.id]?.includes(n)
-const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(Art.cheese(x.e, [x.n]))}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
+const tiles = r => `<div class="tiles">${r.need.map(x => { const out = isOut(r, x.key); return `<button class="tile${lately === x.key ? out ? ' out-now' : ' back-now' : ''}" data-do="got" data-v="${esc(x.key)}" aria-pressed="${out}"><span class="em" aria-hidden="true">${face(Art.cheese(x.e, [x.n]))}</span><span><b>${esc(x.n)}</b>${x.a ? `<small>${esc(x.a)}</small>` : ''}${r.swaps?.[x.n] ? `<small>${esc(r.swaps[x.n])}</small>` : ''}${r.where?.[x.n] ? `<small class="where">${esc(r.where[x.n])}</small>` : ''}</span><span class="tick" aria-hidden="true">${I.tick}</span></button>` }).join('')}</div>`
 const outCount = r => { const n = r.need.filter(x => isOut(r, x.key)).length; return !n ? r.need.length + ' things' : n === r.need.length ? 'You have everything' : `${n} of ${r.need.length} ready` }
 
 // ── one step ──
@@ -1969,7 +1990,13 @@ const DO = {
   unshot: v => { shots.splice(+v, 1); redrawBox() },
   mic: v => listen(v),
   loved: (v, on) => { localStorage.chefHearts = JSON.stringify({ ...heartsSeen(), ...Object.fromEntries(newHearts().map(x => [x.n, x.all])) }); if (v) return DO.pick(v, on); refind() },
+  version: v => {
+    const [a] = versions(recipe(v)); localStorage.chefVersions = JSON.stringify({ ...lastVersion(), [a.id]: v })
+    if (!inAstrolabe) history.replaceState({ recipe: v }, '')
+    picked = v; draw(true); $(`.versions [data-v="${v}"]`)?.focus({ preventScroll: true })
+  },
   pick: (v, on) => {
+    { const last = lastVersion()[v]; if (last && recipe(last) && !going(recipe(v))) v = last } // the version they looked at last time
     if (!inAstrolabe) history.pushState({ recipe: v }, '')
     if (hearing) hush()
     glide(v, () => { picked = v; draw(true); $('.about h1')?.focus({ preventScroll: true }) }, on?.closest('.hero, .card'))

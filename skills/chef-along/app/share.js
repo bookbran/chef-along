@@ -19,7 +19,7 @@ const Cooks = require('./cooks.js')
 const HERE = __dirname
 const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]))
 const KEEP = {
-  recipe: ['name', 'kind', 'emoji', 'color', 'tagline', 'serves', 'time'],
+  recipe: ['name', 'kind', 'emoji', 'color', 'tagline', 'serves', 'time', 'versionOf', 'where', 'swaps', 'keeps', 'loses', 'trip'],
   need: ['e', 'n', 'a', 'same'],
   step: ['id', 'e', 'move', 'do', 'how', 'timer', 'canTime', 'measure', 'needs', 'same', 'pans']
 }

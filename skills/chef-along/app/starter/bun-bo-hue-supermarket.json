@@ -1,0 +1,132 @@
+{
+  "tags": [
+    "soups",
+    "dinner"
+  ],
+  "versionOf": "bun-bo-hue",
+  "name": "Supermarket bún bò Huế",
+  "kind": "cook",
+  "emoji": "🍜",
+  "color": "#ff9a76",
+  "tagline": "The big spicy soup from Huế, with ingredients you can buy in one trip",
+  "serves": "8 servings",
+  "time": "About 3 hours",
+  "added": "2026-12-29",
+  "source": "https://www.hungryhuy.com/bun-bo-hue-recipe/",
+  "from": "Hungry Huy",
+  "keeps": "lemongrass, chile and a rich, beefy broth",
+  "loses": "the shrimp paste funk, the sausage and the round, slippery noodles",
+  "trip": "Fresh lemongrass. Smash a few stalks and simmer them in the pot. People know this soup by that smell.",
+  "swaps": {
+    "Chuck roast": "for the shank and oxtail",
+    "Pork spareribs": "for the hocks",
+    "Lemongrass paste": "for the fresh lemongrass",
+    "Pad thai rice noodles": "for the round rice noodles",
+    "Anchovy paste": "for the shrimp paste",
+    "Unflavored gelatin": "for the silkiness of the hocks",
+    "Sweet paprika": "for the annatto and gochugaru",
+    "Red pepper flakes": "for the Thai chiles",
+    "Red cabbage, small": "for the banana flower and bean sprouts"
+  },
+  "where": {
+    "Lemongrass paste": "In 4 oz tubes, near the fresh herbs",
+    "Pad thai rice noodles": "With the Asian foods, flat like fettuccine",
+    "Fish sauce": "Near the soy sauce",
+    "Anchovy paste": "A small tube by the canned tuna",
+    "Unflavored gelatin": "By the Jell-O"
+  },
+  "need": [
+    { "e": "🥩", "n": "Chuck roast", "a": "3 pounds" },
+    { "e": "🐖", "n": "Pork spareribs", "a": "2 pounds" },
+    { "e": ":lemongrass-paste:", "n": "Lemongrass paste", "a": "8 oz" },
+    { "e": "🥣", "n": "Low-sodium beef broth", "a": "8 cups" },
+    { "e": "🥣", "n": "Low-sodium chicken broth", "a": "4 cups" },
+    { "e": "🍜", "n": "Pad thai rice noodles", "a": "14 oz" },
+    { "e": ":fish-sauce:", "n": "Fish sauce", "a": "5 tablespoons" },
+    { "e": ":anchovy-paste:", "n": "Anchovy paste", "a": "2 tablespoons" },
+    { "e": ":gelatin:", "n": "Unflavored gelatin", "a": "2 packets" },
+    { "e": ":spice:", "n": "Sweet paprika", "a": "3 tablespoons" },
+    { "e": "🌶️", "n": "Red pepper flakes", "a": "3 tablespoons" },
+    { "e": "🧅", "n": "Yellow onions, large", "a": "2" },
+    { "e": "🧅", "n": "Shallots", "a": "3" },
+    { "e": "🧄", "n": "Garlic", "a": "2 heads" },
+    { "e": "🥬", "n": "Red cabbage, small", "a": "1" },
+    { "e": "🌿", "n": "Mint and basil", "a": "a big bunch of each" },
+    { "e": "🍋‍🟩", "n": "Limes", "a": "2" },
+    { "e": "🌶️", "n": "Jalapeños", "a": "2" },
+    { "e": "🧂", "n": "Salt", "a": "1 tablespoon, plus a little more" },
+    { "e": ":sugar:", "n": "Sugar", "a": "3 tablespoons" },
+    { "e": ":vegetable-oil:", "n": "Vegetable oil", "a": "½ cup plus 3 tablespoons" },
+    { "e": ":pot:", "n": "A very big pot, about 8 quarts", "a": "" }
+  ],
+  "parts": [
+    {
+      "name": "Broth",
+      "color": "#ffb7a1",
+      "steps": [
+        { "id": "cut-meat", "e": [ "🥩", "🔪" ], "move": "chop", "do": "Cut the chuck roast into big chunks.", "how": "About as big as your fist. Cut the ribs into sets of 2 or 3, so they fit in the pot.", "same": true },
+        { "id": "onions", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Peel 2 yellow onions.", "how": "Then cut them in half. Big pieces are easy to strain out later." },
+        { "id": "meat-in", "e": [ "🥩", "🐖", ":pot:" ], "move": "drop", "do": "Put the meat and onions in a big pot.", "how": "All of the chuck and all of the ribs." },
+        { "id": "pour-broth", "e": [ "🥣", ":pot:" ], "move": "pour", "do": "Pour in the broth and water.", "how": "8 cups of beef broth, 4 cups of chicken broth and 7 cups of water." },
+        { "id": "boil", "e": [ ":pot:", "🔥" ], "move": "steam", "do": "Bring it to a boil, then turn it down.", "how": "You want small, steady bubbles. Skim off the gray foam, since we didn't rinse the meat." },
+        { "id": "season", "e": [ "🧂", ":sugar:" ], "move": "shake", "do": "Add the salt and sugar.", "how": "1 tablespoon of salt and 2 tablespoons of sugar. Store-bought broth is salty already, so go easy." },
+        { "id": "funk", "e": [ ":anchovy-paste:", ":fish-sauce:" ], "move": "stir", "do": "Stir in the anchovy paste and fish sauce.", "how": "2 tablespoons of anchovy paste, 4 tablespoons of fish sauce. Yes, anchovies. They melt right in." },
+        { "id": "grass", "e": [ ":lemongrass-paste:", ":pot:" ], "move": "squeeze", "do": "Squeeze in the lemongrass paste.", "how": "Save ¼ cup for the chile paste. The rest goes in the pot." },
+        { "id": "simmer", "e": [ "🐖", ":pot:" ], "move": "steam", "do": "Let it simmer until the ribs are tender.", "how": "Lid off. You can make the chile paste while it goes.", "timer": { "min": 90, "grow": "same", "label": "Ribs", "then": "Meat pulls off the bone? Take the ribs out.", "wait": true, "meanwhile": [ "mince-shallot", "mince-garlic", "paste-pan", "paste-soft", "paste-season", "paste-cook", "paste-jar" ] } }
+      ]
+    },
+    {
+      "name": "Chile paste",
+      "color": "#ff8a65",
+      "steps": [
+        { "id": "mince-shallot", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Mince 2 shallots.", "how": "About ½ cup. Crying is allowed." },
+        { "id": "mince-garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Mince 12 cloves of garlic.", "how": "About ¼ cup. Smack them with the knife first, and the skins fall off." },
+        { "id": "paste-pan", "e": [ "🧄", ":lemongrass-paste:", ":vegetable-oil:" ], "move": "drop", "do": "Shallot, garlic and lemongrass in a pan.", "how": "Add the ¼ cup of lemongrass paste you saved, and pour in ½ cup of vegetable oil." },
+        { "id": "paste-soft", "e": [ "🧅", "🍳" ], "move": "sizzle", "do": "Cook it until the shallot is soft.", "how": "Medium heat, and keep stirring.", "timer": { "min": 5, "grow": "some", "label": "Shallot", "then": "Soft? Turn the heat to low.", "wait": true } },
+        { "id": "paste-season", "e": [ "🌶️", ":spice:", ":fish-sauce:" ], "move": "shake", "do": "Add the pepper flakes and seasonings.", "how": "3 tablespoons of pepper flakes, 2 tablespoons of paprika, 1 tablespoon each of fish sauce and sugar, and ½ teaspoon of salt." },
+        { "id": "paste-cook", "e": [ "🌶️", "🍳" ], "move": "stir", "do": "Stir the paste as it cooks.", "how": "Low heat, because pepper flakes burn fast. Stay with it, and open a window.", "timer": { "min": 10, "grow": "some", "label": "Chile paste", "then": "Dark red and shiny? Take it off the heat.", "wait": true } },
+        { "id": "paste-jar", "e": [ "🫙", "🌶️" ], "move": "drop", "do": "Scoop the paste into a jar.", "how": "You'll have extra. Put the lid on once it cools, and keep it in the fridge." }
+      ]
+    },
+    {
+      "name": "Red oil",
+      "color": "#ffc46b",
+      "steps": [
+        { "id": "ribs-out", "e": [ "🐖", "🍽️" ], "move": "drop", "do": "Take out the ribs.", "how": "The meat should pull right off the bone. Not yet? Give them 15 more minutes.", "needs": "simmer" },
+        { "id": "beef", "e": [ "🥩", ":pot:" ], "move": "steam", "do": "Keep the beef simmering.", "how": "Small bubbles. Add water if the meat pokes out.", "timer": { "min": 60, "grow": "same", "label": "Beef", "then": "Fork slides right in? Take out the beef.", "wait": true, "meanwhile": [ "slice-shallot", "more-garlic", "brown", "paprika", "cabbage", "herbs", "limes" ] } },
+        { "id": "slice-shallot", "e": [ "🧅", "🔪" ], "move": "chop", "do": "Slice 1 shallot thin.", "how": "This one is for the red oil." },
+        { "id": "more-garlic", "e": [ "🧄", "🔪" ], "move": "chop", "do": "Mince 6 cloves of garlic for the red oil.", "how": "About 2 tablespoons." },
+        { "id": "brown", "e": [ "🧅", "🧄", "🍳" ], "move": "sizzle", "do": "Brown the shallot and garlic.", "how": "In 3 tablespoons of vegetable oil, on medium. Keep them moving, and stop at golden brown." },
+        { "id": "paprika", "e": [ ":spice:", "🍳" ], "move": "stir", "do": "Turn off the heat. Stir in the paprika.", "how": "1 tablespoon. The oil turns bright red. With the heat on, paprika burns." }
+      ]
+    },
+    {
+      "name": "Toppings",
+      "color": "#a9e0a0",
+      "steps": [
+        { "id": "cabbage", "e": [ "🥬", "🔪" ], "move": "chop", "do": "Slice the red cabbage thin.", "how": "About 4 cups, like you would for coleslaw." },
+        { "id": "herbs", "e": [ "🌿", "💧" ], "move": "shake", "do": "Wash the mint and basil.", "how": "Pile them on a plate in the middle of the table, with the cabbage." },
+        { "id": "limes", "e": [ "🍋‍🟩", "🌶️" ], "move": "chop", "do": "Cut 2 limes into wedges.", "how": "Slice the jalapeños too, and put them all by the herbs." }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "color": "#f7c873",
+      "steps": [
+        { "id": "beef-out", "e": [ "🥩", "🍽️" ], "move": "drop", "do": "Take out the beef.", "how": "Tender, but still in one piece. If it's tough, give it 20 more minutes.", "needs": "beef" },
+        { "id": "cool", "e": [ "🥩", "😴" ], "move": "steam", "do": "Let the meat cool.", "how": "Hot meat falls apart when you slice it.", "timer": { "min": 10, "grow": "same", "label": "Cooling", "then": "Cool enough to touch? Slice it.", "wait": true, "meanwhile": [ "bloom", "strain", "gelatin-in", "red-in", "taste", "noodles", "noodles-drain" ] } },
+        { "id": "bloom", "e": [ ":gelatin:", "💧" ], "move": "shake", "do": "Sprinkle the gelatin over cold water.", "how": "2 packets over ½ cup of water. Let it sit while you strain the broth." },
+        { "id": "strain", "e": [ ":sieve:", "🥣" ], "move": "pour", "do": "Ladle the broth through a strainer.", "how": "Into another big pot. Throw out the onions and lemongrass bits." },
+        { "id": "gelatin-in", "e": [ ":gelatin:", ":pot:" ], "move": "stir", "do": "Stir the gelatin into the hot broth.", "how": "Pork hocks would make it silky, and we didn't use any. Nobody has to know." },
+        { "id": "red-in", "e": [ "🍳", ":pot:" ], "move": "pour", "do": "Pour in the red oil, shallot and all.", "how": "Slowly, since hot oil can spit. And now it looks like bún bò Huế." },
+        { "id": "taste", "e": [ "🥄", ":pot:" ], "move": "bounce", "do": "Taste the broth.", "how": "Too strong? Add water. Too shy? Add fish sauce or a little salt. Keep it hot." },
+        { "id": "noodles", "e": [ "🍜", "🍲" ], "move": "steam", "do": "Cook the noodles in another pot.", "how": "Go by the package, and stir so they don't stick.", "canTime": "Noodles" },
+        { "id": "noodles-drain", "e": [ ":colander:", "🍜" ], "move": "shake", "do": "Drain the noodles and rinse them.", "how": "A quick rinse with warm water keeps them from clumping." },
+        { "id": "slice-meat", "e": [ "🥩", "🔪" ], "move": "chop", "do": "Slice the beef thin.", "how": "Go against the grain. Pull the pork off the bones, too.", "needs": "cool" },
+        { "id": "bowls", "e": [ "🍜", "🥩" ], "move": "drop", "do": "Noodles into bowls, meat on top.", "how": "Some beef and some pork in each bowl." },
+        { "id": "ladle", "e": [ "🍲", "🔥" ], "move": "pour", "do": "Ladle on the hot broth.", "how": "Bring it back to a boil first, so it heats up the meat." },
+        { "id": "eat", "e": [ "🌿", "🌶️", "😋" ], "move": "bounce", "do": "Add herbs, cabbage, lime and chile paste.", "how": "Go easy on the paste. You can add more, but you can't add less." }
+      ]
+    }
+  ]
+}
