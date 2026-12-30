@@ -2,6 +2,18 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.21.0
+
+Some recipes send you to a second store for one jar. Now, when your AI writes a new recipe, it works out whether you can skip that trip. If swaps would still make a delicious dinner, click Make a supermarket version. Your AI writes it once, and after that you can switch between the original and the supermarket version. If swaps would ruin the dish, we'll tell you which ingredient to make the trip for.
+
+You can try it right now on bún bò Huế, char siu pork, and hot and sour soup. Nobody has cooked those supermarket versions yet, so taste as you go. We also added hints about where to look in the store to those three and 14 other recipes.
+
+When you cook a supermarket version and like it, you can share it. Cooks who have the same recipe can get yours and use less AI.
+
+On the last screen, we'll ask how dinner was first. We'll only invite you to share versions and steps you liked.
+
+We also redesigned the recipe page, so you can decide what to cook on the left and get ready on the right.
+
 ## 0.20.1
 
 When your AI rewrites the steps for more servings or fewer, we don't talk about pans anymore, because you don't need one for a caipirinha.

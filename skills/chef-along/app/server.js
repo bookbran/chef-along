@@ -210,10 +210,11 @@ function fitted(s, r) {
   const next = plan.retouch(plain, s.c); return cooksToo(next, plain) ? { ...next, extra: next.need.filter(x => !plain.need.some(y => y.n === x.n)).map(x => x.n) } : null
 }
 // ── supermarket versions, passed from cook to cook (market.js) ──
-// One goes out only from the kitchen that made it, after they cooked it.
+// One goes out only from the kitchen that made it, after they cooked it and liked it.
 function offer(r) {
   if (!r?.madeHere || r.cookedBy || !Cooks.dish(r) || !written(r.versionOf)) return null
-  if (live().places[r.id] !== 'done' && !readJson(MADE, []).some(m => m.recipe === r.id)) return null
+  const last = readJson(MADE, []).filter(m => m.recipe === r.id).at(-1)
+  if (!last || last.verdict === 'Once was enough') return null
   const v = Steps.whole(r); return v && !problems(v).length && JSON.stringify(v).length < 45000 ? v : null
 }
 // another cook's version, beside this kitchen's copy of the original

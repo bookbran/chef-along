@@ -963,6 +963,8 @@ const I = {
 const SHARED = self.CHEF_SHARED || null, HOME = 'https://aportlandcareer.com/astrolabe/'
 let K = null            // everything the server knows
 let picked = null       // the recipe that's open
+let rating = false
+let thanks = ''         // the one they just rated, while they can still leave it for other cooks
 let from = ''           // whose recipes are showing: '' (all), or a key of FROM
 let cat = ''            // the kind of food that is showing: '' (all), or a key of CATS
 let frontY = 0          // how far down the front they had scrolled
@@ -1490,16 +1492,24 @@ function tick() {
 
 // the way back to the first screen, in the same corner on a recipe and at the end of one
 const homeLine = `<div class="topline"><button class="quiet" data-do="shelf">${I.back}<span>All recipes</span></button></div>`
+// Dinner gets its rating first. Only one they liked can go to other cooks.
+const passable = r => r.offer && !K.share.versions?.[r.id]?.same ? 'version' : r.give && !sentSteps(r)?.same ? 'steps' : ''
+function passView(r) {
+  const what = passable(r)
+  return `<div class="cook">${homeLine}<div class="done">${dishPlate(r)}<h1 tabindex="-1">${what ? 'Glad you liked it.' : 'Thanks, chef.'}</h1>${what === 'version' ? `
+    <button class="gift" data-do="pass-on"><span class="em" aria-hidden="true">${face(':basket:')}</span><span><b>Share your supermarket version</b><small>You worked out the swaps, so the next cook makes one trip and uses less AI.</small></span></button>` : what ? `
+    <button class="gift" data-do="give">${POT}<span><b>Leave your steps for the next cook</b><small>You already worked out ${esc(r.sizes[r.at].say)}, so they'll use less AI. That's a win.</small></span></button>` : ''}
+    <div class="acts"><button class="${what ? 'quiet' : 'main'}" data-do="shelf">${what ? 'Not now' : 'All done'}</button></div></div></div>`
+}
 function doneView(r) {
   if (SHARED) return sharedDone(r)
+  if (thanks) return passView(r)
   return `<div class="cook">${homeLine}<div class="done">${dishPlate(r)}<h1>${doneSay(r)}</h1><p>How was it?</p>
     <div class="quick">
       <button data-do="made" data-v="Make it again"><span class="em">😍</span>Make it again</button>
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
-    </div>${r.offer && !K.share.versions?.[r.id]?.same ? `
-    <button class="gift" data-do="pass-on"><span class="em" aria-hidden="true">${face(':basket:')}</span><span><b>Share your supermarket version</b><small>You worked out the swaps, so the next cook makes one trip and uses less AI.</small></span></button>` : r.give && !sentSteps(r)?.same ? `
-    <button class="gift" data-do="give">${POT}<span><b>Leave your steps for the next cook</b><small>You already worked out ${esc(r.sizes[r.at].say)}, so they'll use less AI. That's a win.</small></span></button>` : ''}
+    </div>
     <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
 }
 // ── from other cooks ── (cooks.js)
@@ -1631,7 +1641,7 @@ function passSheet(r) {
   if (up && (up.same || !r.offer)) { const shown = cooksVersions.find(v => v.n === up.post)
     return [shown ? 'Your version is in the cookbook' : 'You added to our cookbook', `${oops}<div class="thanks">${POT}<p class="line">${shown ? `Everybody who opens ${name} can get it and use less AI.${shown.hearts ? ` ${shown.hearts === 1 ? 'One cook' : shown.hearts + ' cooks'} sent you a heart.` : ''}` : `We'll look at your version first. After that, everybody who opens ${name} can get it and use less AI.`} Thanks, chef.</p></div>
     <div class="foot"><button class="quiet" data-do="take-version">Take it back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
-  if (!r.offer) return [PASS, '<p class="line">Cook it first. Then you can share it.</p>']
+  if (!r.offer) return [PASS, '<p class="line">Cook it first. If you like it, you can share it.</p>']
   if (me.state !== 'signed-in') return signIn('', 'share your supermarket version')
   return [PASS, `${oops}<p class="line">You worked out the swaps and cooked it. Share it, and the next cook makes one trip and uses less AI.</p>
     <div class="goes" tabindex="0" role="group" aria-label="What you'll share"><p>${traded(r)}</p><ul>${r.need.map(x => `<li><b>${esc(x.n)}</b>${x.a || r.swaps?.[x.n] ? `<small>${esc([x.a, r.swaps?.[x.n]].filter(Boolean).join('. '))}</small>` : ''}</li>`).join('')}${stepsOf(r).map(s => `<li><b>${esc(s.do)}</b>${s.how ? `<small>${esc(s.how)}</small>` : ''}</li>`).join('')}</ul></div>
@@ -1707,6 +1717,7 @@ function here() {
   const at = K.live.at, r = at && recipe(at.recipe)
   if (!r) {
     const open = !SHARED && !planning && picked && recipe(picked)
+    if (thanks && !open && !planning && recipe(thanks)) return { view: 'done', r: recipe(thanks) }
     return open ? { view: 'recipe', r: open } : { view: planning ? 'plan' : 'shelf' }
   }
   if (at.step === 'done') return { view: 'done', r }
@@ -1719,6 +1730,7 @@ let way = 'go-in'
 const roll = () => { for (const el of document.querySelectorAll('.wheel')) for (const a of el.getAnimations({ subtree: true })) if (a.animationName === 'spin') a.startTime = 0 }
 function draw(force) { paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || sheet === 'pass-on' || (h.r && (h.r.k !== 1 || h.r.post || !versions(h.r)))) lookAround() }
 function paint(force) {
+  if (picked || planning || K?.live.at) thanks = ''
   drawRails()
   const h = here()
   const spot = h.view + (h.r ? h.r.id : '') + (h.s ? h.s.id : '')
@@ -1984,7 +1996,7 @@ function turn(change) {
   change(); draw(true); $('.front').scrollTop = !cat && !from ? homeY : 0
 }
 // done cooking: the list opens at the top, and Back never leads to the recipe just left
-function homeward() { picked = null; frontY = 0; idea.id = ''; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
+function homeward() { picked = null; thanks = ''; frontY = 0; idea.id = ''; if (!inAstrolabe && history.state?.recipe) history.replaceState(null, '') }
 function leave() { const id = picked; if (!id) return draw(true); glide(id, () => { picked = null; draw(true); $(`.hero[data-v="${id}"] .main, .card[data-v="${id}"]`)?.focus({ preventScroll: true }) }) }
 // the browser's Back button closes a recipe too
 addEventListener('popstate', e => {
@@ -1992,6 +2004,7 @@ addEventListener('popstate', e => {
   sheet = null; planning = false; way = 'go-back'
   if (e.state?.recipe && recipe(e.state.recipe)) { picked = e.state.recipe; return K.live.at ? act('shelf') : draw(true) }
   if (K.live.at) { homeward(); return act('shelf') }
+  if (thanks) { homeward(); return draw(true) }
   leave()
 })
 const DO = {
@@ -2003,6 +2016,7 @@ const DO = {
   shelf: () => {
     planning = false; sheet = null; way = 'go-back'; if (hearing) hush()
     if (K.live.at) { homeward(); return act('shelf') }
+    if (thanks) { homeward(); return draw(true) }
     if (history.state?.recipe) return history.back()
     leave()
   },
@@ -2152,7 +2166,7 @@ const DO = {
   ask: () => { sheet = 'ask'; draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
   need: () => { sheet = 'need'; draw() },
   'more-need': () => { const l = $('#pantry .need'); l.scrollBy({ top: l.clientHeight * .7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) },
-  close: () => { sheet = null; asking = ''; if (hearing) hush(); if (talking?.failed) talking = null; draw(true) },
+  close: () => { if (thanks && sheet === (recipe(thanks)?.versionOf ? 'pass-on' : 'give') && !passable(recipe(thanks))) homeward(); sheet = null; asking = ''; if (hearing) hush(); if (talking?.failed) talking = null; draw(true) },
   read: () => { reading = !reading; localStorage.cookRead = reading ? '1' : '0'; if (reading) say(here().s); else speechSynthesis.cancel(); draw() },
   quick: v => question(v),
   tuck: () => { const { r, s } = here(); act('tuck', { recipe: r.id, step: s.id }) },
@@ -2167,7 +2181,14 @@ const DO = {
     }
     ask(`Chef Along: change the recipe, ${where()}. ${v}`); toast('On it. The steps update by themselves.')
   },
-  made: v => { const { r } = here(); homeward(); act('made', { recipe: r.id, verdict: v }) },
+  made: async v => {
+    const { r } = here(); if (!r || rating) return
+    rating = true
+    try { await post('/api/do', { op: 'made', recipe: r.id, verdict: v }); await load() } catch { return toast('That didn\'t save. Try it once more.') } finally { rating = false }
+    homeward(); const now = recipe(r.id)
+    if (v !== 'Once was enough' && now && passable(now)) thanks = r.id
+    draw(true); if (thanks) $('.done h1')?.focus({ preventScroll: true })
+  },
   tweak: () => DO.ask()
 }
 function where() {
