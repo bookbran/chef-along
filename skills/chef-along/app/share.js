@@ -30,14 +30,14 @@ function outgoing(r) {
   return { id: r.id, ...only(r, KEEP.recipe), need: (r.need || []).map(n => only(n, KEEP.need)),
     parts: r.parts.map(p => ({ name: p.name, color: p.color, steps: p.steps.map(s => only(s, KEEP.step)) })),
     // the cook it came from always goes along, and a link only when it opens a page
-    ...(r.from ? { from: r.from } : {}), ...(linked(r) ? { source: r.source } : {}) }
+    ...(r.from ? { from: r.from } : {}), ...(linked(r) ? { source: r.source } : {}), ...(r.line ? { line: r.line } : {}) }
 }
 const stamp = r => crypto.createHash('sha256').update(JSON.stringify(outgoing(r))).digest('hex').slice(0, 12)
 
 const hash = b => crypto.createHash('sha256').update(b).digest('hex').slice(0, 12)
 // photo is where the page finds the picture: { at, mark }, or nothing
 function build(r, address, photo) {
-  const recipe = { ...outgoing(r), ...(photo ? { photo: photo.at } : {}) }
+  const recipe = { ...outgoing(r), ...(photo ? { photo: photo.at } : {}), ...(r.line ? { by: /^https:\/\/([^./]+)\./.exec(address)?.[1] || '' } : {}) }
   let page = fs.readFileSync(path.join(HERE, 'index.html'), 'utf8').replace(/\r\n/g, '\n')
   const swap = (from, to) => { const n = page.split(from).length - 1; if (n !== 1) throw new Error(`expected one ${from}, found ${n}`); page = page.replace(from, () => to) }
   for (const f of ['bagel-fat-one.woff2', 'figtree.woff2']) swap(`url(/fonts/${f})`, `url(data:font/woff2;base64,${fs.readFileSync(path.join(HERE, 'fonts', f)).toString('base64')})`)
@@ -66,7 +66,7 @@ I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along)
 `
 const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
 
-function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null, offer = () => null }) {
+function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null, offer = () => null, take = () => null, posted = () => {} }) {
   const FILE = path.join(DATA, 'shared.json')
   const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
   const GH = process.env.CHEF_GH || 'gh'
@@ -281,6 +281,29 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       await Cooks.list(true)
     })
   }
+  // Their take on a recipe, whole, with the original and every cook in between named on it.
+  const takeMark = t => hash(JSON.stringify([t.v, t.cooked]))
+  async function takeTakeBack(key) {
+    const s = book().takes?.[key]; if (!s) return
+    if (account.login !== s.login) throw new Error(`You published this take as ${s.login}, so connect that GitHub account to take it back.`)
+    await api('PATCH', `${POSTS}/${s.post}`, { state: 'closed', body: 'I took this one back.' })
+    const b = book(); delete b.takes[key]; writeSafe(FILE, b); const [id, n] = key.split('/'); posted(id, +n, 0)
+  }
+  function showTake(r, n, yes) {
+    const t = take(r.id), key = r.id + '/' + n
+    if (yes && t?.take !== n) throw new Error('no take to publish')
+    work('take/' + r.id, yes ? 'Publishing your take' : 'Taking yours back', async () => {
+      if (account.state !== 'signed-in') await check()
+      if (account.state !== 'signed-in') throw new Error('You\'ll need to connect GitHub first.')
+      const had = book().takes?.[key]
+      if (!yes) await takeTakeBack(key)
+      else { // the same post for the same take, so its hearts and comments stay
+        const post = had && had.login === account.login && await api('PATCH', `${POSTS}/${had.post}`, Cooks.takePost(r, t)) ? had.post : (await api('POST', POSTS, Cooks.takePost(r, t))).number, b = book()
+        b.takes = { ...b.takes, [key]: { post, login: account.login, mark: takeMark(t) } }; writeSafe(FILE, b); posted(r.id, n, post)
+      }
+      await Cooks.list(true)
+    })
+  }
   async function heart({ n, on }) {
     if (!Number.isInteger(n) || n < 1) throw new Error('which recipe?')
     const had = book().hearts?.[n]
@@ -338,6 +361,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       return { account, jobs, hearts: Object.keys(b.hearts || {}).map(Number), flags: Object.keys(b.flags || {}).map(Number),
         steps: Object.fromEntries(Object.entries(b.steps || {}).map(([key, s]) => { const [id, k] = key.split('/'), g = give(id); return [key, { post: s.post, same: String(g?.k) === k && stepsMark(g) === s.mark }] })),
         versions: Object.fromEntries(Object.entries(b.versions || {}).map(([id, s]) => { const v = offer(id); return [id, { post: s.post, same: !!v && versionMark(v) === s.mark }] })),
+        takes: Object.fromEntries(Object.entries(b.takes || {}).map(([key, s]) => { const [id, n] = key.split('/'), t = take(id); return [key, { post: s.post, same: t?.take !== +n || takeMark(t) === s.mark }] })),
         photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
         photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
@@ -354,6 +378,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
       if (b.op === 'photo') return showPhoto(r.id, !!b.yes, b.photo)
       if (b.op === 'steps') return showSteps(r, b.k, !!b.yes)
       if (b.op === 'version') return showVersion(r, !!b.yes)
+      if (b.op === 'take') return showTake(r, b.take, !!b.yes)
       if (b.op === 'cooks') return cooks(r.id, !!b.yes)
       if (b.op !== 'publish') throw new Error('unknown op')
       publish(r, b.card, b.photo, !!b.cooks)

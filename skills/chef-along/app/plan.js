@@ -10,8 +10,9 @@ const Art = require('./art.js')
 const { get } = require('./web.js')
 const { servings } = require('./portions.js')
 const Market = require('./market.js')
+const Takes = require('./takes.js')
 
-module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing }) {
+module.exports = function plan({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing, takes }) {
   const FILE = path.join(DATA, 'plan.json')
   const CWD = path.join(os.tmpdir(), 'chef-along') // Claude keeps each conversation by the folder it ran in
   const load = () => ({ id: '', sid: null, msgs: [], ...readJson(FILE, {}) })
@@ -74,6 +75,7 @@ Reply with one JSON object and nothing else, holding only what changes:
 - Cook by the notes on this cook and never mention them, because they may share these steps with strangers. Leave out names and anything personal.
 ${AMOUNTS}`
 
+  const FIX = Takes.PROMPT({ MOVES, AMOUNTS })
   const SUPER = Market.PROMPT({ MOVES, AMOUNTS, DRAWN: Object.keys(Art.DRAWN).map(n => `:${n}:`).join(' ') })
 
   // ── running Claude ──
@@ -273,7 +275,7 @@ ${AMOUNTS}`
     work(job).then(() => jobs.delete(key), () => { job.error = true })
   }
   // what the page says beside the wheel
-  const stage = (j, key) => key.startsWith('super:') ? j.check ? 'Checking every step' : /"(steps|add|cut)"\s*:/.test(j.raw) ? 'Fixing the steps to match' : /"in"\s*:/.test(j.raw) ? 'Picking the swaps' : 'Walking the aisles' : key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Reading through the steps' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
+  const stage = (j, key) => key.startsWith('super:') ? j.check ? 'Checking every step' : /"(steps|add|cut)"\s*:/.test(j.raw) ? 'Fixing the steps to match' : /"in"\s*:/.test(j.raw) ? 'Picking the swaps' : 'Walking the aisles' : key.startsWith('fix:') ? j.check ? 'Checking the fixes' : /"fixes"\s*:\s*\[\s*\{/.test(j.raw) ? 'Writing the fixes' : 'Working out what happened' : key.startsWith('tune:') ? j.check ? 'Checking every step' : /"(steps|add)"\s*:/.test(j.raw) ? 'Fixing the steps' : 'Reading through the steps' : j.check ? 'Checking every step' : j.n ? 'Writing step ' + j.n : /"need"\s*:/.test(j.raw) ? 'Listing the ingredients' : 'Getting the steps ready'
   const today = () => new Date().toLocaleDateString('en-CA')
 
   function make({ m, c }) {
@@ -336,6 +338,44 @@ ${AMOUNTS}`
       sizing.save(base, r.k, best)
     })
   }
+  // What was off, and what to do about it. Nothing changes until they choose (takes.js).
+  function fix({ recipe, text }) {
+    const own = sizing.written(recipe), now = own && sizing.find(recipe), said = String(text || '').trim().slice(0, 2000)
+    const asked = own ? takes.script(own).slice(-9000) : ''
+    if (!own || !(said || asked)) throw new Error('say what was off first')
+    if (!claudeBin()) throw new Error('no Claude Code here')
+    start('fix:' + own.id, async job => {
+      // steps their AI wrote for this size are the ones they cooked from, so those get the fixes
+      const r = now.tuned ? now : own, had = problems(r), show = { name: r.name, kind: r.kind, serves: r.serves, time: r.time, need: r.need, parts: r.parts }
+      const ask = `${about()}${said ? 'WHAT THEY SAID WAS OFF:\n' + said + '\n\n' : ''}${asked ? 'WHAT THEY ASKED WHILE THEY COOKED:\n' + asked + '\n\n' : ''}THE RECIPE:\n${JSON.stringify(show)}\n\nReply with the JSON object alone. Your answer starts with { and ends with }.`
+      const s = (x, n) => String(x || '').trim().slice(0, n), list = x => (Array.isArray(x) ? x : [])
+      let best = null, bad = ['that was not one JSON object'], back = ''
+      for (let go = 0; go < 2 && bad.length; go++) {
+        job.raw = ''; job.check = go > 0
+        const got = await claude({ system: FIX, text: go ? `${ask}\n\nYOUR LAST ANSWER:\n${back.slice(0, 20000)}\n\nWRONG WITH IT:\n${bad.join('\n')}\n\nSend the whole object again, fixed.` : ask, ms: 240000, onEvent: j => { if (j.type === 'stream_event' && j.event?.delta?.type === 'text_delta') job.raw += j.event.delta.text } })
+        back = got.text
+        try {
+          const a = jsonIn(back), fixes = list(a.fixes).slice(0, 5).map(f => ({ name: s(f.name, 80).replace(/\.$/, ''), why: s(f.why, 180), sure: f.sure !== false, c: { need: list(f.need), steps: list(f.steps), add: list(f.add) } })).filter(f => f.name && f.c.need.length + f.c.steps.length + f.c.add.length)
+          const wrong = problems(together(r, fixes)).filter(x => !had.includes(x)), seen = new Map()
+          fixes.forEach(f => f.c.steps.forEach(x => { if (seen.has(x.id)) wrong.push(`two fixes change the step "${x.id}": put both changes in one fix`); seen.set(x.id, 1) }))
+          if (!a.guess) throw 0
+          if (!best || wrong.length < bad.length) { best = { guess: s(a.guess, 300), fixes }; bad = wrong }
+        } catch {}
+      }
+      if (!best) throw new Error('no answer came back')
+      takes.offer(r, { ...best, said, k: now.tuned ? now.k : 0 })
+    })
+  }
+  const together = (r, fixes) => fixes.reduce((x, f) => ({ ...x, ...retouch(x, f.c, true) }), r)
+  // the ones they kept become their take
+  function pick({ recipe, pick }) {
+    const t = takes.tipsOf(recipe), own = sizing.written(recipe), now = own && sizing.find(recipe), r = t?.k ? now : own
+    const kept = (t?.fixes || []).filter((_, i) => Array.isArray(pick) && pick.includes(i)); if (!kept.length) throw new Error('pick one first')
+    if ((t.k && (!now.tuned || now.k !== t.k)) || sizing.ink(r) !== t.ink) throw new Error('the recipe changed since then')
+    const { say: _, ...next } = together(r, kept), say = kept.reduce((a, f) => (a + ' ' + f.name + '.').length > 158 ? a : a + ' ' + f.name + '.', '').trim()
+    if (t.k) { sizing.save(own, t.k, { ...next, say, by: now.stepsBy, changed: true }); return takes.wave({ recipe }) }
+    takes.add(own, { ...own, need: next.need, parts: next.parts, time: next.time }, { say })
+  }
   // The supermarket version, or the news that this dish is worth the trip (market.js).
   function supermarket({ recipe }) {
     const r = sizing.written(recipe)
@@ -377,12 +417,12 @@ ${AMOUNTS}`
       for (const k of ['where', 'swaps', 'trip']) if (r[k]) next[k] = { ...r[k], ...next[k] }
       Market.tidyShop(next)
       delete next.id; delete next.mine; delete next.post
-      writeSafe(path.join(MINE, id + '.json'), next)
+      takes.add(own, next, { say: String(text) })
     })
   }
 
   return {
-    say, make, change, tune, supermarket, retouch,
+    say, make, change, tune, fix, pick, supermarket, retouch,
     over() { if (now) throw new Error('still answering'); sent = null; try { fs.unlinkSync(FILE) } catch {} },
     photo(m, n) { const x = load().msgs[m]?.photos?.[n]; return x ? Buffer.from(x.split(',')[1], 'base64') : null },
     view() {

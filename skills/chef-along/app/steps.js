@@ -4,6 +4,7 @@
 // what their AI changed after that, the same few fields the AI sent back (plan.js). The
 // kitchen that picks it up puts those on top of its copy of the recipe, so a step nobody
 // mentioned can't get lost.
+const crypto = require('crypto')
 const only = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]))
 const FIELDS = ['do', 'how', 'e', 'move', 'timer', 'measure']
 // alike whatever order the fields are in
@@ -44,15 +45,19 @@ function clean(c) {
     steps: rows(c.steps, 80).map(step).filter(s => s.id),
     add: rows(c.add, 30).map(s => ({ after: id(s.after), ...step(s) })).filter(s => s.after && s.id && s.do) }
 }
-// A whole recipe, for the supermarket versions cooks pass along (market.js). A new recipe is
-// worded differently in every kitchen, so a list of changes wouldn't fit the next one.
-function whole(r) {
+// A whole recipe with only the fields we know, for takes (takes.js) and supermarket versions.
+function dish(r) {
   if (!r || typeof r !== 'object') return null
   const hex = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#ffd98a', yes = v => v === true || undefined
   const notes = x => { const all = Object.entries(x && typeof x === 'object' ? x : {}).slice(0, 40).map(([n, say]) => [words(n, 80), words(say, 60)]).filter(([n, say]) => n && say && n !== '__proto__'); return all.length ? Object.fromEntries(all) : undefined }
   const parts = rows(r.parts, 12).map(p => ({ name: words(p.name, 40), color: hex(p.color), steps: rows(p.steps, 80).map(s => ({ ...step(s), ...filled({ needs: id(s.needs), canTime: words(s.canTime, 40), same: yes(s.same), pans: yes(s.pans) }) })).filter(s => s.id && s.do) })).filter(p => p.name && p.steps.length)
   const got = filled({ name: words(r.name, 80), kind: r.kind === 'bake' ? 'bake' : 'cook', emoji: pictures(r.emoji)[0] || '🍽️', color: hex(r.color), tagline: words(r.tagline, 120), serves: words(r.serves, 40), time: words(r.time, 60),
     keeps: words(r.keeps, 100), loses: words(r.loses, 100), swaps: notes(r.swaps), where: notes(r.where), trip: notes(r.trip), need: needs(r.need, 60), parts })
-  return got.name && got.keeps && got.loses && got.swaps && got.need && got.parts && !LINK.test(JSON.stringify(got)) ? got : null
+  return got.name && got.need && got.parts && !LINK.test(JSON.stringify(got)) ? got : null
 }
-module.exports = { whole,  changes, clean, same, words, LINK }
+// The supermarket versions cooks pass along (market.js). A new recipe is worded differently in
+// every kitchen, so a list of changes wouldn't fit the next one.
+const whole = r => { const got = dish(r); return got?.keeps && got.loses && got.swaps ? got : null }
+// The same mark for the same recipe in any kitchen, whatever order its fields are in
+const print = r => { const d = dish(r); return d ? crypto.createHash('sha1').update(flat([d.serves, d.need, d.parts])).digest('hex').slice(0, 12) : '' }
+module.exports = { dish, print, whole, changes, clean, same, words, LINK }

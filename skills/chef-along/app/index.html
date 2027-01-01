@@ -569,6 +569,104 @@ textarea:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 .done h1 { font-size: 4rem; }
 .done p { font-size: 1.5rem; }
 .done .quick { width: min(100%, 48rem); }
+.done .next-time { width: min(100%, 44rem); padding: 1.1rem; gap: .8rem; border-radius: 18px; background: var(--up); text-align: left; }
+.next-time label { font-size: 1.5rem; font-weight: 750; line-height: 1.25; text-wrap: balance; }
+.next-time textarea { font-size: 1.3rem; }
+.next-time .row { flex-wrap: wrap; gap: .6rem; }
+.next-time .facts { flex: 1 1 12rem; margin: 0; font-size: 1.05rem; }
+.done:has(.next-time) > .plate, .done:has(.grew) > .plate { width: min(11rem, 20cqh); }
+.done > .wheel .pot { width: 5rem; height: 5rem; }
+.done > .wheel { margin: .6rem; }
+.done .say-so { max-width: 40rem; font-size: 1.3rem; text-wrap: balance; }
+.me .fixing { display: flex; align-items: center; gap: .9rem; margin-top: .8rem; padding: 0; font-size: 1.15rem; color: var(--dim); }
+.me .fixing .wheel { margin: .3rem; }
+.me .fixing .pot { width: 1.7rem; height: 1.7rem; }
+/* the fixes, each with a tick */
+.sheet.share.tips, .sheet.share.kin { display: flex; flex-direction: column; gap: .8rem; max-height: calc(100% - 1.5rem); }
+.sheet.share:is(.tips, .kin) > * { flex: none; margin-block: 0; }
+.tips .guess { font-size: 1.35rem; font-weight: 650; line-height: 1.35; text-wrap: pretty; }
+.sheet.share.tips .picks, .sheet.share.kin .tree { flex: 0 1 auto; min-height: 9rem; overflow-y: auto; }
+.picks { display: grid; gap: .5rem; align-content: start; }
+.picks .pick { margin: 0; align-items: flex-start; }
+.picks .pick .tick { margin-top: .1rem; }
+.picks .pick b { font-size: 1.2rem; }
+.picks .pick small { font-size: 1rem; }
+.picks .pick .maybe { color: var(--word); font-weight: 700; }
+.picks .pick[aria-checked="false"] > span:last-child { opacity: .75; }
+.sheet.share.pub { overflow-y: auto; }
+.sheet.share.pub > .goes { min-height: 8rem; }
+@media (min-width: 40.01rem) { .sheet.share.pub > .foot { position: sticky; bottom: -1.4rem; margin: 0 -1.4rem -1.4rem; padding: .8rem 1.4rem 1.1rem; background: var(--up); } }
+#big footer .quiet { background: var(--up2); }
+#big footer .main { margin-left: auto; }
+/* the family line: the original, then every take */
+.grew { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin-top: .8rem; }
+.hop { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.hop > svg { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--dim); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.node { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .4rem .8rem .4rem .45rem; border-radius: 12px; text-align: left; color: var(--ink); background: none; }
+button.node { background: var(--up2); }
+.node.between { padding: .5rem .7rem; font-weight: 700; font-size: .95rem; }
+button.node:hover { filter: brightness(1.12); }
+.node b { display: block; font-size: 1.05rem; line-height: 1.2; font-weight: 750; }
+.node small { display: block; color: var(--dim); font-size: .9rem; font-weight: 600; line-height: 1.2; }
+.node[aria-current] b { color: var(--word); }
+.coin { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--up2); font: 400 1.15rem/1 "Bagel Fat One", sans-serif; color: var(--word); overflow: hidden; }
+.coin .pot { width: 1.6rem; height: 1.6rem; }
+.coin .em { font-size: 1.25rem; line-height: 1; }
+.coin .art { width: 1.5rem; height: 1.5rem; }
+.grew .all { font-size: 1rem; padding: .5rem .85rem; }
+.done .grew { justify-content: center; margin-top: 0; }
+.tree, .tree ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; align-content: start; }
+.tree ul { margin-top: .5rem; padding-left: 1.9rem; }
+.tree li { position: relative; }
+.tree .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .75rem .9rem; border-radius: 16px; background: var(--up2); }
+.tree li li::before { content: ''; position: absolute; left: -1.05rem; top: -.5rem; width: .85rem; height: 2.4rem; border: solid var(--dim); border-width: 0 0 3px 3px; border-bottom-left-radius: 9px; opacity: .7; }
+.tree li li:not(:last-child)::after { content: ''; position: absolute; left: -1.05rem; top: 0; height: 100%; border-left: 3px solid var(--dim); opacity: .7; }
+.tree .coin { background: var(--up); }
+.tree .what { flex: 1 1 14rem; min-width: 0; }
+.tree b { display: block; font-size: 1.15rem; line-height: 1.25; }
+.tree .row[aria-current] b { color: var(--word); }
+.tree p { font-size: 1rem; line-height: 1.35; margin-top: .1rem; text-wrap: pretty; }
+.tree small { display: block; margin-top: .15rem; color: var(--dim); font-size: .92rem; font-weight: 600; }
+.tree .acts-of { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-left: auto; }
+.tree button, .tree a.quiet { font-size: 1rem; padding: .5rem .85rem; background: var(--up); }
+.tree .here { color: var(--word); font-weight: 750; font-size: 1rem; }
+.tree .acts-of svg { width: 1.2rem; height: 1.2rem; }
+.sheet h2:focus, .done h1:focus { outline: none; } /* only the chat moves here, they can't click it */
+.sheet.share > .foot .quiet, .grew .all { background: var(--up2); }
+.done .acts .quiet { background: var(--up); }
+.done .acts { gap: .6rem; }
+@media (max-width: 40rem) {
+  .sheet.share.diff > .foot { flex-wrap: wrap; }
+  .sheet.share.diff > .foot .quiet { font-size: 1rem; }
+  .tree ul { padding-left: 1.3rem; }
+  .tree li li::before { left: -.8rem; width: .65rem; }
+  .tree li li:not(:last-child)::after { left: -.8rem; }
+  :is(.done, .sheet) .grew { flex-direction: column; align-items: flex-start; width: fit-content; }
+  :is(.done, .sheet) .hop { flex-direction: column; align-items: flex-start; gap: .3rem; }
+  :is(.done, .sheet) .hop > svg { rotate: 90deg; margin-left: 1rem; }
+  .about .grew { gap: .35rem; }
+  .about .node { padding: .3rem .6rem .3rem .35rem; gap: .45rem; }
+  .about .node.between { padding-left: .6rem; }
+  .about .node .coin { width: 1.8rem; height: 1.8rem; }
+  .about .node .coin .pot { width: 1.3rem; height: 1.3rem; }
+  .about .node b { font-size: .98rem; }
+  .about .node small { font-size: .84rem; }
+  .done.done:has(.grew) { gap: .7rem; padding-block: .6rem 1rem; }
+  .done.done:has(.grew) > .plate { width: 14cqh; }
+  .done.done:has(.grew) h1 { font-size: 3rem; }
+  .done .grew .node { padding-block: .3rem; }
+  .tips .guess { font-size: 1.1rem; }
+  .sheet.share.tips { gap: .6rem; }
+  .picks .pick { padding: .65rem .7rem; gap: .6rem; }
+  .picks .pick b { font-size: 1.08rem; }
+  .picks .pick small { font-size: .95rem; }
+}
+@media (min-height: 30rem) and (max-height: 46rem) {
+  .done.done { gap: .75rem; padding-block: .6rem 1rem; }
+  .done.done > .plate { width: 15cqh; }
+  .done.done h1 { font-size: 3rem; }
+  .done .say-so { font-size: 1.15rem; }
+}
 .done .quick button { justify-content: center; }
 .toast { position: absolute; left: 50%; bottom: 7rem; translate: -50% 0; background: var(--ink); color: var(--bg); padding: .8rem 1.2rem; border-radius: 12px; font-size: 1.1rem; font-weight: 700; z-index: 6; }
 
@@ -1024,7 +1122,9 @@ const doneSay = r => r.kind === 'bake' ? 'You baked that.' : isDrink(r) ? 'Drink
 let pocket = null // for a browser that won't keep anything
 function keep(s) { pocket = s; try { localStorage['chef-along.' + SHARED.id] = JSON.stringify(s) } catch {} }
 function kept() { try { return JSON.parse(localStorage['chef-along.' + SHARED.id] || 'null') || pocket || {} } catch { return pocket || {} } }
-const findShared = id => id === SHARED.id ? Portions.at(SHARED, sizes[id]) : null
+// a shared page can hold the whole way from the original, and they can cook any version of it
+let tookAt = SHARED?.line ? SHARED.line.length - 1 : 0; try { const n = SHARED?.line ? +(localStorage['chef-along.take.' + SHARED.id] ?? tookAt) : 0; if (SHARED?.line?.[n]) tookAt = n } catch {}
+const findShared = id => id === SHARED.id ? Portions.at(SHARED.line ? { ...SHARED, ...SHARED.line[tookAt] } : SHARED, sizes[id]) : null
 // cups or grams. Cooking starts in cups and baking on the scale, and each one remembers
 // its own answer, so somebody who weighs flour can still splash the soy sauce
 let units = {}; try { units = JSON.parse(localStorage.cookUnits || '{}') } catch {}
@@ -1069,6 +1169,105 @@ function sizeNote(r) {
   if (!K.answers) return heads && `<div class="heads">${heads}</div>`
   return `<div class="heads passed rework"><span><b>${job ? 'That one got away from me. Try again?' : `These steps are for ${writtenFor(r)}.`}</b>${heads && ' ' + heads}</span><span class="acts-of"><button class="main" data-do="tune">Rewrite them for ${many}</button></span></div>`
 }
+// ── what was off, and the takes that come of it ── (takes.js)
+let dropping = false, wish = '', ratedAt = 0, skipped = false, unticked = new Set() // the words in the box, when they rated it, whether they said not now, and the fixes they left out
+const fixing = r => K.plan.jobs['fix:' + r.id]
+const tipsOf = r => SHARED ? null : r.grew?.tips
+const fixCount = n => n === 1 ? '1 fix' : n + ' fixes'
+// every version of this recipe in this kitchen, the original first
+const kin = r => SHARED ? SHARED.line && { at: tookAt, list: SHARED.line.map((t, i) => ({ id: i, from: i - 1, by: t.by || SHARED.by, name: t.name, say: t.say, on: t.on })) } : r.grew?.list && { at: r.grew.at, list: r.grew.list }
+const isMe = t => !SHARED && (!t.by || t.by === K.share.account.login)
+const whose = (t, list = []) => { const his = list.filter(x => x.id && (isMe(t) ? isMe(x) : !isMe(x) && x.by === t.by)), i = his.length > 1 ? his.findIndex(x => x.id === t.id) : -1
+  return (isMe(t) ? 'Your ' : esc(t.by) + '\'s ') + (i < 0 ? 'take' : ['first', 'second', 'third', 'fourth', 'fifth'][i] ? ['first', 'second', 'third', 'fourth', 'fifth'][i] + ' take' : 'take ' + (i + 1)) }
+const coinOf = (t, r) => `<span class="coin" aria-hidden="true">${!t.id ? `<span class="em">${face(r.emoji)}</span>` : isMe(t) ? POT : esc((t.by || '?')[0].toUpperCase())}</span>`
+const pathTo = k => { const out = []; for (let t = k.list.find(x => x.id === k.at); t; t = t.id ? k.list.find(x => x.id === t.from) : null) out.unshift(t); return out }
+// takes other cooks published that aren't here yet
+const outThere = r => SHARED ? [] : cooksTakes.filter(t => t.recipe === r.id && !theirs(t) && !r.grew?.list?.some(x => x.post === t.n))
+const hops = list => list.map((x, i) => i ? `<span class="hop">${I.next}${x}</span>` : x).join('')
+function grewLine(r) {
+  const k = kin(r), more = outThere(r)
+  if (!k || k.list.length < 2) return more.length ? `<div class="grew"><button class="quiet all" data-do="grew">${more.length === 1 ? esc(more[0].by) + ' has a take on this' : more.length + ' cooks have a take on this'}</button></div>` : ''
+  const way = pathTo(k), all = k.list.length - 1 + more.length, shown = way.length > 2 ? [way[0], null, way.at(-1)] : way
+  const node = t => !t ? `<button class="node between" data-do="grew">${way.length - 2} more</button>` : `<${t.id === k.at ? 'span aria-current="true"' : `button data-do="take" data-v="${t.id}"`} class="node">${coinOf(t, r)}<span><b>${t.id ? whose(t, k.list) : esc(t.name)}</b><small>${t.id ? 'You\'re on this one' : 'The original'}</small></span></${t.id === k.at ? 'span' : 'button'}>`
+  return `<nav class="grew" aria-label="Where this recipe came from">${hops(shown.map(node))}<button class="quiet all" data-do="grew">${all === 1 ? 'See how it grew' : `See all ${all} takes`}</button></nav>`
+}
+// the note over the ingredients: on it, or ready for them to look at
+function fixNote(r) {
+  if (SHARED) return ''
+  const job = fixing(r), tips = tipsOf(r)
+  if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm working on your next take.</b> ${esc(job.doing)}.</span></div>`
+  return tips?.fixes.length ? `<div class="heads passed"><span><b>I have ${fixCount(tips.fixes.length)} for you to look at.</b></span><span class="acts-of"><button class="main" data-do="tips">See ${tips.fixes.length === 1 ? 'it' : 'them'}</button></span></div>` : ''
+}
+const picksOf = tips => `<div class="picks">${tips.fixes.map((f, i) => `<button class="pick" role="checkbox" aria-checked="${!unticked.has(i)}" data-do="tip" data-v="${i}"><span class="tick">${I.tick}</span><span><b>${esc(f.name)}</b><small>${f.sure ? '' : '<span class="maybe">A guess.</span> '}${esc(f.why)}</small></span></button>`).join('')}</div>`
+const keepSay = tips => { const all = tips.fixes.length, n = all - unticked.size; return n === all || !n ? (all === 1 ? 'Save it as my take' : `Save all ${all} as my take`) : `Save ${n} as my take` }
+function tipsSheet(r) {
+  const tips = tipsOf(r)
+  if (!tips) return ['Your next take', '<p class="line">You\'ve looked at all my fixes.</p>']
+  if (!tips.fixes.length) return ['Here\'s my best guess', `<p class="guess">${esc(tips.guess)}</p><p class="line">I'd leave the steps as they are.</p><div class="foot"><button class="main" data-do="no-tips">Got it</button></div>`]
+  return ['Here\'s my best guess', `<p class="guess">${esc(tips.guess)}</p>${picksOf(tips)}<div class="foot"><button class="quiet" data-do="no-tips">No thanks</button><button class="main" data-do="keep-tips">${keepSay(tips)} ${I.next}</button></div>`]
+}
+// under an answer in the conversation: on its way, or ready
+function fixLine(r, t, newest) {
+  const job = fixing(r), tips = tipsOf(r)
+  if (!newest) return ''
+  if (job && !job.error) return `<p class="fixing"><span class="wheel on">${POT}</span><span>${esc(job.doing)}. You can close this.</span></p>`
+  if (job) return `<p class="fixing">That one got away from me.</p><button class="main" data-do="refix" data-v="${esc(t.q)}">Try again</button>`
+  return tips?.on >= t.at ? `<button class="main" data-do="tips">${tips.fixes.length ? 'See ' + (tips.fixes.length === 1 ? 'my fix' : 'my ' + fixCount(tips.fixes.length)) : 'See what I think'} ${I.next}</button>` : ''
+}
+// the whole family, each take under the version it grew from
+function kinSheet(r) {
+  const k = kin(r) || { at: 0, list: [{ id: 0, name: r.name, by: r.grew?.by, cooked: madeOf(r.id).length }] }, more = outThere(r).map(t => ({ ...t, id: 'n' + t.n, post: t.n, out: true }))
+  const all = [...k.list, ...more], up = t => t.out ? all.find(x => !x.out && x.post && t.via.some(v => v.n === x.post))?.id ?? t.via.map(v => 'n' + v.n).find(id => all.some(x => x.id === id && x !== t)) ?? 0 : t.from
+  const seen = new Set(), branch = t => { seen.add(t); const under = all.filter(x => x.id !== 0 && !seen.has(x) && up(x) === t.id); return `<li>${row(t)}${under.length ? `<ul>${under.map(branch).join('')}</ul>` : ''}</li>` }
+  const row = t => { const on = t.id === k.at, posted = t.post && cooksTakes.find(x => x.n === t.post), me = isMe(t), origin = !t.id
+    const facts = [!origin && t.name !== all[0].name ? esc(t.name) : '', origin ? 'The original' + (t.by && !isMe(t) ? ' by ' + esc(t.by) : cookOf(r) ? ' from ' + esc(cookOf(r)) : '') : '', !origin && t.on ? esc(day(typeof t.on === 'string' ? t.on : new Date(t.on).toLocaleDateString('en-CA'))) : '', SHARED || origin ? '' : t.cooked ? me ? 'You cooked it' : esc(t.by) + ' cooked it' : 'New, so taste as you go', posted?.hearts && me ? `${posted.hearts}\u00a0${posted.hearts === 1 ? 'heart' : 'hearts'}` : ''].filter(Boolean).join(' · ')
+    return `<div class="row" ${on ? 'aria-current="true"' : ''}>${coinOf(t, r)}<div class="what"><b>${origin ? esc(t.name) : whose(t, all)}</b>${t.say ? `<p>${esc(t.say)}</p>` : ''}<small>${facts}</small></div>
+      <span class="acts-of">${t.post && !me ? heartOf(t.post, (posted || t).hearts) + flagOf(t.post, t.by) : ''}${on ? `${!origin && !SHARED ? '<button class="quiet" data-do="fixes">See what changed</button>' : ''}<span class="here">You're on this one</span>` : `<button class="quiet" data-do="${t.out ? 'try-take' : 'take'}" data-v="${t.out ? t.n : t.id}">${t.out ? 'Try this one' : 'Cook this one'}</button>`}</span></div>` }
+  const pub = SHARED ? '' : pubButton(r)
+  return ['How this recipe grew', `<ul class="tree">${branch(all[0])}</ul>${pub ? `<div class="foot">${pub}</div>` : ''}`]
+}
+function changedSheet(r) {
+  const d = r.grew?.diff, k = kin(r), t = d && k.list.find(x => x.id === k.at); if (!t) return ['What changed', '<p class="line">You\'re on the original.</p>']
+  const from = k.list.find(x => x.id === t.from), note = r.k === 1 ? '' : `<p class="line">You're making ${esc(r.sizes[r.at].say)}, so you'll see those amounts here.</p>`
+  return [`What changed in ${whose(t, k.list).replace('Your', 'your')}`, `${note}${whatChanged(r, d, t.say)}<div class="foot">${sentTake(r) ? '' : `<button class="quiet" data-do="drop-take">${dropping ? 'Yes, delete it' : 'Delete this take'}</button>`}<button class="quiet" data-do="take" data-v="${from.id}">Go back to ${from.id ? whose(from, k.list).replace('Your', 'your') : 'the original'}</button><button class="main" data-do="grew">See how it grew</button></div>`]
+}
+
+// ── publishing a take ──
+const sentTake = r => r.publish && K.share.takes?.[r.id + '/' + r.publish.take]
+// A recipe other kitchens have gets a post with the whole take. One that started here goes
+// out on its page, which has the whole family line on it.
+function pubButton(r) {
+  if (!r.grew?.at || !isMe(kin(r).list.find(t => t.id === r.grew.at))) return ''
+  const up = K.share.recipes[r.id], sent = sentTake(r)
+  if (r.publish) return sent?.same ? `<button class="quiet" data-do="publish-take">${I.tick}<span>You published this take</span></button>` : `<button class="main" data-do="publish-take">${sent ? 'Update my published take' : 'Publish my take'} ${I.next}</button>`
+  return up && !up.changed ? `<button class="quiet" data-do="share">${I.tick}<span>It's on your shared page</span></button>` : `<button class="main" data-do="share">${up ? 'Update my shared page' : 'Publish my take'} ${I.next}</button>`
+}
+function pubSheet(r) {
+  const title = 'Publish your take', p = r.publish, up = sentTake(r), job = K.share.jobs['take/' + r.id], me = K.share.account
+  if (job?.doing) return [title, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep going.</p></div></div>`]
+  const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
+  if (!p) return [title, '<p class="line">Change the recipe first. Then you can publish your take.</p>']
+  if (up?.same) { const shown = cooksTakes.find(t => t.n === up.post)
+    return [shown ? 'Your take is in the cookbook' : 'You published your take', `${oops}<div class="thanks">${POT}<p class="line">${shown ? `Everybody who has ${esc(p.root)} can try yours.${shown.hearts ? ` ${shown.hearts === 1 ? 'One cook' : shown.hearts + ' cooks'} sent you a heart.` : ''}` : `We'll look at it first. After that, everybody who has ${esc(p.root)} can try yours.`} Thanks, chef.</p></div>
+    <div class="foot"><button class="quiet" data-do="unpublish-take">Take it back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
+  if (me.state !== 'signed-in') return signIn('', 'publish your take')
+  const way = pathTo(kin(r))
+  return [title, `${oops}<p class="line">Cooks who have ${esc(p.root)} can try yours, and they can always go back to the original.${p.cooked ? '' : ' You haven\'t cooked this one yet, so we\'ll say that on it.'}</p>
+    <div class="grew">${hops(way.map(t => `<span class="node">${coinOf(t, r)}<span><b>${t.id ? isMe(t) ? esc(me.login) + '\'s take' : whose(t, kin(r).list) : esc(t.name)}</b><small>${t.id ? '' : 'The original'}</small></span></span>`))}</div>
+    ${whatChanged(r, r.grew.diff, way.at(-1).say)}
+    <p class="facts">We'll post this on GitHub as ${esc(me.login)}, where anyone can read it. Check it for family names and allergies first.</p>
+    <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="send-take">Publish it ${I.next}</button></div>`]
+}
+async function sendFix(r, text) {
+  try { await post('/api/fix', { recipe: r.id, text }) } catch (e) { return toast(/two recipes/.test(e.message) ? 'I\'m writing two already. This one is next.' : 'That didn\'t start. Try it once more.') }
+  unticked = new Set(); await load(); draw(true); follow()
+}
+const thisOne = () => here().r || recipe(picked)
+async function moveTo(body, said) {
+  try { await post('/api/take', { recipe: thisOne().id, ...body }) } catch { return toast('That didn\'t work. Try it once more.') }
+  sheet = null; await load(); draw(true); if (said) toast(said)
+}
+
 async function load() { await fetched(); K.written = K.recipes; K.recipes = K.written.map(inUnits) }
 async function fetched() {
   if (SHARED) { const s = Cook.fresh(kept()); K = { recipes: [findShared(SHARED.id)], made: [], live: s, answers: false, plan: { msgs: [], jobs: {}, busy: false }, share: { recipes: {}, jobs: {}, account: {} }, ahead: Cook.ahead(s, findShared) }; picked = SHARED.id; return }
@@ -1200,8 +1399,8 @@ const wordsOf = r => {
 const underName = r => { const v = versions(r); return v ? versionPick(r) + `<div class="both">${v.map(x => `<div class="${x === r ? 'now' : 'other'}">${wordsOf(x)}</div>`).join('')}</div>` : wordsOf(r) }
 function lookOf(r) {
   return `<div class="stage look${versions(r) ? ' two' : ''}"><section class="about"><div class="serve">${SHARED && !photoBy(r) ? smallPlate(r) : `<div class="holder"><button class="see" data-do="see-photo" aria-label="See the photo">${dishPlate(r).replace('"lazy"', '"eager"')}</button>${SHARED ? '' : `<button class="add-photo" data-do="my-photo" aria-label="Add your photo" title="Add your photo">${I.photo}</button>`}</div>`}</div><div>
-      <h1 tabindex="-1">${esc((versions(r)?.[0] || r).name)}</h1>${underName(r)}</div></section>
-      <section class="pantry" id="pantry"><header><div class="named"><h2>What you need</h2><span role="status">${outCount(r)}</span></div>${dials(r)}${sizeNote(r)}</header>
+      <h1 tabindex="-1">${esc((versions(r)?.[0] || r).name)}</h1>${underName(r)}${grewLine(r)}</div></section>
+      <section class="pantry" id="pantry"><header><div class="named"><h2>What you need</h2><span role="status">${outCount(r)}</span></div>${dials(r)}${sizeNote(r)}${fixNote(r)}</header>
         <div class="need" role="region" aria-label="What you need">${tiles(r)}</div><button class="more" data-do="more-need"><span></span>${I.down}</button></section></div>`
 }
 function goOf(r) {
@@ -1459,13 +1658,13 @@ function working() {
   if (p.busy) { const from = linkIn(p.msgs.at(-1)); out.push({ id: 'chat', e: from ? '🔗' : '💬', name: from || 'What sounds good', now: p.doing || 'Thinking it over', go: 'plan' }) }
   for (const [k, j] of Object.entries(p.jobs)) {
     if (j.error) continue
-    const [a, m, c] = k.split(':'), r = a === 'change' || a === 'tune' || a === 'super' ? recipe(m) : null, card = a === p.id ? p.msgs[m]?.cards?.[c] : null
-    out.push({ id: k, e: (r || card)?.emoji || '🍽️', name: (r || card)?.name || 'Your recipe', now: j.doing, go: r ? 'recipe' : 'plan', v: r?.id, change: a === 'change', market: a === 'super', tune: a === 'tune' && r.sizes.find(x => x.k === +c)?.say })
+    const [a, m, c] = k.split(':'), r = ['change', 'tune', 'super', 'fix'].includes(a) ? recipe(m) : null, card = a === p.id ? p.msgs[m]?.cards?.[c] : null
+    out.push({ id: k, e: (r || card)?.emoji || '🍽️', name: (r || card)?.name || 'Your recipe', now: j.doing, go: r ? 'recipe' : 'plan', v: r?.id, change: a === 'change', market: a === 'super', fix: a === 'fix', tune: a === 'tune' && r.sizes.find(x => x.k === +c)?.say })
   }
   for (const [id, j] of Object.entries(K.share.jobs)) { const r = recipe(id); if (j.doing && r) out.push({ id: 'share:' + id, e: r.emoji, name: r.name, now: j.doing, go: 'share', v: id }) }
   return out
 }
-const inView = w => w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : (!!w.tune || w.market) && here().view === 'recipe' && here().r.id === w.v
+const inView = w => w.fix ? here().r?.id === w.v && (['recipe', 'done'].includes(here().view) || sheet === 'ask') : w.go === 'plan' ? here().view === 'plan' : w.go === 'share' ? sheet === 'share' && sharedOne() === w.v : (!!w.tune || w.market) && here().view === 'recipe' && here().r.id === w.v
 function watch() {
   const now = working(), ids = new Set(K.recipes.map(r => r.id))
   for (const w of before?.now || []) {
@@ -1474,6 +1673,7 @@ function watch() {
     if (w.id === 'chat') { const last = p.msgs.at(-1); if (!last) continue; const c = last.cards?.[0]; if (c) { n.name = c.name; n.e = c.emoji } n.say = last.who === 'me' ? c ? 'I found the recipe' : 'I wrote back' : 'I lost my train of thought' }
     else if (w.go === 'share') { const up = K.share.recipes[w.v]; if (K.share.jobs[w.v]?.error) n.say = 'That didn\'t go through'; else if (up) { n.say = 'Your link is ready'; n.press = 'Get the link' } else { n.say = 'The page is down'; n.press = '' } }
     else if (p.jobs[w.id]?.error) n.say = 'That one got away from me'
+    else if (w.fix) n.say = 'I worked out what happened'
     else if (w.tune) n.say = 'Your steps are ready for ' + w.tune
     else if (w.market) { const v = versions(recipe(w.v)); n.say = v ? 'Your supermarket version is ready' : 'This one is worth the trip'; if (v) n.v = v[1].id }
     else { const r = K.recipes.find(r => !before.ids.has(r.id)); if (!r) continue; n.name = r.name; n.e = r.emoji; n.say = 'Your recipe is ready'; n.go = 'recipe'; n.v = r.id }
@@ -1523,12 +1723,23 @@ const homeLine = `<div class="topline"><button class="quiet" data-do="shelf">${I
 // Dinner gets its rating first. Only one they liked can go to other cooks.
 const passable = r => r.offer && !K.share.versions?.[r.id]?.same ? 'version' : r.give && !sentSteps(r)?.same ? 'steps' : ''
 function passView(r) {
-  const what = passable(r)
+  const what = passable(r), job = fixing(r), tips = tipsOf(r), n = r.grew?.asked || 0, k = kin(r), on = k?.list.find(t => t.id === k.at)
+  const screen = (h, inside, plate = true) => `<div class="cook">${homeLine}<div class="done">${plate ? dishPlate(r) : ''}<h1 tabindex="-1">${h}</h1>${inside}</div></div>`
+  if (job && !job.error) return screen('Go eat.', `<p>I'm working out what happened.</p>`, false).replace('<h1', `<span class="wheel on">${POT}</span><h1`)
+  if (on?.id && isMe(on) && on.on >= ratedAt) return screen('Your take is ready.', `<p class="say-so">${esc(on.say)}</p>${grewLine(r)}
+    <div class="acts"><button class="quiet" data-do="fixes">See what changed</button><button class="quiet" data-do="shelf">All done</button>${pubButton(r)}</div>`)
+  if (tips && !skipped) return screen('I have a hunch.', `<p class="say-so">${esc(tips.guess)}</p><div class="acts"><button class="quiet" data-do="skip-fix">Not now</button><button class="main" data-do="tips">${tips.fixes.length ? 'See ' + (tips.fixes.length === 1 ? 'my fix' : 'my ' + fixCount(tips.fixes.length)) : 'See what I think'} ${I.next}</button></div>`)
+  if (K.answers && !skipped && ratedAt) return screen(lastSay(r) === 'Once was enough' ? 'Let\'s work it out.' : 'Glad you liked it.', `
+    <form class="say next-time" data-form="off"><label for="nextup">${job ? 'That one got away from me. Try again?' : 'What was off? I\'ll work out why and suggest fixes.'}</label>
+      <textarea id="nextup" rows="2" maxlength="2000" placeholder="They came out flat, and the flour tasted raw">${esc(wish)}</textarea>
+      <div class="row">${micButton('#nextup')}<p class="facts">${hearing === '#nextup' ? 'I\'m listening.' : n ? `I'll look at the ${n === 1 ? 'question' : n + ' questions'} you asked, too.` : 'Taste, texture, color, or a step that lost you.'}</p><button class="main">Work it out ${I.next}</button></div></form>
+    <div class="acts"><button class="quiet" data-do="skip-fix">${lastSay(r) === 'Once was enough' ? 'No thanks' : 'Nothing, it was great'}</button></div>`)
   return `<div class="cook">${homeLine}<div class="done">${dishPlate(r)}<h1 tabindex="-1">${what ? 'Glad you liked it.' : 'Thanks, chef.'}</h1>${what === 'version' ? `
     <button class="gift" data-do="pass-on"><span class="em" aria-hidden="true">${face(':basket:')}</span><span><b>Share your supermarket version</b><small>You worked out the swaps, so the next cook makes one trip and uses less AI.</small></span></button>` : what ? `
     <button class="gift" data-do="give">${POT}<span><b>Leave your steps for the next cook</b><small>You already worked out ${esc(r.sizes[r.at].say)}, so they'll use less AI. That's a win.</small></span></button>` : ''}
     <div class="acts"><button class="${what ? 'quiet' : 'main'}" data-do="shelf">${what ? 'Not now' : 'All done'}</button></div></div></div>`
 }
+const lastSay = r => madeOf(r.id).at(-1)?.verdict
 function doneView(r) {
   if (SHARED) return sharedDone(r)
   if (thanks) return passView(r)
@@ -1538,11 +1749,11 @@ function doneView(r) {
       <button data-do="made" data-v="Pretty good"><span class="em">🙂</span>Pretty good</button>
       <button data-do="made" data-v="Once was enough"><span class="em">🫠</span>Once was enough</button>
     </div>
-    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="tweak">${I.ask}<span>Change it for next time</span></button></div></div></div>`
+    <div class="acts"><button class="quiet" data-do="my-photo">${I.photo}<span>${K.photos?.[r.id] ? 'Change your photo' : 'Add your photo'}</span></button><button class="quiet" data-do="share">${I.send}<span>Share this recipe</span></button><button class="quiet" data-do="${tipsOf(r) ? 'tips' : 'tweak'}">${I.ask}<span>${tipsOf(r)?.fixes.length ? `See my ${fixCount(tipsOf(r).fixes.length)} for next time` : 'Fix it for next time'}</span></button></div></div></div>`
 }
 // ── from other cooks ── (cooks.js)
-let others = [], cooksSteps = [], cooksVersions = [], askedAt = 0
-const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok); cooksSteps = (x.steps || []).filter(ok); cooksVersions = (x.versions || []).filter(ok) }
+let others = [], cooksTakes = [], cooksSteps = [], cooksVersions = [], askedAt = 0
+const fromKitchens = x => { const ok = p => !K.share.flags?.includes(p.n); others = x.recipes.filter(ok); cooksPhotos = x.photos.filter(ok); cooksSteps = (x.steps || []).filter(ok); cooksVersions = (x.versions || []).filter(ok); cooksTakes = (x.takes || []).filter(ok) }
 // the most loved steps for this recipe at this size, and what the cook shared from here
 const stepsFor = r => cooksSteps.find(s => s.recipe === r.id && s.k === r.k)
 const sentSteps = r => K.share.steps?.[r.id + '/' + r.k]
@@ -1555,6 +1766,7 @@ function newHearts() {
   const seen = heartsSeen(), s = K.share, out = []
   const add = (id, n, posts, what) => { const x = n && posts.find(p => p.n === n), r = recipe(id), all = x ? x.hearts - (s.hearts?.includes(n) ? 1 : 0) : 0; if (r && all > (seen[n] || 0)) out.push({ id, n, all, more: all - (seen[n] || 0), what: what + ' ' + r.name }) }
   for (const [key, x] of Object.entries(s.steps || {})) add(key.split('/')[0], x.post, cooksSteps, 'your steps for')
+  for (const [key, x] of Object.entries(s.takes || {})) add(key.split('/')[0], x.post, cooksTakes, 'your take on')
   for (const [id, x] of Object.entries(s.versions || {})) add(id, x.post, cooksVersions, 'your')
   for (const [id, x] of Object.entries(s.photos || {})) add(id, x.post, cooksPhotos, 'your photo of')
   for (const [id, x] of Object.entries(s.recipes || {})) add(id, x.cooks, others, 'your recipe for')
@@ -1581,7 +1793,7 @@ function cookFoot(o) {
   return `<p>${esc(o.name)}<small>${[esc(o.serves), esc(o.time)].filter(Boolean).join(' · ')}<br>${theirs(o) ? 'You shared this' : 'Shared by ' + esc(o.by)}${o.from ? ', recipe from ' + esc(o.from) : ''}</small></p>
     ${K.share.account.state === 'signed-in' ? `<button class="quiet" data-do="heart" data-v="${o.n}" aria-pressed="${!!on}" aria-label="Heart">${face}</button>` : `<a class="quiet" href="${post}" target="_blank" rel="noopener noreferrer" aria-label="Heart">${face}</a>`}
     <a class="quiet" href="${post}" target="_blank" rel="noopener noreferrer">${I.ask}<span>${o.said ? o.said + (o.said === 1 ? ' comment' : ' comments') : 'Comment'}</span></a>
-    ${flagOf(o.n, o.by)}<a class="main" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">See the recipe ${I.next}</a>`
+    ${flagOf(o.n, o.by)}<a class="${theirs(o) ? 'main' : 'quiet'}" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">See the recipe${theirs(o) ? ' ' + I.next : ''}</a>${theirs(o) ? '' : `<button class="main" data-do="bring" data-v="${o.n}">Add it to my kitchen ${I.next}</button>`}`
 }
 // ── all the photos of one dish ──
 let album = null // { id, src } while the window is open
@@ -1658,6 +1870,13 @@ function marked(now, was) {
   let html = '', on = 0; out.forEach(([is, w], n) => { if (on && !is) html += '</mark>'; if (n) html += ' '; if (is && !on) html += '<mark>'; html += esc(w); on = is })
   return html + (on ? '</mark>' : '')
 }
+function whatChanged(r, g, say) {
+  const all = stepsOf(r), old = x => x && Measure.line(x, r, unitsOf(r)), mins = n => n + (n === 1 ? ' minute' : ' minutes')
+  const line = s => { const was = g.was.steps[s.id], min = s.timer?.min; return `<li><b>${was ? marked(s.do, old(was.do)) : esc(s.do)}</b>${s.how ? `<small>${was ? marked(s.how, old(was.how)) : esc(s.how)}</small>` : ''}${min && min !== was?.min ? `<small>${was?.min ? `Timer: <mark>${mins(min)}</mark>, ${min > was.min ? 'up' : 'down'} from ${was.min}` : `Timer: ${mins(min)}`}</small>` : ''}</li>` }
+  const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), fresh = all.filter(s => g.add.includes(s.id)), changed = all.filter(s => g.steps.includes(s.id)), cut = g.cut || [], rest = all.length - fresh.length - changed.length
+  return `<div class="made-it">${tally([[fresh.length, 'new step', 'new steps'], [changed.length, 'changed step', 'changed steps'], [need.length, 'new amount', 'new amounts'], [cut.length, 'taken out', 'taken out']])}${say ? `<p>“${esc(say)}”</p>` : ''}${rest > 0 ? `<p class="same">The other ${rest === 1 ? 'step is' : rest + ' steps are'} the same as before.</p>` : ''}</div>
+    <div class="goes" tabindex="0" role="group" aria-label="What changed">${group('New steps', fresh.map(line))}${group('Changed steps', changed.map(line))}${group('New amounts', need.map(x => { const was = old(g.was.need[x.n]); return `<li><b>${esc(x.n)}</b><small>${marked(x.a, was)}${was && was !== x.a ? `, was ${esc(was)}` : ''}</small></li>` }))}${group('Taken out', cut.map(x => `<li><b>${esc(x)}</b></li>`))}</div>`
+}
 function giveSheet(r) {
   const title = 'Leave these for the next cook', many = esc(r.sizes[r.at].say), up = sentSteps(r), job = K.share.jobs[`steps/${r.id}/${r.k}`], me = K.share.account
   if (job?.doing) return [title, `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking.</p></div></div>`]
@@ -1667,12 +1886,8 @@ function giveSheet(r) {
     <div class="foot"><button class="quiet" data-do="take-steps">Take them back</button><a class="quiet" href="${postOf(up.post)}" target="_blank" rel="noopener noreferrer">See the post</a><button class="main" data-do="close">Done</button></div>`] }
   if (!r.give) return [title, '<p class="line">You can only share steps your AI wrote for this size.</p>']
   if (me.state !== 'signed-in') return signIn('', 'leave these for the next cook')
-  const g = r.give, all = stepsOf(r), old = x => x && Measure.line(x, r, unitsOf(r)), mins = n => n + (n === 1 ? ' minute' : ' minutes')
-  const line = s => { const was = g.was.steps[s.id], min = s.timer?.min; return `<li><b>${was ? marked(s.do, old(was.do)) : esc(s.do)}</b>${s.how ? `<small>${was ? marked(s.how, old(was.how)) : esc(s.how)}</small>` : ''}${min && min !== was?.min ? `<small>${was?.min ? `Timer: <mark>${mins(min)}</mark>, up from ${was.min}`.replace('up from', min > was.min ? 'up from' : 'down from') : `Timer: ${mins(min)}`}</small>` : ''}</li>` }
-  const need = g.need.map(n => r.need.find(x => x.n === n)).filter(Boolean), fresh = all.filter(s => g.add.includes(s.id)), changed = all.filter(s => g.steps.includes(s.id)), rest = all.length - fresh.length - changed.length
   return [title, `${oops}<p class="line">You worked out ${many}, so they'll use less AI.</p>
-    <div class="made-it">${tally([[fresh.length, 'new step', 'new steps'], [changed.length, 'changed step', 'changed steps'], [need.length, 'new amount', 'new amounts']])}${r.heads ? `<p>“${esc(r.heads)}”</p>` : ''}${rest > 0 ? `<p class="same">The other ${rest === 1 ? 'step is' : rest + ' steps are'} the same as before.</p>` : ''}</div>
-    <div class="goes" tabindex="0" role="group" aria-label="What you'll share">${group('New steps', fresh.map(line))}${group('Changed steps', changed.map(line))}${group('New amounts', need.map(x => { const was = old(g.was.need[x.n]); return `<li><b>${esc(x.n)}</b><small>${marked(x.a, was)}${was && was !== x.a ? `, was ${esc(was)}` : ''}</small></li>` }))}</div>
+    ${whatChanged(r, r.give, r.heads)}
     <p class="facts">We'll post this on GitHub as ${esc(me.login)}, where anyone can read it. Check it for family names and allergies first.</p>
     <div class="foot"><button class="quiet" data-do="close">Not now</button><button class="main" data-do="give-steps">Leave my steps ${I.next}</button></div>`]
 }
@@ -1736,6 +1951,8 @@ async function hurry() {
 const sharedOne = () => { const h = here(); return h.r ? h.r.id : picked }
 
 function sheetView(r, s) {
+  const mine = { tips: tipsSheet, grew: kinSheet, fixes: changedSheet, publish: pubSheet }[sheet]
+  if (mine) { const [h, body] = mine(r); return `<div class="sheet share ${{ tips: 'tips', grew: 'kin', fixes: 'diff', publish: 'pub' }[sheet] || ''} ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'fit') { const [h, body] = fitSheet(r); return `<div class="sheet share fit ${opened ? '' : 'opening'}" role="dialog" aria-label="${h}"><header><h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (['share', 'give', 'pass-on'].includes(sheet)) { const [h, body] = sheet === 'give' ? giveSheet(r) : sheet === 'pass-on' ? passSheet(r) : shareSheet(r); return `<div class="sheet share ${opened ? '' : 'opening'}" role="dialog" aria-label="${sheet === 'give' ? 'Leave these for the next cook' : sheet === 'pass-on' ? PASS : 'Share this recipe'}"><header>${body.includes('class="made-it"') ? `<span class="em art" aria-hidden="true">${face(sheet === 'give' ? ':recipe-card:' : ':basket:')}</span>` : ''}<h2>${h}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>${body}</div>` }
   if (sheet === 'need') return `<div class="sheet" role="dialog" aria-label="What I need"><header><h2>What you need</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header><div class="set">${dials(r)}${sizeNote(r)}</div><div class="need">${tiles(r)}</div></div>`
@@ -1749,9 +1966,11 @@ function sheetView(r, s) {
   const key = r.id + '/' + (s ? s.id : 'shelf'), said = K.live.talk[key] || [], now = talking?.key === key ? talking : null
   const quick = s ? [['👀', 'Is it done?', 'How do I know when this is done?'], ['🤷', 'I don\'t have this', 'I don\'t have this. What can I use?'], ['😬', 'I messed up', 'I think I messed this up. How do I fix it?'], ['🐢', 'Explain it slower', 'Explain how to do this, more slowly.']]
     : [['🔁', 'What can I swap?', 'What can I swap if I\'m missing an ingredient?'], ['⏰', 'What can I do early?', 'What can I do ahead of time?'], ['🔥', 'Where\'s the tricky part?', 'Which step is the tricky one, and how do I get it right?']]
+  const over = here().view === 'done', newest = said.filter(t => t.fixing).at(-1)
+  if (over) quick.splice(0, 9, ['😋', 'It tasted off', 'It didn\'t taste right. What do you think happened?'], ['👀', 'I couldn\'t tell it was ready', 'I couldn\'t always tell when a step was done. Fix that for next time.'], ...(r.grew?.asked ? [['📋', 'Use my questions', 'Look at the questions I asked while I cooked, and fix those steps for next time.']] : []))
   const chips = `<div class="quick ${said.length || now ? 'chips' : ''}">${quick.map(([e, w, q]) => `<button data-do="quick" data-v="${esc(q)}"><span class="em">${e}</span>${w}</button>`).join('')}</div>`
-  return `<div class="sheet ${said.length || now ? 'talk' : ''} ${opened ? '' : 'opening'}" role="dialog" aria-label="Ask a question"><header><h2>${said.length || now ? `<small>${s ? 'You\'re on' : 'You\'re looking at'}</small>${esc(s ? s.do : r.name)}` : 'Now what, chef?'}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>
-    ${said.length || now ? `<div class="thread" aria-live="polite">${said.map((t, i) => (t.q ? `<div class="you">${esc(t.q)}</div>` : '') + `<div class="me">${POT}<div><p>${esc(t.a)}</p>${t.change && !now && !said.slice(i + 1).some(x => x.change) ? `<button class="main" data-do="change" data-v="${esc(t.change)}">Change the recipe to match ${I.next}</button>` : ''}</div></div>`).join('')}
+  return `<div class="sheet ${said.length || now ? 'talk' : ''} ${opened ? '' : 'opening'}" role="dialog" aria-label="Ask a question"><header><h2>${said.length || now ? `<small>${s ? 'You\'re on' : 'You\'re looking at'}</small>${esc(s ? s.do : r.name)}` : over ? 'What was off?' : 'Now what, chef?'}</h2><button class="x" data-do="close" aria-label="Close">${I.x}</button></header>
+    ${said.length || now ? `<div class="thread" aria-live="polite">${said.map((t, i) => (t.q ? `<div class="you">${esc(t.q)}</div>` : '') + `<div class="me">${POT}<div><p>${esc(t.a)}</p>${t.change && !now && !said.slice(i + 1).some(x => x.change || x.fixing) ? `<button class="main" data-do="change" data-v="${esc(t.change)}">Change the recipe to match ${I.next}</button>` : ''}${t.fixing && !now ? fixLine(r, t, t === newest) : ''}</div></div>`).join('')}
       ${now ? `<div class="you">${esc(now.q)}</div>${now.failed ? `<div class="me">${POT}<div><p>I lost my train of thought. Want to try that again?</p><div class="foot"><button class="quiet" data-do="inchat">Ask in the chat</button><button class="main" data-do="again">Try again</button></div></div></div>`
         : `<div class="me ${now.a ? '' : 'thinking'}" id="now"><span class="wheel">${POT}</span><div><p>${now.a ? esc(now.a) : 'Let me think.'}</p></div></div>`}` : ''}</div>` : ''}
     ${chips}
@@ -1774,7 +1993,7 @@ function here() {
 let way = 'go-in'
 // a wheel keeps its place when the page under it is drawn again
 const roll = () => { for (const el of document.querySelectorAll('.wheel')) for (const a of el.getAnimations({ subtree: true })) if (a.animationName === 'spin') a.startTime = 0 }
-function draw(force) { paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || sheet === 'pass-on' || (h.r && (h.r.k !== 1 || h.r.post || !versions(h.r)))) lookAround() }
+function draw(force) { if (rating) return; paint(force); roll(); if (album) seeAlbum(); const h = here(); if (h.view === 'shelf' || sheet === 'share' || sheet === 'pass-on' || h.r) lookAround() }
 function paint(force) {
   if (picked || planning || K?.live.at) thanks = ''
   drawRails()
@@ -1870,7 +2089,7 @@ new ResizeObserver(() => app.style.setProperty('--rails', rails.offsetHeight + '
 
 // ── words and photos on their way in ──
 function grow() { const t = $('#tell'); if (!t) return; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, app.clientHeight * (planning ? .3 : .2)) + 'px'; t.style.overflowY = t.scrollHeight > t.clientHeight + 4 ? 'auto' : 'hidden' }
-app.addEventListener('input', e => { if (e.target.id === 'tell') { draft = e.target.value; grow(); refind() } else if (e.target.matches('.sheet input')) asking = e.target.value })
+app.addEventListener('input', e => { if (e.target.id === 'tell') { draft = e.target.value; grow(); refind() } else if (e.target.id === 'nextup') wish = e.target.value; else if (e.target.matches('.sheet input')) asking = e.target.value })
 async function shrink(f) {
   const img = await createImageBitmap(f)
   return (most, q) => {
@@ -1926,7 +2145,7 @@ function listen(box) {
   const put = () => {
     const el = $(box); if (!el || ears !== mic) return
     el.value = [kept, heardNow].filter(Boolean).join(' '); el.scrollTop = el.scrollHeight; el.scrollLeft = el.scrollWidth
-    if (box === '#tell') { draft = el.value; grow(); refind() } else asking = el.value
+    if (box === '#tell') { draft = el.value; grow(); refind() } else if (box === '#nextup') wish = el.value; else asking = el.value
   }
   mic.onresult = e => {
     let live = ''
@@ -2232,10 +2451,35 @@ const DO = {
     rating = true
     try { await post('/api/do', { op: 'made', recipe: r.id, verdict: v }); await load() } catch { return toast('That didn\'t save. Try it once more.') } finally { rating = false }
     homeward(); const now = recipe(r.id)
-    if (v !== 'Once was enough' && now && passable(now)) thanks = r.id
+    if (now && (K.answers || (v !== 'Once was enough' && passable(now)))) { thanks = r.id; ratedAt = K.answers ? Date.now() + skew : 0; wish = ''; skipped = false }
     draw(true); if (thanks) $('.done h1')?.focus({ preventScroll: true })
   },
-  tweak: () => DO.ask()
+  tweak: () => DO.ask(),
+  'skip-fix': () => { if (hearing) hush(); skipped = true; const r = recipe(thanks); if (!passable(r) || lastSay(r) === 'Once was enough') homeward(); draw(true) },
+  tips: () => { sheet = 'tips'; unticked = new Set(); draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
+  tip: v => { unticked.has(+v) ? unticked.delete(+v) : unticked.add(+v); const y = $('.picks').scrollTop; draw(true); $('.picks').scrollTop = y; $(`.picks [data-v="${v}"]`)?.focus({ preventScroll: true }) },
+  'no-tips': async () => { try { await post('/api/fix', { recipe: thisOne().id, no: true }) } catch { return toast('That didn\'t save. Try it once more.') } sheet = null; await load(); if (thanks) homeward(); draw(true) },
+  'keep-tips': async () => {
+    const r = thisOne(), pick = tipsOf(r).fixes.map((_, i) => i).filter(i => !unticked.has(i)); if (!pick.length) return toast('Pick one first, chef.')
+    const b = $('[data-do="keep-tips"]'); b.disabled = true; b.textContent = 'Saving your take'
+    try { await post('/api/fix', { recipe: r.id, pick }) } catch (e) { return toast(/changed since/.test(e.message) ? 'You changed the recipe since then. Ask me again.' : 'That didn\'t save. Try it once more.'), draw(true) }
+    sheet = null; await load(); if (!thanks) toast('Your take is ready. You can go back to the original any time.'); draw(true); if (thanks) $('.done h1')?.focus({ preventScroll: true })
+  },
+  refix: v => sendFix(thisOne(), v),
+  grew: () => { sheet = 'grew'; draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus(); lookAround() },
+  fixes: () => { sheet = 'fixes'; dropping = false; draw(true); $('.sheet h2').tabIndex = -1; $('.sheet h2').focus() },
+  take: async v => {
+    if (SHARED) { tookAt = +v; try { localStorage['chef-along.take.' + SHARED.id] = v } catch {} sheet = null; await load(); return draw(true) }
+    const { list } = kin(thisOne()), t = list.find(x => x.id === +v); await moveTo({ to: +v }, t.id ? `You're on ${whose(t, list).replace('Your', 'your')} now.` : 'You\'re on the original now.')
+  },
+  'try-take': async v => { const t = cooksTakes.find(x => x.n === +v); await moveTo({ n: +v }, `You're on ${t.by}'s take now.`) },
+  'drop-take': () => { if (!dropping) { dropping = true; draw(true); return $('[data-do="drop-take"]')?.focus() } dropping = false; return moveTo({ drop: thisOne().grew.at }, 'You deleted that take.') },
+  'publish-take': () => { sheet = 'publish'; localStorage.chefChair = 'met'; draw(true); if (['signed-out', 'offline', 'missing'].includes(K.share.account.state)) sharingNow('check'); else hurry() },
+  'send-take': () => { const r = thisOne(); return sharingNow('take', { recipe: r.id, take: r.publish.take, yes: true }) },
+  'unpublish-take': () => { const r = thisOne(); return sharingNow('take', { recipe: r.id, take: r.publish.take, yes: false }) },
+  bring: async v => {
+    try { const { id } = await post('/api/bring', { n: +v }); $('#big').close(); await load(); if (K.live.at) await act('shelf'); planning = false; sheet = null; picked = id; draw(true); toast('It\'s in your kitchen. Change anything you like.') } catch { toast('I couldn\'t get that recipe. Try it once more.') }
+  }
 }
 function where() {
   const { r, s } = here(), x = r || recipe(picked)
@@ -2265,14 +2509,14 @@ async function question(q) {
         if (j.done) ok = true
         if (!j.t) continue
         mine.raw = (mine.raw || '') + j.t
-        mine.a = mine.raw.replace(/\n\s*(C|CH|CHA|CHAN|CHANG|CHANGE|CHANGE:[^]*)$/, '').trim()
+        mine.a = mine.raw.replace(/\n\s*((CHANGE|CLEARER):[^]*|C[HLANGER]*)$/, '').trim()
         const p = $('#now p'); if (!p || !mine.a) continue
         $('#now').classList.remove('thinking'); p.textContent = mine.a
         latest($('.thread'))
       }
     }
   } catch {}
-  if (ok) { talking = null; try { await load() } catch {}; if (reading) speak(mine.a) }
+  if (ok) { talking = null; try { await load() } catch {}; if (reading) speak(mine.a); follow() }
   else mine.failed = true
   draw(!document.activeElement?.value)
 }
@@ -2284,6 +2528,7 @@ app.addEventListener('click', e => {
 app.addEventListener('submit', e => {
   e.preventDefault()
   if (e.target.dataset.form === 'say') return tell()
+  if (e.target.dataset.form === 'off') { const r = here().r, v = $('#nextup').value.trim(); if (!v && !r.grew?.asked) return $('#nextup').focus(); if (hearing) hush(); wish = v; document.activeElement?.blur(); return sendFix(r, v) }
   const i = e.target.elements.q, q = i.value.trim(); if (!q) return i.focus()
   if (e.target.dataset.form === 'bring') { draft = q; return tell() }
   i.value = ''
@@ -2312,6 +2557,7 @@ addEventListener('keydown', e => {
     if (here().view === 'shelf' && searching() && !shots.length && draft.trim().split(/\s+/).length < 4 && search(draft).full.length) return $('#finds .card').focus()
     return tell()
   }
+  if (e.key === 'Enter' && e.target.id === 'nextup' && !e.shiftKey && !e.isComposing) { e.preventDefault(); return e.target.form.requestSubmit() }
   if (e.key === 'Escape' && sheet) return DO.close()
   if (e.key === 'Escape' && e.target.id === 'tell' && here().view === 'shelf' && draft) { draft = e.target.value = ''; grow(); return refind() }
   if (e.key === 'Escape' && here().view === 'recipe') return DO.shelf()

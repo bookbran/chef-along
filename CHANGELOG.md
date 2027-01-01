@@ -2,6 +2,14 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.22.0
+
+When dinner comes out wrong, tell your AI. After you rate a recipe, we'll ask what was off. Say the puffs came out flat and the flour tasted raw, and your AI will work out why, from that and from the questions you asked while you cooked. Then it will suggest fixes. Pick the ones you want, and you'll have your take to cook next time.
+
+You'll always have the original. Under the recipe's name you can see where it came from and all the takes since, and you can go back to any of them.
+
+You can publish your take, too. Cooks who have the same recipe can try it. They'll see whose take it is and what it came from, and they can go back to the original any time. When another cook shares a recipe, you can add it to your kitchen and make your take on it.
+
 ## 0.21.2
 
 We used to say nobody had cooked a new supermarket version yet. A cook could have made it without telling us, so now we say "This version is new, so taste as you go."

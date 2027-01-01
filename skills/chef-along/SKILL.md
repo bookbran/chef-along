@@ -41,6 +41,16 @@ Where Claude Code is on this computer, Ask answers on the page itself. The conve
 
 Say food safety plainly: poultry to 165°F (74°C) inside, ground meat to 160°F (71°C), eggs set.
 
+## Takes: when a recipe needs fixing
+
+A cook never loses the recipe they started with. Each change is their **take** on it, and the line under the recipe's name shows the original, every take since, and whose each one is.
+
+- After they rate a dinner, the page asks what was off. Their AI works out why, from that and from every question they asked at the stove, and suggests fixes. **They choose which ones to keep**, and those become their take. Telling it in Ask does the same. The instructions are `PROMPT` in `app/takes.js`.
+- When they tell you in this chat what was off, send it the same way: POST `{"recipe":"<recipe>","text":"<their words>"}` to `http://127.0.0.1:27710/api/fix`. The fixes wait on the page for them. Don't pick for them unless they ask.
+- `tools/chef-along/takes/<id>.json` holds the original (`root`), the `takes` (each says which one it came `from`), which one is on the page (`at`), the questions they asked, and the fixes that are waiting (`tips`). The one on the page is also the recipe file, so change that file the way you always have, and the page saves the change as a take.
+- To switch: POST `{"recipe":"<recipe>","to":<take id>}` to `/api/take`. `0` is the original.
+- Publishing a take is theirs to click. A recipe that comes with Chef Along gets a post with the whole take. One that started in their kitchen goes out on their shared page, with its whole line. Other cooks try it from "How this recipe grew", or add the recipe to their kitchen from its card.
+
 ## Sharing a recipe
 
 The Share button on a recipe makes it a public page on the cook's own GitHub, one that works on any phone or laptop with no app. The page's program does all of it with `gh`: the first sign-in (the chair shows the code to type on github.com), the public repository (`recipes`, or `chef-along-recipes` when they already have a `recipes` of their own), the page, its picture, and the cook's own photo of the dish when they leave its box ticked. `shared.json` holds what is up and where.
