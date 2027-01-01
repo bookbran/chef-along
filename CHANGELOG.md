@@ -2,6 +2,14 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.22.1
+
+We fixed three safety problems, so please update. We don't know of anybody who ran into them.
+
+Your AI used to go online while it was holding your kitchen notes, so a sneaky recipe page could have tried to talk it into sending them out. Now two AIs split the job. One goes online and never sees your notes. The other one knows your notes and can't go online.
+
+We also made links safer. We check where a link goes before we open it, and now nobody can switch it after we check. And other websites can't put your kitchen page inside theirs anymore.
+
 ## 0.22.0
 
 When dinner comes out wrong, tell your AI. After you rate a recipe, we'll ask what was off. Say the puffs came out flat and the flour tasted raw, and your AI will work out why, from that and from the questions you asked while you cooked. Then it will suggest fixes. Pick the ones you want, and you'll have your take to cook next time.

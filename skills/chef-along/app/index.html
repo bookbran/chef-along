@@ -1055,6 +1055,10 @@ html.shared .done h1 { font-size: 3.2rem; }
 <script>
 const $ = (s, el = document) => el.querySelector(s)
 const inAstrolabe = parent !== window
+// We only talk to a page on this computer, by its address, so no website can listen in.
+const nearby = o => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o) ? o : ''
+let around = nearby(location.ancestorOrigins?.[0] || (() => { try { return new URL(document.referrer).origin } catch { return '' } })())
+function toAstrolabe(msg) { if (inAstrolabe && around) parent.postMessage(msg, around) }
 const app = $('#app'), view = $('#view'), rails = $('#rails')
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const I = {
@@ -1289,7 +1293,7 @@ function toast(t) {
 }
 // the chat beside the page
 function ask(text) {
-  if (inAstrolabe) parent.postMessage({ type: 'astrolabe:ask', text }, '*')
+  if (inAstrolabe && around) toAstrolabe({ type: 'astrolabe:ask', text })
   else { navigator.clipboard?.writeText(text); toast('Copied. Paste it to your agent.') }
 }
 
@@ -2605,18 +2609,19 @@ function nav() {
   const light = document.documentElement.dataset.theme === 'light'
   const msg = { type: 'astrolabe:tool-nav', items, current: h.r ? h.r.id : 'shelf', actions: [{ id: 'theme', label: light ? 'Dark colors' : 'Light colors', icon: light ? 'moon' : 'sun' }] }
   const said = JSON.stringify(msg); if (said === nav.said) return
-  nav.said = said; parent.postMessage(msg, '*')
+  nav.said = said; toAstrolabe(msg)
 }
 function theme(t, keep) {
   document.documentElement.dataset.theme = t
   if (keep) localStorage.cookTheme = t
-  if (inAstrolabe) parent.postMessage({ type: 'astrolabe:tool-theme', theme: t }, '*')
+  toAstrolabe({ type: 'astrolabe:tool-theme', theme: t })
   nav()
 }
 theme(localStorage.cookTheme || (SHARED && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
 if (SHARED) document.documentElement.classList.add('shared')
 addEventListener('message', e => {
-  const d = e.data; if (e.source !== parent || !inAstrolabe || !d) return
+  const d = e.data; if (e.source !== parent || !inAstrolabe || !d || !nearby(e.origin)) return
+  around = e.origin
   const st = document.documentElement.style
   if (d.type === 'astrolabe:tool-inset') {
     st.setProperty('--pad-top', (d.top || 0) + 'px')

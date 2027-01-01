@@ -314,8 +314,10 @@ function beat() {
 }
 setInterval(() => { if (awake && Date.now() - lastBeat > 120000) awake.kill() }, 15000).unref()
 
+// Only a page served from this computer, like Astrolabe, can put the kitchen inside it. Websites can't.
+const INSIDE = "frame-ancestors http://127.0.0.1:* http://localhost:*"
 function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' })
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'content-security-policy': INSIDE })
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body))
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
