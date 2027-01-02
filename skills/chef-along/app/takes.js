@@ -102,7 +102,7 @@ module.exports = function takes({ DATA, STARTER, MINE, MADE, written, recipes, i
   // the fixes wait here until they choose
   const offer = (r, tips) => keepBook(r.id, { ...book(r.id), tips: { on: Date.now(), ink: inkOf(r), ...tips } })
   const tipsOf = recipe => book(recipe).tips
-  const wave = ({ recipe }) => { const b = book(recipe); delete b.tips; b.upto = Date.now(); keepBook(recipe, b) }
+  const wave = ({ recipe }) => { const r = written(recipe); if (!r) throw new Error('no recipe called ' + recipe); const b = book(r.id); delete b.tips; b.upto = Date.now(); keepBook(r.id, b) }
 
   // what's different, and the words it replaced, for the page to show
   function between(was, now) {
@@ -154,27 +154,44 @@ module.exports = function takes({ DATA, STARTER, MINE, MADE, written, recipes, i
   }
   function flagged(n) { for (const r of recipes().good) { const t = book(r.id).takes.find(t => t.by && t.post === n); if (t) drop({ recipe: r.id, take: t.id }) } }
 
-  // the way here from the original, for the page people get from a link
+  // The way here from the original, for the page people get from a link. The words they typed
+  // to ask for a change stay home, unless that take is in the cookbook with those words on it.
   function trail(r) {
     const b = book(r.id); if (!b.at || one(b, b.at).ink !== inkOf(r)) return null
-    return line(b, b.at).map(t => ({ ...(t.by ? { by: t.by } : {}), on: new Date(t.on).toLocaleDateString('en-CA'), say: t.say || '', ...Steps.dish(t.r) }))
+    return line(b, b.at).map(t => ({ ...(t.by ? { by: t.by } : {}), on: new Date(t.on).toLocaleDateString('en-CA'), ...(t.post && t.say ? { say: t.say } : {}), ...Steps.dish(t.r) }))
   }
+  // did they type words here that a page from before 0.22.2 could still show?
+  const typed = id => book(id).takes.some(t => !t.by && !t.post && !t.hand && t.say)
+  // Who made a version on somebody's page. The page can claim anybody, so a name counts only
+  // when that cook posted the same version themselves. The rest belongs to whoever shared it.
+  async function maker(x, r, o, all, posts) {
+    const by = typeof x.by === 'string' && LOGIN.test(x.by) ? x.by : '', mark = Steps.print(r), it = { by: o.by }
+    const t = posts.find(t => t.by === (by || o.by) && Steps.print(t.v) === mark); if (t) return { by: t.by, post: t.n, say: t.say }
+    if (!by || by === o.by) return it
+    for (const p of all.filter(p => p.by === by && p.name === r.name).slice(0, 3)) {
+      const there = await shown(p.url).catch(() => null), d = there && Steps.dish(there); if (d && Steps.print(d) === mark) return { by }
+    }
+    return it
+  }
+  const shown = async url => { const m = /self\.CHEF_SHARED = (\{[^\n]*\})\n/.exec((await get(url)).text); return m && JSON.parse(m[1]) }
+  const opens = s => { try { return /^https?:\/\/[^\s"'<>]{4,400}$/.test(s) && !!new URL(s).hostname } catch { return false } }
   // A recipe another cook shared, brought in exactly as it is, with its family line. Their
   // original is the original here too, so a take on it can go back to every kitchen that has it.
-  async function bring({ n }, all) {
+  async function bring({ n }, all, posts = []) {
     const o = all.find(x => x.n === n); if (!o) throw new Error('no such recipe')
     const got = recipes().good.find(r => book(r.id).came === n); if (got) return got.id
-    const m = /self\.CHEF_SHARED = (\{[^\n]*\})\n/.exec((await get(o.url)).text); if (!m) throw new Error('that page has no recipe on it')
-    const raw = JSON.parse(m[1]), r = Steps.dish(raw), steps = (Array.isArray(raw.line) ? raw.line : []).slice(0, 12).map(x => ({ x, r: Steps.dish(x) }))
+    const raw = await shown(o.url); if (!raw) throw new Error('that page has no recipe on it')
+    const r = Steps.dish(raw), steps = (Array.isArray(raw.line) ? raw.line : []).slice(0, 12).map(x => ({ x, r: Steps.dish(x) }))
     if (!r || problems(r).length || steps.some(s => !s.r || problems(s.r).length)) throw new Error('that recipe won\'t open here')
-    const extra = { ...(o.tags.length ? { tags: o.tags } : {}), ...(/^https?:\/\/[^\s"'<>]{4,400}$/.test(raw.source) ? { source: raw.source } : {}), ...(words(raw.from, 80) ? { from: words(raw.from, 80) } : {}), added: new Date().toLocaleDateString('en-CA') }
+    const extra = { ...(o.tags.length ? { tags: o.tags } : {}), ...(opens(raw.source) ? { source: raw.source } : {}), ...(words(raw.from, 80) ? { from: words(raw.from, 80) } : {}), added: new Date().toLocaleDateString('en-CA') }
     const slug = /\/([a-z0-9-]+)\/$/.exec(o.url)[1], taken = new Set(recipes().good.map(x => x.id)); let id = slug; for (let i = 2; taken.has(id); i++) id = slug + '-' + i
-    const on = d => Date.parse(words(d, 10)) || Date.now(), who = x => typeof x.by === 'string' && LOGIN.test(x.by) ? x.by : o.by, full = x => ({ ...x, ...extra })
-    const list = steps.length > 1 ? steps : [{ x: {}, r }], b = { ...book(id), came: n, at: list.length - 1 }
-    b.root = { id: 0, on: on(list[0].x.on), by: who(list[0].x), mine: true, ink: inkOf(list[0].r), r: full(list[0].r) }
-    b.takes = list.slice(1).map((s, i) => ({ id: i + 1, from: i, on: on(s.x.on), say: words(s.x.say, 160), by: who(s.x), ink: inkOf(s.r), r: full(s.r) }))
+    const on = d => Date.parse(words(d, 10)) || Date.now(), full = x => ({ ...x, ...extra })
+    const list = steps.length > 1 ? steps : [{ x: {}, r }], b = { ...book(id), came: n, at: list.length - 1 }, who = []
+    for (const s of list) who.push(await maker(s.x, s.r, o, all, posts))
+    b.root = { id: 0, on: on(list[0].x.on), by: who[0].by, mine: true, ink: inkOf(list[0].r), r: full(list[0].r) }
+    b.takes = list.slice(1).map((s, i) => ({ id: i + 1, from: i, on: on(s.x.on), say: '', ...who[i + 1], ink: inkOf(s.r), r: full(s.r) }))
     writeSafe(path.join(MINE, id + '.json'), one(b, b.at).r); keepBook(id, b); return id
   }
-  return { add, go, drop, keep, script, offer, tipsOf, wave, view, ready, posted, fromCooks, use, flagged, trail, bring, now: id => book(id).at, rootOf }
+  return { add, go, drop, keep, script, offer, tipsOf, wave, view, ready, posted, fromCooks, use, flagged, trail, typed, bring, now: id => book(id).at, rootOf }
 }
 module.exports.PROMPT = PROMPT

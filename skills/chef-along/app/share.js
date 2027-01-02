@@ -23,7 +23,7 @@ const KEEP = {
   need: ['e', 'n', 'a', 'same'],
   step: ['id', 'e', 'move', 'do', 'how', 'timer', 'canTime', 'measure', 'needs', 'same', 'pans']
 }
-const linked = r => /^https?:\/\//.test(r.source || '')
+const linked = r => { try { return /^https?:\/\//.test(r.source || '') && !!new URL(r.source).hostname } catch { return false } }
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 
 function outgoing(r) {
@@ -66,7 +66,7 @@ I shared these recipes from [Chef Along](https://github.com/bookbran/chef-along)
 `
 const INSTALL = 'You\'ll need GitHub\'s sign-in program first. It\'s free, at cli.github.com.'
 
-function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null, offer = () => null, take = () => null, posted = () => {} }) {
+function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () => null, offer = () => null, take = () => null, posted = () => {}, typed = () => false }) {
   const FILE = path.join(DATA, 'shared.json')
   const book = () => ({ login: '', repo: '', recipes: {}, ...readJson(FILE, {}) })
   const GH = process.env.CHEF_GH || 'gh'
@@ -331,7 +331,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
         'chef-along.json': mark(marked), '.nojekyll': '', 'README.md': README }, 'Share ' + r.name)
       if (!await api('GET', `repos/${place.full}/pages`)) await api('POST', `repos/${place.full}/pages`, { source: { branch: place.branch, path: '/' } })
       const b = book(); b.login = login; b.repo = place.name; writeSafe(FILE, b)
-      note(r.id, { url, stamp: stamp(r), photo: photo ? photo.mark : '', live: false })
+      note(r.id, { url, stamp: stamp(r), photo: photo ? photo.mark : '', live: false, kept: true })
       jobs[r.id] = { doing: 'Waiting for GitHub to show the page' }
       if (await until(url, want)) note(r.id, { live: true })
       if (forCooks || book().recipes[r.id].cooks) { await tell(r, true); await Cooks.list(true) }
@@ -362,7 +362,7 @@ function sharing({ DATA, find, readJson, writeSafe, own = () => null, give = () 
         steps: Object.fromEntries(Object.entries(b.steps || {}).map(([key, s]) => { const [id, k] = key.split('/'), g = give(id); return [key, { post: s.post, same: String(g?.k) === k && stepsMark(g) === s.mark }] })),
         versions: Object.fromEntries(Object.entries(b.versions || {}).map(([id, s]) => { const v = offer(id); return [id, { post: s.post, same: !!v && versionMark(v) === s.mark }] })),
         takes: Object.fromEntries(Object.entries(b.takes || {}).map(([key, s]) => { const [id, n] = key.split('/'), t = take(id); return [key, { post: s.post, same: t?.take !== +n || takeMark(t) === s.mark }] })),
-        photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp,
+        photos: Object.fromEntries(Object.entries(b.photos || {}).map(([id, p]) => [id, { post: p.post, same: hash(own(id) || '') === p.mark }])), recipes: Object.fromEntries(Object.entries(b.recipes).map(([id, x]) => { const r = find(id); return [id, { url: x.url, live: x.live !== false, changed: !!r && stamp(r) !== x.stamp, words: !x.kept && !!r && typed(id),
         photo: !x.photo ? '' : hash(own(id) || '') === x.photo ? 'same' : 'old', cooks: x.cooks ? x.post : 0 }] })) }
     },
     // the page exactly as it would go out, on this computer only

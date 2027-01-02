@@ -2,6 +2,16 @@
 
 What each version changed, newest first. The Astrolabe store shows these notes when it offers an update.
 
+## 0.22.2
+
+We fixed four more problems with sharing, so please update.
+
+If you changed a recipe and then shared it, your page could show the words you typed when you asked for the change. Now those words stay on your computer. They only go out when you publish your take, and you'll read them first. If your page might still show them, we'll ask you to update it when you open the recipe. GitHub keeps older copies of public pages. If you typed private details, you can delete your recipes repository on GitHub and share again.
+
+When you add a recipe from another cook, we check the names on it. Cooks get credit when we can find their post. When we can't, we credit the cook who shared the recipe.
+
+We also made links safer. A broken link in a recipe can't stop your kitchen page anymore, and Chef Along only saves changes to recipes in your kitchen.
+
 ## 0.22.1
 
 We fixed three safety problems, so please update. We don't know of anybody who ran into them.

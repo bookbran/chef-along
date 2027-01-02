@@ -194,7 +194,7 @@ function prompt(r, step, thread, q) {
 
 const takes = require('./takes.js')({ DATA, STARTER, MINE, MADE, written, recipes, inkOf, problems, shift, live, readJson, writeSafe })
 const withLine = id => { const r = written(id), line = r && takes.trail(r); return line ? { ...r, line } : r }
-const share = require('./share.js').sharing({ DATA, find: withLine, take: id => { const r = written(id); return r && takes.ready(r) }, posted: takes.posted, readJson, writeSafe, own: photos.own, give: id => give(written(id)), offer: id => offer(written(id)) })
+const share = require('./share.js').sharing({ DATA, find: withLine, take: id => { const r = written(id); return r && takes.ready(r) }, posted: takes.posted, typed: takes.typed, readJson, writeSafe, own: photos.own, give: id => give(written(id)), offer: id => offer(written(id)) })
 const plan = require('./plan.js')({ DATA, STARTER, MINE, MOVES, recipes, problems, claudeBin, aboutCook, live, readJson, writeSafe, sizing, takes })
 
 // ── steps for a new size, passed from cook to cook ──
@@ -357,7 +357,7 @@ http.createServer((req, res) => {
     const parts = [], most = url === '/api/plan' ? 2e7 : url === '/api/share' || url === '/api/photo' ? 4e6 : 1e5 // photos are big
     let size = 0
     req.on('data', c => { parts.push(c); size += c.length; if (size > most) req.destroy() })
-    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/take' || url === '/api/bring') return void Promise.resolve().then(async () => url === '/api/bring' ? { id: await takes.bring(b, (await Cooks.list()).recipes) } : b.n ? takes.use(b, (await Cooks.list()).takes) : b.drop ? takes.drop({ recipe: b.recipe, take: b.drop }) : takes.go(b)).then(x => send(res, 200, { ok: true, ...x }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/steps' || url === '/api/version') return void (url === '/api/steps' ? useSteps : useVersion)(b).then(() => send(res, 200, { ok: true }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/heart' || url === '/api/flag') return void (url === '/api/flag' ? flagged(b) : share.heart(b)).then(all => send(res, 200, fromCooks(all)), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
+    req.on('end', () => { try { const b = JSON.parse(Buffer.concat(parts).toString('utf8')); if (url === '/api/ask') return answer(res, b); if (url === '/api/take' || url === '/api/bring') return void Promise.resolve().then(async () => url === '/api/bring' ? { id: await Cooks.list().then(all => takes.bring(b, all.recipes, all.takes)) } : b.n ? takes.use(b, (await Cooks.list()).takes) : b.drop ? takes.drop({ recipe: b.recipe, take: b.drop }) : takes.go(b)).then(x => send(res, 200, { ok: true, ...x }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/steps' || url === '/api/version') return void (url === '/api/steps' ? useSteps : useVersion)(b).then(() => send(res, 200, { ok: true }), e => send(res, 400, { ok: false, error: e.message })); if (url === '/api/heart' || url === '/api/flag') return void (url === '/api/flag' ? flagged(b) : share.heart(b)).then(all => send(res, 200, fromCooks(all)), e => send(res, 400, { ok: false, error: e.message })); talk(b); send(res, 200, { ok: true }) } catch (e) { send(res, 400, { ok: false, error: e.message }) } })
     return
   }
   send(res, 404, { ok: false })

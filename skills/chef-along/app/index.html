@@ -1198,7 +1198,8 @@ function grewLine(r) {
 // the note over the ingredients: on it, or ready for them to look at
 function fixNote(r) {
   if (SHARED) return ''
-  const job = fixing(r), tips = tipsOf(r)
+  const job = fixing(r), tips = tipsOf(r), up = K.share.recipes[r.id]
+  if (up?.words && !K.share.jobs[r.id]?.doing) return `<div class="heads passed"><span><b>Please update your shared page.</b> It might still show words you typed when you asked for a change.</span><span class="acts-of"><button class="main" data-do="share">See your page</button></span></div>`
   if (job && !job.error) return `<div class="heads passed at-it"><span class="wheel on">${POT}</span><span><b>I'm working on your next take.</b> ${esc(job.doing)}.</span></div>`
   return tips?.fixes.length ? `<div class="heads passed"><span><b>I have ${fixCount(tips.fixes.length)} for you to look at.</b></span><span class="acts-of"><button class="main" data-do="tips">See ${tips.fixes.length === 1 ? 'it' : 'them'}</button></span></div>` : ''
 }
@@ -1365,8 +1366,9 @@ function pitcher(cups, color, ml) {
 }
 
 // ── one recipe, before you start ──
-const host = r => new URL(r.source).hostname.replace(/^www\./, '')
-const linked = r => /^https?:\/\//.test(r.source || '')
+// a link we can't read is no link, so one bad recipe never stops the page
+const host = r => { try { return new URL(r.source).hostname.replace(/^www\./, '') } catch { return '' } }
+const linked = r => /^https?:\/\//.test(r.source || '') && !!host(r)
 const cookOf = r => r.from || (linked(r) ? host(r) : '')
 // the cook a recipe came from, with a link to their page when there is one
 const credit = r => linked(r) ? `<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(cookOf(r))}</a>` : esc(cookOf(r))
@@ -1840,10 +1842,10 @@ function shareSheet(r) {
   const page = linked(r) ? `<button class="quiet" data-do="copy" data-v="${esc(r.source)}">Copy the original link</button>` : ''
   if (job?.doing) return ['Share this recipe', `<div class="me thinking from-chair"><span class="wheel">${CHAIR}</span><div><p>${esc(job.doing)}.</p><p class="facts">You can keep cooking. The link will be here when you come back.</p></div></div>`]
   const oops = job?.error ? `<p class="line oops">${esc(job.error)}</p>` : ''
-  const pic = picOn(r), stale = up && (up.changed ? 'You changed this recipe after you shared it.' : pic && !up.photo ? 'Your photo isn\'t on the page yet.' : pic && up.photo === 'old' ? 'You changed your photo after you shared it.' : !pic && up.photo ? 'Your photo is still on the page.' : '')
+  const pic = picOn(r), stale = up && (up.words ? 'We changed what goes on your page. It might still show words you typed when you asked for a change, so update it to take them off.' : up.changed ? 'You changed this recipe after you shared it.' : pic && !up.photo ? 'Your photo isn\'t on the page yet.' : pic && up.photo === 'old' ? 'You changed your photo after you shared it.' : !pic && up.photo ? 'Your photo is still on the page.' : '')
   if (up) return ['Share this recipe', `${oops}<p class="link">${esc(up.url)}</p>${up.live ? '' : '<p class="line">GitHub is taking a while, so give the link a few minutes to work.</p>'}${picBox(r)}${cooksBox(r)}${stale ? `<p class="line">${stale}</p>` : ''}
-    <div class="foot"><button class="quiet" data-do="unshare">Take it down</button><a class="quiet" href="${esc(up.url)}" target="_blank" rel="noopener noreferrer">Open the page</a>${stale ? '<button class="quiet" data-do="publish">Update the page</button>' : ''}<button class="main" data-do="copy" data-v="${esc(up.url)}">Copy the link</button></div>`]
-  if (me.state === 'signed-in') return ['Share this recipe', `${oops}<p class="line">You'll get a link to a page anyone can cook from, on a phone or laptop. People will see the ingredients and the steps. Your kitchen notes and questions stay on your computer.${cookOf(r) ? ` We'll credit ${esc(cookOf(r))}${linked(r) ? ' and link to the original recipe' : ''}.` : ''}</p>${picBox(r)}${cooksBox(r)}
+    <div class="foot"><button class="quiet" data-do="unshare">Take it down</button><a class="quiet" href="${esc(up.url)}" target="_blank" rel="noopener noreferrer">Open the page</a>${stale && !up.words ? '<button class="quiet" data-do="publish">Update the page</button>' : ''}${up.words ? '<button class="main" data-do="publish">Update the page</button>' : `<button class="main" data-do="copy" data-v="${esc(up.url)}">Copy the link</button>`}</div>`]
+  if (me.state === 'signed-in') return ['Share this recipe', `${oops}<p class="line">You'll get a link to a page anyone can cook from, on a phone or laptop. People will see the ingredients and the steps${r.grew?.at ? ', and the versions yours came from' : ''}. Your kitchen notes, your questions and the changes you asked for stay on your computer.${cookOf(r) ? ` We'll credit ${esc(cookOf(r))}${linked(r) ? ' and link to the original recipe' : ''}.` : ''}</p>${picBox(r)}${cooksBox(r)}
     <p class="facts">The page goes on your GitHub (${esc(me.login)}), where anyone can find it.</p>
     <div class="foot"><a class="quiet" href="/share/${r.id}${pic ? '?photo' : ''}" target="_blank" rel="noopener">See the page first</a>${page}<button class="main" data-do="publish">Get a link ${I.next}</button></div>`]
   return signIn(page)
